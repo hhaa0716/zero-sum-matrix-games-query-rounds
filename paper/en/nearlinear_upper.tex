@@ -1,0 +1,100 @@
+Theorem A gives the optimal order $\Theta(1/s)$ for the batch count under a near-linear budget. We now determine its leading coefficient and examine how many entries are needed to attain it. For a fixed input class and task $t$, write $B_{0,t}(s)$ for the optimal batch count under an $n^{1+o(1)}$ budget. We first fix $s$ and let $n$ grow to test the worst-case expected query budget, then study the batch count as $s$ tends to zero. The batch cap must hold in every positive dimension and on every random tape.
+
+\pdfbookmark[3]{Theorem B. The leading coefficient under a near-linear budget}{main-B}
+\noindent\textbf{Theorem B (optimal batch count under a near-linear budget).}
+\emph{(i) Explicit budget.} For $n\ge1$ and $0<s\le1$, there are a randomized query rule and a decoder depending only on $n,s$. For each $A\in([0,1]\cap\mathbb Q)^{n\times n}$, with probability at least $2/3$ the outputs $z,x,y$ of the same run satisfy
+\[
+   |z-\val(A)|\le s/2,\qquad \gap_A(x,y)\le s .
+\]
+Every random tape uses at most $2\lceil1/s\rceil+3$ batches and incurs at most
+$\min\{n^2,\,30000\,n\log^2(2n)/s^5\}$ entry queries.
+
+\emph{(i$'$) A single logarithm and the number of batches.} There is an absolute constant $C$ such that the same joint guarantee holds within $2\lceil1/s\rceil+3$ batches at a cost of at most $\min\{n^2,Cns^{-4}\log(2n)\}$ queries on every random tape. For any $0<\gamma\le1$ fixed in advance, at most $2\lceil(1+\gamma)/s\rceil+1$ batches suffice with a query cap on every random tape of
+\[
+                    \min\{n^2,\,Cn\gamma^{-2}s^{-2}\log(2n)\}.
+\]
+Both budgets admit zero-error versions. With the same order of query cost in expectation on each input, every random tape returns a valid joint output within the respective batch limit.
+
+\emph{(ii) Optimal batch count and leading coefficient.} For each of the two input classes, general rational matrices and binary matrices, each of the three tasks (value estimation, strategies, and joint output) satisfies
+\[
+ 2\lceil1/s\rceil-2\ \,\le\, B_{0,t}(s)\ \,\le\, 2\lceil1/s\rceil+3
+ \quad (0<s<1/4),\qquad
+ \lim_{s\downarrow0}sB_{0,t}(s)=2.
+\]
+Under the tighter budget $O_s(n\log(2n))$, the corresponding optimal batch counts satisfy the same window and limit.
+
+The coefficient $2$ in the upper bound comes from two batches per stage. One reads the restricted game to choose strategies, and the other finds the actions to retain. Two steps control the cost. First we record the few samples that influence the choice of strategies and use them to bound the final rectangle to be read. We then accumulate each action's payoff deviations across stages, reducing the support size needed per stage. For fixed $\gamma$ this attains both the classical query order $ns^{-2}\log(2n)$ and a dimension-independent batch count. The coefficient $2$ in the lower bound comes from two successive revelations. One batch reveals a marked row, and the next reveals the column set hidden in it.
+
+\pdfbookmark[3]{A.6.1 A joint algorithm that retains violating actions}{near-algorithm}
+\subsubsection*{A.6.1\quad A joint algorithm that retains violating actions}
+All of our algorithms permanently retain the violating actions discovered by a scan. We first give the uniform hitting argument for (i) and the decoding formula that omits the extreme stages. We then show \hyperlink{near-single-log}{how a record of the strategy choices saves one logarithm}, and prove \hyperlink{near-cumulative-log}{part (i$'$) by accumulating deviations across stages}.
+
+\textbf{Parameters and initial sample.}
+Take
+\[
+ \begin{aligned}
+ T&=\lceil1/s\rceil+2, &\delta&=\frac{s^2}{2(1+s)}, &
+ k&=\left\lceil\frac{\log(4n)}{2\delta^2}\right\rceil,\\
+ L&=1+\left\lceil\log\!\bigl(6(n+1)n^k\bigr)\right\rceil, &
+ m&=\left\lceil\sqrt{TnL}\right\rceil, &
+ b&=\left\lceil\frac{nL}{m}\right\rceil .
+ \end{aligned}
+\]
+Before the first query, independently sample $m$ actions uniformly with replacement on each side. Removing duplicate labels gives the initial row and column sets $I_1$ and $J_1$. A $k$-point empirical strategy assigns mass $1/k$ to each of $k$ actions counted with multiplicity.
+
+First consider a query plan with no entry cap. In stage $t$, read $I_t\times J_t$ in one batch, compute the subgame value $w_t$, and choose $k$-point empirical strategies $x_t,y_t$ on $I_t,J_t$, respectively, such that
+\[
+    (x_t^\top A)_j\ge w_t-\delta \quad(j\in J_t),\qquad
+    (Ay_t)_i\le w_t+\delta \quad(i\in I_t).
+\]
+The sampling argument for small-support strategies gives both choices \pr{8}\pr{9}. Draw $k$ times independently from one player's optimal strategy. Against any fixed pure opponent, the probability that the empirical payoff deviates from its mean by at least $\delta$ in the adverse direction is at most $e^{-2k\delta^2}$. A union bound over the at most $n$ constraints for this player gives failure probability at most $1/4$. Apply this argument separately to each player. On every labeled submatrix fix a rule for choosing an admissible tuple, for example the lexicographically first one. The accompanying formal proof uses classical choice to fix the witnesses and proves that inputs agreeing on the subrectangle yield the same chosen tuples.
+
+If $t<T$, the next batch reads the full rows in the support of $x_t$ and the full columns in the support of $y_t$. These entries determine the two sets of violating actions
+\[
+    P_t=\{i:(Ay_t)_i>w_t+\delta\},\qquad
+    D_t=\{j:(x_t^\top A)_j<w_t-\delta\}.
+\]
+Set $I_{t+1}=I_t\cup P_t,\ J_{t+1}=J_t\cup D_t$. In stage $T$, decode immediately after choosing $x_T,y_T,w_T$. The $T$ stages use $T$ batches to read submatrices and another $T-1$ to scan full rows and columns.
+
+\textbf{A hitting event uniform over subsequent choices.}
+Fix the input $A$. Empirical column strategies $y$ have at most $n^k$ ordered representations. For a fixed $y$, as the real threshold $u$ varies, the set $\{i:(Ay)_i>u\}$ changes only as $u$ passes a row payoff and takes at most $n+1$ distinct values. The initial row sample is required to meet every such set of size at least $b$. The same count applies on the column side to empirical row strategies $x$ and sets $\{j:(x^\top A)_j<u\}$.
+
+If $b\le n$, the probability that the sample misses any particular large set is at most $e^{-mb/n}\le e^{-L}$. If $b>n$, no set reaches this size. Thus on each side the probability of missing at least one large set is at most $(n+1)n^k e^{-L}\le1/6$. Write $G_A$ for the event that both samples hit all their respective large sets. Then $\Pr(G_A)\ge2/3$.
+
+The initial samples remain in the corresponding subgame at every stage. The local payoff guarantees give $P_t\cap I_1=\varnothing$ and $D_t\cap J_1=\varnothing$. Consequently $|P_t|<b,\ |D_t|<b$ on $G_A$. The hitting event covers all empirical strategies and thresholds simultaneously, including $x_t,y_t,w_t$ chosen from earlier answers.
+
+\textbf{A payoff interval after omitting the extreme stages.}
+For each pure row $i$, the event $(Ay_t)_i>w_t+\delta$ occurs at most once along the whole trajectory. If it occurs at $t<T$, the row enters $I_{t+1}$ and is subject to the local constraints in every later stage. If its first occurrence is at $t=T$, the algorithm has already reached the last stage. Likewise, for each pure column $j$, the event $(x_t^\top A)_j<w_t-\delta$ occurs at most once. This count holds for every initial sample of the query plan and uses only the treatment of violations in the first $T-1$ stages.
+
+Write $N=T-1$, $S=\sum_t w_t$, $w_-=\min_t w_t$, and $w_+=\max_t w_t$. If both players averaged all $T$ stages, the one excess payoff of a pure row could contribute up to $1-w_-$ and the one shortfall of a pure column up to $w_+$, leaving a term $(w_+-w_-)/T$ in the interval width. To cancel it, the row player omits a stage of minimum value and the column player a stage of maximum value. Choose attaining indices $t_-,t_+$ by a fixed tie-breaking rule. Return the row strategy $\bar x=N^{-1}\sum_{t\ne t_-}x_t$ and the column strategy $\bar y=N^{-1}\sum_{t\ne t_+}y_t$. For a fixed pure row, at most one of the stages retained by the column player has payoff above $w_t+\delta$. Since payoffs are at most $1$, this excess is at most $1-w_-$. For a fixed pure column, at most one of the stages retained by the row player has payoff below $w_t-\delta$. Since payoffs are nonnegative, this shortfall is at most $w_+$. Summing the respective bounds gives
+\[
+ \underbrace{\frac{S-w_--w_+}{N}-\delta}_{\displaystyle \ell}
+ \ \le\ \min_j(\bar x^\top A)_j
+ \ \le\ \val(A)\ \le\ \max_i(A\bar y)_i
+ \ \le\ \underbrace{\frac{S-w_++1-w_-}{N}+\delta}_{\displaystyle u}.
+\]
+Thus $u-\ell=1/N+2\delta\le s/(1+s)+s^2/(1+s)=s$. The strategy pair has full gap at most $s$, and taking the midpoint for $z$ estimates the value to within $s/2$. Computing the midpoint requires only the stage values $w_t$ already known.
+
+\textbf{Implementing the plan on every random tape.}
+Fix the entry cap $Q=\min\{n^2,\ nT(16L+2k)\}$ in advance. On $G_A$, each side retains at most $m+Tb$ actions. The stage rectangles are nested, so their union contains at most $(m+Tb)^2$ distinct entries. All full-row and full-column scans together read at most $2nk(T-1)$ entries.
+
+If $TL<n$, put $h=\sqrt{TnL}\ge1$. Then $m\le2h,\ T\le h$, and $TnL/m\le h$. Since $b\le nL/m+1$, we have $m+Tb\le4h$, so the plan covers at most $nT(16L+2k)$ entries. If $n\le TL$, the whole matrix has only $n^2\le nTL$ entries. In both cases the number of distinct entries required on $G_A$ is at most $Q$.
+
+The actual rule enforces this cap on every random tape. Before sending a new batch, temporarily fill all positions outside the transcript with zeros and replay the plan on the resulting matrix. Only addresses in the current batch that appeared in no earlier batch of the replay incur a charge. If the number already paid for plus the number of new addresses would exceed $Q$, make this batch and all subsequent batches empty. Otherwise send the new addresses. Finally, decode on the zero-filled transcript matrix using the same strategy selection rule and the formula that omits the extreme stages.
+
+To verify replay, consider two matrices agreeing on all entries read by the plan so far. For a fixed initial sample, the rectangle just read determines the current strategies and the full rows and columns to scan. Their answers in turn determine the next stage rectangle. By induction, until the cap would first be exceeded the replay rule selects the same new addresses batch by batch as the original plan. Reading the last rectangle also determines the output. On $G_A$ the union of all addresses in the plan has size at most $Q$. The actual rule can therefore execute every batch and obtains the valid output above. For every other sample the pre-batch check still keeps the cost within $Q$.
+
+To obtain the stated explicit bound on $Q$, put $\lambda=\log(2n)\ge1/2$. From $\log(4n)\le2\lambda$, $0<s\le1$, and the ceiling bounds we obtain
+\[
+ (k+1)s^4\le 2(1+s)^2\log(4n)+2s^4\le20\lambda,\qquad
+ L\le(k+1)\lambda+\log 6+2\le20(k+1)\lambda .
+\]
+Hence $Ls^4\le400\lambda^2$, $ks^4\le40\lambda^2$, and $Ts\le4$. Substitution gives
+$nT(16L+2k)s^5\le4(16\cdot400+2\cdot40)n\lambda^2\le30000n\lambda^2$.
+Together with $Q\le n^2$, this proves Theorem B(i).
+
+\textbf{Zero error under an expected query budget.}
+Replace $L$ by $L'=L+\lceil\log n\rceil$, recompute $m,b$, cache all previously read entries, and execute the entire plan. Every sample satisfies the payoff bounds after omitting the extreme stages, so every tape returns a valid value estimate and valid strategies together within the same $2T-1$ batches. The total probability that either sample misses a large set is at most $1/(3n)$. When both samples hit, the preceding count bounds the cost by $O(ns^{-5}\log^2(2n))$ since $L'\le 2L$. On a miss, caching bounds the cost by $n^2$, so misses contribute at most $n/3$ to the expected cost on any input. This gives the same order of worst-case expected budget. Theorem B(i) also imposes an explicit hard cap on every tape and therefore truncates before sending a batch that would exceed it.
+
+\input{single_log}
+\input{cumulative_specialists}

@@ -1,0 +1,5 @@
+'Paper01.Adaptive.run_eq_on_simulated_queries' depends on axioms: [propext, Quot.sound]
+'Paper01.Adaptive.bit_runs_eq_unless_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.Adaptive.Experiment.success_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.Adaptive.capped_budget' depends on axioms: [propext]
+'Paper01.Adaptive.capped_run_eq_when_affordable' depends on axioms: [propext, Quot.sound]

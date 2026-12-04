@@ -1,0 +1,25 @@
+\input{opening}
+\clearpage
+\papersection{2\quad Two rounds per stage at the classical query budget}{Two rounds and accumulation across stages}{reader-upper}
+\input{read_upper}
+
+\clearpage
+\papersection{3\quad Why does value estimation alone take so many rounds?}{The hidden last column and the value lower bound}{reader-lower}
+\input{read_lower}
+
+\clearpage
+\papersection{4\quad Which rank ranges are settled under the strict budget?}{Strict budgets and hidden approximate rank}{reader-rank}
+\input{read_rank}
+
+\readhead{Guide to the proofs}
+{\renewcommand{\arraystretch}{1.16}
+\noindent\begin{tabularx}{\linewidth}{@{}p{.31\linewidth}X@{}}
+\toprule
+\textbf{Question} & \textbf{Proofs}\\
+\midrule
+Rounds at fixed accuracy & \hyperlink{mainclaim}{A.5\enspace Full budget curve}, \hyperlink{near-cumulative-log}{A.6.1\enspace Near-linear upper bound}, \hyperlink{hidden-last-column}{A.6.2\enspace Lower bound for value estimation alone}\\
+Accuracy improving with dimension & \hyperlink{diagonalcurve}{F\enspace Budget curve at logarithmic accuracy}, \hyperlink{strict-entropy}{H\enspace Value error under the strict budget}\\
+Effect of rank & \hyperlink{rank-structure}{J.1--J.3\enspace Exact rank}. For hidden approximate rank, see \hyperlink{j-hidden-net}{J.2} and \hyperlink{j-approx-rank}{J.4--J.6}\\
+Verification & \hyperlink{checks}{D\enspace Finite examples, paper proofs, and coverage of the frozen Lean development}\\
+\bottomrule
+\end{tabularx}}

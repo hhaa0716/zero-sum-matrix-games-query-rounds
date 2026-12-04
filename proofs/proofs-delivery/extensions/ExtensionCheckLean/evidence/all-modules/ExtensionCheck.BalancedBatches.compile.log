@@ -1,0 +1,1 @@
+'Paper01.Graph.BalancedBatches.exists_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]

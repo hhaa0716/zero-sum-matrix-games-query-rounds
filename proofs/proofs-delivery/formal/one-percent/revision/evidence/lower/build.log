@@ -1,0 +1,586 @@
+ℹ [976/1015] Replayed NearUnion
+info: NearUnion.lean:82:0: 'Paper01.NearUnion.adaptive_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2336/2393] Built FullAdaptiveUnion (4.3s)
+info: FullAdaptiveUnion.lean:94:0: 'Paper01.FullAdaptiveUnion.adaptive_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FullAdaptiveUnion.lean:95:0: 'Paper01.FullAdaptiveUnion.product_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3014/3048] Replayed NearSamplingRows
+info: NearSamplingRows.lean:139:0: 'Paper01.NearSamplingRows.row_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearSamplingRows.lean:140:0: 'Paper01.NearSamplingRows.future_row_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3015/3048] Replayed NearSamplingColumns
+info: NearSamplingColumns.lean:97:0: 'Paper01.NearSamplingColumns.joint_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearSamplingColumns.lean:98:0: 'Paper01.NearSamplingColumns.terminal_heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearSamplingColumns.lean:145:0: 'Paper01.NearSamplingColumns.terminal_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearSamplingColumns.lean:146:0: 'Paper01.NearSamplingColumns.next_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3016/3048] Replayed NearPrefix
+info: NearPrefix.lean:68:0: 'Paper01.NearSimulation.prefixKey_eq' depends on axioms: [propext, Quot.sound]
+ℹ [3019/3048] Replayed AdaptiveTranscript
+info: AdaptiveTranscript.lean:218:0: 'Paper01.Adaptive.run_eq_on_simulated_queries' depends on axioms: [propext, Quot.sound]
+info: AdaptiveTranscript.lean:219:0: 'Paper01.Adaptive.bit_runs_eq_unless_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AdaptiveTranscript.lean:220:0: 'Paper01.Adaptive.Experiment.success_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AdaptiveTranscript.lean:221:0: 'Paper01.Adaptive.capped_budget' depends on axioms: [propext]
+info: AdaptiveTranscript.lean:222:0: 'Paper01.Adaptive.capped_run_eq_when_affordable' depends on axioms: [propext, Quot.sound]
+ℹ [3020/3048] Replayed CausalCompiler
+info: CausalCompiler.lean:95:0: 'Paper01.Upper.CausalCompiler.compiled_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CausalCompiler.lean:96:0: 'Paper01.Upper.CausalCompiler.compiled_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3021/3048] Replayed CausalComposition
+info: CausalComposition.lean:94:0: 'Paper01.Upper.CausalCompiler.stages_causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CausalComposition.lean:95:0: 'Paper01.Upper.CausalCompiler.stages_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3022/3048] Replayed CachedCompiler
+info: CachedCompiler.lean:118:0: 'Paper01.Upper.CachedCompiler.cached_causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CachedCompiler.lean:119:0: 'Paper01.Upper.CachedCompiler.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3023/3048] Replayed SparseMass
+info: SparseMass.lean:114:0: 'Paper01.SparseMass.charge_le_removed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SparseMass.lean:115:0: 'Paper01.SparseMass.total_charge_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3024/3048] Replayed SparseFeasible
+info: SparseFeasible.lean:104:0: 'Paper01.SparseMass.exists_sparse_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SparseFeasible.lean:105:0: 'Paper01.SparseMass.trace_charge_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3025/3048] Replayed SparsePayoff
+info: SparsePayoff.lean:161:0: 'Paper01.Upper.SparsePayoff.row_payoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SparsePayoff.lean:162:0: 'Paper01.Upper.SparsePayoff.charge_card_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3026/3048] Replayed SparseRun
+info: SparseRun.lean:158:0: 'Paper01.Upper.SparseRun.Problem.run_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3027/3048] Replayed SparseCost
+info: SparseCost.lean:162:0: 'Paper01.Upper.SparseCost.trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SparseCost.lean:163:0: 'Paper01.Upper.SparseCost.neighbor_observable' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3028/3048] Replayed StageBudget
+info: StageBudget.lean:106:0: 'Paper01.Upper.StageBudget.total_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StageBudget.lean:154:0: 'Paper01.Upper.StageBudget.rounded_batch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3029/3048] Replayed SparseCostScale
+info: SparseCostScale.lean:142:0: 'Paper01.Upper.SparseCostScale.all_stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3030/3048] Replayed IntervalSolver
+info: IntervalSolver.lean:173:0: 'Paper01.Upper.IntervalSolver.stopped_solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3031/3048] Replayed SparseOuter
+info: SparseOuter.lean:124:0: 'Paper01.Upper.SparseOuter.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3032/3048] Replayed IntervalQueryProtocol
+info: IntervalQueryProtocol.lean:116:0: 'Paper01.Upper.IntervalQueryProtocol.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3033/3048] Replayed SparseLocality
+info: SparseLocality.lean:103:0: 'Paper01.Upper.SparseRun.Problem.advance_from_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3034/3048] Replayed SparseSchedule
+info: SparseSchedule.lean:146:0: 'Paper01.Upper.SparseRun.schedule_eq_of_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SparseSchedule.lean:147:0: 'Paper01.Upper.SparseRun.candidate_eq_of_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SparseSchedule.lean:148:0: 'Paper01.Upper.SparseRun.restricted_game_eq_of_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3038/3048] Replayed GameAlternative
+info: GameAlternative.lean:76:0: 'Paper01.GameAlternative.restricted_saddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GameAlternative.lean:77:0: 'Paper01.GameAlternative.row_of_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3040/3048] Replayed SparseDual
+info: SparseDual.lean:121:0: 'Paper01.Upper.SparseDual.rowPick_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SparseDual.lean:122:0: 'Paper01.Upper.SparseDual.rowPick_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SparseDual.lean:123:0: 'Paper01.Upper.SparseDual.empty_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3041/3048] Replayed InverseMix
+info: InverseMix.lean:227:0: 'Paper01.Upper.InverseMix.dense_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: InverseMix.lean:228:0: 'Paper01.Upper.InverseMix.dense_trial_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: InverseMix.lean:229:0: 'Paper01.Upper.InverseMix.single_mark_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: InverseMix.lean:230:0: 'Paper01.Upper.InverseMix.multi_mark_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3042/3048] Replayed SparseMix
+info: SparseMix.lean:115:0: 'Paper01.Upper.SparsePayoff.sparse_column_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SparseMix.lean:116:0: 'Paper01.Upper.SparsePayoff.sparse_output_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SparseMix.lean:117:0: 'Paper01.Upper.SparsePayoff.sparse_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3043/3048] Replayed SparseAlgorithm
+info: SparseAlgorithm.lean:152:0: 'Paper01.Upper.SparseRun.test_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SparseAlgorithm.lean:153:0: 'Paper01.Upper.SparseRun.sparseStage_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3044/3048] Replayed SparseTerminal
+info: SparseTerminal.lean:78:0: 'Paper01.Upper.SparseRun.test_eq_of_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3045/3048] Replayed SparseProtocol
+info: SparseProtocol.lean:90:0: 'Paper01.Upper.SparseProtocol.stageCausal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SparseProtocol.lean:91:0: 'Paper01.Upper.SparseProtocol.answer_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3046/3048] Replayed SparseBaseline
+info: SparseBaseline.lean:208:0: 'Paper01.Upper.Baseline.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SparseBaseline.lean:209:0: 'Paper01.Upper.Baseline.local_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SparseBaseline.lean:210:0: 'Paper01.Upper.Baseline.amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SparseBaseline.lean:211:0: 'Paper01.Upper.Baseline.query_batch_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SparseBaseline.lean:212:0: 'Paper01.Upper.Baseline.fixed_batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3047/3084] Replayed SparseInput
+info: SparseInput.lean:96:0: 'Paper01.Upper.SparseInput.stage_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3048/3084] Replayed OriginalStageProtocol
+info: OriginalStageProtocol.lean:66:0: 'Paper01.Upper.OriginalStageProtocol.causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3049/3084] Replayed SparseScheduleCost
+info: SparseScheduleCost.lean:116:0: 'Paper01.Upper.SparseScheduleCost.schedule_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SparseScheduleCost.lean:117:0: 'Paper01.Upper.SparseScheduleCost.operational_cached' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3050/3084] Replayed SparseProtocolCost
+info: SparseProtocolCost.lean:63:0: 'Paper01.Upper.SparseProtocol.plan_raw_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SparseProtocolCost.lean:64:0: 'Paper01.Upper.SparseProtocol.plan_stage_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3051/3084] Replayed RealPromise
+info: RealPromise.lean:74:0: 'Paper01.Upper.Baseline.RealSparse.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3052/3084] Replayed OriginalStageCost
+info: OriginalStageCost.lean:49:0: 'Paper01.Upper.OriginalStageCost.raw_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3053/3084] Replayed OriginalQueryUpper
+info: OriginalQueryUpper.lean:74:0: 'Paper01.Upper.OriginalQueryUpper.sparse_query_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3054/3084] Replayed PathTranscript
+info: PathTranscript.lean:116:0: 'Paper01.Path.same_history_unless_unseen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PathTranscript.lean:117:0: 'Paper01.Path.same_simulated_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3055/3084] Replayed PathCollision
+info: PathCollision.lean:172:0: 'Paper01.PathCollision.unseen_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3056/3084] Replayed PathValueBridge
+info: PathValueBridge.lean:246:0: 'Paper01.Path.oracle_exact_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PathValueBridge.lean:247:0: 'Paper01.Path.oracle_exact_of_placements' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PathValueBridge.lean:248:0: 'Paper01.Path.oracle_entry_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PathValueBridge.lean:249:0: 'Paper01.Path.oracle_degree_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3057/3084] Replayed PromisedFamily
+info: PromisedFamily.lean:57:0: 'Paper01.PathCollision.path_family_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3058/3084] Replayed EstimatorBound
+info: EstimatorBound.lean:139:0: 'Paper01.Estimation.capped_estimator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EstimatorBound.lean:187:0: 'Paper01.Estimation.capped_input_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3247/3262] Replayed CoinAveraging
+info: CoinAveraging.lean:43:0: 'HiddenPath.CoinAveraging.uniform_inputs_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3248/3262] Replayed Truncation
+info: Truncation.lean:112:0: 'HiddenPath.Truncation.probability_over_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Truncation.lean:113:0: 'HiddenPath.Truncation.retained_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Truncation.lean:114:0: 'HiddenPath.Truncation.quadratic_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Truncation.lean:115:0: 'HiddenPath.Truncation.path_length_for_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3249/3262] Replayed RandomTransfer
+info: RandomTransfer.lean:59:0: 'Paper01.RandomTransfer.average_after_capping' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3250/3262] Replayed RoundBound
+info: RoundBound.lean:69:0: 'HiddenPath.RoundBound.subquadratic_batch_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3251/3262] Replayed SearchAggregation
+info: SearchAggregation.lean:144:0: 'Paper01.PathCollision.simulated_heavy_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SearchAggregation.lean:145:0: 'Paper01.PathCollision.real_heavy_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3252/3279] Replayed EstimatorLower
+info: EstimatorLower.lean:54:0: 'Paper01.Estimation.estimator_expected_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3253/3279] Replayed ValueQueryModel
+info: ValueQueryModel.lean:67:0: 'Paper01.ValueQueryModel.value_query_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ValueQueryModel.lean:90:0: 'Paper01.ValueQueryModel.value_batch_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3255/3279] Replayed SearchBound
+info: SearchBound.lean:80:0: 'Paper01.PathCollision.search_fraction_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3256/3279] Replayed SearchLower
+info: SearchLower.lean:113:0: 'Paper01.SearchLower.randomized_search_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3257/3279] Replayed SearchQueryModel
+info: SearchQueryModel.lean:82:0: 'Paper01.SearchQueryModel.search_query_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SearchQueryModel.lean:83:0: 'Paper01.SearchQueryModel.search_batch_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3258/3279] Replayed BudgetMatch
+info: BudgetMatch.lean:78:0: 'Paper01.Upper.BudgetMatch.fixed_precision_subquadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BudgetMatch.lean:79:0: 'Paper01.Upper.BudgetMatch.linear_budget_subquadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BudgetMatch.lean:80:0: 'Paper01.Upper.BudgetMatch.dense_budget_search_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3259/3279] Replayed SparseRates
+info: SparseRates.lean:46:0: 'Paper01.Upper.SparseRates.entry_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SparseRates.lean:47:0: 'Paper01.Upper.SparseRates.capped_entries_subquadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3260/3279] Replayed HardClass
+info: HardClass.lean:33:0: 'Paper01.Upper.HardClass.legal_is_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3261/3279] Replayed OutputMatch
+info: OutputMatch.lean:71:0: 'Paper01.Upper.OutputMatch.passes_both_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3262/3279] Replayed SparseMatching
+info: SparseMatching.lean:115:0: 'Paper01.Upper.SparseMatching.lower_for_original_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SparseMatching.lean:116:0: 'Paper01.Upper.SparseMatching.square_root_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3264/3279] Replayed NearStrong
+info: NearStrong.lean:86:0: 'Paper01.NearBoards.strong_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3266/3279] Replayed NearOracle
+info: NearOracle.lean:39:0: 'Paper01.NearOracle.eq_of_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3267/3279] Replayed NearSimulation
+info: NearSimulation.lean:96:0: 'Paper01.NearSimulation.same_simulated_prefix' depends on axioms: [propext, Quot.sound]
+info: NearSimulation.lean:97:0: 'Paper01.NearSimulation.run_actual_eq_of_no_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearSimulation.lean:98:0: 'Paper01.NearSimulation.simulated_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3268/3279] Replayed GuardCollision
+info: GuardCollision.lean:84:0: 'Paper01.GuardCollision.fixed_batch_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3269/3279] Replayed NearSamplingAggregate
+info: NearSamplingAggregate.lean:43:0: 'Paper01.NearSampling.keyed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3270/3287] Built GeoRectangle (7.6s)
+info: GeoRectangle.lean:58:0: 'Paper01.GeoRectangle.cell_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3271/3287] Replayed NearWeak
+info: NearWeak.lean:111:0: 'Paper01.NearBoards.weak_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearWeak.lean:112:0: 'Paper01.NearBoards.gap_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearWeak.lean:113:0: 'Paper01.NearBoards.ordinary_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3272/3287] Replayed NearBoardGame
+info: NearBoardGame.lean:25:0: 'Paper01.NearBoards.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3273/3287] Replayed NearSampling
+info: NearSampling.lean:116:0: 'Paper01.NearSampling.cell_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearSampling.lean:117:0: 'Paper01.NearSampling.terminal_world_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3274/3287] Replayed GuardNoisePayoffs
+info: GuardNoisePayoffs.lean:188:0: 'Paper01.GuardNoisePayoffs.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GuardNoisePayoffs.lean:189:0: 'Paper01.GuardNoisePayoffs.value_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GuardNoisePayoffs.lean:190:0: 'Paper01.GuardNoisePayoffs.gap_forces_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GuardNoisePayoffs.lean:191:0: 'Paper01.GuardNoisePayoffs.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GuardNoisePayoffs.lean:192:0: 'Paper01.GuardNoisePayoffs.counted_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3275/3287] Replayed GuardPayoffs
+info: GuardPayoffs.lean:150:0: 'Paper01.GuardPayoffs.first_discrepancy' depends on axioms: [propext, Quot.sound]
+info: GuardPayoffs.lean:151:0: 'Paper01.GuardPayoffs.guard_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GuardPayoffs.lean:152:0: 'Paper01.GuardPayoffs.guard_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GuardPayoffs.lean:153:0: 'Paper01.GuardPayoffs.guard_gap_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3276/3287] Replayed GuardReplay
+info: GuardReplay.lean:121:0: 'Paper01.GuardReplay.visible' depends on axioms: [propext, Quot.sound]
+info: GuardReplay.lean:122:0: 'Paper01.GuardReplay.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3277/3287] Built PairScale (7.9s)
+info: PairScale.lean:131:0: 'Paper01.PairScale.shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairScale.lean:132:0: 'Paper01.PairScale.tail_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairScale.lean:133:0: 'Paper01.PairScale.density_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairScale.lean:134:0: 'Paper01.PairScale.mass_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3278/3287] Replayed GuardPairPayoffs
+info: GuardPairPayoffs.lean:70:0: 'Paper01.GuardPairPayoffs.counted_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3279/3287] Built NoiseLaplace (3.8s)
+info: NoiseLaplace.lean:47:0: 'Paper01.Full201.Noise.sum_laplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3280/3287] Built PairBase (6.1s)
+ℹ [3281/3287] Built GeoShell (7.1s)
+info: GeoShell.lean:95:0: 'Paper01.GeoShell.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3282/3287] Built PairShell (7.1s)
+info: PairShell.lean:113:0: 'Paper01.PairShell.prefix_answer' depends on axioms: [propext, Quot.sound]
+info: PairShell.lean:114:0: 'Paper01.PairShell.last_region' depends on axioms: [propext, Quot.sound]
+info: PairShell.lean:115:0: 'Paper01.PairShell.real_answer' depends on axioms: [propext, Quot.sound]
+info: PairShell.lean:137:0: 'Paper01.PairShell.shell_answer' depends on axioms: [propext, Quot.sound]
+info: PairShell.lean:138:0: 'Paper01.PairShell.shell_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3283/3287] Built PairLabels (6.1s)
+ℹ [3284/3314] Built GuardGeometry (7.3s)
+info: GuardGeometry.lean:150:0: 'Paper01.Geo.rect_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GuardGeometry.lean:151:0: 'Paper01.Geo.terminal_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GuardGeometry.lean:152:0: 'Paper01.Geo.final_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GuardGeometry.lean:153:0: 'Paper01.Geo.shell_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3370/3397] Built PairFiniteInput (6.4s)
+✔ [3371/3397] Built NoiseExploreBase (4.4s)
+ℹ [3372/3397] Built NoiseFiber (4.0s)
+info: NoiseFiber.lean:48:0: 'Paper01.NoiseFiber.coord_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3373/3397] Built PairRiskCount (4.1s)
+info: PairRiskCount.lean:78:0: 'Paper01.PairRiskCount.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairRiskCount.lean:79:0: 'Paper01.PairRiskCount.fiber_or' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairRiskCount.lean:80:0: 'Paper01.PairRiskCount.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3374/3397] Replayed NearRiskCore
+info: NearRiskCore.lean:63:0: 'Paper01.NearRiskCore.bit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearRiskCore.lean:64:0: 'Paper01.NearRiskCore.search_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3375/3397] Built PairAdaptive (6.6s)
+info: PairAdaptive.lean:63:0: 'Paper01.PairAdaptive.same_trace_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3377/3397] Built PairBoardFacts (7.4s)
+info: PairBoardFacts.lean:136:0: 'Paper01.PairBoardFacts.weak_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairBoardFacts.lean:137:0: 'Paper01.PairBoardFacts.strong_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairBoardFacts.lean:138:0: 'Paper01.PairBoardFacts.value_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairBoardFacts.lean:139:0: 'Paper01.PairBoardFacts.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairBoardFacts.lean:140:0: 'Paper01.PairBoardFacts.gap_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3378/3397] Built PairHiddenMass (7.1s)
+info: PairHiddenMass.lean:102:0: 'Paper01.PairHiddenMass.mass_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3379/3397] Built GuardGeometryScale (6.3s)
+info: GuardGeometryScale.lean:57:0: 'Paper01.GuardGeometryScale.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GuardGeometryScale.lean:58:0: 'Paper01.GuardGeometryScale.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GuardGeometryScale.lean:59:0: 'Paper01.GuardGeometryScale.ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GuardGeometryScale.lean:60:0: 'Paper01.GuardGeometryScale.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3380/3397] Built PairFirst (3.5s)
+info: PairFirst.lean:34:0: 'Paper01.NoiseExposure.earlier_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairFirst.lean:35:0: 'Paper01.NoiseExposure.exists_fresh_of_queried' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3381/3397] Built NoiseExposure (4.0s)
+info: NoiseExposure.lean:58:0: 'Paper01.NoiseExposure.sum_marked_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NoiseExposure.lean:59:0: 'Paper01.NoiseExposure.sum_fresh_marked_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3382/3397] Built PairRiskCore (6.4s)
+info: PairRiskCore.lean:84:0: 'Paper01.PairRiskCore.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairRiskCore.lean:85:0: 'Paper01.PairRiskCore.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3384/3397] Built PairCouple (6.2s)
+info: PairCouple.lean:65:0: 'Paper01.PairAdaptive.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3386/3397] Built PairVisible (6.0s)
+info: PairVisible.lean:51:0: 'Paper01.PairAdaptive.trace_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairVisible.lean:52:0: 'Paper01.PairAdaptive.batch_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairVisible.lean:53:0: 'Paper01.PairAdaptive.fresh_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3388/3397] Built NoisyTerminalCharge (3.0s)
+info: NoisyTerminalCharge.lean:50:0: 'Paper01.NoisyTerminalCharge.noisy_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3391/3399] Built PairLabelRisk (7.8s)
+info: PairLabelRisk.lean:65:0: 'Paper01.PairAdaptive.label_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3392/3399] Replayed CrossAverage
+info: CrossAverage.lean:141:0: 'BinaryReduction.CrossAverage.cross_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CrossAverage.lean:142:0: 'BinaryReduction.CrossAverage.cross_average_from_retention' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3393/3399] Built PairNoiseRisk (7.3s)
+info: PairNoiseRisk.lean:52:0: 'Paper01.PairAdaptive.noise_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3394/3399] Replayed CrossHistory
+info: CrossHistory.lean:162:0: 'BinaryReduction.CrossHistory.no_second_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CrossHistory.lean:163:0: 'BinaryReduction.CrossHistory.cap_of_hitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CrossHistory.lean:164:0: 'BinaryReduction.CrossHistory.capped_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CrossHistory.lean:165:0: 'BinaryReduction.CrossHistory.cross_history_guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3395/3399] Built NoiseExponential (5.5s)
+info: NoiseExponential.lean:40:0: 'Paper01.Full201.Noise.moment_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NoiseExponential.lean:41:0: 'Paper01.Full201.Noise.exp_le_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3396/3410] Built PairHardRisk (6.5s)
+info: PairHardRisk.lean:29:0: 'Paper01.PairCoupled.bad_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3790/3820] Replayed SamplingNet
+info: SamplingNet.lean:207:0: 'Paper01.SamplingNet.uniform_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SamplingNet.lean:208:0: 'Paper01.SamplingNet.uniform_tail_of_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SamplingNet.lean:209:0: 'Paper01.SamplingNet.exists_empirical_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SamplingNet.lean:210:0: 'Paper01.SamplingNet.finite_weight_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SamplingNet.lean:211:0: 'Paper01.SamplingNet.signed_test_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3791/3820] Replayed CrossCompress
+info: CrossCompress.lean:115:0: 'BinaryReduction.CrossCompress.restricted_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CrossCompress.lean:116:0: 'BinaryReduction.CrossCompress.on_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3792/3820] Replayed SamplingHit
+info: SamplingHit.lean:99:0: 'Paper01.SamplingHit.any_miss_le_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3793/3820] Replayed ThresholdCounts
+info: ThresholdCounts.lean:46:0: 'Paper01.Full.ThresholdCounts.at_most' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThresholdCounts.lean:47:0: 'Paper01.Full.ThresholdCounts.constant_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3794/3820] Replayed CrossHit
+info: CrossHit.lean:85:0: 'BinaryReduction.CrossHit.mem_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CrossHit.lean:86:0: 'BinaryReduction.CrossHit.bad_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CrossHit.lean:87:0: 'BinaryReduction.CrossHit.bad_probability_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3795/3820] Replayed ZeroError
+info: ZeroError.lean:115:0: 'Paper01.Upper.ZeroError.verify_always_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroError.lean:116:0: 'Paper01.Upper.ZeroError.empirical_accept' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroError.lean:117:0: 'Paper01.Upper.ZeroError.observed_lines_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3796/3820] Replayed ZeroErrorSampling
+info: ZeroErrorSampling.lean:180:0: 'Paper01.Upper.ZeroError.backup_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroErrorSampling.lean:181:0: 'Paper01.Upper.ZeroError.verification_query_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroErrorSampling.lean:182:0: 'Paper01.Upper.ZeroError.expected_backup' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroErrorSampling.lean:183:0: 'Paper01.Upper.ZeroError.backup_surcharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroErrorSampling.lean:184:0: 'Paper01.Upper.ZeroError.verifier_sample_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3797/3820] Replayed CrossRun
+info: CrossRun.lean:127:0: 'BinaryReduction.CrossRun.good_seed_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3798/3820] Replayed CrossCells
+info: CrossCells.lean:100:0: 'BinaryReduction.CrossCells.cached_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CrossCells.lean:138:0: 'BinaryReduction.CrossCells.cross_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3800/3820] Replayed CrossLocal
+info: CrossLocal.lean:99:0: 'BinaryReduction.CrossLocal.pick_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CrossLocal.lean:100:0: 'BinaryReduction.CrossLocal.extend_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3801/3820] Replayed CrossPlan
+info: CrossPlan.lean:95:0: 'BinaryReduction.CrossPlan.causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3802/3820] Replayed CrossPlanCost
+info: CrossPlanCost.lean:48:0: 'BinaryReduction.CrossPlan.footprint_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3803/3820] Replayed CrossBudget
+info: CrossBudget.lean:131:0: 'BinaryReduction.CrossBudget.full_read_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CrossBudget.lean:132:0: 'BinaryReduction.CrossBudget.total_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CrossBudget.lean:133:0: 'BinaryReduction.CrossBudget.coverage_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CrossBudget.lean:134:0: 'BinaryReduction.CrossBudget.total_below_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3804/3820] Replayed CrossTrimmed
+info: CrossTrimmed.lean:144:0: 'BinaryReduction.CrossTrimmed.trimmed_phase_security' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CrossTrimmed.lean:145:0: 'BinaryReduction.CrossTrimmed.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CrossTrimmed.lean:146:0: 'BinaryReduction.CrossTrimmed.target_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CrossTrimmed.lean:147:0: 'BinaryReduction.CrossTrimmed.game_trimmed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3805/3820] Replayed CrossParameters
+info: CrossParameters.lean:60:0: 'BinaryReduction.CrossParameters.hit_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CrossParameters.lean:61:0: 'BinaryReduction.CrossParameters.small_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CrossParameters.lean:62:0: 'BinaryReduction.CrossParameters.full_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3806/3820] Replayed CrossGoodCost
+info: CrossGoodCost.lean:29:0: 'BinaryReduction.CrossGoodCost.good_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3807/3820] Replayed CrossTrimmedRun
+info: CrossTrimmedRun.lean:101:0: 'BinaryReduction.CrossTrimmedRun.ideal_report_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CrossTrimmedRun.lean:102:0: 'BinaryReduction.CrossTrimmedRun.ideal_report_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3808/3820] Replayed CrossOracleCompiler
+info: CrossOracleCompiler.lean:47:0: 'BinaryReduction.CrossOracleCompiler.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3809/3820] Replayed CrossExplicitCompiler
+info: CrossExplicitCompiler.lean:100:0: 'BinaryReduction.CrossExplicitCompiler.explicit_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3811/3820] Replayed CrossCoins
+info: CrossCoins.lean:64:0: 'BinaryReduction.CrossCoins.tapeLaw_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CrossCoins.lean:65:0: 'BinaryReduction.CrossCoins.success_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3812/3820] Replayed CrossLogSize
+info: CrossLogSize.lean:42:0: 'BinaryReduction.CrossParameters.L_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3813/3820] Replayed CrossAsymptotic
+info: CrossAsymptotic.lean:83:0: 'BinaryReduction.CrossParameters.query_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3816/3852] Replayed CrossMain
+info: CrossMain.lean:97:0: 'BinaryReduction.CrossMain.queryRule_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CrossMain.lean:98:0: 'BinaryReduction.CrossMain.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3817/3852] Replayed CrossOriginalModel
+info: CrossOriginalModel.lean:70:0: 'BinaryReduction.CrossOriginalModel.performance_of_pathwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CrossOriginalModel.lean:71:0: 'BinaryReduction.CrossOriginalModel.paper01_tasks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CrossOriginalModel.lean:72:0: 'BinaryReduction.CrossOriginalModel.value_algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CrossOriginalModel.lean:73:0: 'BinaryReduction.CrossOriginalModel.gap_algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3818/3852] Replayed CrossNearLinear
+info: CrossNearLinear.lean:18:0: 'BinaryReduction.CrossParameters.nearlinear_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3819/3852] Replayed NearExpected
+info: NearExpected.lean:43:0: 'Paper01.NearExpected.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3820/3852] Replayed NearAsymptotics
+info: NearAsymptotics.lean:140:0: 'Paper01.NearAsymptotics.eventual_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearAsymptotics.lean:141:0: 'Paper01.NearAsymptotics.search_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearAsymptotics.lean:142:0: 'Paper01.NearAsymptotics.eventual_query_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3821/3852] Replayed NearExpectedRates
+info: NearExpectedRates.lean:53:0: 'Paper01.NearExpectedRates.eventually_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearExpectedRates.lean:54:0: 'Paper01.NearExpectedRates.conclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3822/3852] Replayed NearRiskTrace
+info: NearRiskTrace.lean:69:0: 'Paper01.NearRisk.risk_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3823/3852] Replayed NearRisk
+info: NearRisk.lean:100:0: 'Paper01.NearRisk.hard_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearRisk.lean:101:0: 'Paper01.NearRisk.hard_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearRisk.lean:102:0: 'Paper01.NearRisk.hard_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3824/3852] Replayed NearCeil
+info: NearCeil.lean:87:0: 'Paper01.Near.Ceil.precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearCeil.lean:88:0: 'Paper01.Near.Ceil.sqrt_batches' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3825/3852] Built NoiseConcentration (5.7s)
+info: NoiseConcentration.lean:84:0: 'Paper01.Full201.Noise.deficient_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3826/3852] Built PairScaleLimit (6.8s)
+info: PairScaleLimit.lean:78:0: 'Paper01.PairScaleLimit.small_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3827/3852] Replayed NearExpectedModel
+info: NearExpectedModel.lean:74:0: 'Paper01.NearExpectedModel.for_fixed_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3829/3852] Built PairPadGame (6.6s)
+info: PairPadGame.lean:131:0: 'Paper01.PairPadGame.good_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairPadGame.lean:132:0: 'Paper01.PairPadGame.binary' depends on axioms: [propext, Quot.sound]
+ℹ [3831/3852] Built PairMappedQuery (3.7s)
+info: PairMappedQuery.lean:43:0: 'Paper01.PairMappedQuery.restore_run' depends on axioms: [propext]
+info: PairMappedQuery.lean:44:0: 'Paper01.PairMappedQuery.query_count' depends on axioms: [propext]
+ℹ [3832/3852] Built NoiseWorld (6.5s)
+info: NoiseWorld.lean:101:0: 'Paper01.Full201.Noise.bad_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NoiseWorld.lean:102:0: 'Paper01.Full201.Noise.bad_density_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3833/3852] Built PairSharperScale (7.0s)
+info: PairSharperScale.lean:131:0: 'Paper01.PairSharperScale.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairSharperScale.lean:132:0: 'Paper01.PairSharperScale.tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairSharperScale.lean:133:0: 'Paper01.PairSharperScale.admissible_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3834/3852] Replayed NearMain
+info: NearMain.lean:75:0: 'Paper01.NearMain.fixed_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMain.lean:76:0: 'Paper01.NearMain.nearlinear_batches' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMain.lean:77:0: 'Paper01.NearMain.strong_real_batches' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMain.lean:78:0: 'Paper01.NearMain.specified_batches' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMain.lean:79:0: 'Paper01.NearMain.square_root_batch_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearMain.lean:80:0: 'Paper01.NearMain.examples_one_percent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3835/3852] Built PairScaleReady (6.4s)
+info: PairScaleReady.lean:97:0: 'Paper01.PairScaleReady.choose_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairScaleReady.lean:98:0: 'Paper01.PairScaleReady.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3836/3852] Built PairPowerExtend (6.2s)
+info: PairPowerExtend.lean:49:0: 'Paper01.PairPowerExtend.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3837/3852] Replayed CrossOptimal
+info: CrossOptimal.lean:88:0: 'BinaryReduction.CrossOptimal.five_batch_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CrossOptimal.lean:89:0: 'BinaryReduction.CrossOptimal.one_percent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3838/3852] Built PairPadTransfer (6.2s)
+info: PairPadTransfer.lean:44:0: 'Paper01.PairPadTransfer.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3839/3852] Built PairSharperGeometry (7.0s)
+info: PairSharperGeometry.lean:94:0: 'Paper01.PairSharperGeometry.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairSharperGeometry.lean:95:0: 'Paper01.PairSharperGeometry.ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairSharperGeometry.lean:96:0: 'Paper01.PairSharperGeometry.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3840/3852] Built PairUniformBase (6.6s)
+info: PairUniformBase.lean:39:0: 'Paper01.PairUniformBase.from_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3841/3852] Built PairExpected (7.1s)
+info: PairExpected.lean:74:0: 'BinaryReduction.PairExpected.no_algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairExpected.lean:75:0: 'BinaryReduction.PairExpected.obstruction_of_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairExpected.lean:76:0: 'BinaryReduction.PairExpected.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairExpected.lean:77:0: 'BinaryReduction.PairExpected.least_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3842/3852] Built PairSharperHardRisk (6.9s)
+info: PairSharperHardRisk.lean:30:0: 'Paper01.PairSharperHardRisk.bad_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3843/3852] Built PairSharperTransfer (7.6s)
+info: PairSharperTransfer.lean:79:0: 'Paper01.PairSharperTransfer.budget_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairSharperTransfer.lean:80:0: 'Paper01.PairSharperTransfer.lower_of_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3844/3852] Built PairGeneralDeterministic (7.7s)
+info: PairGeneralDeterministic.lean:93:0: 'Paper01.PairGeneralDeterministic.certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3845/3852] Built PairEnvelope (7.2s)
+info: PairEnvelope.lean:47:0: 'BinaryReduction.PairEnvelope.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3846/3852] Built PairSharperPointwise (6.7s)
+info: PairSharperPointwise.lean:40:0: 'Paper01.PairSharperPointwise.certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairSharperPointwise.lean:41:0: 'Paper01.PairSharperPointwise.power_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3847/3852] Built PairDeterministic (7.4s)
+info: PairDeterministic.lean:94:0: 'Paper01.PairDeterministic.certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3848/3852] Built PairUniform (6.0s)
+info: PairUniform.lean:27:0: 'Paper01.PairUniform.one_percent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3849/3852] Built PairFinite (6.1s)
+info: PairFinite.lean:17:0: 'Paper01.PairFinite.certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3850/3852] Built PairEndToEnd (5.9s)
+info: PairEndToEnd.lean:37:0: 'BinaryReduction.PairEndToEnd.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PairEndToEnd.lean:38:0: 'BinaryReduction.PairEndToEnd.one_percent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3851/3852] Built Pair201Audit (5.6s)
+info: Pair201Audit.lean:25:0: 'Paper01.FullAdaptiveUnion.adaptive_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:26:0: 'Paper01.FullAdaptiveUnion.product_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:27:0: 'Paper01.GeoRectangle.cell_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:28:0: 'Paper01.GeoShell.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:29:0: 'Paper01.Geo.final_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:30:0: 'Paper01.Geo.rect_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:31:0: 'Paper01.Geo.shell_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:32:0: 'Paper01.Geo.terminal_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:33:0: 'Paper01.GuardGeometryScale.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:34:0: 'Paper01.GuardGeometryScale.final_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:35:0: 'Paper01.GuardGeometryScale.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:36:0: 'Paper01.GuardGeometryScale.noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:37:0: 'Paper01.GuardGeometryScale.ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:38:0: 'Paper01.GuardGeometryScale.rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:39:0: 'Paper01.GuardGeometryScale.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:40:0: 'Paper01.Full201.Noise.deficient_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:41:0: 'Paper01.NoiseExposure.fresh_marked_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:42:0: 'Paper01.NoiseExposure.mem_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:43:0: 'Paper01.NoiseExposure.seen_iff_of_agree_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:44:0: 'Paper01.NoiseExposure.seen_le_queryCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:45:0: 'Paper01.Full201.Noise.exp_le_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:46:0: 'Paper01.Full201.Noise.moment_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:47:0: 'Paper01.NoiseExposure.sum_fresh_marked_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:48:0: 'Paper01.NoiseExposure.sum_marked_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:49:0: 'Paper01.NoiseExposure.sum_marked_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:50:0: 'Paper01.NoiseFiber.coord_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:51:0: 'Paper01.Full201.Noise.sum_laplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:52:0: 'Paper01.Full201.Noise.bad_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:53:0: 'Paper01.Full201.Noise.bad_density_hoeffding' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:54:0: 'Paper01.Full201.Noise.bad_density_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:55:0: 'Paper01.NoisyTerminalCharge.noisy_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:56:0: 'Paper01.PairAdaptive.last_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:57:0: 'Paper01.PairAdaptive.same_trace_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:58:0: 'Paper01.PairBase.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:59:0: 'Paper01.PairBase.mem_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:60:0: 'Paper01.PairBoardFacts.gap_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:61:0: 'Paper01.PairBoardFacts.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:62:0: 'Paper01.PairBoardFacts.strong_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:63:0: 'Paper01.PairBoardFacts.value_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:64:0: 'Paper01.PairBoardFacts.weak_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:65:0: 'Paper01.PairAdaptive.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:66:0: 'Paper01.PairDeterministic.certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:67:0: 'BinaryReduction.PairEndToEnd.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:68:0: 'BinaryReduction.PairEndToEnd.one_percent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:69:0: 'BinaryReduction.PairEnvelope.dim_pos' depends on axioms: [propext, Quot.sound]
+info: Pair201Audit.lean:70:0: 'BinaryReduction.PairEnvelope.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:71:0: 'BinaryReduction.PairExpected.least_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:72:0: 'BinaryReduction.PairExpected.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:73:0: 'BinaryReduction.PairExpected.no_algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:74:0: 'BinaryReduction.PairExpected.obstruction_of_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:75:0: 'Paper01.PairFinite.certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:76:0: 'Paper01.PairFiniteInput.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:77:0: 'Paper01.PairFiniteInput.shellNested' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:78:0: 'Paper01.NoiseExposure.earlier_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:79:0: 'Paper01.NoiseExposure.exists_fresh_of_queried' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:80:0: 'Paper01.PairGeneralDeterministic.certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:81:0: 'Paper01.PairCoupled.bad_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:82:0: 'Paper01.PairHiddenMass.mass_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:83:0: 'Paper01.PairAdaptive.label_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:84:0: 'Paper01.PairLabels.low_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:85:0: 'Paper01.PairLabels.low_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:86:0: 'Paper01.PairLabels.zero_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:87:0: 'Paper01.PairMappedQuery.query_count' depends on axioms: [propext]
+info: Pair201Audit.lean:88:0: 'Paper01.PairMappedQuery.restore_run' depends on axioms: [propext]
+info: Pair201Audit.lean:89:0: 'Paper01.PairAdaptive.noise_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:90:0: 'Paper01.PairPadGame.binary' depends on axioms: [propext, Quot.sound]
+info: Pair201Audit.lean:91:0: 'Paper01.PairPadGame.good_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:92:0: 'Paper01.PairPadGame.project_surjective' depends on axioms: [propext]
+info: Pair201Audit.lean:93:0: 'Paper01.PairPadTransfer.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:94:0: 'Paper01.PairPowerExtend.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:95:0: 'Paper01.PairPowerExtend.compare_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:96:0: 'Paper01.PairPowerExtend.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:97:0: 'Paper01.PairRiskCore.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:98:0: 'Paper01.PairRiskCore.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:99:0: 'Paper01.PairRiskCore.value_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:100:0: 'Paper01.PairRiskCount.fiber_or' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:101:0: 'Paper01.PairRiskCount.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:102:0: 'Paper01.PairRiskCount.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:103:0: 'Paper01.PairRiskCount.product_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:104:0: 'Paper01.PairScale.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:105:0: 'Paper01.PairScale.density_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:106:0: 'Paper01.PairScale.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:107:0: 'Paper01.PairScale.first_mul' depends on axioms: [propext]
+info: Pair201Audit.lean:108:0: 'Paper01.PairScale.last_terminal' depends on axioms: [propext]
+info: Pair201Audit.lean:109:0: 'Paper01.PairScale.last_width' depends on axioms: [propext]
+info: Pair201Audit.lean:110:0: 'Paper01.PairScale.mass_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:111:0: 'Paper01.PairScale.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:112:0: 'Paper01.PairScale.shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:113:0: 'Paper01.PairScale.step_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:114:0: 'Paper01.PairScale.tail_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:115:0: 'Paper01.PairScaleLimit.capped_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:116:0: 'Paper01.PairScaleLimit.collision_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:117:0: 'Paper01.PairScaleLimit.density_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:118:0: 'Paper01.PairScaleLimit.dimensions_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:119:0: 'Paper01.PairScaleLimit.mass_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:120:0: 'Paper01.PairScaleLimit.small_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:121:0: 'Paper01.PairScaleReady.antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:122:0: 'Paper01.PairScaleReady.chernoff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:123:0: 'Paper01.PairScaleReady.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:124:0: 'Paper01.PairScaleReady.choose_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:125:0: 'Paper01.PairScaleReady.core_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:126:0: 'Paper01.PairScaleReady.density_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:127:0: 'Paper01.PairScaleReady.guard_sizes' depends on axioms: [propext]
+info: Pair201Audit.lean:128:0: 'Paper01.PairScaleReady.mass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:129:0: 'Paper01.PairSharperGeometry.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:130:0: 'Paper01.PairSharperGeometry.core_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:131:0: 'Paper01.PairSharperGeometry.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:132:0: 'Paper01.PairSharperGeometry.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:133:0: 'Paper01.PairSharperGeometry.ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:134:0: 'Paper01.PairSharperGeometry.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:135:0: 'Paper01.PairSharperHardRisk.bad_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:136:0: 'Paper01.PairSharperPointwise.certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:137:0: 'Paper01.PairSharperPointwise.power_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:138:0: 'Paper01.PairSharperScale.admissible_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:139:0: 'Paper01.PairSharperScale.density_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:140:0: 'Paper01.PairSharperScale.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:141:0: 'Paper01.PairSharperScale.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:142:0: 'Paper01.PairSharperScale.residuals' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:143:0: 'Paper01.PairSharperScale.tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:144:0: 'Paper01.PairSharperTransfer.budget_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:145:0: 'Paper01.PairSharperTransfer.colors_pos' depends on axioms: [propext, Quot.sound]
+info: Pair201Audit.lean:146:0: 'Paper01.PairSharperTransfer.dimension_pos' depends on axioms: [propext, Quot.sound]
+info: Pair201Audit.lean:147:0: 'Paper01.PairSharperTransfer.lower_of_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:148:0: 'Paper01.PairShell.last_region' depends on axioms: [propext, Quot.sound]
+info: Pair201Audit.lean:149:0: 'Paper01.PairShell.prefix_answer' depends on axioms: [propext, Quot.sound]
+info: Pair201Audit.lean:150:0: 'Paper01.PairShell.real_answer' depends on axioms: [propext, Quot.sound]
+info: Pair201Audit.lean:151:0: 'Paper01.PairShell.shell_answer' depends on axioms: [propext, Quot.sound]
+info: Pair201Audit.lean:152:0: 'Paper01.PairShell.shell_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:153:0: 'Paper01.PairShell.sizes_self' depends on axioms: [Quot.sound]
+info: Pair201Audit.lean:154:0: 'Paper01.PairUniform.one_percent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:155:0: 'Paper01.PairUniformBase.budget_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:156:0: 'Paper01.PairUniformBase.from_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:157:0: 'Paper01.PairAdaptive.batch_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:158:0: 'Paper01.PairAdaptive.fresh_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pair201Audit.lean:159:0: 'Paper01.PairAdaptive.trace_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3852 jobs).

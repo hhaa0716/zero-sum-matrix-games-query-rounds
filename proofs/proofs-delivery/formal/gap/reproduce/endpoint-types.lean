@@ -1,0 +1,17 @@
+import GapInterMain
+import GapTierMain
+import GapEndLowerMatched
+import GapRationalSparse
+import GapRationalSupportBridge
+#check @Paper01.GapInterMain.upper
+#check @Paper01.GapInterMain.lower
+#check @Paper01.GapTierMain.upper
+#check @Paper01.GapTierTransfer.lower
+#check @Paper01.GapEndResult.successAt
+#check @Paper01.GapEndResult.resourceAt
+#check @Paper01.GapEndLowerMatched.trivial
+#check @Paper01.GapEndLowerMatched.matched
+#check @Paper01.GapEndLowerMain.quantitative
+#check @Paper01.GapRationalSparse.uniform
+#check @Paper01.GapRationalSparse.growing_exact
+#check @Paper01.GapRationalSupport.sparseSide_iff

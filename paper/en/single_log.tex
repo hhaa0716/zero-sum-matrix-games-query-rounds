@@ -1,0 +1,43 @@
+\pdfbookmark[4]{Estimating query cost from the sample record}{nav-near-single-log}\hypertarget{near-single-log}{}
+\par\medskip\noindent\textbf{Estimating query cost from the sample record.}
+The hitting event above covers all $n^k$ empirical strategies. Controlling only the violations that actually occur in a run first improves the query bound to $O(ns^{-5}\log(2n))$. On each rectangle already read, we generate empirical strategies for both players and couple their selection across samples so that deleting the other samples preserves the selected actions.
+
+Keep $T,\delta$ as above and put
+\[
+ h=\frac{1}{\lceil1/\delta\rceil},\qquad \eta=h/8,\qquad
+ K=\left\lceil1024h^{-2}\log(2n)\right\rceil,\qquad d=T(K+1).
+\]
+If $d\ge n$, read the whole matrix in one batch. Henceforth suppose $d<n$. On each side draw $m=\lceil\sqrt{nd}\rceil$ independent uniform labels with replacement, independently across sides, and always retain the corresponding actions. A slot is a position in a sample sequence. Multiple slots with the same label represent a single action.
+
+\textit{Choosing strategies on the restricted rectangle.}
+Once the current batch has read $I\times J$, perform $K$ multiplicative-weights steps on it using only the entries already read. Initialize each action's weight to $1$. At each step draw $i_t,j_t$ independently from the two sides with probabilities proportional to their weights. Multiply the weight of row $i$ by $1+\eta A_{ij_t}$ and the weight of column $j$ by $1+\eta(1-A_{i_tj})$. Let $x,y$ be the empirical distributions of the chosen actions, and write
+\[
+ \ell=\min_{j\in J}(x^\top A)_j,\qquad
+ u=\max_{i\in I}(Ay)_i,\qquad w=(\ell+u)/2 .
+\]
+For each extremum select one attaining label as a witness, breaking ties by smallest index. The support constraints give $0\le\ell\le x^\top Ay\le u\le1$.
+
+Conditional on the history upon entry to the current rectangle, the local gap $u-\ell$ satisfies the following tail bound. Take as potential the product of the two total weights. If the payoff of the two distributions before an update is $v$, its conditional expected multiplier is $(1+\eta v)(1+\eta(1-v))\le(1+\eta/2)^2$. The product factors because the row and column draws in this step are independent. The initial potential is at most $n^2$. Summing $\log(1+\eta z)\ge z\log(1+\eta)$ along the two extremal actions bounds the final potential below by $(1+\eta)^{K(1+u-\ell)}$. Substituting $\eta=h/8$ and using $z-z^2\le\log(1+z)\le z$ gives $(1+h)\log(1+\eta)-2\log(1+\eta/2)\ge h^2/128$. Markov's inequality now yields $\Pr(u-\ell>h)\le n^2\exp(-Kh^2/128)\le n^2(2n)^{-8}$.
+
+The actual rule uses a finite private random tape. Let $a=\lceil128Kn^5\rceil$ and $b=\lceil a(1+\eta)^K\rceil$. For each stage, step, and side, independently generate a uniform permutation of all labeled tickets $[n]\times[b]$. An available action $i$ of weight $W_i$ offers its $\lfloor aW_i\rfloor$ lowest-numbered tickets. The first available ticket in the permutation wins. Deleting any unchosen action thus preserves the winner of the step. The actual draw has probabilities proportional to $\lfloor aW_i\rfloor$. Since $W_i\ge1$, rounding discards at most a $1/a$ fraction of the total ticket mass. The single-step distribution on each side has total variation distance at most $1/a$ from the ideal law. Coupling both sides throughout the $K$ steps bounds the discrepancy probability by $2K/a$. Since $h\le\delta$, on every rectangle just determined we have
+\[
+          \Pr(u-\ell>2\delta\mid\text{history upon entering this stage})
+          \le n^2(2n)^{-8}+2K/a \le (32n^5)^{-1}.
+\]
+
+\textit{Bounding the total number of violations from the retained witnesses.}
+First analyze the trajectory that always uses these empirical strategies, even when $u-\ell>2\delta$. In each of the first $T-1$ stages, use a batch to scan the full rows and columns of the supports, permanently retaining every row with $(Ay)_i>u$ and every column with $(x^\top A)_j<\ell$. Let $P,D$ be the respective unions of rows and columns discovered in these scans. Every initial label used for training is always in its current rectangle and therefore lies outside its side's union of violations.
+
+Fix the input, all ticket permutations, and the initial column slots. Among the $K$ selected rows and the maximizing row witness in each stage, protect one representative slot for every label that came from the initial sample. At most $d$ slots are protected over the whole run. Deleting any collection of unprotected row slots simultaneously, provided the remaining sample is nonempty, leaves all stage strategies, thresholds, and both unions of violations unchanged. Indeed, if earlier violations agree, the current column set is the same, and the row set can lose only unprotected labels. At each step the unnormalized weights of the remaining actions on both sides depend only on the previously chosen opponent actions. The original winning tickets remain available, so both winners are unchanged. At the end of the local computation the maximizing row witness remains, and the domain for the column minimum is unchanged. Thus both thresholds and both violation sets against the full matrix agree, proving the induction to the next stage. Interchanging the two sides gives the same conclusion for deletion of unprotected column slots.
+
+Now hold out distinct slots $p,q$ from a sample of $m+2$ row slots. Suppose both labels belong to $P$ in the run on the remaining $m$ slots. At least one of $p,q$ must have been protected in the full sample. Otherwise deleting them together would leave the full sample's violation union unchanged, although that union excludes both training labels. Call a protected member of the pair $p$, and delete it first. Slot $q$ remains in the training sample, so its label lies outside the violation union at this point. After $q$ is also deleted, the hypothesis puts its label inside the union. Thus $q$ must be protected in the sample with only $p$ deleted, since deleting an unprotected slot preserves the union. There are at most $d$ choices for the first protected slot and at most $d$ for the second, with two possible orders. This bounds the number of ordered pairs satisfying the double-violation condition by $2d^2$, including pairs with equal labels. The algorithm uses only the set of initial labels. Conditional on the other $m$ slots, the two held-out labels are independent and uniform. Exchangeability gives
+\[
+   \mathbb E\!\left[(|P|/n)^2\right]\le\frac{2d^2}{(m+1)(m+2)},\qquad
+   \mathbb E|P|^2,\ \mathbb E|D|^2\le 2nd .
+\]
+Each side of the last rectangle has size at most $m$ plus the number of violations on that side, so its second moment is at most $2m^2+4nd\le12nd$. Cauchy--Schwarz bounds the expected area of the last rectangle by $12nd$. The rectangles are nested, and all support scans cost at most another $2nK(T-1)\le2nd$. The auxiliary trajectory therefore has expected cost at most $14nd$.
+
+\textit{Turning the auxiliary trajectory into an actual query rule.}
+If the rule detects $u-\ell>2\delta$ on a rectangle already read, it takes an exact saddle point of the restricted game in that and all subsequent stages, setting $\ell=u=w$ to the restricted value. The replacement supports are read in the already scheduled scan batches, and the last stage always proceeds directly to decoding. Now $\ell\ge w-\delta,\ u\le w+\delta$ at every stage. An action violating the relaxed threshold $w\pm\delta$ also crosses the corresponding measured threshold and can violate at most once. The formula of Appendix A.6.1 omitting the extreme stages therefore yields an interval of width at most $1/(T-1)+2\delta\le s$ on every tape.
+Until the first replacement the actual rule agrees with the auxiliary trajectory, and the probability of a replacement is at most $T/(32n^5)$. Caching bounds the cost of every run by $n^2$ entries. The full rule thus has expected cost at most $14nd+n^2T/(32n^5)\le15nd$ on each input.
+For a hard budget on each tape, check the new addresses before sending each batch. If the cost would exceed $\min\{n^2,45nd\}$, stop with a fixed default output. By Markov's inequality the probability of truncation is at most $1/3$ on each input. Reading the whole matrix when $d\ge n$ also meets both budgets. From $T\le4/s$ and $h\ge\delta/2\ge s^2/8$ we obtain $d=O(s^{-5}\log(2n))$ and a batch count of at most $2T-1$. Next we keep this cost argument and update the weights across stages.

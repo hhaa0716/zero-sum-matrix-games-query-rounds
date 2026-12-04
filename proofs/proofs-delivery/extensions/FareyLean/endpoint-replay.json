@@ -1,0 +1,14 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "jobs": 1,
+  "modules": {
+    "FareyEndpoint": {
+      "source_sha256": "c521aecb049798c90012f20822734774ff9b94c42a906cbe367ee397e6775280",
+      "object_sha256": "8733b1616a246fecbcc4972097501d79b8e66a7905c8e7ddd0108a08d8aa4861",
+      "output": "'Paper01.FareyEndpoint.uniform_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyEndpoint.exact_promise_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyEndpoint.exact_event' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  },
+  "kernel": [
+    "checked FareyEndpoint"
+  ]
+}

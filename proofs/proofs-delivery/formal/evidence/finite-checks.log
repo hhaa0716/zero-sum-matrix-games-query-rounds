@@ -1,0 +1,65 @@
+[01] 01-general/checks/check_intro_examples.py
+T=2: uniform gap 1/2; inverse-excess gap 1/2
+T=3: uniform gap 1/3; inverse-excess gap 1/5
+T=4: uniform gap 1/4; inverse-excess gap 1/10
+T=5: uniform gap 1/5; inverse-excess gap 1/17
+T=8: uniform gap 1/8; inverse-excess gap 1/50
+T=12: uniform gap 1/12; inverse-excess gap 1/122
+T=25: uniform gap 1/25; inverse-excess gap 1/577
+r=2: 12 weak/strong table pairs; 720 profile checks
+r=3: 60 weak/strong table pairs; 6300 profile checks
+s=1/100, factor=1: r=99, at least 198 batches by the lemma
+s=1/100, factor=2: r=49, at least 98 batches by the lemma
+[01] 01-general/checks/check_dense_accounting.py
+mark bucket binomial bounds; total and positive non-initial tails: (14580, 5539)
+dyadic Bregman bounds; total and positive tails: (1375, 981)
+[01] 01-general/checks/check_hinge.py
+path length 2, branching False: increments [Fraction(3, 20), Fraction(3, 20)]
+path length 2, branching True: increments [Fraction(3, 20), Fraction(1, 20)]
+path length 3, branching False: increments [Fraction(1, 10), Fraction(1, 10), Fraction(1, 10)]
+path length 3, branching True: increments [Fraction(1, 10), Fraction(1, 30), Fraction(1, 10)]
+path length 4, branching False: increments [Fraction(3, 40), Fraction(3, 40), Fraction(3, 40), Fraction(3, 40)]
+path length 4, branching True: increments [Fraction(3, 40), Fraction(1, 40), Fraction(3, 40), Fraction(3, 40)]
+18 feasible systems, one infeasible path; exact primal, dual, and harmonic checks passed.
+[01] 01-general/checks/check_trimmed_certificate.py
+81 two-by-two matrices, 648 trajectories, 3840 extrema choices, 480 equality checks, 3240 capped replays
+3-by-3 unscanned final violation at (2,1), zero-based; paid batches [1, 4, 0, 2, 0]; cap 3 rejects batch 2 and permanently suppresses batch 4
+s=1/100: certified width 1/100, value tolerance 1/200, 198..203 batches
+[01] 01-general/checks/check_general.py
+13 independent finite transcripts: {'steps': 28, 'checks': 9, 'failed_pool': 16, 'positive_h': 14, 'positive_gap': 7, 'partial': 24, 'rejected': 7, 'marked': 6}
+designed rare-column transcript: {'steps': 3, 'checks': 3, 'failed_pool': 0, 'positive_h': 1, 'positive_gap': 1, 'partial': 3, 'rejected': 0, 'marked': 4}
+diffuse clipped-box tests (complete type pool, failures of incomplete pool): (43, 35)
+finite uniform hull success probabilities on I5: 0.038400 at 5 draws; 0.997972 at 35 draws
+exact proxy support compression (initially 12 by 15): (6, 6)
+2048-coordinate nested-center total exceptional mass: 159/128
+[01] 01-general/checks/check_end_to_end.py
+n=83, seed=1, 6769/6889 cells, 4 batches, certificate [62111/127920,14051/19680], true full gap 11/104; {'infeasible': 33, 'zero': 29, 'overspent': 0, 'heavy': 326, 'ties': 304, 'mixtures': 4, 'certified': 33}
+n=127, seed=11, 14677/16129 cells, 6 batches, certificate [5489/10080,1699/2520], true full gap 1/32; {'infeasible': 33, 'zero': 33, 'overspent': 0, 'heavy': 328, 'ties': 301, 'mixtures': 0, 'certified': 33}
+bilateral bisection: n=157, 3 shrinking tolerance stages, final certified width 680639/3435264, true full gap 491/4032; 22466 distinct entries
+[01] 01-general/checks/check_capped_columns.py
+120 pools; 5030 capped-polytope extreme-point checks; 120 positive and 0 zero distances.
+Primal distance, signed separation and missed-tail bounds agree exactly.
+[01] 01-general/checks/check_rare_column.py
+30 exact orbit trials; tail masses span 0.1000 to 1.0000
+[01] 01-general/checks/graph_prefix_oracle_check.py
+k=1, sharp rational full gap 1/2, 4 unique queried entries
+k=2, sharp rational full gap 1/6, 10 unique queried entries
+k=3, sharp rational full gap 1/12, 18 unique queried entries
+k=4, sharp rational full gap 1/20, 28 unique queried entries
+k=5, sharp rational full gap 1/30, 40 unique queried entries
+96 signed rational games passed exact oracle, value and full-gap checks
+120 anchor-free rational games passed, including 12 with both virtual strategies used and 81 with positive transfer loss
+[01] 01-general/checks/double_audit.py
+k=1: two-sided virtual full gap exactly 1/8
+k=2: two-sided virtual full gap exactly 1/24
+k=3: two-sided virtual full gap exactly 1/48
+k=4: two-sided virtual full gap exactly 1/80
+60 exact two-sided checks; 10 used both virtual strategies; 30 exact two-batch matching checks
+[01] 01-general/checks/check_zero_error_output.py
+81 tables, 2106 outputs; {'accept': 905, 'fallback': 1201}; gap exactly s: 368; two-batch fallbacks: 204; stale-value witness 0 vs 3/4.
+[01] 01-general/checks/check_sparse_threshold.py
+virtual-row: row; exact guarantee 3/4; 121 distinct entries; {'heavy_edges': 0, 'ties': 0, 'feasible': 0, 'virtual_weight': Fraction(1, 1)}
+flat-column: column; exact guarantee 1/4; 191 distinct entries; {'heavy_edges': 0, 'ties': 8, 'feasible': 3, 'virtual_weight': Fraction(0, 1)}
+threshold-ties: column; exact guarantee 1/4; 163 distinct entries; {'heavy_edges': 0, 'ties': 8, 'feasible': 3, 'virtual_weight': Fraction(0, 1)}
+discovered-row: row; exact guarantee 3/8; 133 distinct entries; {'heavy_edges': 1, 'ties': 0, 'feasible': 1, 'virtual_weight': Fraction(0, 1)}
+PASS: 12 top-level commands in 14.5s.

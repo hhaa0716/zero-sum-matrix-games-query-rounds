@@ -1,0 +1,5 @@
+MODULE	TwoLineGrid
+THEOREM	TwoLineGrid	RankCheck.TwoLines.grid_complete	propext,Classical.choice,Quot.sound
+THEOREM	TwoLineGrid	_private.TwoLineGrid.0.RankCheck.TwoLines.observed_row	propext,Classical.choice,Quot.sound
+THEOREM	TwoLineGrid	_private.TwoLineGrid.0.RankCheck.TwoLines.grid_order._proof_1_1	propext,Quot.sound
+THEOREM	TwoLineGrid	_private.TwoLineGrid.0.RankCheck.TwoLines.grid_order	propext,Classical.choice,Quot.sound

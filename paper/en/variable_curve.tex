@@ -1,0 +1,61 @@
+\pdfbookmark[2]{F.7 A continuous budget tradeoff and a lower bound for strategies}{s4-budget-proof}
+\hypertarget{budget-proof}{}\subsection*{F.7\quad A continuous budget tradeoff and a lower bound for strategies}
+For a given dimension, input class, and task, let $B(n,Q)$ be the minimum worst-case number of rounds over algorithms whose worst-input expected query cost is at most $Q$ and whose success probability is at least $2/3$ on every input. As before, set $x=\log n$ and $y=\log x$. The error tolerance for value estimation is $1/(2x)$, and the tolerance for the full saddle-point gap is $1/x$.
+
+\noindent\textbf{Theorem.}
+There exist absolute constants $c_0>0$ and $n_0$ such that for every $n\ge n_0$ and every budget satisfying
+\[
+ n x^4 \le Q\le c_0\,n^2/x^2 ,
+ \qquad f=\log(Q/n),
+\]
+each of the value, strategy, and joint tasks, on either general rational matrices or binary matrices, satisfies
+\[
+             B(n,Q)=\Theta\!\left(x/\sqrt f\right).
+\]
+The constants in both bounds and the dimension threshold are uniform over the entire range of $Q$. The upper-bound algorithm respects the given budget on every random tape. For example, $Q=n\log^4 n$ gives $\Theta(x/\sqrt y)$ rounds, $Q=n\exp(\sqrt{x})$ gives $\Theta(x^{3/4})$, and $Q=n^{3/2}$ gives $\Theta(\sqrt x)$.
+
+\textbf{Inverting the query bound.}
+First suppose $4y\le f\le x/10$ and take $t=f/16$ in \hyperlink{variable-budget}{Appendix F.6}. For sufficiently large $n$ we have $t\ge4$ and
+\[
+  x^3\le\exp(3f/4),\qquad
+  \exp(2t)=\exp(f/8),\qquad (y+t)/\sqrt t=O(\sqrt f).
+\]
+Since $f\ge4y\to\infty$, the remaining exponential factor absorbs $\sqrt f$ and all fixed constants. A run therefore costs at most $n\exp(f)=Q$ and uses $O(x/\sqrt f)$ rounds. When $f>x/10$, use the algorithm for $f=x/10$. Since $x/10<f<x$, its $O(\sqrt x)$ round bound is still $O(x/\sqrt f)$ with an absolute constant.
+
+\textbf{Reducing each task to distinguishing strong and weak inputs.}
+In the hidden-prefix construction of \hyperlink{proof-lower}{Appendix A.5.2}, take arbitrary integers $h,L\ge1$ and $m\ge2$, and set $D=2h(hL+1)$. Encode payoffs by binary blocks as in \hyperlink{diagonal-lower}{Appendix F.2}. The resulting weak and strong inputs have dimension $Dm^L$. The weak game has value $1/2$, and the strong game has value at least $1/2+1/D$. Whenever $Dm^L\le n$, duplicating actions pads the dimension to $n$, preserves the value, and allows each new address to be answered using at most one original address. We will take $D<x/4$, so the difference in values strictly exceeds $4s$, where $s=1/x$.
+
+For the value and joint tasks, distinguish the inputs by comparing the reported value with $1/2+1/(2D)$. For the strategy task, write $(r,q')$ for the output and $\mu=r^\top A q'$. Both $\mu$ and the game value lie in $[\ell(r),u(q')]$, so they differ by at most $s$ when the full gap is at most $s$. Using fresh randomness, independently draw $k=\lceil x^2\log(96)/2\rceil$ addresses from $r\otimes q'$. Query their payoffs in one batch and take their mean. Conditional on the original random tape and the input, Hoeffding's inequality bounds the probability of sampling error greater than $s$ by $1/48$. Replace any invalid output by a fixed strategy pair. Since the difference in values strictly exceeds $4s$, whenever the original output meets its guarantee and the sample mean is within $s$ of $\mu$, the mean falls on the correct side of the threshold. This reduction adds at most one round and $k$ queries to the strategy task.
+
+Let $q$ be the worst-input expected cost of the original algorithm. For input $A$, let $E_A$ be the event that its output meets the guarantee and its cost is at most $\lceil12q\rceil$. Then $\Pr(E_A)\ge7/12$ for every $A$. Before issuing each batch, use the cache to count the distinct addresses that would incur a new charge. If the cumulative cost would exceed $b=\lceil12(q+k)\rceil$, stop and return a fixed label. On $E_A$, even the entire verification batch fits within this cap.
+
+Suppose the original round count plus one is at most $hL$. Fix the private tape, including the verification randomness, and run the truncated distinguisher on the common simulated transcript of Appendix A.5.2. The row indices and letters revealed by the simulator before the choice of addresses determine the current batch. By the deferred-revelation count in Appendix F.2, a new address causes a discrepancy only if it guesses both a hidden row and an unrevealed letter, an event of conditional probability at most $m^{-(L+1)}$. The entire batch containing the first discrepancy has already been chosen, and repeated addresses reuse their first answers. A union bound along the simulated execution thus involves at most $b$ new addresses. Under equal prior probabilities for strong and weak inputs, the common simulated label can be correct for at most one member of the pair. On the fixed tape the average success probability is therefore at most $1/2+b/m^{L+1}$. Conversely, for each original tape, averaging first over the fresh verification randomness gives success probability at least the fraction of hard inputs for which $E_A$ holds minus $1/48$. Averaging these measurable events over the original tape gives $7/12-1/48=9/16\le1/2+b/m^{L+1}$. Thus, whenever $m^{L+1}\ge32$,
+\[
+                         q\ge m^{L+1}/384-k.
+\]
+Truncating the expected cost before taking the union bound supplies a deterministic bound on the number of addresses. The constants are uniform in $h,L,m$.
+
+\textbf{Choosing integer parameters.}
+For $4y\le f\le x/10$, take
+\[
+ L=\left\lfloor x/(4f)\right\rfloor,\quad
+ h=\left\lfloor\tfrac14\sqrt{x/L}\right\rfloor,\quad
+ m=\left\lfloor(n/D)^{1/L}\right\rfloor .
+\]
+Since $x/(4f)\ge 5/2$, we have $x/(8f)\le L\le x/(4f)$. Because $f\ge4y$, we also have $h\ge\sqrt{x/L}/8$ uniformly for sufficiently large $n$. Thus $hL\ge x/(8\sqrt{8f})$ and
+$D\le x/8+\sqrt x/2<x/4$.
+From $\log D\le y$ and $1/L\ge4f/x$, the alphabet size before rounding is at least $\exp(4f(1-y/x))$, so $m\ge\exp(3f)$ after rounding. In particular $L/m=o(1)$ uniformly over this parameter range. From
+\[
+ Dm^L\le n<D(m+1)^L\le Dm^L\exp(L/m)
+\]
+we obtain $m^{L+1}\ge n\exp(3f)/(3x)$. This exceeds $Q=n\exp f$ by a factor of at least $\exp(2f)/(3x)$, which tends uniformly to infinity. Hence, if the algorithm uses at most $x/(200\sqrt f)$ rounds, the simulation applies even with the final verification batch, and the query lower bound exceeds $Q$.
+
+For $x/10<f$, instead take $L=1$, $h=\lfloor\sqrt{x}/4\rfloor$, and $m=\lfloor n/D\rfloor$. Then $D<x/4$, and for sufficiently large $n$, $m\ge 2n/x$ and $h\ge\sqrt{x}/8$. If the round count is at most $x/(200\sqrt f)$, the simulation again applies and yields $q\ge n^2/(96x^2)-k$. Taking, for example, $c_0=1/1000$ contradicts $q\le Q$. The two ranges give the asserted lower bound with absolute constants.\hfill$\square$
+
+\textbf{Necessary round count for a fixed logarithmic exponent.}
+Fix $p\ge3$ and $C>0$ and relax the budget to $Q_*=\max\{nx^4,Cnx^p\}$. For $n\ge N(p,C)$, this budget lies within the range of the tradeoff above, and
+\[
+  4y\le \log(Q_*/n)=\max\{4y,py+\log C\}
+       \le (\max\{4,p\}+1)y .
+\]
+Monotonicity in the budget gives $B(n,Cnx^p)\ge B(n,Q_*)$. Since the lower-bound constant in the tradeoff is absolute, a budget of $Cnx^p$ requires $\Omega_p(x/\sqrt y)$ rounds for each task separately. Together with Appendix F.6, this proves \hyperlink{log-theorem}{Theorem C(ii)} for $p>3$. The constants in both round bounds depend only on $p$, and the dimension threshold may depend on $p,C$. For $p=3$, the lower bound applies to each fixed $C>0$, and the upper bound of $O(x)$ rounds holds for a sufficiently large fixed budget coefficient. At the other extreme, a budget of $Q=n^2$ allows the entire matrix to be read in one batch.

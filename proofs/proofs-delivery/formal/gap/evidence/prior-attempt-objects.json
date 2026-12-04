@@ -1,0 +1,407 @@
+{
+  "GapThresholdCoverTree": {
+    "source_sha256": "7f19d6aecd7f788178c8e1e69f987f5af1410ea3ee527c6b2437892db1fdd810",
+    "object_sha256": "3ffb6b657e210c6377cdf8d290a73cd2200206d9084462a48d16fa5829dd5f0a",
+    "direct_local_deps": {
+      "GapNoiseCoupled": "abfd4fe3dd11a898e3b75c9e1dc6a60f6187ebe84cebbb18ee6cafc41ab2813d"
+    },
+    "strict_build_log_sha256": "074545911255b1885243967f73c6a077274340d8645ad07b1c8e7e3ae3f53bfb",
+    "matched_independent_development_object": true
+  },
+  "GapProbeMarginal": {
+    "source_sha256": "eb0087ac69ff361728b7aec484207a19381e06f332796130e4445257728eede0",
+    "object_sha256": "0f16f17c7141b6c4859e5c9121cadce72147c53cb5e0be37423b66b133323d02",
+    "direct_local_deps": {
+      "GapExecDraw": "a7183e472e6df29aca06be3279828edbf0da304f97cf41245bafd7228cee4f68",
+      "GapExecMarginal": "aba4b552539660073a1971f53036c03dd3014fe80d5254accf2a7bf77aa93f62",
+      "GapRadBoth": "c80b7f2c0c0758e9468fd98affd683fdf0e055e3d6d28273cb3fd186f6b484ef",
+      "GapThresholdCoverTree": "3ffb6b657e210c6377cdf8d290a73cd2200206d9084462a48d16fa5829dd5f0a"
+    },
+    "strict_build_log_sha256": "69a7179c337a5944c868d52acb03cf5b69c32ad80eb52c4fd28681aa99284382",
+    "matched_independent_development_object": true
+  },
+  "GapProbeFitLaw": {
+    "source_sha256": "332da7c2099605a81ad68d73f06395d6025c97812e4404ee2b5fee214eda4f55",
+    "object_sha256": "c1784661b7c17167379cb6520f3a3cf34d511a73f90c495037189b748d43ee50",
+    "direct_local_deps": {
+      "GapExecSolver": "7270c23fdee9a07f2f6d14b91692b164b3ab956b04fedb3b5d679db55881f64f",
+      "GapProbeMarginal": "0f16f17c7141b6c4859e5c9121cadce72147c53cb5e0be37423b66b133323d02",
+      "GapRadPush": "ea2501ac01cf77aba926fe32851396577959e220392e93da946c02e189c3f63a",
+      "GapRadRadius": "94ee473a08149fb39309fbb5027d58c1759b2f9ddb95ebb1bed2acb14e286e27"
+    },
+    "strict_build_log_sha256": "5f85f31917c37c33afabf01450c9113dc4c7147fd273f8bd004623bf6f5ea43c",
+    "matched_independent_development_object": true
+  },
+  "GapExecProtocol": {
+    "source_sha256": "246cc14d0af80ca98b74e2d3522c34249f6415c295486129343ba2ba22df3404",
+    "object_sha256": "e74b7d4caf87b2c561a88a2478c352b9f78e881164f11310d9361dbb9c83c03a",
+    "direct_local_deps": {
+      "GapExecDraw": "a7183e472e6df29aca06be3279828edbf0da304f97cf41245bafd7228cee4f68"
+    },
+    "strict_build_log_sha256": "6e9a82a82056c4e6fe89ecaa4c6e70a8e4e70b928f5cc0e18f8666ee8544404e",
+    "matched_independent_development_object": true
+  },
+  "GapTierTrial": {
+    "source_sha256": "fff8666602da4408b516983fdf15d6bc87b98dcf05ba117750a6f290752f54bc",
+    "object_sha256": "3137fc45213dd1daca4fcceb8b2480b1c75808f5834a58d1a155a59365f2bd81",
+    "direct_local_deps": {
+      "GapExecProtocol": "e74b7d4caf87b2c561a88a2478c352b9f78e881164f11310d9361dbb9c83c03a",
+      "GapTierPilotScale": "a4e480286de863c17f3afd0ed7995fefa5cba6a24413e2008fb1cda7f4a13f6e"
+    },
+    "strict_build_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matched_independent_development_object": true
+  },
+  "GapExecCenter": {
+    "source_sha256": "84eba324a2c629ff1d591bfb5422c7a5fe56a65ae8e97488353d449bd7a1f3b1",
+    "object_sha256": "172edbe186a8202588e75ec00be357920755f71de12bf36acfd40aec1f2f6692",
+    "direct_local_deps": {
+      "GapEntropyPath": "36240fad01716452cd6eb9f595898bcaee5b1af062aefd49d388dc4f62ed90d3",
+      "GapNoise": "50988503fb8c1f1c8022d78a1baed3f9884bac27133f96b6e69e549fe5aac93a"
+    },
+    "strict_build_log_sha256": "d6ed05a788605539cfb06e37610f5536a8fab22cce681f7178c94ff717516e3b",
+    "matched_independent_development_object": true
+  },
+  "GapExecCenterPath": {
+    "source_sha256": "66dc046ea894b6737f4fd93687ab20cf581da2e893ec1f09432fa7d94ad08acd",
+    "object_sha256": "3a2bd7b068b17fa95cc78278b180f9ceb78830a6708c119874c76c7e3cb9f0d1",
+    "direct_local_deps": {
+      "GapExecCenter": "172edbe186a8202588e75ec00be357920755f71de12bf36acfd40aec1f2f6692"
+    },
+    "strict_build_log_sha256": "eca01c0131f7bdc582b3b18e2c7ff8bfe68288de3b2f0d687be2de55d379952f",
+    "matched_independent_development_object": true
+  },
+  "GapExecCenterTree": {
+    "source_sha256": "df18dfb07c04783722d08f53a5bc537c95d7bda66d2de59c7811f9988bcd023b",
+    "object_sha256": "c683b9f2c1d64eed2c74c09db82801056851cdfbb9b66e2fd9d88d3c6494f5de",
+    "direct_local_deps": {
+      "GapExecCenterPath": "3a2bd7b068b17fa95cc78278b180f9ceb78830a6708c119874c76c7e3cb9f0d1",
+      "GapNoiseCoupled": "abfd4fe3dd11a898e3b75c9e1dc6a60f6187ebe84cebbb18ee6cafc41ab2813d"
+    },
+    "strict_build_log_sha256": "63f65d13d6b09d4ef7dd94de5192d916e073e6cbd22a42e4f0f9dabf383343e4",
+    "matched_independent_development_object": true
+  },
+  "GapExecTree": {
+    "source_sha256": "e79e1782a177c6cc310d76c22f08c87c96fc26f6635963bb94226441c59b6abd",
+    "object_sha256": "8c8612dcab06765aadddcc0af96d06fe0ab2c198829178d8d076cb44cabf15e3",
+    "direct_local_deps": {
+      "GapExecProtocol": "e74b7d4caf87b2c561a88a2478c352b9f78e881164f11310d9361dbb9c83c03a",
+      "GapNoiseJoint": "5ce68d97627ddd9bcf8727a8e897d246625660743aaeb7ffb933d457cc4c7867"
+    },
+    "strict_build_log_sha256": "5b3557a484357e953e4a7a24abbc35c767d2e869769c720bdcfff5bc2e7a1c7e",
+    "matched_independent_development_object": true
+  },
+  "GapExecCenterActual": {
+    "source_sha256": "d4fd6d756cd0b78d8b63346c2d3dbf278652c5ed2531ff87193970cc47665844",
+    "object_sha256": "45538bb0b7f25fef3d1d6419f25295aedf934771275ae36c54e28e7502277323",
+    "direct_local_deps": {
+      "GapExecCenterTree": "c683b9f2c1d64eed2c74c09db82801056851cdfbb9b66e2fd9d88d3c6494f5de",
+      "GapExecTree": "8c8612dcab06765aadddcc0af96d06fe0ab2c198829178d8d076cb44cabf15e3"
+    },
+    "strict_build_log_sha256": "7bf56db3f7c7dc26af175c9b02ca5fb2fbf6a63d09b4128e490bb187f3fbd31b",
+    "matched_independent_development_object": true
+  },
+  "GapExecLayout": {
+    "source_sha256": "ebae5d422c59c56538162fc4546c8b174ea131a8029dc2b608248ab0fb622b7e",
+    "object_sha256": "a28f9f4234a0a01bf1044a1a046d2f2a85485c9ecdc0bc0c49b81b6d65a6314b",
+    "direct_local_deps": {
+      "GapExecSolver": "7270c23fdee9a07f2f6d14b91692b164b3ab956b04fedb3b5d679db55881f64f",
+      "GapTierPartition": "f975a2966cbef7e38611f1ccec7fac42ee1dbe9149db359cd84179adff26fac5"
+    },
+    "strict_build_log_sha256": "1979a1ed89aeacd1759e657c56a242b92eef0af059dd698961d903b53490fa77",
+    "matched_independent_development_object": true
+  },
+  "GapTierPhysical": {
+    "source_sha256": "f1764a8bd028ee4e47f534b812bfe3d13e1a9b1877fe94503b4389586c32d6fa",
+    "object_sha256": "dd2d0038ca11b72df30b0c3c3177b2c5c1df982d18f99728e1addf995238c8d3",
+    "direct_local_deps": {
+      "GapExecCenterActual": "45538bb0b7f25fef3d1d6419f25295aedf934771275ae36c54e28e7502277323",
+      "GapExecLayout": "a28f9f4234a0a01bf1044a1a046d2f2a85485c9ecdc0bc0c49b81b6d65a6314b",
+      "GapTierParams": "f5cfd26da03d35d1d4f96d011ed172227448c37f1f6afbc3fda9affed8f336e9",
+      "GapTierTrial": "3137fc45213dd1daca4fcceb8b2480b1c75808f5834a58d1a155a59365f2bd81"
+    },
+    "strict_build_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matched_independent_development_object": true
+  },
+  "GapExecCenterCut": {
+    "source_sha256": "e02204d5796ee7614c9db919fc61b99d2d7b439b0cb2565c4ce18430d95dddca",
+    "object_sha256": "1f2027c33d4e5045f70d41f6f6b76e4ad810463a3d06ed2750b292891fc7ec4a",
+    "direct_local_deps": {
+      "GapCut": "86cc3bb6925a7a2bb6917f5aff4eb28310ce0a1719689f2c9678c33c1067e03b",
+      "GapExecCenterPath": "3a2bd7b068b17fa95cc78278b180f9ceb78830a6708c119874c76c7e3cb9f0d1"
+    },
+    "strict_build_log_sha256": "e83881cf8fef1ddc99de00e5dc1d1405cbcad911cdc4e95bf9f2f92fb5d47f01",
+    "matched_independent_development_object": true
+  },
+  "GapTierMeasured": {
+    "source_sha256": "22a65d952789581f48aa8275220e5a39b435c3c3cc6a196c2f8de3875c6a7686",
+    "object_sha256": "ea67b70a38da32786e545357776c6f4a23ea515757e601ea159cd0b0e0af638c",
+    "direct_local_deps": {
+      "GapRadRadius": "94ee473a08149fb39309fbb5027d58c1759b2f9ddb95ebb1bed2acb14e286e27",
+      "GapTierMeasuredCore": "3798539c0b3657e0a764088f2c3017a8489f6b0187b3029ac7784c3d73b0b952"
+    },
+    "strict_build_log_sha256": "475451705f78fcc17f05c45993c6494fc725d754446a81e47f66ba9e460d936b",
+    "matched_independent_development_object": true
+  },
+  "GapCutFit": {
+    "source_sha256": "ea93a07642ba9d8ce769b235046fde400feaaf711bf4a8c5708b08eda8a6e31f",
+    "object_sha256": "a5a0cb76169959718ede39b87a0cbdb30f4aeb5dd300f0af79e836127e12f55c",
+    "direct_local_deps": {
+      "GapCutLocal": "14610e8071a86369610921958ac1511dba4a3c866abfbf497a1ada82103691d9",
+      "GapCutRepresent": "07b3c4747a65e0ad957b458500c5faa7a650584a061ec05a0481e9dcc223c582"
+    },
+    "strict_build_log_sha256": "79805c0c13b3ccb9bd14e97efd5fb9c90132b8fd5e40a1c8edba2408e22c50cc",
+    "matched_independent_development_object": true
+  },
+  "GapCutProgress": {
+    "source_sha256": "809a3b3fca1dbb56f0aab7d2c5f4197a821a0fc43c958df0a0463e1bbd2af05a",
+    "object_sha256": "4d0e485ecd0185402ba740ecc44f9e37babe6fa5e34515255811389f53ecad72",
+    "direct_local_deps": {
+      "GapCutFit": "a5a0cb76169959718ede39b87a0cbdb30f4aeb5dd300f0af79e836127e12f55c"
+    },
+    "strict_build_log_sha256": "39c9524ec993f8e053d90616a5b8a35a842095c0a88e63d7b0960e46f1faaf4b",
+    "matched_independent_development_object": true
+  },
+  "GapCutIndex": {
+    "source_sha256": "b0c04589d660cc68b65a7de9635e1fb353ecd90cd955921a0c216c5d11da3b9e",
+    "object_sha256": "69d8b086744cc6e9abe3805a873ec645cd9e5038c03379facdc77712af7e6558",
+    "direct_local_deps": {
+      "GapCutProgress": "4d0e485ecd0185402ba740ecc44f9e37babe6fa5e34515255811389f53ecad72"
+    },
+    "strict_build_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matched_independent_development_object": true
+  },
+  "GapCutIndexedFit": {
+    "source_sha256": "3ba9539ad7a90b85e1f640a9ae642b318c91412360127b8c185027105016b289",
+    "object_sha256": "5953849b2a1415de4ec3345a5d410ec0fb5c82fffaf050b89647ae463277e309",
+    "direct_local_deps": {
+      "GapCutIndex": "69d8b086744cc6e9abe3805a873ec645cd9e5038c03379facdc77712af7e6558"
+    },
+    "strict_build_log_sha256": "ecfbf616ed11d3161a2d002c7ee538e2e97af5691ce1679216e5c33621a83003",
+    "matched_independent_development_object": true
+  },
+  "GapProbeRepresent": {
+    "source_sha256": "b39fda750b0948746051c060d3d363c881aee4c1312350843a29a9fb02ffac3a",
+    "object_sha256": "0d76241ffdd7c53ce0952a7f799c6ebc3a12ceec6b405669966e0f315c6bb641",
+    "direct_local_deps": {
+      "GapCutIndexedFit": "5953849b2a1415de4ec3345a5d410ec0fb5c82fffaf050b89647ae463277e309",
+      "GapExecCenterCut": "1f2027c33d4e5045f70d41f6f6b76e4ad810463a3d06ed2750b292891fc7ec4a",
+      "GapProbeFitLaw": "c1784661b7c17167379cb6520f3a3cf34d511a73f90c495037189b748d43ee50"
+    },
+    "strict_build_log_sha256": "75284260de947a968f6efb237b746291a4feed14d2986735f776434ccf289f39",
+    "matched_independent_development_object": true
+  },
+  "GapThresholdGood": {
+    "source_sha256": "97c732b600264e20c7f66a8eb42a304c0479b2c500caba5ea32e960b15f0038e",
+    "object_sha256": "5bce117c03c12b10ecd7ffc409c5f390c39e2a2c81bfc0c1052f140b872f2da8",
+    "direct_local_deps": {
+      "GapThresholdCoverTree": "3ffb6b657e210c6377cdf8d290a73cd2200206d9084462a48d16fa5829dd5f0a"
+    },
+    "strict_build_log_sha256": "f2d15280c4a73f68034c11cd1f40cff9199e5905c78c22fe1bc6492b68516827",
+    "matched_independent_development_object": true
+  },
+  "GapThresholdTransfer": {
+    "source_sha256": "fb5923c95fa63a2236eb575fc5948f36d0b1e40df8ab9961991fa4b1482f7433",
+    "object_sha256": "2141e6564a8ccfcbd113fc39c8d2d21e3c00ccbddae789cf0d290077df34fe3e",
+    "direct_local_deps": {
+      "GapExecTree": "8c8612dcab06765aadddcc0af96d06fe0ab2c198829178d8d076cb44cabf15e3"
+    },
+    "strict_build_log_sha256": "5c3c93fde9540fe495ce2936a3aaba3008b721bc60f0501c72cced385d97ad19",
+    "matched_independent_development_object": true
+  },
+  "GapThresholdProbability": {
+    "source_sha256": "71053e991fb269597b8f401224f7453835b4dfd8cfaa6e8782a7b9631ca53232",
+    "object_sha256": "20ef27c27c86d79936b31af92d2e6def520cbadc204c61e416db8c09a448adfc",
+    "direct_local_deps": {
+      "GapExecCenterActual": "45538bb0b7f25fef3d1d6419f25295aedf934771275ae36c54e28e7502277323",
+      "GapThresholdGood": "5bce117c03c12b10ecd7ffc409c5f390c39e2a2c81bfc0c1052f140b872f2da8",
+      "GapThresholdTransfer": "2141e6564a8ccfcbd113fc39c8d2d21e3c00ccbddae789cf0d290077df34fe3e"
+    },
+    "strict_build_log_sha256": "1789ee35bc2f76c0d5849541444069d681d74dd64c1d84b6cdbd46eb8053021f",
+    "matched_independent_development_object": true
+  },
+  "GapThresholdIndex": {
+    "source_sha256": "01a854b71842204b7b308556bb713cf464e96f54ffe2d595e897e1b472410e15",
+    "object_sha256": "f562158d87a961f388afa70b2cbea3028cca9a9edc0672ac658f9d98014944f1",
+    "direct_local_deps": {
+      "GapNoiseTree": "e323ef9a98644d3eae1cd67442a920283f34f05d46285d40af4daa3a1d8f6a5a"
+    },
+    "strict_build_log_sha256": "a3f45cab0f77f70b65d89821f52db8175511bf0ba1de40c412aa01fc2f05089e",
+    "matched_independent_development_object": true
+  },
+  "GapThresholdHistory": {
+    "source_sha256": "a80855c3198de9d84cc5dea024ea4e3c192bb7cd9902305a5181a4ee1fd343e2",
+    "object_sha256": "8f067f54411acbf4152e66e4691bad2696e9ab90f22c8908e3dc22c77736722c",
+    "direct_local_deps": {
+      "GapExecCenterTree": "c683b9f2c1d64eed2c74c09db82801056851cdfbb9b66e2fd9d88d3c6494f5de",
+      "GapExecTree": "8c8612dcab06765aadddcc0af96d06fe0ab2c198829178d8d076cb44cabf15e3",
+      "GapThresholdCoverTree": "3ffb6b657e210c6377cdf8d290a73cd2200206d9084462a48d16fa5829dd5f0a",
+      "GapThresholdIndex": "f562158d87a961f388afa70b2cbea3028cca9a9edc0672ac658f9d98014944f1"
+    },
+    "strict_build_log_sha256": "c4e05bf1b407d4e3cb1bf030eeed360dd3710626a0442c7721475926fc042355",
+    "matched_independent_development_object": true
+  },
+  "GapThresholdPay": {
+    "source_sha256": "f377083b1379971e03c4e87dc87642a3a8da432d565c312bbe16a851380a7b77",
+    "object_sha256": "7bed29c203ecf0e37a258b852d24d81b452b9b89ea61c65657b685faafc9eca6",
+    "direct_local_deps": {
+      "GapCut": "86cc3bb6925a7a2bb6917f5aff4eb28310ce0a1719689f2c9678c33c1067e03b",
+      "GapNoiseCoupled": "abfd4fe3dd11a898e3b75c9e1dc6a60f6187ebe84cebbb18ee6cafc41ab2813d"
+    },
+    "strict_build_log_sha256": "88a5c13bd3997e1388db19526216811a053c5b09343d1bc35a8449bba61d33f3",
+    "matched_independent_development_object": true
+  },
+  "GapThresholdNoise": {
+    "source_sha256": "9cda802e63208bb172e687b2f77ae68f5cde27802b15d400044dc007ca5d3eef",
+    "object_sha256": "88a37d3e9ba9b04a2ca898b3c15549672bd14208dbce5a74191d9263f0e7360f",
+    "direct_local_deps": {
+      "GapExecSolver": "7270c23fdee9a07f2f6d14b91692b164b3ab956b04fedb3b5d679db55881f64f",
+      "GapExecTree": "8c8612dcab06765aadddcc0af96d06fe0ab2c198829178d8d076cb44cabf15e3",
+      "GapThresholdPay": "7bed29c203ecf0e37a258b852d24d81b452b9b89ea61c65657b685faafc9eca6"
+    },
+    "strict_build_log_sha256": "e3d04821853c2f93ee930af1851e071a0c27535c5fa42bdf98f734b81f06c380",
+    "matched_independent_development_object": true
+  },
+  "GapThresholdLeaf": {
+    "source_sha256": "daf22262aed79e452f5f7683a58e01bfcd8cb07b98a543bdd63875b4d28cbcfc",
+    "object_sha256": "e053b6095b97f2cdee6f3c11a1e3726c87a486130556e96b51cfe9d453041163",
+    "direct_local_deps": {
+      "GapExecCenterActual": "45538bb0b7f25fef3d1d6419f25295aedf934771275ae36c54e28e7502277323",
+      "GapExecCenterCut": "1f2027c33d4e5045f70d41f6f6b76e4ad810463a3d06ed2750b292891fc7ec4a",
+      "GapThresholdHistory": "8f067f54411acbf4152e66e4691bad2696e9ab90f22c8908e3dc22c77736722c",
+      "GapThresholdNoise": "88a37d3e9ba9b04a2ca898b3c15549672bd14208dbce5a74191d9263f0e7360f"
+    },
+    "strict_build_log_sha256": "b7634d217a93fe799c19b0204888d1cef8bfc95a8011a7e903299cc1e83d82a6",
+    "matched_independent_development_object": true
+  },
+  "GapThresholdOne": {
+    "source_sha256": "014c22a24b16b356de08ed7da4c5d38cc8ee402ee889f0c3aba1801bd0a677f3",
+    "object_sha256": "6553b81fa793955344d8d32289f9328b4631e1090dc1e7fedbb10124cd9bc4e9",
+    "direct_local_deps": {
+      "GapThresholdLeaf": "e053b6095b97f2cdee6f3c11a1e3726c87a486130556e96b51cfe9d453041163",
+      "GapThresholdProbability": "20ef27c27c86d79936b31af92d2e6def520cbadc204c61e416db8c09a448adfc"
+    },
+    "strict_build_log_sha256": "028fe6ef1b642315a4c24c2aa59a1d7ca7924b027866bf0f3778e9609ce17795",
+    "matched_independent_development_object": true
+  },
+  "GapTierMeas": {
+    "source_sha256": "24d01684c20a426374a88dfd58821afb016f5fece18474c06b8b4aa68e3840bb",
+    "object_sha256": "0c91eefc11a5d5992ccff955aff76eb665ffbecec3834b188ad51926a438f169",
+    "direct_local_deps": {
+      "GapExecProtocol": "e74b7d4caf87b2c561a88a2478c352b9f78e881164f11310d9361dbb9c83c03a"
+    },
+    "strict_build_log_sha256": "8e8c169556228256646a747feba5177a78b81e55983b04b905c62e17ed05e7d5",
+    "matched_independent_development_object": true
+  },
+  "GapTierNumbers": {
+    "source_sha256": "2992369e8eb0aac13931a005d21959ee4b0a53f5a52528d4338011f1aa4f4c25",
+    "object_sha256": "1b80000073709584111abee27c9268ac6ffe7d8b3bc9085a4def62c6c04be447",
+    "direct_local_deps": {
+      "GapRadScale": "e09b8747421af0e5e88f219094c0ed910448e5aae5390ec8834341b910046a32",
+      "GapTierNumerics": "a1df5e8090624a2a841f24adad239a9c36891e728872a7a23a510b1fc022f84d",
+      "GapTierRisk": "0dd29fcb6e1dd257989b53f55045af5ff2378a4ba32cb924683d36313ee491af"
+    },
+    "strict_build_log_sha256": "85de2cbd0c373f5bf89103ddaf48871e3f3b93262dde4c75969e16846b021b00",
+    "matched_independent_development_object": true
+  },
+  "GapEndLowerFinite": {
+    "source_sha256": "8e903266cc839662544e0a54f5738ebe74b0aa78aba2521f5260297c1981c972",
+    "object_sha256": "6f3560bd6405f8f5a324307c256fdbcb88e28def00121b6f4d5099af0fcca4f5",
+    "direct_local_deps": {
+      "GapEndLowerBlock": "fb992baa2500772fa0e97b64e1fce4fd6c4a67fa47f0d74f416ecad3b510b0be",
+      "GapEndLowerEmulate": "71392f1dadcf0ba95aa413e1e016fbf48f05831770380522eaa19bf52da1f014"
+    },
+    "strict_build_log_sha256": "3058cb31a171e324382c741744e6765adfe9cb9ca18cf5e00cb7f649a5d8cee6",
+    "matched_independent_development_object": true
+  },
+  "GapEndLowerMain": {
+    "source_sha256": "4b9d5f191b94b64934a5a7cb4d6b331b6d7248af24190d5115682859608acf37",
+    "object_sha256": "4f06e08c69df61191833e6984bfe4931471b134b6b00f16c83a1c64c6d229dd0",
+    "direct_local_deps": {
+      "GapEndLowerBand": "848032a87defcabff5d36e1ca8f510d2bd0ebf0eaf8ed750ab5af4f5b4876fa7",
+      "GapEndLowerCost": "f2c760e7a7fe06fb9338aaed4d176d182b53f20132f70e6a1397fecd7f658b9b",
+      "GapEndLowerFinite": "6f3560bd6405f8f5a324307c256fdbcb88e28def00121b6f4d5099af0fcca4f5"
+    },
+    "strict_build_log_sha256": "1ad50fb6c3cfc44eaad2925f609f875f4fb43e7f655ec6ee8526a6644564e004",
+    "matched_independent_development_object": true
+  },
+  "GapEndDualReport": {
+    "source_sha256": "f718ec5b47b2d6cebb59318cee1bc015d599bb55bc06a2d4518d335233e35486",
+    "object_sha256": "5bc4572f8a8c55c5afcb20ca597baac67c41f297b06aa447cbe85d7be4a5b620",
+    "direct_local_deps": {
+      "GapEndDualPaid": "06b81bc38b8035d005d32ab8d1f62214866620533059ae7dec58f6d1a8c880d2",
+      "GapEndPick": "6f57144cb8a128bd3922f811eabf012c458131908304a248e998618e30ce7298",
+      "GapEndSymmetry": "030efe6ca2ef41705cab09f2b55fb22e3be03cf040be7c4cf2511d6962086b8b"
+    },
+    "strict_build_log_sha256": "41f3c4680abb55e79055695d750798854974d1e6d3dd56cd39b22dfa6d318dbc",
+    "matched_independent_development_object": true
+  },
+  "GapEndResult": {
+    "source_sha256": "74d10e43208958008ecb6e8c168200ef657b71e5d429601b2b9152a7e352072a",
+    "object_sha256": "ad6b2eb40ea3cc7863fad2cf6b4393c20802f3b878e8db03b17f75c6f2fba0df",
+    "direct_local_deps": {
+      "GapEndBudget": "3842344be30dafe0169b1c8b6122f4f95d7d847f9657170ee15dc06bd656f925",
+      "GapEndDualReport": "5bc4572f8a8c55c5afcb20ca597baac67c41f297b06aa447cbe85d7be4a5b620",
+      "GapEndLaw": "0c72751f2210d91f4e9ad2a45a1c6d5a0646bb792de36bd0aef28e89333f3d63"
+    },
+    "strict_build_log_sha256": "9d1052db0260d1ca59ba54eea6685b45f173679f1ac3cd879ccb41038e36e150",
+    "matched_independent_development_object": true
+  },
+  "GapEndResultMeas": {
+    "source_sha256": "56e0ec3bb449a70ab2f0322b710d5fc6b6d8ac44dfc28f73231b7193896e22bf",
+    "object_sha256": "3bbeb6a57b777d9e7ef7fb6cc9ba8a1868c01758ac70d96efda1810e697567da",
+    "direct_local_deps": {
+      "GapEndHistoryMeas": "242551bf51ae975f60935e50632c3a95cda927049cb82a312285a07ad7c90dc8",
+      "GapEndResult": "ad6b2eb40ea3cc7863fad2cf6b4393c20802f3b878e8db03b17f75c6f2fba0df"
+    },
+    "strict_build_log_sha256": "988e8a76e7c435fea27ca5e5d6b0fe89ab56d4348d7740dd2d6ae3febdbe4f2b",
+    "matched_independent_development_object": true
+  },
+  "GapEndModel": {
+    "source_sha256": "4532f506ba00d59243c62170aba5f737911a05d9c4a0ec4da97865f7d0796c9a",
+    "object_sha256": "5266b73c7b30f065c7757036afffe94ec20fb6b5f3486e7397c6ff9b9a0ea8f7",
+    "direct_local_deps": {
+      "GapEndResultMeas": "3bbeb6a57b777d9e7ef7fb6cc9ba8a1868c01758ac70d96efda1810e697567da"
+    },
+    "strict_build_log_sha256": "5b91912a5637925b6cf75f3320bbf3966663ee957378b69ced4b28632098ad2d",
+    "matched_independent_development_object": true
+  },
+  "GapEndModelCap": {
+    "source_sha256": "3eacb6a6fd6fbc997c148d0fa528fdd483a34dd63e0e4ed12ea71fbfc1796d93",
+    "object_sha256": "c19836de6180b68c98d3145197e699327d4a352df3bb997d342ef19874075ceb",
+    "direct_local_deps": {
+      "GapEndLowerFinite": "6f3560bd6405f8f5a324307c256fdbcb88e28def00121b6f4d5099af0fcca4f5",
+      "GapEndModel": "5266b73c7b30f065c7757036afffe94ec20fb6b5f3486e7397c6ff9b9a0ea8f7"
+    },
+    "strict_build_log_sha256": "5de900303e8c7d600cd71124e94070646ec7165e293eba59a8d05d1269946cf9",
+    "matched_independent_development_object": true
+  },
+  "GapEndLowerMatched": {
+    "source_sha256": "5243d3a2fdc754a67d63a1479ee38b9c497c5dabbf9934801de7143fa156d06c",
+    "object_sha256": "7f5252115ff85a6576e7ac95e696223356714a0356ab987704c486bac529d721",
+    "direct_local_deps": {
+      "GapEndLowerMain": "4f06e08c69df61191833e6984bfe4931471b134b6b00f16c83a1c64c6d229dd0",
+      "GapEndLowerTrivial": "e301fea761df1e31a5bd0ba1bc211ef3623e7f148857183267e96eeec32b3589",
+      "GapEndModelCap": "c19836de6180b68c98d3145197e699327d4a352df3bb997d342ef19874075ceb"
+    },
+    "strict_build_log_sha256": "2c9596623eb9b25c1f7c12e551dbe8a0d4b4c11e39bbdde0aee55c5127c64d41",
+    "matched_independent_development_object": true
+  },
+  "GapRationalSupport": {
+    "source_sha256": "631694d96d7b37a264cfc8d637aa58e91ae548e218b6b70d35dd19b0fbd7148c",
+    "object_sha256": "485c5d4db87683e2d833ae347ad0c9628090e20d55cbf325ed469aad0f6cc2d0",
+    "direct_local_deps": {
+      "GapRationalSparseGeometry": "5e9b3caf60e598ca6bee6a5745286898e25c0eef773bf19178147a7106373e35"
+    },
+    "strict_build_log_sha256": "4858fe52fd073f8100b933934219295aa30b797371fb091c461a9491b50e3b37",
+    "matched_independent_development_object": true
+  },
+  "GapRationalSupportBridge": {
+    "source_sha256": "8a930c45124be941e700c6710734eefa42200c59d97c95053834dd45c9944b3b",
+    "object_sha256": "c7d07e304945fae3be1d7691ae712ee1726dc1d3ba63f5af5e581aa6ced1bf0c",
+    "direct_local_deps": {
+      "GapRationalSupport": "485c5d4db87683e2d833ae347ad0c9628090e20d55cbf325ed469aad0f6cc2d0"
+    },
+    "strict_build_log_sha256": "46584194b8cb3eb98640794dea9040371f473e50d93ad9a227658e759cdb8565",
+    "matched_independent_development_object": true
+  }
+}

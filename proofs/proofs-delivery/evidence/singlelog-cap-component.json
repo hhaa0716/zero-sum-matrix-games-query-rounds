@@ -1,0 +1,17 @@
+{
+  "module": "SingleLog.SingleLogCap",
+  "source_sha256": "8e81e5d929ba419ffa0f6d71c5c48d7f29b5b4cbed8b529228e2d6014288f6c0",
+  "olean_sha256": "1bfb8d41dd0ec1e8b6a0f41d698f0ca26e086e308e1edbed383148150d0561b4",
+  "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "kernel_replay": true,
+  "public_theorems": {
+    "Paper01.SingleLog.capped_joint_template": {
+      "module": "SingleLog.SingleLogCap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

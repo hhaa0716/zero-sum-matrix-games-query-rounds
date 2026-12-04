@@ -1,0 +1,1 @@
+'Paper01.SingleLog.ScannerSpecialists.inside' depends on axioms: [propext, Classical.choice, Quot.sound]

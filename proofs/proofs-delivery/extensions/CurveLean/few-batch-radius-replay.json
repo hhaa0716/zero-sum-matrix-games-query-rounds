@@ -1,0 +1,60 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "method": "Lean.replayFromImports, one -j1 process per module",
+  "strict_flags": [
+    "-j1",
+    "-DwarningAsError=true"
+  ],
+  "modules": {
+    "CurveJointEvent": {
+      "source_sha256": "bc60803c1dd091560a68c02211d3ad53f8d1a5e34091ca19ff6a131dbfe789cc",
+      "olean_sha256": "257bcb91ccb7a982e41c8b9d5ed2f0915de6b61111aa0b009dcd89503d4cf942",
+      "output": "'Paper01.CurveJointEvent.ideal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveJointEvent.actual_success' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveJointModel": {
+      "source_sha256": "cc2bff157c3129cba76bd8d54cd6d662f5a870a5b28a3582e0d10cdc066fdce8",
+      "olean_sha256": "fd90f01cb56143671d5fddad1759ef042d5d4255d4478fc321e68753a576e86f",
+      "output": "'Paper01.CurveJoint.of_private_rule' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveJoint.public_correct' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveFullTable": {
+      "source_sha256": "26aebc7468707f2068f1b8984f66e62298764c6c84b5dec9e0013fc990191cc5",
+      "olean_sha256": "1e0eb2ec08df55fdc57ca08fb7ca5d4a9f8756289b7248da64cfb6f5f144e5a2",
+      "output": "'Paper01.CurveJoint.full_table' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveProject": {
+      "source_sha256": "02200d057844cdfd46f2410a862091a2cf5cae1795949ca815552e166f6c07a2",
+      "olean_sha256": "359f56ba172ec17f73b09a2dce575850740aa464dd173d33a6296f46d3e341bf",
+      "output": "'Paper01.CurveJoint.project' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveJointMain": {
+      "source_sha256": "1b10887874cf7e4f624bda31f1b99b46aab1be71343e990914e68b6da8ec4d62",
+      "olean_sha256": "d3d3931ec879180f514c7d6b6f1f049ae2d89da48bb846828ed3fa21b2baf83d",
+      "output": "'Paper01.CurveJoint.finite' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveJoint.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveJoint.inverse_log' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveFewBatchLower": {
+      "source_sha256": "36922dadd1a76747ae5f608d1c29147ce0d2ca9b3de640136c40993b01e209e7",
+      "olean_sha256": "b57620e3e8ff57e9bc70119a09c0040142c7ae81c06e1321cec802739aebf664",
+      "output": "'Paper01.CurveFewBatch.value_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveFewBatch.radius_lower' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveFewBatchUpper": {
+      "source_sha256": "bc916e0b86455fce630d777393d360df0871e77bd2609381473f097d8aed729c",
+      "olean_sha256": "4682a4000b94edad0eed5e04e8a2460797ebb33091fac07d06bc5c672ed50b62",
+      "output": "'Paper01.CurveFewBatch.joint_upper' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveFewBatchRadius": {
+      "source_sha256": "f61dec1e22ab868eed47dba1798b5fa5555e6fad3f3c0e82acc6d879df99b042",
+      "olean_sha256": "56f0ba976809027455fc6a47d26e78ac3e585f7fa6ed0ee2e3ea966a200c18fe",
+      "output": "'Paper01.CurveFewBatch.pad_batches' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveFewBatch.radius_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveFewBatch.radius_order' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  },
+  "kernel": [
+    "checked CurveJointEvent",
+    "checked CurveJointModel",
+    "checked CurveFullTable",
+    "checked CurveProject",
+    "checked CurveJointMain",
+    "checked CurveFewBatchLower",
+    "checked CurveFewBatchUpper",
+    "checked CurveFewBatchRadius"
+  ]
+}

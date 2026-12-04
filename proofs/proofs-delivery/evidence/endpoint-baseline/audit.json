@@ -1,0 +1,1310 @@
+{
+  "project": "EndpointLean",
+  "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "strict_warnings": true,
+  "external_commits": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "manifest_sha256": "5be2310f79e95da84f84ee2d69554c47e1ea063cdd9e77e6b0104f8ba35f8244",
+  "modules": {
+    "AdaptiveTranscript": {
+      "source": "extensions/EndpointLean/AdaptiveTranscript.lean",
+      "source_sha256": "7ef9cedd32d7a43bcdf01849d7648f29e4952f6e0b950c960ddd5f10416474d4",
+      "olean_sha256": "1e161aebd9ad8f615dd315594711080703e19a5e6bd60025ff4d22aac87eb9bd",
+      "reused_strict_object": false,
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.SplitIfs"
+      ]
+    },
+    "HiddenPathValues": {
+      "source": "extensions/EndpointLean/HiddenPathValues.lean",
+      "source_sha256": "966ffa4fd487f113372457c5e1a7d6e14bd5a71f027328e4ae0e7591b765acbf",
+      "olean_sha256": "1965609b587d39951c3ca7dac217b95c96cd419202e63617055133f1b109748b",
+      "reused_strict_object": false,
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Tactic"
+      ]
+    },
+    "Endpoint14.Phase": {
+      "source": "extensions/EndpointLean/Endpoint14/Phase.lean",
+      "source_sha256": "e9379c3a45529ed7b1f8daefeac3415fb76f904b2f73f9d601072b18ab6e0d77",
+      "olean_sha256": "008e1b9108d14314526e7ada9f2472c8f0fd5d27c29356bbe2e504f4cf537690",
+      "reused_strict_object": false,
+      "imports": [
+        "HiddenPathValues"
+      ]
+    },
+    "Endpoint14.Calibration": {
+      "source": "extensions/EndpointLean/Endpoint14/Calibration.lean",
+      "source_sha256": "f45f1f270a5e35146df2a5ca66e3e72633b99284bb74c7c398943c9647744f91",
+      "olean_sha256": "8bf04e590d892d1aca9cad1c20b0170f4d1e92d74fa9e53fc8786e9238da1a04",
+      "reused_strict_object": false,
+      "imports": [
+        "Endpoint14.Phase"
+      ]
+    },
+    "Endpoint14.Copies": {
+      "source": "extensions/EndpointLean/Endpoint14/Copies.lean",
+      "source_sha256": "6f02b742301908e1633ead021d6fe0e689c739a8333e31a9b8a056d95420c300",
+      "olean_sha256": "5242561154a3062b4426e661ab81483f5e0387c35faee3f2477193fba3bc5965",
+      "reused_strict_object": false,
+      "imports": [
+        "HiddenPathValues"
+      ]
+    },
+    "Endpoint14.Density": {
+      "source": "extensions/EndpointLean/Endpoint14/Density.lean",
+      "source_sha256": "90db90fabf6e11b9dcf01cb3eede782962699a88600e5d5ea208760a12e9d090",
+      "olean_sha256": "037821b85ecefbacbdeaf0917a2858cba12badfa38b90c5ee00b02a9f168fcc7",
+      "reused_strict_object": false,
+      "imports": [
+        "Endpoint14.Phase"
+      ]
+    },
+    "Endpoint14.Examples": {
+      "source": "extensions/EndpointLean/Endpoint14/Examples.lean",
+      "source_sha256": "7ddc04d5f18f79234b66e0c8299b2af8c2cc41bb1076d3c70d2330e46edbe826",
+      "olean_sha256": "911a815f12514a06138dad52477a5604e9b69683ae8a1fc0a0def6683bd88b4a",
+      "reused_strict_object": false,
+      "imports": [
+        "Endpoint14.Phase"
+      ]
+    },
+    "Endpoint14.Midpoint": {
+      "source": "extensions/EndpointLean/Endpoint14/Midpoint.lean",
+      "source_sha256": "d0628cd202984ed662a476525671ceeaeed8f0c59c18ff80f33060e1a7b97807",
+      "olean_sha256": "03990ed69b559478cc87392f5aa587e6e95324c3ba603f6d23549f75420e0906",
+      "reused_strict_object": false,
+      "imports": [
+        "Endpoint14.Density",
+        "AdaptiveTranscript",
+        "Mathlib.MeasureTheory.Measure.ProbabilityMeasure"
+      ]
+    },
+    "Endpoint14.Amortized": {
+      "source": "extensions/EndpointLean/Endpoint14/Amortized.lean",
+      "source_sha256": "3c6c1a665d74b91f8622af358d91932c3993074657353a28bdd945b0056615d1",
+      "olean_sha256": "2afd7806a20c6e5ea72d29cc9666de38994c25c05aadd03791076b0ddcef2bec",
+      "reused_strict_object": false,
+      "imports": [
+        "Mathlib.Data.Nat.Basic",
+        "Mathlib.Tactic"
+      ]
+    },
+    "Endpoint14.Separation": {
+      "source": "extensions/EndpointLean/Endpoint14/Separation.lean",
+      "source_sha256": "5d6270234a76d4a6b781d0cdcf0dd80b656ce2e39d09bb8e6ab68f5a21c5b497",
+      "olean_sha256": "88cc468755ff3b52655f6604f90dfc830084308b068b51faa32244ba4037caff",
+      "reused_strict_object": false,
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt",
+        "Mathlib.Tactic"
+      ]
+    },
+    "Endpoint14.Weights": {
+      "source": "extensions/EndpointLean/Endpoint14/Weights.lean",
+      "source_sha256": "1aa6842ad78c042200ea1e947e41bf3fe04f2a74fac4aaa9ac3e4c150e09d787",
+      "olean_sha256": "34898c04c6b8c2a496a369e76b6e60f20a6d2bcf1e121a99ff10cfc19953ed4b",
+      "reused_strict_object": false,
+      "imports": [
+        "HiddenPathValues"
+      ]
+    },
+    "Endpoint14.Fibers": {
+      "source": "extensions/EndpointLean/Endpoint14/Fibers.lean",
+      "source_sha256": "72ad9ec64c32ffa81181a3d68e904d446ade641d744c9852bbdaf1006e8b4e86",
+      "olean_sha256": "92471e052cec561703f3287398a5923c054809e199523beeebc9653fa27bc9e0",
+      "reused_strict_object": false,
+      "imports": [
+        "Endpoint14.Weights",
+        "Endpoint14.Phase"
+      ]
+    },
+    "Endpoint14.FreshGuess": {
+      "source": "extensions/EndpointLean/Endpoint14/FreshGuess.lean",
+      "source_sha256": "ba7db91c94696f73ecac9dd5338ed374e61b2cb25d24fafd72a92ee7e7489a0c",
+      "olean_sha256": "a7402051ce8533d47dd73dd86797de015aa37ea334160da6f77df998f03e176f",
+      "reused_strict_object": false,
+      "imports": [
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Tactic"
+      ]
+    },
+    "Endpoint14": {
+      "source": "extensions/EndpointLean/Endpoint14.lean",
+      "source_sha256": "b0abc715d62ed15cb1fdc20be820b3380fe6d04a78a609f677a2cb507895252d",
+      "olean_sha256": "faff35e6edc3576772c0c1222696b5294a5e9974cfeff1ec9b20207bc4c5355c",
+      "reused_strict_object": false,
+      "imports": [
+        "Endpoint14.Phase",
+        "Endpoint14.Calibration",
+        "Endpoint14.Copies",
+        "Endpoint14.Density",
+        "Endpoint14.Examples",
+        "Endpoint14.Midpoint",
+        "Endpoint14.Amortized",
+        "Endpoint14.Separation",
+        "Endpoint14.Fibers",
+        "Endpoint14.FreshGuess"
+      ]
+    }
+  },
+  "kernel_replay": [
+    "AdaptiveTranscript",
+    "Endpoint14",
+    "Endpoint14.Amortized",
+    "Endpoint14.Calibration",
+    "Endpoint14.Copies",
+    "Endpoint14.Density",
+    "Endpoint14.Examples",
+    "Endpoint14.Fibers",
+    "Endpoint14.FreshGuess",
+    "Endpoint14.Midpoint",
+    "Endpoint14.Phase",
+    "Endpoint14.Separation",
+    "Endpoint14.Weights",
+    "HiddenPathValues"
+  ],
+  "theorems": {
+    "AdaptiveTranscript": {
+      "Paper01.Adaptive.run_length": [
+        "propext"
+      ],
+      "Paper01.Adaptive.queryCount_succ": [
+        "propext"
+      ],
+      "Paper01.Adaptive.queryCount.eq_def": [],
+      "Paper01.Adaptive.follows.eq_1": [],
+      "Paper01.Adaptive.follows.eq_def": [],
+      "Paper01.Adaptive.queryCount.eq_1": [],
+      "Paper01.Adaptive.run_eq_on_simulated_queries._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Paper01.Adaptive.Experiment.success_count_le._proof_1_2": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Paper01.Adaptive.Experiment.success_count_le._proof_1_3": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Paper01.Adaptive.follows.eq_2": [],
+      "Paper01.Adaptive.run.eq_2": [],
+      "Paper01.Adaptive.capped_run_eq_when_affordable._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Paper01.Adaptive.capped_run_eq_when_affordable": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Paper01.Adaptive.run_eq_on_simulated_queries._proof_1_5": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Paper01.Adaptive.follows_run": [
+        "propext"
+      ],
+      "Paper01.Adaptive.capped.eq_1": [],
+      "Paper01.Adaptive.Experiment.mk.injEq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Paper01.Adaptive.sum_fin_batch_lengths": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Paper01.Adaptive.Experiment.success_count_le._proof_1_4": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Paper01.Adaptive.run.eq_def": [],
+      "Paper01.Adaptive.sum_range_batch_lengths": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Paper01.Adaptive.Experiment.mk.inj": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Paper01.Adaptive.queryCount.eq_2": [],
+      "Paper01.Adaptive.Experiment.success_count_le._proof_1_5": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Paper01.Adaptive.bit_runs_eq_unless_hit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Paper01.Adaptive.Experiment.success_count_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Paper01.Adaptive.run_eq_on_simulated_queries": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Paper01.Adaptive.run.eq_1": [],
+      "Paper01.Adaptive.Experiment.success_count_le._proof_1_6": [
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.AdaptiveTranscript.0.Paper01.Adaptive.run.match_1.eq_1": [],
+      "Paper01.Adaptive.Experiment.success_count_le._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Paper01.Adaptive.not_correct_for_both": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.AdaptiveTranscript.0.Paper01.Adaptive.run.match_1.eq_2": [],
+      "Paper01.Adaptive.Experiment.mk.sizeOf_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.AdaptiveTranscript.0.Paper01.Adaptive.queryCount.match_1.eq_1": [],
+      "Paper01.Adaptive.Experiment.estimate_eq_of_not_bad": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.AdaptiveTranscript.0.Paper01.Adaptive.queryCount.match_1.eq_2": [],
+      "Paper01.Adaptive.capped_budget": [
+        "propext"
+      ]
+    },
+    "Endpoint14": {},
+    "Endpoint14.Amortized": {
+      "_private.Endpoint14.Amortized.0.Endpoint14.Amortized.fast.match_1.eq_1": [],
+      "Endpoint14.Amortized.fast.eq_1": [],
+      "Endpoint14.Amortized.slow_contraction._proof_1_5": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Amortized.cap_clears_group._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Amortized.slow_contraction": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Amortized.slow_contraction._proof_1_6": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Amortized.split._proof_1_7": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Amortized.slow.eq_1": [],
+      "Endpoint14.Amortized.slow.eq_2": [],
+      "Endpoint14.Amortized.fast_paid._proof_1_4": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.Amortized.0.Endpoint14.Amortized.fast.match_1.eq_2": [],
+      "Endpoint14.Amortized.fast.eq_2": [],
+      "Endpoint14.Amortized.fast.eq_def": [],
+      "Endpoint14.Amortized.slow.eq_def": [],
+      "Endpoint14.Amortized.split._proof_1_8": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Amortized.split": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Amortized.cap_clears_group._proof_1_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Amortized.cap_clears_group._proof_1_3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Amortized.fast_paid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Amortized.slow_contraction._proof_1_4": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Amortized.cap_clears_group": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Amortized.fast_paid._proof_1_5": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Endpoint14.Calibration": {
+      "_private.Endpoint14.Calibration.0.Endpoint14.Calibration.withUnits.match_1.eq_3": [
+        "propext"
+      ],
+      "_private.Endpoint14.Calibration.0.Endpoint14.Calibration.withWeights._proof_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Calibration.withUnits._sparseCasesOn_1.else_eq": [
+        "propext"
+      ],
+      "Endpoint14.Calibration.unit_block_strong": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.Calibration.0.Endpoint14.Calibration.onCore._proof_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.Calibration.0.Endpoint14.Calibration.withUnits.match_1.eq_1": [
+        "propext"
+      ],
+      "_private.Endpoint14.Calibration.0.Endpoint14.Calibration.onCore.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.Calibration.0.Endpoint14.Calibration.withWeights._simp_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Calibration.withUnits.eq_1": [
+        "propext"
+      ],
+      "_private.Endpoint14.Calibration.0.Endpoint14.Phase.Entry.pay.match_1.eq_2": [],
+      "Endpoint14.Calibration.withUnits._sparseCasesOn_2.else_eq": [
+        "propext"
+      ],
+      "Endpoint14.Calibration.withUnits.eq_2": [
+        "propext"
+      ],
+      "_private.Endpoint14.Calibration.0.Endpoint14.Calibration.withWeights.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.Calibration.0.Endpoint14.Phase.Entry.pay.match_1.eq_3": [],
+      "_private.Endpoint14.Calibration.0.Endpoint14.Calibration.onCore._proof_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.Calibration.0.Endpoint14.Calibration.withWeights._proof_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.Calibration.0.Endpoint14.Calibration.withUnits.match_1.eq_2": [
+        "propext"
+      ],
+      "Endpoint14.Calibration.unit_block_weak": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Calibration.withUnits.eq_3": [
+        "propext"
+      ],
+      "Endpoint14.Calibration.binary_strong_and_weak": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.Calibration.0.Endpoint14.Phase.Entry.pay.match_1.eq_1": []
+    },
+    "Endpoint14.Copies": {
+      "Endpoint14.Copies.repeated_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Copies.repeatActions.eq_1": [],
+      "Endpoint14.Copies.retain.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Copies.retain._proof_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Copies.repeated_column_flips": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Copies.retain._proof_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Endpoint14.Density": {
+      "Endpoint14.Density.column_density": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Density.avg.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Density.column_density._simp_1_2": [
+        "propext"
+      ],
+      "Endpoint14.Density.column_density._simp_1_6": [
+        "propext"
+      ],
+      "Endpoint14.Density.column_density._simp_1_4": [
+        "propext"
+      ],
+      "Endpoint14.Density.column_density._simp_1_7": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Density.row_density._simp_1_5": [
+        "propext"
+      ],
+      "Endpoint14.Density.row_density._simp_1_3": [
+        "propext"
+      ],
+      "Endpoint14.Density.column_density._simp_1_8": [
+        "propext"
+      ],
+      "Endpoint14.Density.value_enclosed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Density.row_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Density.row_density": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Density.row_density._simp_1_8": [
+        "propext"
+      ],
+      "Endpoint14.Density.sparse_row_density": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Density.midpoint_zero_query": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Density.column_density._simp_1_3": [
+        "propext"
+      ],
+      "Endpoint14.Density.column_density._simp_1_5": [
+        "propext"
+      ],
+      "Endpoint14.Density.sparse_column_density": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Density.row_density._simp_1_6": [
+        "propext"
+      ],
+      "Endpoint14.Density.row_density._simp_1_2": [
+        "propext"
+      ],
+      "Endpoint14.Density.row_density._simp_1_7": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Density.row_density._simp_1_4": [
+        "propext"
+      ],
+      "Endpoint14.Density.column_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.Density.0.Endpoint14.Density.signed_sum_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Endpoint14.Examples": {
+      "_private.Endpoint14.Examples.0.Endpoint14.Examples.rowTrue._proof_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.Examples.0.Endpoint14.Examples.rowTrue._proof_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.Examples.0.Endpoint14.Examples.colTrue.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.Examples.0.Endpoint14.Examples.rowFalse._proof_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Examples.four_with_negative": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.Examples.0.Endpoint14.Examples.colTrue._proof_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.Examples.0.Endpoint14.Examples.rowFalse.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.Examples.0.Endpoint14.Phase.Entry.pay.match_1.eq_1": [],
+      "_private.Endpoint14.Examples.0.Endpoint14.Phase.Entry.pay.match_1.eq_2": [],
+      "Endpoint14.Examples.four.eq_1": [
+        "propext"
+      ],
+      "_private.Endpoint14.Examples.0.Endpoint14.Examples.rowFalse._proof_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.Examples.0.Endpoint14.Examples.colFalse.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.Examples.0.Endpoint14.Examples.colFalse._proof_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.Examples.0.Endpoint14.Examples.colTrue._proof_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.Examples.0.Endpoint14.Examples.rowTrue.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Examples.four_binary_values": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Examples.four_without_negative": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.Examples.0.Endpoint14.Phase.Entry.pay.match_1.eq_3": [],
+      "_private.Endpoint14.Examples.0.Endpoint14.Examples.colFalse._proof_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Endpoint14.Fibers": {
+      "Endpoint14.Fibers.value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Fibers.paired_values._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Fibers.board.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Fibers.uniform._simp_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Fibers.uniform._proof_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Fibers.uniform._proof_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Fibers.encoded": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Fibers.uniform.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Fibers.paired_values": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Fibers.uniform.congr_simp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Endpoint14.FreshGuess": {
+      "Endpoint14.FreshGuess.one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.FreshGuess.varying_coordinates": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.FreshGuess.batch": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Endpoint14.Midpoint": {
+      "Endpoint14.Midpoint.public_density_algorithm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Endpoint14.Phase": {
+      "Endpoint14.Phase.Entry.pay.eq_3": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Phase.splitStrategy.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Phase.split_payoff._simp_1_3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Phase.sum_phases": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.Phase.0.Endpoint14.Phase.Entry.pay.match_1.eq_3": [],
+      "_private.Endpoint14.Phase.0.Endpoint14.Phase.Entry.pay.match_1.eq_2": [],
+      "_private.Endpoint14.Phase.0.Endpoint14.Phase.bit.match_1.eq_3": [],
+      "Endpoint14.Phase.bit.eq_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Phase.symmetric": [
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.Phase.0.Endpoint14.Phase.Entry.pay.match_1.eq_1": [],
+      "Endpoint14.Phase.Entry.pos.sizeOf_spec": [],
+      "Endpoint14.Phase.Entry.ofNat_ctorIdx": [],
+      "_private.Endpoint14.Phase.0.Endpoint14.Phase.bit.match_1.eq_2": [],
+      "Endpoint14.Phase.column_flips": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.Phase.0.Endpoint14.Phase.bit.match_1.eq_1": [],
+      "Endpoint14.Phase.bit.eq_3": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Phase.instDecidableEqEntry._proof_1": [],
+      "Endpoint14.Phase.split_payoff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Phase.instDecidableEqEntry._proof_2": [],
+      "Endpoint14.Phase.split_payoff._simp_1_2": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Phase.Entry.zero.sizeOf_spec": [],
+      "Endpoint14.Phase.binary_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Phase.Entry.neg.sizeOf_spec": [],
+      "Endpoint14.Phase.binary_board_entries": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Phase.splitStrategy._proof_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Phase.binaryBoard.eq_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Phase.bit.eq_2": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Phase.splitStrategy._proof_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Phase.Entry.pay.eq_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Phase.Entry.pay.eq_2": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Endpoint14.Separation": {
+      "Endpoint14.Separation.eventual_advantage._simp_1_3": [
+        "propext"
+      ],
+      "Endpoint14.Separation.eventual_advantage._simp_1_5": [
+        "propext"
+      ],
+      "Endpoint14.Separation.eventual_advantage._simp_1_1": [
+        "propext"
+      ],
+      "_private.Endpoint14.Separation.0.Endpoint14.Separation.x_tendsto": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Separation.eventual_advantage": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.Separation.0.Endpoint14.Separation.y_tendsto": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Separation.eventual_advantage._simp_1_2": [
+        "propext"
+      ],
+      "Endpoint14.Separation.eventual_advantage._simp_1_4": [
+        "propext"
+      ],
+      "Endpoint14.Separation.eventual_advantage._simp_1_7": [
+        "propext"
+      ],
+      "Endpoint14.Separation.eventual_advantage._simp_1_6": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Separation.ratio_diverges": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Endpoint14.Weights": {
+      "Endpoint14.Weights.payoff_push": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Weights.payoff_normalize": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Weights.payoff_normalize._simp_1_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Weights.certificate_of_raw_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Weights.push._proof_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Weights.normalize._proof_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Weights.push._proof_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Weights.normalize._proof_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Weights.push.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Weights.normalize.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "HiddenPathValues": {
+      "HiddenPath.Strategy.total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.middle.eq_1": [],
+      "HiddenPath.point.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.payoff_mark": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.rowSupport_card": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.payoff_sub": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.rowSupport.eq_2": [
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.Strategy.mk.injEq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.uniformRow._proof_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.signed._proof_1": [
+        "propext"
+      ],
+      "HiddenPath.Strategy.mk.sizeOf_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.rowSupport.eq_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.activeRow.eq_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.HiddenPathValues.0.HiddenPath.signed.match_1.eq_2": [],
+      "HiddenPath.edgeTail.eq_1": [
+        "propext"
+      ],
+      "HiddenPath.length_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.RealStrategy.mk.inj": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.Strategy.nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.payoff_norm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.Strategy.toReal._proof_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.matrix.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.Strategy.mk.inj": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.HiddenPathValues.0.HiddenPath.colSupport.match_1.eq_2": [],
+      "HiddenPath.outside_colSupport._simp_1_13": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.payoff_const._simp_1_2": [
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.point._proof_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.HiddenPathValues.0.HiddenPath.signed.match_1.eq_4": [],
+      "HiddenPath.columns._simp_1": [
+        "propext"
+      ],
+      "HiddenPath.uniformRow.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.RealStrategy.mk.injEq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.outside_colSupport._simp_1_14": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.colSupport_card": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.nominal_payoff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.outside_colSupport": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.mark.eq_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.Strategy.mk.congr_simp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.row_signed._simp_1_8": [
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.Strategy.toReal._proof_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.value_on": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.payoff_norm._simp_1_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.columns._proof_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.HiddenPathValues.0.HiddenPath.baseline.match_1.eq_1": [],
+      "_private.HiddenPathValues.0.HiddenPath.signed.match_1.eq_3": [],
+      "HiddenPath.step.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.baseline.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.columns._proof_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.uniform_ok": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.last.eq_1": [],
+      "HiddenPath.uniformRow._proof_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.RealStrategy.nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.baseline.eq_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.HiddenPathValues.0.HiddenPath.baseline.match_1.eq_2": [],
+      "HiddenPath.degree_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.rowSupport.eq_3": [
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.row_signed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.HiddenPathValues.0.HiddenPath.colSupport.match_1.eq_1": [],
+      "HiddenPath.signed.eq_3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.real_saddle_of_hasValue": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.HiddenPathValues.0.HiddenPath.signed.match_1.eq_1": [],
+      "HiddenPath.ordinary.eq_1": [],
+      "HiddenPath.falling_ok": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.value_off": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.payoff_point": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.signed.eq_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.payoff.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.realPayoff.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.point._proof_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.columns.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.falling.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.RealStrategy.mk.sizeOf_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.uniformCol.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.signed.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.exact_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.outside_rowSupport": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.rowSupport.eq_4": [
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.edgeHead.eq_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.outside_colSupport._simp_1_15": [
+        "propext"
+      ],
+      "_private.HiddenPathValues.0.HiddenPath.pair_card_le_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.RealStrategy.total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.lengthQ.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.value_unique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.realPayoff_swap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.signed.eq_4": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.colSupport.eq_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.matrix_mem_unit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.payoff_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "HiddenPath.colSupport.eq_2": [
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

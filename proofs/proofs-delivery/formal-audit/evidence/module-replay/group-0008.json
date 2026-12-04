@@ -1,0 +1,14 @@
+{
+  "BatchGapAudit": "ae9ba3a01fdefcc46d0825a161da0b270a3c8d4f08692e7d44d391a115ca8811",
+  "CrossCompleteAudit": "8855dae462b4c99b7e9c68d1b1debce1176bb80522e5bedea00b00323e04d4dc",
+  "DenseLocalLaw": "7bf1112b0b9581d97ed3a671578f41da8d3d192f01127a19295eab2547efd4fd",
+  "DenseLowerAdapters": "ac8aa922014bb61c042e34e2ef9ad377da47284eda4d88f00a9d757f05d87bd2",
+  "DenseLowerMatch": "df7e7900ceb0e8ca7f302b1f1790955bd4a80f093ff74ab318905924614fbfe2",
+  "DenseMain": "cfe75262c26a2504b77c6d16ce895c6e0d2c1258f8b0c03debdb40e433029f45",
+  "DenseMainSeed": "9b98b4587e7d0f312c34557b0f206faa3ae97acc1b161f8fb7cc9cc60946527f",
+  "DenseMatching": "4926fb04b5b2101d687575cbf1a978e25b2b295f8b207a3f8a4ecd01815ead32",
+  "DenseOuter": "43831c6246b6e2deea972465c82ecb0fec10e34330f8e3718dc4a60972a6f71f",
+  "DensePairCausal": "bcc6c276067df6f2fe2a5d65b90ab1b44da4366fce1f8060b09a22eacb760f04",
+  "DensePairStep": "f4eec070a3b26783a57ac142cca0debad08b20bb342ee5d1c677bf3e1bb22c12",
+  "DensePathCost": "f0d5cd1122735cff7d6177b9028edf3ca9e8e0770fdf9df0223b1554c054ac43"
+}

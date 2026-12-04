@@ -1,0 +1,2 @@
+'Paper01.TightLineRule.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.TightLineRule.count' depends on axioms: [propext, Classical.choice, Quot.sound]

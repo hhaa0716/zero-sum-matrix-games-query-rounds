@@ -1,0 +1,89 @@
+\pdfbookmark[3]{A.5.2 The hidden-prefix lower bound}{s3-lower}
+\hypertarget{proof-lower}{}
+\subsubsection*{A.5.2\quad The hidden-prefix lower bound}
+
+Fix integers $h,L\ge1$ and let $P=hL+1$. We first construct two rational square matrices that differ in a single entry and whose values differ by at least $1/(2hP)$. We then encode each entry as a binary block. The two matrices can now differ in several positions within that block, but the encoding preserves the value, and reading one binary entry costs at most one query to the original matrix. The two matrices share $h$ hidden strings, each of length $L$. After computing the value separation, we describe a simulator that reveals one symbol per round. For a true answer to disclose information ahead of schedule in the first $hL$ rounds, a query must guess both a hidden row position and a symbol.
+
+\textbf{The strong and weak matrices.}
+Take an integer $m\ge2$ and set the dimension to $n=Pm^L$. Partition the rows into $P$ public groups of $m^L$ positions each. Choose one active row uniformly and independently in each group. Denote the active rows by $z_0,\ldots,z_h$ and $r_{p,t}$, where $0\le p<h,\ 1\le t<L$. Similarly, partition the columns into groups of size $m^L$ and publicly designate $h$ of these groups, numbered $0,\ldots,h-1$. Index the columns within each group by $[m]^L$. For each designated group $p$, draw a secret string $\sigma_p$ uniformly. The strings and the active row positions are all mutually independent. Let $S_{p,t}$ be the columns in group $p$ whose first $t$ symbols agree with $\sigma_p$, and let $j_p$ be the unique member of $S_{p,L}$.
+
+First define a signed payoff matrix $H$. Give every entry of row $z_0$ an initial value of $1/h$ and every other row an initial value of zero. Make the following adjustments in column group $p$.
+\[
+ \begin{array}{ll}
+ \text{subtract one at }(z_p,j) & (j\in S_{p,1}),\\
+ \text{add one at }(r_{p,t},j) & (j\in S_{p,t}\setminus S_{p,t+1},\ 1\le t<L),\\
+ \text{add one at }(z_{p+1},j_p). &
+ \end{array}
+\]
+The strong matrix includes all the adjustments. The weak matrix omits only the increment at $(z_h,j_{h-1})$. Normalize each matrix by setting $A=(\one\one^\top+H)/2$. Paired adjustments in a column affect different rows, and row $z_0$ can only receive a decrement. Thus all entries of $A$ lie in $[0,1]$.
+
+In every column of the strong matrix, the signed payoffs on the $P$ active rows sum to $1/h$, since increments and decrements cancel in pairs. The uniform strategy on these rows therefore guarantees at least $1/2+1/(2hP)$. In the weak matrix, let the column player mix uniformly over $j_0,\ldots,j_{h-1}$. In row $z_0$, the decrement in the first block contributes $-1/h$ on average and cancels the baseline $1/h$. In each intermediate row $z_p$, the increment in the preceding block cancels the decrement in the current one. The other rows receive no adjustment in the terminal columns, so under this column strategy each row has expected normalized payoff exactly $1/2$. Any inactive row also guarantees $1/2$ against every column. The weak matrix therefore has value $1/2$. Whenever $s<1/(2hP)$, the two admissible intervals for value estimates, each of radius $s/2$, are disjoint.
+
+\textbf{Counting along the simulated transcript.}
+Write $T=hL$. List $z_p,r_{p,1},\ldots,r_{p,L-1}$ for each block in order, followed by $z_h$. Index the list from $0$ through $T$. Let $X_i$ be the position of active row $i$ in its group. Concatenate the secret strings in block order and denote their symbols by $D_0,\ldots,D_{T-1}$.
+
+Fix the algorithm's private random tape. Its choice of the next batch can still depend on the entire history. In each round, generate the ordered list of addresses specified by the original rule, then submit only the distinct entries that have yet to be read. Once all answers in the batch arrive, use the cache to reconstruct the answers in their original order, including repetitions within the batch and across batches. Induction on the rounds recovers the original transcript, stopping decision, and output. The sum of the submitted list lengths equals the actual query charge. If the algorithm stops early, retain its output and fill the remaining rounds with empty batches. We can thus represent every algorithm using at most $T$ rounds by $T$ request lists, each determined by the preceding transcript. Assign a default output to transcripts on which the output was unspecified.
+
+Given an integer cap $B$, stop before issuing any batch that would bring the cumulative charge above $B$. In simulated round $t$, starting at $t=0$, the algorithm selects addresses using the preceding simulated answers. Before this choice, the simulator uses only the $X_i,D_i$ with indices below $t$. It obtains $X_t,D_t$ after the choice. At each new address in a revealed active row, it returns the true payoff for that row. At all other addresses it returns $1/2$. The payoffs of revealed rows depend only on known symbols, so the two matrices share a single simulated transcript. Only the simulator uses the newly revealed labels. The algorithm sees the entry payoffs in each batch.
+
+We estimate probabilities along the simulated transcript. Condition on every coordinate revealed by the start of a simulated round. The addresses for the round are then fixed, and the unrevealed coordinates retain their original distribution. Consider a first query to an address, since a repeated address cannot cause the first disagreement. The public row group determines the role $i$. If the true and simulated answers differ, then $i>t$ and the query hits the active row position $X_i$ in this group. It must also guess a symbol. For a column in row $r_{p,j}$ to lie in $S_{p,j}\setminus S_{p,j+1}$, its first $j$ symbols must all match, in particular the symbol $D_{i-1}$. For an entry row $z_p$, the adjustment in the current block requires matching its first symbol $D_i$, and the adjustment in the preceding block requires matching that block's last symbol $D_{i-1}$. For $z_h$, the query must match $D_{T-1}$. The public group of the queried column determines which symbol is required. This symbol and $X_i$ are independent and uniform at the start of the simulated round. The probability of disagreement at one address is therefore at most $1/m^{L+1}$.
+
+Until the first disagreement, the real and simulated rules select the same addresses. Let $N_t$ be the number of new addresses selected in simulated round $t$, which is known at the start of the round. Take a union bound over these addresses in each round, then average over the histories at the start of the rounds. The probability of disagreement is at most $\mathbb E[\sum_t N_t]/m^{L+1}\le B/m^{L+1}$. We condition only on the coordinates revealed by the simulator. Further conditioning on agreement of the two transcripts up to the current round could change the distribution of the secrets that must be guessed. If the strong and weak matrices are equiprobable, the simulator's single estimate is valid for at most one of the pair. For a fixed random tape, the truncated estimator thus succeeds with probability at most $1/2+B/m^{L+1}$ on the finite hard distribution. The same bound holds for the joint task.
+
+Suppose that the worst-case expected query charge of the original algorithm is at most $q$, and set $B=\lceil12q\rceil$. For each input $A$, let $E_A$ be the event that the original algorithm succeeds and its original charge is at most $B$. The original success event and charge are measurable. Markov's inequality gives $\Pr(E_A)\ge2/3-1/12=7/12$. If $q=0$, the charge is zero almost surely. On $E_A$, truncation preserves the original transcript and output. Let $w$ denote a label specifying the strong or weak type and the hidden choices, let $\pi(w)$ be its probability, and let $A_w$ be the resulting matrix. For a fixed private tape, the truncated rule succeeds on every label for which $E_{A_w}$ holds. Thus $\sum_w\pi(w)\mathbf1_{E_{A_w}}$ is at most the total probability of labels on which the truncated rule succeeds. Each preimage of a given matrix contributes its own label weight. Integrating this finite weighted sum of original event indicators over the private tape gives $7/12\le1/2+B/m^{L+1}$. This averaging step uses only measurable events of the original algorithm. Hence, when $s<1/(2hP)$, an algorithm using at most $hL$ rounds in dimension $n=Pm^L$ needs $\Omega_{h,L}(n^{1+1/L})$ worst-case expected queries for value estimation or for the joint task.
+
+\textbf{The lower bound for strategies alone.}
+In the strong matrix, again let $y^\circ$ be the uniform strategy on the $h$ terminal columns. It gives row $i$ payoff $1/2+\mathbf1_{\{i=z_h\}}/(2h)$, since the strong matrix contains the additional final increment. A strategy pair $(x,y)$ of full saddle-point gap at most $s$ must satisfy $x^\top A y^\circ\ge\val(A)-s$, so
+\[
+                         x(z_h)\ge 1/P-2hs=:\gamma>0 .
+\]
+After all $T$ simulated rounds, the position $X_T$ of the terminal row is still independent of the simulated transcript. Given the simulated output row strategy, at most $1/\gamma$ positions in this group carry mass at least $\gamma$. The uniformly random terminal row is among them with probability at most $1/(m^L\gamma)$. Counting over the strong matrices for a fixed random tape, we obtain a strategy success probability of at most $B/m^{L+1}+1/(m^L\gamma)$. Apply the same truncation and let $m$ grow with $h,L,s$ fixed to obtain a query lower bound of the same order, $\Omega_{h,L,s}(n^{1+1/L})$.
+
+\textbf{Binary payoffs.}
+Every payoff in the rational hard family is an integer multiple of $1/d$, where $d=2h$ depends only on the number of blocks. Make $d$ copies of each action and replace each payoff $A_{ij}$ by a $d\times d$ binary block. Give the row and column copies $(r,c)$ payoff $\mathbf1\{(r+c)\bmod d<dA_{ij}\}$. Each row and column of the block then contains exactly $dA_{ij}$ ones. Write $G$ for the expanded matrix and let $\pi$ sum the copy probabilities within each group. Lifting an original row strategy $x$ by splitting its mass uniformly among copies in each group gives a strategy $\bar x$ satisfying $\bar x^\top G y'=x^\top A(\pi y')$ for every $y'$. The column side has the corresponding identity. By the minimax theorem, $\val(G)=\val(A)$. For any pair $x',y'$ of strategies on the copies, testing deviations against the uniform lifts of pure actions from the original game gives
+\[
+                \gap_A(\pi x',\pi y')\le\gap_G(x',y').
+\]
+
+Given a binary address, one query to the corresponding original entry suffices to compute the bit. Apply the same entrywise map to the simulated transcript. A first disagreement between the real and simulated binary transcripts still requires guessing the same hidden row and symbol, so the original collision bound applies. For each fixed random tape, success of a binary strategy pair implies success of the aggregated pair. We can therefore count the mass on the terminal row over the finite hard family as before. Averaging over the original binary algorithm's success events and query charges gives the lower bound in dimension $dPm^L$.
+
+\textbf{Extension to every sufficiently large dimension.}
+Set $P_0=P$ in the rational construction and $P_0=dP$ in the binary construction. Given dimension $n$, choose the largest integer $m$ satisfying $P_0m^L\le n$. For all sufficiently large $n$, we have $m\ge2$ and
+\[
+          P_0m^L\le n<P_0(m+1)^L\le 2^LP_0m^L .
+\]
+Pad the smaller matrix to dimension $n$ by duplicating a fixed row and a fixed column. First apply the caching rule above to the algorithm on the large matrix. Then map each address it actually submits in each batch back to the small matrix. Retain the order and multiplicities of the mapped list, whose length is exactly the large-matrix charge for that batch. Answer coincident addresses using the small-matrix cache. This recovers the entire large-matrix transcript on each random tape and incurs at most the large-matrix charge. Aggregating the strategy mass on duplicate rows or columns preserves the value and the full gap. We can therefore truncate whole batches using the measurable large-matrix charge and average over the large-matrix events $E_A$. Consequently, for fixed $h,L,s$ with $s<1/(2hP)$, there are common constants $c>0,N$ such that, in every dimension $n\ge N$, solving any one of the three tasks in at most $hL$ rounds requires at least $c n^{1+1/L}$ worst-case expected queries.
+
+\textbf{Choosing the number and length of the blocks.}
+The construction hides the critical entry for $hL$ rounds. The query budget and the accuracy constrain how large we can make this delay. To rule out a budget of $n^{1+a+o(1)}$, the query exponent must satisfy $1/L>a$. To ensure a value separation exceeding $s$, we require $2hs(hL+1)<1$. The first condition bounds the block length, and the second controls $sh^2L$. Taking $L$ of order $1/u$ and then $h$ of order $1/\sqrt{sL}$ gives the required order for $hL$. For $u=\max(a,s)\le1/8$, set
+\[
+   L=\left\lfloor\frac1{4u}\right\rfloor,\qquad
+   h=\left\lfloor\frac1{2\sqrt{sL}}\right\rfloor .
+\]
+Here $L\ge2$ since $u\le1/8$, and $h\ge1$ since $sL\le1/4$. These parameters satisfy $aL\le1/4$ and $s h^2L\le1/4$, hence $2hs(hL+1)\le3sh^2L<1$. Since $\lfloor z\rfloor\ge z/2$ for $z\ge1$, we obtain $Lu\ge1/8$ and $h^2sL\ge1/16$. Together these give $hL\ge1/(12\sqrt{su})$. If the algorithm terminates within $hL$ rounds, the lower bound in each sufficiently large dimension is $c n^{1+1/L}$. Set $\eta=(1/L-a)/2>0$. The lower bound exceeds $n^{1+a+\eta}$ for every sufficiently large $n$. Thus any feasible round bound is strictly greater than $1/(12\sqrt{su})$.
+
+If $0<s\le1/8$ and $1/8\le a<1$, take $L=1$ and $h=\lfloor1/\sqrt{8s}\rfloor\ge1$. Then $a<1/L$ and $2hs(h+1)\le4sh^2\le1/2$, so the construction still applies. We obtain $R>h\ge1/(8\sqrt s)\ge1/(24\sqrt{su})$.
+
+Finally, if $1/8<s<1$, then $1/(24\sqrt{su})<1$, so it suffices to exclude zero rounds. The all-zero and all-one matrices have disjoint intervals of valid estimates. A zero-round algorithm cannot succeed with probability $2/3$ on each. For strategies, consider the matrix whose $i$th row consists of ones and whose other rows consist of zeros. Success requires $x_i\ge1-s$. For a fixed row strategy, at most $1/(1-s)$ rows meet this threshold. Averaging uniformly over $i$ bounds the zero-round success probability by $1/[n(1-s)]$, which is below $2/3$ in all sufficiently large dimensions. These three cases prove the lower bound in Theorem~A. When $a=1$, reading the entire matrix in one round gives an exact solution, and the zero-round obstruction holds for every $0\le s<1$. When $s=1$, the constant estimate $1/2$ and any strategy pair solve the joint task.\hfill$\square$
+
+\pdfbookmark[3]{A.5.3 Query lower bounds from a round cap}{s3-inverse}
+\hypertarget{inverse-budget}{}
+\subsubsection*{A.5.3\quad Query lower bounds from a round cap}
+
+Fix the round cap in advance at $K/\sqrt{s}$. In the lower-bound construction, the number of blocks $h$ and the block length $L$ jointly determine the value separation, while the query exponent $1+1/L$ needed to distinguish the matrices early depends only on the block length. To determine the query cost of reducing the number of rounds, we need $hL$ to reach the prescribed cap while choosing $L$ as a function of $K$ alone.
+
+\noindent\textbf{Query lower bound for a fixed round coefficient.}\quad
+Given $K\ge1$ and $0<s<1/(144K^2)$, set $a_0=1/(144K^2)$ in Section A.5.2. Then $u=\max\{s,a_0\}=a_0$ and $L=\lfloor36K^2\rfloor$. Choosing $h$ by the formula above gives $hL\ge K/\sqrt{s}$. Let $\delta_K=1/L>1/(144K^2)$. For any algorithm that uses at most $K/\sqrt{s}$ rounds on every path and solves any one of the three tasks, the worst-case expected query count $q$ satisfies
+\[
+          q\ge c_{K,s}\,n^{1+\delta_K}\qquad(n\ge N_{K,s}).
+\]
+Here $c_{K,s}>0$ and the dimension threshold may depend on the accuracy. The excess exponent $\delta_K$ is uniform over these accuracies. The bound applies directly to value estimation alone for binary games, without assuming a query budget in advance.
+
+\textbf{How much extra query exponent does a prescribed round bound require?}
+When $u\le1/8$, combining the lower bound $B_{a,t}(s)>1/(12\sqrt{su})$ with the target $B_{a,t}(s)\le K/\sqrt{s}$ requires $u>1/(144K^2)$. Over the accuracy range above, this implies $a>1/(144K^2)$. For $K\ge2200$, the same necessary condition also holds when $u>1/8$. Conversely, the upper bound achieves the target number of rounds with $a=(774/K)^2\le1/8$. Hence for every $K\ge2200$ and $0<s<1/(144K^2)$,
+\[
+ \frac{1}{144K^2}\ \le\
+ \inf\{a\in[0,1):B_{a,t}(s)\le K/\sqrt{s}\}
+ \ \le\ \frac{774^2}{K^2}.
+\]
+The infimum of the required excess exponent therefore scales as $K^{-2}$. If the excess exponent $a(s)$ may vary with the accuracy, an $O(1/\sqrt{s})$ round bound with a single constant for all sufficiently small $s$ is achievable if and only if $\liminf_{s\downarrow0}a(s)>0$. For example, with $a=s^\gamma$ and $\gamma>0$, Theorem~A gives a round count of order $s^{-(1+\min\{\gamma,1\})/2}$. Taking $s=1/k^2,\ a=1/k$ gives $\Theta(k^{3/2})$ rounds. See \hyperlink{checks}{Appendix D} for explicit integer parameters and small matrix examples.

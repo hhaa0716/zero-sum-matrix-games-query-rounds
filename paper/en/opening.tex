@@ -1,0 +1,41 @@
+\noindent\textbf{Abstract}\quad
+How many rounds of queries does it take to solve a zero-sum matrix game with a given budget of payoff entries? For square matrices with rational payoffs in $[0,1]$, accuracy $0<s\le1$, and any fixed $0<\gamma\le1$, the classical budget of $O_\gamma(ns^{-2}\log(2n))$ entries suffices to achieve value error at most $s/2$ and full saddle-point gap at most $s$ simultaneously in $(2+2\gamma)/s+O(1)$ rounds. For fixed $0<s<1/4$, even estimating the value of a binary square matrix with a near-linear budget requires at least $2\lceil1/s\rceil-2$ rounds. Our upper bound accumulates payoff deviations across stages and reconstructs each choice from a small set of retained samples to bound the expected area of the queried rectangle. For $s=1/\ln n$, we determine the optimal round complexity over a range of hidden approximate ranks for binary payoffs and, more generally, for payoffs on a fixed-denominator grid. The optimal round complexity for unrestricted binary matrices under the strict query budget remains open.
+
+\papersection{1\quad How many rounds suffice at the classical query budget?}{Classical query budgets and rounds}{reader-model}
+A batch of queries to a thousand distinct entries takes one round and costs a thousand queries. Grigoriadis and Khachiyan gave a randomized approximation algorithm for matrix games~\pr{2}. In Goldberg and Roth's entry-query implementation, each step reads a row and a column and then updates the sampling distributions. It achieves accuracy $s$ in $O(s^{-2}\log(2n))$ rounds using $O(ns^{-2}\log(2n))$ queries~\pr{1}.
+
+\noindent\textbf{Model and tasks}\quad
+Let $A$ be an unknown $n\times n$ matrix with rational entries in $[0,1]$. In each round the algorithm selects a batch of entries before seeing any reply from that round, using earlier replies and private randomness independent of the input. Each entry costs one query on its first read. Computation between rounds is unrestricted. The row player maximizes and the column player minimizes. Write $\Dlt$ for the probability simplex and $v=\val(A)=\max_{p\in\Dlt}\min_j(p^\top A)_j$. The joint task requires that, on each input, with probability at least $2/3$ the same run return an estimate $z$ and strategies $p,q\in\Dlt$ satisfying both inequalities
+\[
+ \underbrace{|z-v|\le s/2}_{\text{value error}}
+ \qquad\qquad
+ \underbrace{\gap_A(p,q)=\max_i(Aq)_i-\min_j(p^\top A)_j\le s}_{\text{highest payoff allowed by }q\text{ minus the payoff guaranteed by }p} .
+\]
+
+\pdfbookmark[2]{Theorem A. Query budget and optimal round complexity}{reader-overview-A}
+\readtheorem{A}{Round complexity changes scale near $a=s$}{\hyperlink{mainclaim}{Appendix A.5}}
+Fix $0<s<1$ and $0\le a<1$. The budget $n^{1+a+o(1)}$ bounds the worst-case expected query count in all sufficiently large dimensions. The round bound applies in every positive dimension. For each of value estimation, strategy computation, and the joint task, on both general rational and binary square matrices, the following bounds hold with constants uniform in $a,s$:
+\[
+ \text{optimal round complexity} =
+ \begin{cases}
+   \Theta(1/s),           & 0\le a\le s,\\[2pt]
+   \Theta(1/\sqrt{sa}),   & s<a<1 .
+ \end{cases}
+\]
+
+\pdfbookmark[2]{Theorem B. The leading coefficient at a near-linear budget}{reader-overview-B}
+\readtheorem{B}{At the near-linear endpoint $a=0$, the leading term is $2/s$}{\hyperlink{nearlinearproof}{Appendix A.6}}
+Theorem A gives $\Theta(1/s)$ rounds here. To identify the leading coefficient, we first let the dimension grow at fixed $s$ and then let $s$ tend to zero. Both joint algorithms apply to general rational square matrices and bound the queries and rounds on every random path. The lower bound for value estimation alone is from the companion paper~\pr{14}.
+\par\smallskip
+{\renewcommand{\arraystretch}{1.24}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{Task} & \textbf{Entry-query budget} & \textbf{Rounds}\\
+\midrule
+\hyperlink{near-cumulative-log}{Joint upper bound (classical budget)} & $O_\gamma(ns^{-2}\log(2n))$ & $\le 2\lceil(1+\gamma)/s\rceil+1$\\
+\hyperlink{near-cumulative-log}{Joint upper bound (five-round window)} & $O(ns^{-4}\log(2n))$ & $\le 2\lceil1/s\rceil+3$\\
+\addlinespace[2pt]
+\hyperlink{hidden-last-column}{Binary matrices, value estimation alone} & $n^{1+o(1)}$ & $\ge 2\lceil1/s\rceil-2$\\
+\bottomrule
+\end{tabular*}}\par\smallskip
+\noindent Both upper bounds hold for $0<s\le1$. For the \textbf{classical budget}, fix any $0<\gamma\le1$ in advance. The query constant may depend on $\gamma$. The \textbf{five-round window} compares the second and third rows for $0<s<1/4$, the range of the lower bound. At $s=1/100$, \hyperlink{percentproof}{Appendix C} narrows the window under a near-linear budget to $[201,203]$ rounds. All logarithms are natural.

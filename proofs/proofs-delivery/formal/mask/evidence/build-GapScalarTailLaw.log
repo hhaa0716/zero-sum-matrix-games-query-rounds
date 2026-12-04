@@ -1,0 +1,2 @@
+'Paper01.GapScalarTail.fair_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapScalarTail.planted_good' depends on axioms: [propext, Classical.choice, Quot.sound]

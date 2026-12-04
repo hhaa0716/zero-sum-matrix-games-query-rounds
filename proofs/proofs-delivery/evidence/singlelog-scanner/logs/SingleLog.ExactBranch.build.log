@@ -1,0 +1,4 @@
+'Paper01.SingleLog.ExactBranch.actual_full_batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.ExactBranch.single_log_full_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.ExactBranch.classical_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.ExactBranch.window_joint' depends on axioms: [propext, Classical.choice, Quot.sound]

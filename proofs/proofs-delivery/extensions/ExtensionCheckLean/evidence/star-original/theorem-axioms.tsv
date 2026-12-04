@@ -1,0 +1,107 @@
+ExtensionCheck.StarMatching	Paper01.StarForest.tracks_subset	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.decodeColumn.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.tracks_remember._simp_1_3	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.emptyState.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.complete_of_one	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.tracks_remember._simp_1_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.tracks_remember._simp_1_4	propext
+ExtensionCheck.StarMatching	Paper01.StarForest.State.mk.injEq	propext,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.State.mk.sizeOf_spec	propext,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.rows_legal	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.complete_of_empty	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.Tracks.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.tracks_empty	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.State.mk.inj	propext,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.maximum_of_all	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.decodeColumn_correct	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.tracks_remember	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.remember.eq_1	propext,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.gather_batches._proof_1_9	propext,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.eval.eq_def	
+ExtensionCheck.StarOracle	_private.ExtensionCheck.StarOracle.0.Paper01.StarForest.LineTree.eval.match_1.eq_2	
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.eval.eq_1	
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.done.inj	
+ExtensionCheck.StarOracle	Paper01.StarForest.fixed_centres_upper._proof_1_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	_private.ExtensionCheck.StarOracle.0.Paper01.StarForest.gather.match_1.eq_1	propext,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.gather_batches._proof_1_8	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.col.inj	
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.done.injEq	propext
+ExtensionCheck.StarOracle	Paper01.StarForest.scanned.eq_def	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.gather.eq_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.gather.eq_def	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.row.sizeOf_spec	
+ExtensionCheck.StarOracle	Paper01.StarForest.gather.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.queries.eq_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.col.injEq	propext
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.batches.eq_1	
+ExtensionCheck.StarOracle	Paper01.StarForest.sizeRule.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.witnessRule.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.scanned_spec._proof_1_4	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.sizeOutput.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.gather_eval	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	_private.ExtensionCheck.StarOracle.0.Paper01.StarForest.LineTree.eval.match_1.eq_1	
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.eval.eq_2	
+ExtensionCheck.StarOracle	Paper01.StarForest.witnessOutput.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.brecOn.eq	
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.row.inj	
+ExtensionCheck.StarOracle	_private.ExtensionCheck.StarOracle.0.Paper01.StarForest.gather.match_1.eq_2	propext,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.fixed_centres_upper	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.queries_le	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.batches.eq_def	
+ExtensionCheck.StarOracle	Paper01.StarForest.gather_batches	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.queries.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.batches.eq_2	
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.col.sizeOf_spec	
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.queries.eq_def	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.output_spec	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.row.injEq	propext
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.batches.eq_3	
+ExtensionCheck.StarOracle	Paper01.StarForest.scanned.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.eval.eq_3	
+ExtensionCheck.StarOracle	Paper01.StarForest.scanned_spec	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.done.sizeOf_spec	
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.queries.eq_3	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.scanned.eq_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	_private.ExtensionCheck.StarOracle.0.Paper01.StarForest.LineTree.eval.match_1.eq_3	
+ExtensionCheck.StarSquare	Paper01.StarForest.owner_of_degree_one._simp_1_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarSquare	Paper01.StarForest.all_have_mates	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarSquare	Paper01.StarForest.adjacency_upper	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarSquare	Paper01.StarForest.adjacency_upper._proof_1_2	propext,Quot.sound
+ExtensionCheck.StarSquare	Paper01.StarForest.adjacency_upper._proof_1_3	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarSquare	Paper01.StarForest.owner_of_degree_one._simp_1_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarSquare	Paper01.StarForest.owner_of_degree_one	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarSquare	Paper01.StarForest.active.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarSquare	Paper01.StarForest.adjacency_upper._proof_1_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarSquare	Paper01.StarForest.owner_of_degree_one._simp_1_5	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarSquare	Paper01.StarForest.adjacency_upper._proof_1_4	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarSquare	Paper01.StarForest.live.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarSquare	Paper01.StarForest.owner_of_degree_one._simp_1_3	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.prefix_accounting._proof_1_5	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.bitAt._proof_1	propext
+StarOriginal	_private.StarOriginal.0.Paper01.StarForest.Original.forward_queries	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.prefix_accounting	propext,Classical.choice,Quot.sound
+StarOriginal	_private.StarOriginal.0.Paper01.StarForest.Original.replay.match_1.eq_2	
+StarOriginal	_private.StarOriginal.0.Paper01.StarForest.Original.advance_real	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.forward.eq_1	
+StarOriginal	Paper01.StarForest.Original.prefix_accounting._proof_1_4	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.bitAt.eq_1	propext
+StarOriginal	_private.StarOriginal.0.Paper01.StarForest.Original.addresses.match_1.eq_3	
+StarOriginal	_private.StarOriginal.0.Paper01.StarForest.Original.bitAt_answer	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.ask.eq_1	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.replay.eq_1	propext
+StarOriginal	Paper01.StarForest.Original.compiled_rule_correct	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.replay.eq_2	propext
+StarOriginal	Paper01.StarForest.Original.addresses.eq_3	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.forward.eq_2	
+StarOriginal	_private.StarOriginal.0.Paper01.StarForest.Original.replay.match_1.eq_1	
+StarOriginal	Paper01.StarForest.Original.replay.eq_def	propext
+StarOriginal	_private.StarOriginal.0.Paper01.StarForest.Original.forward_eval	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.forward.eq_3	
+StarOriginal	Paper01.StarForest.Original.replay_run_succ	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.adjacency_original	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.oracle.eq_1	
+StarOriginal	_private.StarOriginal.0.Paper01.StarForest.Original.addresses.match_1.eq_1	
+StarOriginal	_private.StarOriginal.0.Paper01.StarForest.Original.forward_batches	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.addresses.eq_2	propext,Classical.choice,Quot.sound
+StarOriginal	_private.StarOriginal.0.Paper01.StarForest.Original.addresses.match_1.eq_2	
+StarOriginal	Paper01.StarForest.Original.addresses.eq_1	propext,Classical.choice,Quot.sound

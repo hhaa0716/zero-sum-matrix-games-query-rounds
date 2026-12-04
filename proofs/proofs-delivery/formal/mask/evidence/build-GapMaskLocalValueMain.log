@@ -1,0 +1,3 @@
+'Paper01.GapMaskLocalValueMain.expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapMaskLocalValueMain.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapMaskLocalValueMain.family_expected' depends on axioms: [propext, Classical.choice, Quot.sound]

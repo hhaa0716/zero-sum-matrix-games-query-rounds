@@ -1,0 +1,285 @@
+"""Strictly rebuild and kernel-replay one packaged paper-01 extension, offline.
+
+Use Python 3.11+, the pinned Lean binary directory, Git, and the nine locked
+dependency checkouts with compiled libraries. Supply a new --out directory.
+By default the required historical imports are built from the distributed
+sources. To reuse a strict historical build, pass its build/objects directory
+to --frozen-objects; inventory.json and strict-receipts/ must be its siblings.
+Every module distributed in the selected extension is built from source and
+replayed, including bundled historical copies. See audit.json after success
+and logs/ for the compiler, replay and declaration-audit output.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath, PureWindowsPath
+import re
+import shutil
+import subprocess
+import sys
+
+
+ROOT = Path(__file__).resolve().parent
+LEAN_COMMIT = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+MODULE = re.compile(r"[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*")
+IMPORT = re.compile(r"^[ \t]*(?:(?:public|meta|private)\s+)*import[ \t]+(.+)$", re.M)
+ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def read_json(path):
+    return json.loads(path.read_bytes())
+
+
+def available_projects(manifest):
+    projects = set()
+    for name in manifest:
+        parts = name.split("/")
+        if len(parts) >= 3 and parts[0] == "extensions" and parts[-1].endswith(".lean"):
+            require(re.fullmatch("[A-Za-z][A-Za-z0-9_-]*", parts[1]), f"Invalid extension name: {name}")
+            projects.add(parts[1])
+    return sorted(projects)
+
+
+def distributed(name, manifest):
+    parts = PurePosixPath(name).parts
+    require(parts and not PureWindowsPath(name).drive and not name.startswith("/")
+            and "\\" not in name and ".." not in parts, f"Invalid distribution path: {name}")
+    path = (ROOT / name).resolve()
+    require(path.is_relative_to(ROOT) and path.is_file(), f"Missing distribution file: {name}")
+    require(manifest.get(name) == digest(path), f"Unlisted or changed distribution file: {name}")
+    return path
+
+
+def lock(path):
+    packages = [p for p in read_json(path)["packages"] if p["type"] == "git"]
+    pins = {p["name"]: p["rev"] for p in packages}
+    require(len(pins) == len(packages) == 9, f"Expected nine distinct locked repositories in {path}")
+    for name, rev in pins.items():
+        require(re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", name) and re.fullmatch("[a-f0-9]{40}", rev),
+                f"Invalid repository name or revision: {name}")
+    return pins
+
+
+def extension_files(project, manifest):
+    prefix = f"extensions/{project}/"
+    files = {}
+    for name in sorted(manifest):
+        if not name.startswith(prefix) or not name.endswith(".lean"):
+            continue
+        path = distributed(name, manifest)
+        relative = PurePosixPath(name[len(prefix):])
+        if relative.parts[0] == "bridges":
+            relative = relative.relative_to("bridges")
+        module = ".".join(relative.with_suffix("").parts)
+        require(MODULE.fullmatch(module) and module not in files, f"Invalid or repeated module: {name}")
+        files[module] = path
+    require(files, f"No Lean sources listed in SHA256SUMS.json for {project}")
+    return files
+
+
+def dependency_plan(project, manifest, inventory):
+    extension = extension_files(project, manifest)
+    historical = inventory["source_modules"]
+    files = dict(extension)
+    graph = {}
+    visiting = set()
+    order = []
+
+    def visit(module):
+        if module in graph:
+            return
+        require(module not in visiting, f"Cyclic local import: {module}")
+        visiting.add(module)
+        if module in historical:
+            entry = historical[module]
+            if module not in files:
+                origin = entry["origins"][0]
+                require(PurePosixPath(origin).name == module + ".lean", f"Bad historical origin: {origin}")
+                files[module] = distributed("formal/" + origin, manifest)
+            require(digest(files[module]) == entry["source_sha256"], f"Historical source mismatch: {module}")
+        imports = []
+        code = files[module].read_text(encoding="utf-8-sig")
+        for line in IMPORT.findall(code):
+            for dep in line.partition("--")[0].split():
+                require(MODULE.fullmatch(dep), f"Unrecognized import in {module}: {line}")
+                if dep in extension or dep in historical:
+                    visit(dep)
+                else:
+                    require(dep.split(".")[0] in {"Mathlib", "Lean", "Std", "Init"},
+                            f"Unknown local or external import in {module}: {dep}")
+                imports.append(dep)
+        visiting.remove(module)
+        graph[module] = imports
+        order.append(module)
+
+    for name in sorted(extension):
+        visit(name)
+    return extension, files, graph, order
+
+
+def capture(cmd, env):
+    return subprocess.check_output(cmd, env=env, encoding="utf8").strip()
+
+
+def run_logged(cmd, cwd, env, log):
+    with log.open("wb") as stream:
+        result = subprocess.run(cmd, cwd=cwd, env=env, stdout=stream, stderr=subprocess.STDOUT)
+    require(result.returncode == 0, f"Exit {result.returncode}, see {log}")
+
+
+def lean_environment(bindir, packages, objects, pins):
+    env = dict(os.environ)
+    for key in ("LEAN_PATH", "LEAN_SRC_PATH", "LEAN_SYSROOT", "LAKE_PACKAGES_DIR"):
+        env.pop(key, None)
+    env.update(PATH=str(bindir) + os.pathsep + env.get("PATH", ""), LEAN_NUM_THREADS="1")
+    lean = bindir / ("lean.exe" if os.name == "nt" else "lean")
+    version = capture([lean, "--version"], env)
+    require("version 4.33.1," in version and LEAN_COMMIT in version, f"Wrong Lean: {version}")
+    paths = [objects]
+    for name, rev in pins.items():
+        pkg = packages / name
+        git = ["git", "-C", pkg]
+        require(capture([*git, "rev-parse", "HEAD"], env) == rev, f"Wrong checkout: {name}")
+        require(not capture([*git, "diff", "--name-only", "HEAD", "--"], env), f"Tracked edits: {name}")
+        library = pkg / ".lake/build/lib/lean"
+        if library.is_dir():
+            paths.append(library)
+    require((packages / "mathlib/.lake/build/lib/lean/Mathlib").is_dir(), "Missing mathlib object cache")
+    env["LEAN_PATH"] = os.pathsep.join(map(str, paths))
+    return lean, env, version
+
+
+def cached_build(objects, version, pins):
+    require(objects.is_dir() and objects.name == "objects", "Expected the strict build's objects directory")
+    info = read_json(objects.parent / "inventory.json")
+    require(info["toolchain"] == version and info["external_commits"] == pins and info["strict_warnings"] is True,
+            "Historical object inventory has a different compiler, lock, or warning mode")
+    return info["source_modules"]
+
+
+AUDIT_BODY = r'''
+open Lean
+run_cmd do
+  let env ← getEnv
+  let mods : List String := __MODULES__
+  for mod in mods do
+    let some idx := env.getModuleIdx? mod.toName | throwError "missing {mod}"
+    let data := env.header.moduleData[idx.toNat]!
+    IO.println s!"MODULE\t{mod}"
+    for n in data.constNames do
+      let some ci := env.find? n | throwError "missing {n}"
+      if ci.isAxiom then throwError "new axiom {n}"
+      unless ci.isTheorem do continue
+      let axs ← Lean.collectAxioms n
+      let names := String.intercalate "," (axs.toList.map toString)
+      IO.println s!"THEOREM\t{mod}\t{n}\t{names}"
+'''
+
+
+def verify(args):
+    manifest = read_json(ROOT / "SHA256SUMS.json")["files"]
+    projects = available_projects(manifest)
+    require(args.project in projects, "Choose a project in the distribution: " + ", ".join(projects))
+    inventory = read_json(distributed("formal-audit/evidence/inventory.json", manifest))
+    pins = lock(distributed("formal/project/lake-manifest.json", manifest))
+    require(pins == inventory["external_commits"], "Shipped external locks disagree")
+    lock_name = f"extensions/{args.project}/lake-manifest.json"
+    if lock_name in manifest:
+        require(lock(distributed(lock_name, manifest)) == pins, "Extension dependency lock differs")
+    extension, files, graph, order = dependency_plan(args.project, manifest, inventory)
+    out = args.out.resolve()
+    require(not out.is_relative_to(ROOT), "--out must be outside the source distribution")
+    out.mkdir(parents=True, exist_ok=False)
+    sources, objects, logs = [out / n for n in ("sources", "objects", "logs")]
+    for folder in (sources, objects, logs):
+        folder.mkdir()
+    lean, env, version = lean_environment(args.bin.resolve(), args.packages.resolve(), objects, pins)
+    strict = [lean, "-j1", "-DwarningAsError=true"]
+    frozen = args.frozen_objects.resolve() if args.frozen_objects else None
+    previous = cached_build(frozen, version, pins) if frozen else {}
+    records = {}
+    for i, module in enumerate(order, 1):
+        rel = Path(*module.split("."))
+        built = (objects / rel).with_suffix(".olean")
+        built.parent.mkdir(parents=True, exist_ok=True)
+        source_hash = digest(files[module])
+        reused = bool(frozen and module not in extension)
+        if reused:
+            require(previous.get(module, {}).get("source_sha256") == source_hash,
+                    f"Historical object was built from different source: {module}")
+            receipt = read_json(frozen.parent / "strict-receipts" / (module + ".json"))
+            shutil.copyfile(frozen / (module + ".olean"), built)
+            require(digest(built) == receipt["olean_sha256"], f"Historical strict receipt mismatch: {module}")
+        else:
+            src = (sources / rel).with_suffix(".lean")
+            src.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(files[module], src)
+            require(digest(src) == source_hash, f"Source changed during staging: {module}")
+            run_logged([*strict, "-o", built, src.relative_to(sources)], sources, env, logs / (module + ".build.log"))
+        records[module] = {"source": files[module].relative_to(ROOT).as_posix(), "source_sha256": source_hash,
+                           "olean_sha256": digest(built), "reused_strict_object": reused, "imports": graph[module]}
+        print(f"{i}/{len(order)} {module}", flush=True)
+
+    replayed = sorted(extension)
+    for module in replayed:
+        driver = out / "KernelReplay.lean"
+        driver.write_text("import LeanChecker\nopen Lean\n#eval do\n"
+                          f"  replayFromImports `{module}\n"
+                          f'  IO.println "replayed {module}"\n', encoding="utf8")
+        log = logs / (module + ".kernel.log")
+        run_logged([*strict, driver.name], out, env, log)
+        require(log.read_text(encoding="utf8").splitlines() == ["replayed " + module], f"Incomplete replay: {log}")
+
+    driver = out / "DeclarationAudit.lean"
+    driver.write_text("import Lean\nimport Lean.Util.CollectAxioms\n" + "".join(f"import {m}\n" for m in replayed)
+                      + AUDIT_BODY.replace("__MODULES__", json.dumps(replayed)), encoding="utf8")
+    log = logs / "axioms.log"
+    run_logged([*strict, driver.name], out, env, log)
+    names = []
+    theorems = {m: {} for m in replayed}
+    for line in log.read_text(encoding="utf8").splitlines():
+        fields = line.split("\t")
+        if len(fields) == 2 and fields[0] == "MODULE":
+            names.append(fields[1])
+        elif len(fields) == 4 and fields[0] == "THEOREM":
+            _, m, n, axioms = fields
+            used = sorted(axioms.split(",")) if axioms else []
+            require(m in theorems and n not in theorems[m] and set(used) <= ALLOWED_AXIOMS,
+                    f"Unexpected theorem/axioms: {line}")
+            theorems[m][n] = used
+        else:
+            raise ValueError(f"Unexpected output in {log}: {line}")
+    require(names == replayed and any(theorems.values()), "Incomplete declaration audit")
+    report = {"project": args.project, "compiler": version, "strict_warnings": True, "external_commits": pins,
+              "manifest_sha256": digest(ROOT / "SHA256SUMS.json"), "modules": records,
+              "kernel_replay": replayed, "theorems": theorems, "allowed_axioms": sorted(ALLOWED_AXIOMS)}
+    (out / "audit.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+    print(f"Replayed {len(replayed)} modules; report: {out / 'audit.json'}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--bin", type=Path, required=True, help="exact Lean 4.33.1 bin directory")
+    parser.add_argument("--packages", type=Path, required=True, help="locked .lake/packages with compiled libraries")
+    parser.add_argument("--out", type=Path, required=True, help="new directory for objects, logs and audit.json")
+    parser.add_argument("--project", required=True, help="project name listed under extensions/ in the distribution")
+    parser.add_argument("--frozen-objects", type=Path, help="verified strict historical build/objects directory")
+    try:
+        verify(parser.parse_args())
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+        sys.exit(f"Verification failed: {error}")
+
+
+if __name__ == "__main__":
+    main()

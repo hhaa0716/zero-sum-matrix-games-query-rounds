@@ -1,0 +1,2 @@
+'Paper01.DiagFiniteUpper.finite_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.DiagFiniteUpper.finite' depends on axioms: [propext, Classical.choice, Quot.sound]

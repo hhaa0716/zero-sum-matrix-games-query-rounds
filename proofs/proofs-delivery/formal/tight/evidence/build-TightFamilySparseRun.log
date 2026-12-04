@@ -1,0 +1,2 @@
+'Paper01.TightFamilySparseRun.verdict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.TightFamilySparseRun.machine_verdict' depends on axioms: [propext, Classical.choice, Quot.sound]

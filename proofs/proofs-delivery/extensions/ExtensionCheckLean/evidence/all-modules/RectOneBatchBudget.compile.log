@@ -1,0 +1,2 @@
+'Paper01.ExtensionCheck.RectOneBatchBudget.full_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.ExtensionCheck.RectOneBatchBudget.optimum_le' depends on axioms: [propext, Classical.choice, Quot.sound]

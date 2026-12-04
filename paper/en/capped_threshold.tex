@@ -1,0 +1,82 @@
+\par\Needspace{5\baselineskip}
+\pdfbookmark[2]{F.8 Midpoint tests with capped sample weights}{s4-capped-threshold}
+\hypertarget{capped-threshold}{}\subsection*{F.8\quad Midpoint tests with capped sample weights}
+
+\noindent\textbf{Theorem (an arbitrarily slowly growing factor above the cubic-log budget).}
+Write $x=\log n$ and $s=1/x$. There are absolute constants $C,n_0$ such that, for every $n\ge n_0$ and $4\le t\le x/10$, a randomized query rule fixed in advance simultaneously returns a value estimate of error at most $s/2$ and a strategy pair of full gap at most $s$ with probability at least $2/3$ on every rational square matrix with entries in $[0,1]$. On every run the number of rounds and number of paid entries are at most, respectively,
+\[
+       Cx/\sqrt t,\qquad Cnx^3\bigl(1+\exp(2t)\sqrt t\bigr).
+\]
+Thus for any predetermined budget factor $g(n)$ tending to infinity, $O(nx^3g(n))$ queries suffice for $o(x)$ rounds. For example, for sufficiently large $n$ take $t=\min\{x/10,\log(1+g(n))/4\}$. Whether $o(x)$ rounds suffice under a strict $O(nx^3)$ budget remains open.
+
+\textbf{Capping the mass assigned to each sample.}
+Use the coarse estimate and successive midpoint tests of \hyperlink{variable-budget}{F.6}. For an interval of width $W>s$, put $\eta=W/8$, so $1/(8x)<\eta\le \sqrt t/(8x)$. As before, double the layer scales from $t_0=t$ and cap the last at $t_H=x/10$. Set
+\[
+\begin{gathered}
+ B=\sqrt{\eta xt}/64,\quad b_i=B/t_i,\quad D_i=\exp(t_i),\quad
+ T=\lceil C_1x/B\rceil,\\
+ d_i=\left\lceil C_2 D_i^2\eta^{-2}(i+1)^4t\right\rceil,\qquad
+ k=\left\lceil C_3(1+B)\eta^{-2}\right\rceil .
+\end{gathered}
+\]
+Here $C_1,C_2,C_3$ are sufficiently large absolute constants. At each step, on each side, independently draw $d_i$ actions for each layer from the old entropy center $p$, and let $\widehat p_i$ denote that layer's empirical distribution. The two sides sample independently. The local set $L$ consists of all probability distributions expressible as $\sum_{i=0}^H v_i+w$, where
+\[
+ 0\le v_i\le D_i\widehat p_i,\qquad w\ge0,\qquad
+ \|w\|_1+\sum_{j>i}\|v_j\|_1\le b_i\quad(0\le i\le H).
+\]
+The coordinatewise inequalities retain the multiplicity of each action. Equivalently, each sampled slot in layer $i$ can receive at most $D_i/d_i$ mass. This is a nonempty compact convex set, with $v_0=\widehat p_0$ giving a feasible point. Its mass outside the union of the first $i+1$ layers is still at most $b_i$. Read the first-layer full lines and the rectangle between all layers as in F.6. For any local pair, filling unknown entries with zero causes payoff error at most $2b_0b_H$. Compute a local saddle point on the zero-filled matrix, read the full lines of $k$ samples from each of its strategies in round two, and update the feasible regions as before.
+
+\textbf{Payoff representation under mass caps.}
+Fix the input, the history at the start of the step (including previously used private random bits), and the opposing labels sampled in the current first round. These conditions determine the opposing local set $L_{\rm opp}$, while the $i$th-layer samples on the current side are still independent draws from the old center $p$. We first obtain a uniform estimate under this conditioning and substitute the new center after both rounds of answers arrive. Let $Z=\operatorname{conv}(L_{\rm opp}\cup(-L_{\rm opp}))$. Write $V$ for the vector of true payoffs of an action on the current side against all opposing actions, and for $z\in Z$ set $f_z=\langle z,V\rangle\in[-1,1]$. For a probability distribution $\mu$, $D\ge1$, and $0\le m\le1$, we have
+\[
+ \max_{0\le u\le D\mu,\,\|u\|_1=m}\langle u,f\rangle
+   =\min_{|a|\le1}\bigl\{ma+D\,\mathbb E_\mu(f-a)_+\bigr\}
+ \qquad(-1\le f\le1).
+\]
+The right side bounds the payoff of every feasible $u$. Fill coordinates in decreasing order of $f$ up to capacities $D\mu_j$ until the total equals $m$. Equality holds with $a$ equal to the last payoff filled. For $m=0$ take $a=1$.
+
+Define $U_i=\sup_{z\in Z,\,|a|\le1}|(\mathbb E_p-\mathbb E_{\widehat p_i})(f_z-a)_+|$. Then every $0\le u\le D_ip$ of mass $\|u\|_1=m\le1$ has a representative $0\le v\le D_i\widehat p_i$ of mass $\|v\|_1=m$ satisfying
+\[
+      \sup_{z\in L_{\rm opp}}|\langle u-v,f_z\rangle|\le D_iU_i .
+\]
+Indeed, for each $z\in Z$ the support-function identity bounds the difference between the optimal payoffs over the empirical and true feasible sets by $D_iU_i$. Interchanging the maximum over $z\in Z$ and the minimum over empirically feasible $v$ for the bilinear function $\langle u-v,f_z\rangle$ gives a single $v$ valid for all $z$. Symmetry of $Z$ about the origin gives the absolute error bound. This deterministic implication holds simultaneously for all $m,u$, allowing both to depend on the answers in the two rounds of this step.
+
+\textbf{Conditional mean representation error.}
+Given $d=d_i$ samples on the current side and independent signs $\sigma_\ell$, let $S_j=\sum_{\ell=1}^d \sigma_\ell V_{\ell,j}$. Every coordinate satisfies $\Pr(|S_j|>h)\le 2\exp(-h^2/(2d))$. For the opposing layers use total mass caps $M_0=1$, $M_j=b_{j-1}$ for $j\ge1$. Suppose the $d_j$ slots of layer $j$ carry labels $a_h$. If a label occurs $r$ times, its total capacity is $rD_j/d_j$ and its assigned mass may be split equally among those $r$ slots. For any slot weights $v_h\in[0,D_j/d_j]$ with $\sum_h v_h\le M_j$,
+\[
+ \sum_h v_h |S_{a_h}|
+ \le M_j u+\frac{D_j}{d_j}\sum_h(|S_{a_h}|-u)_+ .
+\]
+Integrating the coordinate tails bounds the expectation of the right side over the signs by $M_j u+(2D_jd/u)\exp(-u^2/(2d))$. The coordinates may be dependent, and the weights may be chosen after the signs have been observed. Taking $u=\sqrt{2d\log(2\mathrm eD_j/M_j)}$ gives $C M_j\sqrt{d(1+\log(D_j/M_j))}$. The final unrestricted component contributes at most $b_H\sqrt{2d\log(2n)}$. By symmetrization and contraction for the positive-part function, introducing $|a|\le1$ adds only $\mathbb E|\sum_\ell\sigma_\ell|\le\sqrt d$ to the signed sum. Hence
+\[
+  \begin{aligned}
+   \mathbb E[U_i\mid\text{prior history and opposing samples}]
+     &\le \frac{C}{\sqrt{d_i}}\!
+       \left(1+\sum_{j=0}^H M_j\sqrt{1+\log(D_j/M_j)}
+                    +b_H\sqrt{\log(2n)}\right)
+     \\ &\le C'\sqrt{t/d_i}.
+  \end{aligned}
+\]
+The last step uses $c\sqrt t\le B\le C t^{3/4}$. The first layer contributes $O(\sqrt t)$. For $j\ge1$, $1+\log(D_j/M_j)=O(t_j)$ and $t_j\le2t_{j-1}$, so these layers together contribute $O(B/\sqrt t)$, including the last capped layer. The unrestricted component contributes $O(B/\sqrt x)$.
+
+\textbf{Representatives are needed at only a majority of steps.}
+On one side sum the layer representation errors as $E=\sum_i D_iU_i$. The sample sizes and $\sum_{i\ge0}(i+1)^{-2}<\infty$ give $\mathbb E[E\mid\text{prior history}]\le C\eta/\sqrt{C_2}$. Choose $C_2$ so that the conditional probability of $E>\eta/16$ is at most $1/128$ on each side. Call a step bad if either side exceeds this bound. A step is conditionally bad with probability at most $1/64$, irrespective of dependence across sides. If termination is early, set remaining bad-step indicators to zero. Each indicator $I_\ell$ satisfies $\mathbb E[2^{I_\ell}\mid\text{prior history}]\le1+1/64$, giving
+\[
+   \Pr\!\left(\sum_{\ell=1}^T I_\ell\ge T/8\ \middle|\ \text{history at the start of the stage}\right)
+        \le 2^{-T/8}(1+1/64)^T\le \exp(-cT).
+\]
+For a fixed input, the sampled labels and old centers determine each bad-step indicator. If the query transcript does not record every required sample label, the proof history can include the private random bits previously used by the algorithm.
+
+Suppose both updated feasible regions are nonempty. If the new center $q$ on one side satisfies $h_i=\|(q-D_i p)_+\|_1\le b_i$ at all scales, decompose $q$ into $\min(q,D_0p)$, the successive differences of adjacent truncations, and the remaining tail. Replace each truncated layer by an empirical representative of equal mass and retain the tail itself. The mass after layer $i$ is then exactly $h_i$, so the resulting representative belongs to $L$. At a step that is not bad, its error against every local opponent is at most $\eta/16$. If $h_i>b_i$ on either side, the entropy projection estimate of \hyperlink{multiscale-estimation}{F.4} charges more than $B/2$ in relative entropy. Both sides together spend at most $2x$. Taking $C_1\ge16$ therefore bounds the number of such steps by $T/4$.
+
+On the event of fewer than $T/8$ bad steps, if no certificate is returned, then at least $5T/8$ steps are good and satisfy the truncation bounds. At each such step the empirical cuts for the two updated centers have thresholds $2\eta$ apart. Comparing the two representatives against the same local saddle point gives total representation and zero-filling error at most $2(\eta/16)+4b_0b_H<\eta$. Hence the two second-round empirical errors sum to at least $\eta$ at that step. The second-round entropy estimate of \hyperlink{variable-budget}{F.6} applies unchanged. For sufficiently large $C_3$, with conditional probability at least $1-2x^{-3}$ given the start of the stage, the errors on both sides summed over $T$ steps are at most $\eta T/4$, a contradiction. If no certificate is obtained by step $T$, the algorithm stops and returns a predetermined output, charging that path to the failure probability. Every returned one-sided certificate follows from separation when its feasible region becomes empty and can be verified deterministically from fully read lines.\par
+The conditional stage failure probability is at most $\exp(-cT)+2x^{-3}$. Since $B=O(t^{3/4})$ and $t\le x/10$, all stages have $T\ge c'x^{1/4}$. Summing over $O(1+\log t)$ stages bounds the failure probability of fine estimation by less than $1/6$ for sufficiently large $n$. Coarse estimation fails with probability at most $1/6$, so the two outputs succeed jointly in the same run with probability at least $2/3$.
+
+\textbf{Query count.}
+Each step still takes two rounds. Stage tolerances decrease in ratio $5/8$, so $\sum_{\rm stages}\eta^{-a}=O_a(x^a)$ for fixed $a>0$. From $T=O(\sqrt{x/(\eta t)})$ we get $\sum T=O(x/\sqrt t)$. As in F.6, coarse estimation and all second-round full lines cost $O(nx^3)$. The new first-layer full lines cost
+\[
+   \sum_{\rm stages} 2nT d_0
+       = O\!\left(n\exp(2t)\sqrt{xt}\sum_{\rm stages}\eta^{-5/2}\right)
+       = O\!\left(nx^3\exp(2t)\sqrt t\right).
+\]
+The total number of samples in all layers stays within the bound of F.6 up to absolute constants. Thus each step's cross rectangle has at most $n$ entries. These caps hold on paths that stop early or fail.\hfill$\square$

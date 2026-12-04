@@ -1,0 +1,340 @@
+@Paper01.GapMaskMain.missing_risk : ∀ {I : Type u_1} {J : Type u_2} {Ω : Type u_3} [inst : Fintype I]
+  [inst_1 : Fintype J] [inst_2 : MeasurableSpace Ω] {H : ℕ} (μ : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure μ] (ask : Ω → Paper01.Adaptive.Rule (I × J) ℚ) (R : ℕ)
+  (report : Ω → Paper01.GapMaskCube.History I J → Paper01.GapMaskCube.Report I J H) (η : ℝ) (k : ℕ)
+  (event : Paper01.GapMaskCube.Bits I J → Set Ω),
+  (∀ (θ : Paper01.GapMaskCube.Bits I J), MeasurableSet (event θ)) →
+    (∀ (θ : Paper01.GapMaskCube.Bits I J), ∀ ω ∈ event θ, Paper01.GapMaskMain.uniformWin ask R report η ω θ) →
+      (∀ (θ : Paper01.GapMaskCube.Bits I J), ∀ ω ∈ event θ, k ≤ Paper01.GapMaskMain.unread ask R report ω θ) →
+        (∑ θ, μ.real (event θ)) / 2 ^ Fintype.card (I × J) ≤ 1 / 2 ^ k
+@Paper01.GapMaskMain.necessary : ∀ {I : Type u_1} {J : Type u_2} {Ω : Type u_3} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : MeasurableSpace Ω] {H : ℕ} (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+  (ask : Ω → Paper01.Adaptive.Rule (I × J) ℚ) (R : ℕ)
+  (report : Ω → Paper01.GapMaskCube.History I J → Paper01.GapMaskCube.Report I J H) (η : ℝ)
+  (event : Paper01.GapMaskCube.Bits I J → Set Ω),
+  (∀ (θ : Paper01.GapMaskCube.Bits I J), MeasurableSet (event θ)) →
+    ∀ {p : ℝ},
+      1 / 2 < p →
+        (∀ (θ : Paper01.GapMaskCube.Bits I J), p ≤ μ.real (event θ)) →
+          (∀ (θ : Paper01.GapMaskCube.Bits I J), ∀ ω ∈ event θ, Paper01.GapMaskMain.uniformWin ask R report η ω θ) →
+            ∃ θ, ∃ ω ∈ event θ, Paper01.GapMaskMain.unread ask R report ω θ = 0
+@Paper01.GapMaskMain.paid : ∀ {I : Type u_1} {J : Type u_2} {Ω : Type u_3} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : MeasurableSpace Ω] {H : ℕ} (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+  (ask : Ω → Paper01.Adaptive.Rule (I × J) ℚ) (R : ℕ)
+  (report : Ω → Paper01.GapMaskCube.History I J → Paper01.GapMaskCube.Report I J H) (η : ℝ)
+  (event : Paper01.GapMaskCube.Bits I J → Set Ω),
+  (∀ (θ : Paper01.GapMaskCube.Bits I J), MeasurableSet (event θ)) →
+    ∀ {p : ℝ},
+      1 / 2 < p →
+        (∀ (θ : Paper01.GapMaskCube.Bits I J), p ≤ μ.real (event θ)) →
+          (∀ (θ : Paper01.GapMaskCube.Bits I J), ∀ ω ∈ event θ, Paper01.GapMaskMain.uniformWin ask R report η ω θ) →
+            ∀ (m Q : ℕ),
+              (∀ (θ : Paper01.GapMaskCube.Bits I J),
+                  ∀ ω ∈ event θ, m ≤ (report ω (Paper01.GapMaskMain.record ask R ω θ)).strip.card) →
+                (∀ (θ : Paper01.GapMaskCube.Bits I J),
+                    ∀ ω ∈ event θ, Paper01.Adaptive.queryCount (Paper01.GapMaskMain.record ask R ω θ) ≤ Q) →
+                  m ≤ Q
+@Paper01.GapMaskExpected.expected : ∀ {I : Type u_1} {J : Type u_2} {Ω : Type u_3} [inst : Fintype I]
+  [inst_1 : Fintype J] [inst_2 : MeasurableSpace Ω] {H : ℕ} (μ : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure μ] (ask : Ω → Paper01.Adaptive.Rule (I × J) ℚ) (R : ℕ)
+  (report : Ω → Paper01.GapMaskCube.History I J → Paper01.GapMaskCube.Report I J H) (η : ℝ)
+  (event : Paper01.GapMaskCube.Bits I J → Set Ω),
+  (∀ (θ : Paper01.GapMaskCube.Bits I J), MeasurableSet (event θ)) →
+    ∀ (p q : ℝ),
+      (∀ (θ : Paper01.GapMaskCube.Bits I J), p ≤ μ.real (event θ)) →
+        (∀ (θ : Paper01.GapMaskCube.Bits I J), ∀ ω ∈ event θ, Paper01.GapMaskMain.uniformWin ask R report η ω θ) →
+          ∀ (m : ℕ),
+            (∀ (θ : Paper01.GapMaskCube.Bits I J),
+                ∀ ω ∈ event θ, m ≤ (report ω (Paper01.GapMaskMain.record ask R ω θ)).strip.card) →
+              (∀ (θ : Paper01.GapMaskCube.Bits I J),
+                  MeasureTheory.Integrable
+                    (fun ω => ↑(Paper01.Adaptive.queryCount (Paper01.GapMaskMain.record ask R ω θ))) μ) →
+                (∀ (θ : Paper01.GapMaskCube.Bits I J),
+                    ∫ (ω : Ω), ↑(Paper01.Adaptive.queryCount (Paper01.GapMaskMain.record ask R ω θ)) ∂μ ≤ q) →
+                  (↑m + 1) * p - 1 ≤ q
+@Paper01.GapMaskSchedule.fixed_pool : ∀ {eps K : ℝ} {n : ℕ},
+  Paper01.GapTierParams.Numbers eps K n →
+    ∀ (z : Paper01.GapTierFirst.Pool eps K n) {A B : Fin n → Fin n → ℝ},
+      Paper01.GapMaskProbe.Binary A →
+        Paper01.GapMaskProbe.Binary B →
+          ∀ {out : (Fin n → ℝ) → (Fin n → ℝ) → ℝ} {e : ℝ},
+            e ≤ 1 / (2 * Paper01.GapTierCost.x n) →
+              Paper01.GapMaskProbe.Accurate
+                  (Paper01.GapExecSolver.cumulative (Paper01.GapTierFirst.assignment eps K n) z.smallRows z.largeRows)
+                  (Paper01.GapExecSolver.cumulative (Paper01.GapTierFirst.assignment eps K n) z.smallCols z.largeCols)
+                  (Paper01.GapTierPhysical.tail eps n) A out e →
+                Paper01.GapMaskProbe.Accurate
+                    (Paper01.GapExecSolver.cumulative (Paper01.GapTierFirst.assignment eps K n) z.smallRows z.largeRows)
+                    (Paper01.GapExecSolver.cumulative (Paper01.GapTierFirst.assignment eps K n) z.smallCols z.largeCols)
+                    (Paper01.GapTierPhysical.tail eps n) B out e →
+                  ∀ (i j : Fin n), i ∈ Set.range z.smallRows ∨ j ∈ Set.range z.smallCols → A i j = B i j
+@Paper01.GapMaskRandomScheduled.first_pool : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (eps : ℝ),
+  0 < eps →
+    ∀ (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ],
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∃ (p : Paper01.GapTierParams.Numbers eps (Paper01.GapTierParams.choice eps) n),
+          ∀ [inst_2 : NeZero n] (z : Ω → Paper01.GapTierFirst.Pool eps (Paper01.GapTierParams.choice eps) n)
+            (ask : Ω → BinaryReduction.FrontTwoBatch.Board n → List (BinaryReduction.FrontTwoBatch.Cell n))
+            (out : Ω → BinaryReduction.FrontTwoBatch.Board n → List (BinaryReduction.FrontTwoBatch.Cell n × ℚ) → ℝ),
+            (Measurable fun ω => (z ω).smallRows) →
+              MeasureTheory.Measure.map (fun ω => (z ω).smallRows) μ =
+                  MeasureTheory.Measure.map
+                    (Paper01.GapMaskOccupancy.pool n
+                      (Paper01.GapTierParams.ds eps (Paper01.GapTierParams.choice eps) n 0))
+                    MeasureTheory.volume →
+                ∀ (η q : ℝ),
+                  η ≤ 1 / (2 * Paper01.GapTierCost.x n) →
+                    (∀ (A : BinaryReduction.FrontTwoBatch.Board n),
+                        Paper01.GapMaskRandomMain.Binary A →
+                          MeasurableSet
+                              (Paper01.GapMaskRandomMain.good (Paper01.GapMaskRandomTier.problem p z ask out) A η) ∧
+                            2 / 3 ≤
+                              μ.real
+                                (Paper01.GapMaskRandomMain.good (Paper01.GapMaskRandomTier.problem p z ask out) A η)) →
+                      (∀ (ω : Ω),
+                          ↑(Paper01.GapMaskRandomRead.charged (Paper01.GapMaskRandomTier.freeColumns (z ω)) (ask ω)) ≤
+                            q) →
+                        ↑n * ↑(Paper01.GapTierParams.ds eps (Paper01.GapTierParams.choice eps) n 0) / 256 ≤ q
+@Paper01.GapMaskRandomMain.iid_single : ∀ {n H : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω] [inst_1 : NeZero n]
+  (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+  (L : Paper01.GapMaskRandomMain.LocalProblem Ω n H) (d : ℕ),
+  16 ≤ d →
+    d ≤ n →
+      ∀ (read : Ω → Fin d → Fin n),
+        Measurable read →
+          MeasureTheory.Measure.map read μ =
+              MeasureTheory.Measure.map (Paper01.GapMaskOccupancy.pool n d) MeasureTheory.volume →
+            (∀ (ω : Ω) (k : Fin d), read ω k ∈ L.P ω 0) →
+              ∀ (β η q : ℝ),
+                0 ≤ β →
+                  β ≤ 1 →
+                    (∀ (k : Fin (H + 1)), β ≤ L.b k) →
+                      2 * η < β →
+                        (∀ (A : BinaryReduction.FrontTwoBatch.Board n),
+                            Paper01.GapMaskRandomMain.Binary A →
+                              MeasurableSet (Paper01.GapMaskRandomMain.good L A η) ∧
+                                2 / 3 ≤ μ.real (Paper01.GapMaskRandomMain.good L A η)) →
+                          (∀ (ω : Ω), 16 * (L.free ω).card ≤ n) →
+                            (∀ (ω : Ω), ↑(Paper01.GapMaskRandomRead.charged (L.free ω) (L.ask ω)) ≤ q) →
+                              ↑n * ↑d / 256 ≤ q
+@Paper01.GapMaskRandomMain.grouped : ∀ {n H m : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+  (L : Paper01.GapMaskRandomMain.LocalProblem Ω n H) (tag : Fin n → Fin m) (hit : Fin m → Set Ω) (e β η q f : ℝ),
+  (∀ (g : Fin m), ∀ ω ∈ hit g, ∃ i ∈ L.P ω 0, tag i = g) →
+    (∀ (g : Fin m), MeasurableSet (hit g)) →
+      (∀ (g : Fin m), 1 - e ≤ μ.real (hit g)) →
+        0 ≤ β →
+          β ≤ 1 →
+            (∀ (k : Fin (H + 1)), β ≤ L.b k) →
+              2 * η < β →
+                (∀ (A : BinaryReduction.FrontTwoBatch.Board n),
+                    Paper01.GapMaskRandomMain.Binary A →
+                      MeasurableSet (Paper01.GapMaskRandomMain.good L A η) ∧
+                        2 / 3 ≤ μ.real (Paper01.GapMaskRandomMain.good L A η)) →
+                  (∀ (ω : Ω), ↑(L.free ω).card ≤ f) →
+                    (∀ (ω : Ω), ↑(Paper01.GapMaskRandomRead.charged (L.free ω) (L.ask ω)) ≤ q) →
+                      ↑m * ↑n * (1 / 3 - e) - ↑m * f ≤ q
+@Paper01.GapMaskRandomTwo.exact_two : ∀ {n H : ℕ} (L : Paper01.GapMaskLocalValueMain.Layout n H) {r : Fin n},
+  r ∈ L.P 0 →
+    ∀ (A : BinaryReduction.FrontTwoBatch.Board n),
+      (∀ (a : BinaryReduction.FrontTwoBatch.Cell n), A a ≤ 1) →
+        (∃ j, ∀ (a : BinaryReduction.FrontTwoBatch.Cell n), a.2 ≠ j → A a = 1) →
+          Paper01.GapMaskRandomTwo.report L r (Paper01.GapMaskRandomTwo.Actual A r) =
+              Paper01.GapMaskLocalValueMain.value L A ∧
+            (List.map List.length (Paper01.GapMaskRandomTwo.Actual A r)).sum ≤ 2 * n
+@Paper01.GapMaskRandomTwo.queries : ∀ {n : ℕ} (r : Fin n) (A : BinaryReduction.FrontTwoBatch.Board n),
+  (List.map List.length (Paper01.GapMaskRandomTwo.Actual A r)).sum ≤ 2 * n
+@Paper01.GapMaskGuardMain.expected : ∀ {n H : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  (L : Paper01.GapMaskLocalValueMain.Layout n H),
+  ∀ r ∉ L.P (Fin.last H),
+    ∀ (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (η : ℝ),
+      2 * η < Paper01.GapMaskLocalValueMain.beta L * (1 - Paper01.GapMaskLocalValueMain.beta L) →
+        ∀ (ask : Ω → Paper01.Adaptive.Rule (BinaryReduction.FrontTwoBatch.Cell n) ℚ)
+          (out : Ω → Paper01.Adaptive.Transcript (BinaryReduction.FrontTwoBatch.Cell n) ℚ → ℝ),
+          (∀ (A : BinaryReduction.FrontTwoBatch.Board n),
+              Paper01.GapMaskGuardMain.promised L r A →
+                MeasurableSet (Paper01.GapMaskLocalValueMain.success L η ask out A) ∧
+                  2 / 3 ≤ μ.real (Paper01.GapMaskLocalValueMain.success L η ask out A)) →
+            ∀ (cost : Ω → ℝ),
+              MeasureTheory.Integrable cost μ →
+                (∀ (ω : Ω), ↑(ask ω 0 []).length ≤ cost ω) →
+                  ↑(Paper01.GapMaskLocalValueMain.wingSize L) / 3 ≤ ∫ (ω : Ω), cost ω ∂μ
+@Paper01.GapMaskGuard.local_weak : ∀ {n H : ℕ} (L : Paper01.GapMaskLocalValueMain.Layout n H) {r i j : Fin n},
+  r ∉ L.P (Fin.last H) →
+    i ∈ L.P 0 →
+      j ∉ L.Q (Fin.last H) →
+        Paper01.GapMaskLocalValueMain.value L (Paper01.GapMaskGuard.guardWeak (L.Q (Fin.last H)) r i j) =
+          1 - Paper01.GapMaskLocalValueMain.beta L + Paper01.GapMaskLocalValueMain.beta L ^ 2
+@Paper01.GapMaskGuard.local_strong : ∀ {n H : ℕ} (L : Paper01.GapMaskLocalValueMain.Layout n H) (r : Fin n) {i : Fin n},
+  i ∈ L.P 0 → Paper01.GapMaskLocalValueMain.value L (Paper01.GapMaskGuard.guardStrong (L.Q (Fin.last H)) r i) = 1
+@Paper01.GapMaskGuard.global_strong : ∀ {n : ℕ} (S : Set (Fin n)) (r i : Fin n),
+  Paper01.Upper.IntervalSolver.gameValue (Paper01.FrontHistLocal.mat (Paper01.GapMaskGuard.guardStrong S r i)) = 1
+@Paper01.GapMaskGuard.global_weak : ∀ {n : ℕ} (S : Set (Fin n)) (r i j : Fin n),
+  Paper01.Upper.IntervalSolver.gameValue (Paper01.FrontHistLocal.mat (Paper01.GapMaskGuard.guardWeak S r i j)) = 1
+@Paper01.GapMaskLocalValueGap.exact_gap : ∀ {n H : ℕ} (L : Paper01.GapMaskLocalValueMain.Layout n H) {i : Fin n},
+  i ∈ L.P 0 →
+    ∀ {j : Fin n},
+      j ∉ L.Q (Fin.last H) →
+        ∀ {p q : Fin n → ℝ},
+          p ∈ Paper01.GapCutLocal.poly L.P L.b →
+            q ∈ Paper01.GapCutLocal.poly L.Q L.b →
+              ∀ (η : ℝ),
+                Paper01.GapMaskLocalValueGap.gapAtMost L (Paper01.GapMaskLocalValueBoard.strong (L.Q (Fin.last H)) i) p
+                    q η ↔
+                  Paper01.GapMaskLocalValueMain.beta L * (1 - p i) ≤ η
+@Paper01.NeedleOptimal.optimal : ∀ {n H : ℕ} (L : Paper01.GapMaskLocalValueMain.Layout n H),
+  (Paper01.GapMaskLocalValueMain.wing L).Nonempty →
+    ∀ (η : ℝ),
+      0 ≤ η →
+        2 * η < Paper01.GapMaskLocalValueMain.beta L →
+          Paper01.NeedleOptimal.Achieves Paper01.NeedleSharp.law L η (↑(Paper01.GapMaskLocalValueMain.wingSize L) / 3) ∧
+            ∀ (Ω : Type u_1) [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+              [MeasureTheory.IsProbabilityMeasure μ] (q : ℝ),
+              Paper01.NeedleOptimal.Achieves μ L η q → ↑(Paper01.GapMaskLocalValueMain.wingSize L) / 3 ≤ q
+@Paper01.NeedleWingMain.expected_upper : ∀ {n H : ℕ} (L : Paper01.GapMaskLocalValueMain.Layout n H) (i j : Fin n),
+  i ∈ L.P 0 →
+    j ∉ Paper01.NeedleWingMain.core L →
+      ∀ (A : Paper01.NeedleSharp.Board n),
+        A = Paper01.GapMaskLocalValueBoard.strong (Paper01.NeedleWingMain.core L) i ∨
+            A = Paper01.GapMaskLocalValueBoard.weak (Paper01.NeedleWingMain.core L) i j →
+          Paper01.Upper.SparseMatching.Performance Paper01.NeedleSharp.law (Paper01.NeedleWingMain.test L) 1
+              (Function.curry A) (↑(Paper01.GapMaskLocalValueMain.wingSize L) / 3)
+              {w |
+                Paper01.NeedleWingMain.report L w
+                    (Paper01.NeedleSharp.tr (Paper01.NeedleWingMain.rows L) (Paper01.NeedleWingMain.cols L) A w) =
+                  Paper01.GapMaskLocalValueMain.value L A} ∧
+            ∫ (w : Paper01.NeedleSharp.Ω),
+                ↑(Paper01.Adaptive.queryCount
+                    (Paper01.NeedleSharp.tr (Paper01.NeedleWingMain.rows L) (Paper01.NeedleWingMain.cols L) A
+                      w)) ∂Paper01.NeedleSharp.law =
+              ↑(Paper01.GapMaskLocalValueMain.wingSize L) / 3
+@Paper01.NeedleWingMain.exact_two : ∀ {n H : ℕ} (L : Paper01.GapMaskLocalValueMain.Layout n H) (a i j : Fin n),
+  i ∈ L.P 0 →
+    j ∉ Paper01.NeedleWingMain.core L →
+      a ∉ Paper01.NeedleWingMain.core L →
+        (∀ (A : Paper01.NeedleTwo.Board n),
+            A = Paper01.GapMaskLocalValueBoard.strong (Paper01.NeedleWingMain.core L) i ∨
+                A = Paper01.GapMaskLocalValueBoard.weak (Paper01.NeedleWingMain.core L) i j →
+              Paper01.NeedleTwo.decode (Paper01.GapMaskLocalValueMain.beta L)
+                  (Paper01.NeedleTwo.observe (Paper01.NeedleWingMain.rows L) (Paper01.NeedleWingMain.cols L) a A 2) =
+                Paper01.GapMaskLocalValueMain.value L A) ∧
+          ∀ (A : Paper01.NeedleTwo.Board n),
+            Paper01.Adaptive.queryCount
+                (Paper01.NeedleTwo.observe (Paper01.NeedleWingMain.rows L) (Paper01.NeedleWingMain.cols L) a A 2) =
+              (Paper01.NeedleWingMain.rows L).card + (Paper01.NeedleWingMain.cols L).card
+@Paper01.GapMaskLocalValueMain.family_expected : ∀ {n H : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  (L : Paper01.GapMaskLocalValueMain.Layout n H) (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+  (η : ℝ),
+  2 * η < Paper01.GapMaskLocalValueMain.beta L →
+    ∀ (ask : Ω → Paper01.Adaptive.Rule (BinaryReduction.FrontTwoBatch.Cell n) ℚ)
+      (out : Ω → Paper01.Adaptive.Transcript (BinaryReduction.FrontTwoBatch.Cell n) ℚ → ℝ),
+      (∀ (A : BinaryReduction.FrontTwoBatch.Board n),
+          Paper01.GapMaskLocalValueMain.hard L A →
+            MeasurableSet (Paper01.GapMaskLocalValueMain.success L η ask out A) ∧
+              2 / 3 ≤ μ.real (Paper01.GapMaskLocalValueMain.success L η ask out A)) →
+        ∀ (cost : Ω → ℝ),
+          MeasureTheory.Integrable cost μ →
+            (∀ (ω : Ω), ↑(ask ω 0 []).length ≤ cost ω) →
+              ↑(Paper01.GapMaskLocalValueMain.wingSize L) / 3 ≤ ∫ (ω : Ω), cost ω ∂μ
+@Paper01.GapMaskLocalValueMain.expected : ∀ {n H : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  (L : Paper01.GapMaskLocalValueMain.Layout n H) (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+  (η : ℝ),
+  2 * η < Paper01.GapMaskLocalValueMain.beta L →
+    ∀ (ask : Ω → Paper01.Adaptive.Rule (BinaryReduction.FrontTwoBatch.Cell n) ℚ)
+      (out : Ω → Paper01.Adaptive.Transcript (BinaryReduction.FrontTwoBatch.Cell n) ℚ → ℝ),
+      (∀ (A : BinaryReduction.FrontTwoBatch.Board n),
+          (∀ (a : BinaryReduction.FrontTwoBatch.Cell n), A a = 0 ∨ A a = 1) →
+            Paper01.GapMaskLocalValueMain.visible L A →
+              MeasurableSet (Paper01.GapMaskLocalValueMain.success L η ask out A) ∧
+                2 / 3 ≤ μ.real (Paper01.GapMaskLocalValueMain.success L η ask out A)) →
+        ∀ (cost : Ω → ℝ),
+          MeasureTheory.Integrable cost μ →
+            (∀ (ω : Ω), ↑(ask ω 0 []).length ≤ cost ω) →
+              ↑(Paper01.GapMaskLocalValueMain.wingSize L) / 3 ≤ ∫ (ω : Ω), cost ω ∂μ
+@Paper01.GapCertMain.adaptive : ∀ {n : ℕ} [inst : NeZero n] {K : Type u_1} {Ω : Type u_2} {H : Type u_3}
+  [inst_1 : MeasurableSpace Ω] [Fintype H] [inst_3 : MeasurableSpace H] [MeasurableSingletonClass H]
+  (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (hist : Ω → H) (seed : Ω → ↑unitInterval),
+  Measurable hist →
+    Measurable seed →
+      MeasureTheory.Measure.map seed μ = MeasureTheory.volume →
+        ProbabilityTheory.IndepFun hist seed μ →
+          ∀ (I J : H → Finset (Fin n)) (p q : H → ↑(Paper01.Upper.IntervalSolver.Mix (Fin n))) (f : K → ℝ)
+            (A : Paper01.GapCertActual.Cell n → K),
+            (∀ (i j : Fin n), f (A (i, j)) ∈ Set.Icc 0 1) →
+              ∀ {ρ τ δ : ℝ},
+                (∀ (h : H), Paper01.GapCertGap.tailMass (I h) (p h) ≤ ρ) →
+                  (∀ (h : H), Paper01.GapCertGap.tailMass (J h) (q h) ≤ ρ) →
+                    0 < τ →
+                      0 < δ →
+                        δ < 1 →
+                          ∃ E,
+                            MeasurableSet E ∧
+                              1 - δ ≤ μ.real E ∧
+                                ∀ ω ∈ E,
+                                  Paper01.GapCertMain.Pass (I (hist ω)) (J (hist ω)) (p (hist ω)) (q (hist ω)) ρ τ δ
+                                    (seed ω) f A
+@Paper01.GapCertMain.resource : ∀ {n : ℕ} [inst : NeZero n] {K : Type u_1} (I J : Finset (Fin n))
+  (p q : ↑(Paper01.Upper.IntervalSolver.Mix (Fin n))) (τ δ : ℝ) (u : ↑unitInterval)
+  (A : Paper01.GapCertActual.Cell n → K),
+  have tr := Paper01.GapCertActual.runOne (Paper01.GapCertMain.outgoing I J p q τ δ u) A;
+  List.length tr = 1 ∧ Paper01.Adaptive.queryCount tr ≤ 4 * n * Paper01.GapCertSampling.count n τ δ
+@Paper01.GapCertCount.inverse_log : ∀ {n : ℕ},
+  0 < n →
+    ∀ {B p : ℝ},
+      0 ≤ p →
+        1 ≤ Real.log ↑n →
+          have x := Real.log ↑n;
+          ↑(Paper01.GapCertSampling.count n (1 / (640 * B)) (Real.exp (-p * Real.log x))) ≤
+            1 + 409600 * B ^ 2 * (p + 4) * x
+@Paper01.GapScalarMain.lower : ∀ {N m : ℕ},
+  65536 ≤ ↑N →
+    0 < m →
+      ∀ {d ρ : ℝ},
+        0 < d →
+          d ≤ 1 / 2 →
+            0 < ρ →
+              ρ ≤ 1 →
+                8 * Real.log (48 * ↑N) ≤ ↑(2 * m) * d ^ 2 →
+                  ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                    [MeasureTheory.IsProbabilityMeasure μ]
+                    (ask :
+                      Ω → Paper01.Adaptive.Rule (Paper01.PathCollision.Cell (Paper01.GapScalarSquare.rowsize N m)) ℚ)
+                    (out :
+                      Ω →
+                        Paper01.Adaptive.Transcript (Paper01.PathCollision.Cell (Paper01.GapScalarSquare.rowsize N m))
+                            ℚ →
+                          ℝ)
+                    (q : ℝ),
+                    (∀ (w : Paper01.GapScalarSquare.Bits N m),
+                        Paper01.Upper.SparseMatching.Performance μ ask 1 (Paper01.GapScalarMain.inputBoard w) q
+                          {ω |
+                            |out ω (Paper01.ValueQueryModel.observe ask 1 (Paper01.GapScalarMain.inputBoard w) ω) -
+                                  Paper01.GapScalarSquare.actualGap w ρ| ≤
+                              ρ * d / 8}) →
+                      3 * ↑N * Real.log ↑N / (128 * d ^ 2) ≤ q
+@Paper01.GapScalarMain.accuracy : ∀ {N m : ℕ},
+  65536 ≤ ↑N →
+    0 < m →
+      ∀ {e ρ : ℝ},
+        0 < e →
+          e ≤ ρ / 16 →
+            0 < ρ →
+              ρ ≤ 1 →
+                8 * Real.log (48 * ↑N) ≤ ↑(2 * m) * (8 * e / ρ) ^ 2 →
+                  ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                    [MeasureTheory.IsProbabilityMeasure μ]
+                    (ask :
+                      Ω → Paper01.Adaptive.Rule (Paper01.PathCollision.Cell (Paper01.GapScalarSquare.rowsize N m)) ℚ)
+                    (out :
+                      Ω →
+                        Paper01.Adaptive.Transcript (Paper01.PathCollision.Cell (Paper01.GapScalarSquare.rowsize N m))
+                            ℚ →
+                          ℝ)
+                    (q : ℝ),
+                    (∀ (w : Paper01.GapScalarSquare.Bits N m),
+                        Paper01.Upper.SparseMatching.Performance μ ask 1 (Paper01.GapScalarMain.inputBoard w) q
+                          {ω |
+                            |out ω (Paper01.ValueQueryModel.observe ask 1 (Paper01.GapScalarMain.inputBoard w) ω) -
+                                  Paper01.GapScalarSquare.actualGap w ρ| ≤
+                              e}) →
+                      3 * ↑N * Real.log ↑N * ρ ^ 2 / (8192 * e ^ 2) ≤ q

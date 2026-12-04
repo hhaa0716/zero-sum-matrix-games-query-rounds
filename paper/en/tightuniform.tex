@@ -1,0 +1,10 @@
+\par\noindent\textbf{A bound uniform in the accuracy parameter.}
+The two-batch simulation also gives an upper bound uniform in the accuracy parameter. There are absolute constants $C,K$ and a dimension threshold $N$ such that, for every $n\ge N$ and every $0<s\le1$, there is an algorithm for value estimation on binary matrices with the following guarantees. On each matrix it achieves absolute error at most $s/2$ with probability at least $2/3$. On each random tape it uses at most $K/s$ rounds and $\min\{n^2,Cn\log(n)/s^2\}$ queries. Thus the entry budget of the classical algorithm suffices for $O(1/s)$ rounds even when the accuracy depends on the dimension. For fixed accuracy, \hyperlink{nearlinearproof}{Appendix A.6} gives a sharper leading coefficient for the round count.
+
+Write $x=\log n$. If $x/s^2>n$, read the whole matrix in one batch. Otherwise use the two-batch rule above with
+\[
+ b=\lceil x/s\rceil,\quad B=\lceil1024/s\rceil,\quad
+ T=Bb,\quad \eta=s/8,\quad G=(1+\eta)^b,\quad
+ d=\lceil G\log(48T)\rceil .
+\]
+For each side at each step, the probability of rejecting the entire pool is at most $\exp(-d/G)\le 1/(48T)$, so the same success bound holds. Now $T=O(x/s^2)=O(n)$, $b=O(\sqrt{nx})$, and $G\le\exp((x+1)/8)=O(n^{1/8})$. Hence $bd^2=O(n^{3/4}x^{5/2})\le n$ for all sufficiently large $n$, with threshold independent of $s$. The candidate rectangle in each block costs at most $(bd)^2\le nb$ queries. Adding at most $2nb$ entries for the full rows and columns gives a total cost of $O(nT)$. If reading the entire matrix costs less, do so directly.

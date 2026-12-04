@@ -1,0 +1,3 @@
+'Paper01.TightBatchMachine.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.TightBatchMachine.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.TightBatchMachine.lift_paid' depends on axioms: [propext, Classical.choice, Quot.sound]

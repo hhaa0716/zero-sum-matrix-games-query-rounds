@@ -1,0 +1,2 @@
+'Paper01.SingleLog.RawMean.expected_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.RawMean.joint_raw' depends on axioms: [propext, Classical.choice, Quot.sound]

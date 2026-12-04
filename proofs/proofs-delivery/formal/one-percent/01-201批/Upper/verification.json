@@ -1,0 +1,326 @@
+{
+  "base_manifests_sha256": {
+    "../../01-批数差距/Lean": "d8eefd4dfcddd045232eb5b899cf0e521ddaab18024fc1ba784db9b2db7ac51e",
+    "../../Lean01-NearLinear-Complete/lean": "abc388f38ee3c0ff54c961a5603dd5ed370cf03727b7d67e49a79abc2621629f"
+  },
+  "principal_theorems": [
+    "BinaryReduction.VanishingSlack.joint",
+    "BinaryReduction.VanishingSlack.nearlinear",
+    "BinaryReduction.VanishingSlack.vanishes",
+    "BinaryReduction.GridPromiseRule.complete",
+    "BinaryReduction.GridPromiseRule.fixed_nearlinear",
+    "BinaryReduction.ObservedRange.stop_201",
+    "BinaryReduction.ObservedRange.early_iff",
+    "BinaryReduction.ObservedRange.end_to_end"
+  ],
+  "accepted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "pinned_git_revisions": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "local_addon_oleans_at_start": 0,
+  "sources_in_default_target": [
+    "GridDecoderBase",
+    "GridIsolated",
+    "GridMasses",
+    "GridPromiseRule",
+    "GridRigidity",
+    "GridStreamCompiler",
+    "ObservedAdaptive",
+    "ObservedRange",
+    "ObservedRule",
+    "ObservedStop",
+    "VanishingSlack"
+  ],
+  "audit_module": "Upper201Audit",
+  "warnings_as_errors": true,
+  "default_build_exit": 0,
+  "audit_build_exit": 0,
+  "print_axioms_exit": 0,
+  "kernel_replay_exit": 0,
+  "kernel_replayed_modules": [
+    "GridDecoderBase",
+    "GridIsolated",
+    "GridMasses",
+    "GridPromiseRule",
+    "GridRigidity",
+    "GridStreamCompiler",
+    "ObservedAdaptive",
+    "ObservedRange",
+    "ObservedRule",
+    "ObservedStop",
+    "VanishingSlack"
+  ],
+  "replayed_in_final_audit": [
+    "ObservedAdaptive",
+    "VanishingSlack"
+  ],
+  "earlier_replays_reused_by_exact_source_and_transitive_olean_hash": [
+    "GridDecoderBase",
+    "GridIsolated",
+    "GridMasses",
+    "GridPromiseRule",
+    "GridRigidity",
+    "GridStreamCompiler",
+    "ObservedRange",
+    "ObservedRule",
+    "ObservedStop"
+  ],
+  "kernel_method": "LeanChecker.replayFromImports with exact project-local module names",
+  "build_summaries": [
+    "Build completed successfully (3811 jobs).",
+    "Build completed successfully (3811 jobs)."
+  ],
+  "theorems": [
+    {
+      "module": "GridDecoderBase",
+      "name": "BinaryReduction.GridDecoder.midpoint_safe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GridIsolated",
+      "name": "BinaryReduction.GridDecoder.candidate_diameter",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GridIsolated",
+      "name": "BinaryReduction.GridDecoder.decode_sound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GridMasses",
+      "name": "BinaryReduction.GridMasses.ideal_mass_bounds",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GridPromiseRule",
+      "name": "BinaryReduction.GridPromiseRule.complete",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GridPromiseRule",
+      "name": "BinaryReduction.GridPromiseRule.fixed_nearlinear",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GridPromiseRule",
+      "name": "BinaryReduction.GridPromiseRule.scale_spec",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GridRigidity",
+      "name": "Paper01.GridRigidity.rigidity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GridStreamCompiler",
+      "name": "BinaryReduction.GridStreamCompiler.compiled",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GridStreamCompiler",
+      "name": "BinaryReduction.GridStreamCompiler.horizon",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "ObservedAdaptive",
+      "name": "BinaryReduction.ObservedRange.early_iff",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "ObservedAdaptive",
+      "name": "BinaryReduction.ObservedRange.end_to_end",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "ObservedRange",
+      "name": "BinaryReduction.ObservedRange.sound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "ObservedRule",
+      "name": "BinaryReduction.ObservedRange.aux_pos",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "ObservedRule",
+      "name": "BinaryReduction.ObservedRange.certified_prefix",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "ObservedRule",
+      "name": "BinaryReduction.ObservedRange.near_linear",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "ObservedRule",
+      "name": "BinaryReduction.ObservedRange.one_percent",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "ObservedRule",
+      "name": "BinaryReduction.ObservedRange.promise_prefix",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "ObservedStop",
+      "name": "BinaryReduction.ObservedRange.followed_sound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "ObservedStop",
+      "name": "BinaryReduction.ObservedRange.stop_201",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "VanishingSlack",
+      "name": "BinaryReduction.VanishingSlack.joint",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "VanishingSlack",
+      "name": "BinaryReduction.VanishingSlack.nearlinear",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "VanishingSlack",
+      "name": "BinaryReduction.VanishingSlack.query_budget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "VanishingSlack",
+      "name": "BinaryReduction.VanishingSlack.vanishes",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "sha256": {
+    "axioms.txt": "16b1362c314115d01822b5d5e73585824a7611d517bb960bc43f0738482c491e",
+    "GridDecoderBase.lean": "c3f414a258933afce39968a66822cec41292963b1b60a4bafb4f009726e05099",
+    "GridIsolated.lean": "ba501fbddf4f5bfea667de8207ec70f9230cb8166c3e74ed6193b12a6e8c8edb",
+    "GridMasses.lean": "d34355716501d4538a7d7b884a6b360f2aefc9bf1147f2528e06c7fc8ef07ef5",
+    "GridPromiseRule.lean": "e91fd41b4de6f6b282401c9fb4e740087eebb96c41352c171515c4d64f6063ed",
+    "GridRigidity.lean": "b8761259e4a0e39e6fb04591efb552ba835bd1d6f2347fc065637605776ddcd0",
+    "GridStreamCompiler.lean": "a858df068f9c89206246c87c0b09689289155dfb37def7cfbe8e399b609d9c69",
+    "kernel-replay.txt": "71cb779cb8194d88d5d0d24d0cf8cf0b5e56dfcb41535c14e6886baadc44b683",
+    "lake-manifest.json": "50ee6b5725fe6873f77f5d700a88158dc54228ad53ef6476a8959cee7ccd36c1",
+    "lakefile.toml": "91947d3f45a3ff280f5edcf48e1b99b7ccd9fffc83244efeadb25485aff44ae6",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "ObservedAdaptive.lean": "83d206ccf6b658f9c909de196b46cfe5b6752cf3bb8aeeda139ee5bea69f6023",
+    "ObservedRange.lean": "e6483b3c83aef7aab4e375f33a684756fed0df1efbaa991d841e01c0ecc85cfc",
+    "ObservedRule.lean": "c4bf30667c3c8b08d1d12393356f0b8584d42a0c730e952297dfea78c412d973",
+    "ObservedStop.lean": "35cf16d0d777cf6e513bc3038b5ac606443a53e980a9ffaeec48911deb3a9680",
+    "README.md": "dea473d2184bc2879bc5e334dc33cb93003e56daef4d987761be1590f51e84e8",
+    "Upper201Audit.lean": "a1abf01d29c2679ed2b7e2dfdd20b5d6ef84f8dc36ca8116c59f34385ed89f6e",
+    "VanishingSlack.lean": "e808b49f0a2a24a75495ad9183551c55f1134d2a30b2797c26cfe0ff6bce70fa"
+  },
+  "checked_utc": "2026-11-26T18:36:55.713575+00:00"
+}

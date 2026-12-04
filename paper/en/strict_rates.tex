@@ -1,0 +1,70 @@
+\par\Needspace{5\baselineskip}
+\pdfbookmark[2]{H.2 Entropy radius, target error, and round complexity}{strict-rate-bookmark}
+\hypertarget{strict-rate-proof}{}\subsection*{H.2\quad Entropy radius, target error, and round complexity}
+
+As before, $x=\ln n$, $y=\ln x$, and the comparator slack is $\tau=1/(16x)$. The target error is $\alpha/(2x)$, where $1\le\alpha\le x/2$. All upper bounds below charge queries on every path.
+
+\paragraph{Upper bound for small and intermediate radii.}
+Fix $0<\gamma<1$, assume $D\le x^{1-\gamma}$, and set $t=\gamma y/8$. We may take $t\ge4$. If $\alpha\ge t$, use the blocked coarse estimator of H.1 with width $w=\alpha/x$. This takes $O(1+(D+1)/\alpha)$ rounds and $O(n(D+1)x^2/\alpha^2)$ queries. When $\alpha\ge y$, the same guarantee holds for all $D\le x$ at a uniformly $o(nx^3)$ cost.
+Now suppose $\alpha<t$. First estimate to width $w=\sqrt{\alpha t}/x$, with failure probability at most $1/6$. Stop if the returned width exceeds this limit. If it already meets the final target, return the midpoint. Otherwise place a grid of spacing at most $\alpha/(4x)$ in the interval and test the $m=O(\sqrt{t/\alpha})$ interior thresholds $z$ in parallel. For each threshold take
+\[
+ \eta=\alpha/(8x),\qquad B=\sqrt{\eta xt}/64,\qquad
+ T=\lceil C_0(1+D/B)\rceil .
+\]
+Start each test with the full entropy balls on both sides. Each iteration samples from the entropy minimizers of the current feasible regions as in
+\hyperlink{multiscale-estimation}{Appendix F.4}. Set $t_0=t,\ t_{i+1}=\min(2t_i,x/10)$ until $t_H=x/10$. Put $b_i=B/t_i$ and
+\[
+ d_i=\lceil C_\gamma\exp(2t_i)y(i+1)^4/\eta^2\rceil,\qquad
+ k=\lceil C_1(1+B)/\eta^2\rceil .
+\]
+The first round reads the first-layer full lines and the rectangle between candidates in all layers. Local strategies have mass at most $b_i$ outside the first $i+1$ layers. Fill unread entries with zeros and solve for a local saddle point. Draw $k$ actions on each side from its strategies and read their full lines in a second round, obtaining empirical strategies $\hat p,\hat q$. Add the cut $p^\top A\hat q\ge z+\eta$ to the row region and the cut $\hat p^\top Aq\le z-\eta$ to the column region. If the row region becomes empty, the fixed row comparator must have violated a row cut, so the true value is at most $z+\eta+\tau$. Likewise an empty column region gives lower bound $z-\eta-\tau$. If $T$ steps produce no label, stop and report failure.
+
+We show why the tests terminate even though the new centers depend on the current transcript. Conditional on the prior history and the opposing samples, take per-layer failure probability $x^{-6}$ in the uniform representation bound of F.4. Its complexity factor is at most a constant times
+\[
+ \sqrt y+\sum_{j=1}^{H}\frac{B}{t_{j-1}}\sqrt{t_j+y}
+       +\frac{10B}{x}\sqrt{x+y}=O_\gamma(\sqrt y).
+\]
+Here $B=O(t)$ and $t_j$ doubles except at the final cap. Summing $O_\gamma(\exp(t_i)\sqrt{y/d_i})$ over $i$ shows that every new center on either side satisfying all truncation bounds has a local representative with error at most $\eta/16$, uniformly against all local opponents. The union bound over sides, thresholds, steps, and layers contains $O(xy^{3/2})$ terms and gives total failure probability $o(1)$.
+For one threshold, the sum of relative entropy movements of each side's entropy projections is at most $D$. A violation of a truncation bound on either side costs more than $B/2$, so at most $4D/B\le T/4$ steps contain a violation. By the conditional exponential moment in F.4, taking $\xi=1/[100(m+1)]$ bounds the average empirical error over $T$ steps on each side with probability at least $1-\xi$ by
+\[
+ \sqrt{\frac{D+T\ln2+\ln(1/\xi)}{2kT}}\le\eta/8 .
+\]
+Indeed $D/T\le B/C_0$ and $\ln(1/\xi)=O(1+\ln t)=O(1+B)$. In the stopping iteration use the old center on a side whose feasible region vanishes, retain the sampled error of that iteration, and set future increments to zero.
+If no label were obtained, both new centers would have representatives in at least $3T/4$ steps. Substituting these representatives into the local saddle inequalities incurs total representation and zero-filling error at most $2\eta/16+4b_0b_H<\eta$, since $4b_0b_H=40\eta/64^2$. The cuts are $2\eta$ apart, so each such step requires the two empirical errors to sum to at least $\eta$, contradicting the average bounds. Thus each threshold has a label. Regard the coarse endpoints as lower and upper labels, respectively. Take the first upper label and the label preceding it. This does not require monotonicity of the labels. The two give an interval of width at most $\alpha/(4x)+2(\eta+\tau)<\alpha/x$. Total failure probability is at most $1/6+o(1)+2m\xi<1/3$.
+
+The tests run in parallel in $O_\gamma(1+D/\sqrt{\alpha y})$ rounds. Summed over thresholds, $mT=O_\gamma(\sqrt y+D)$. Each step uses $O_\gamma(x^{2+\gamma/4}y)$ first-layer full lines and $O(x^2(1+y))$ second-round full lines. The rectangle has side lengths $O_\gamma(n^{1/5}x^2y^6)$ and area $o(n)$. Substituting $D\le x^{1-\gamma}$ gives a uniformly $o_\gamma(nx^3)$ total cost.
+
+\paragraph{The transition radius $D=x/y$.}
+Set $t=\max\{4,(\ln y)/4\}$. If $\alpha\ge t$, estimate directly to width $\alpha/x$. If $\alpha<t$, first estimate to width $W_0=\sqrt{\alpha t}/x$ and, if successful, enlarge the interval to width exactly $W_0$ if necessary. Test the midpoint of each successive interval with $\eta=W/16$. While $W>\alpha/x$, we have $\eta+\tau\le W/8$, so a single label shrinks the width to $5W/8$. At each midpoint restart from the full entropy balls, keeping $B,b_i,k,t_i$ as above and taking
+\[
+ T=\lceil C D/B\rceil,\qquad
+ d_i=\lceil C'\exp(2t_i)t(i+1)^4/\eta^2\rceil .
+\]
+Use the sample-slot weight caps of \hyperlink{capped-threshold}{Appendix F.8}. Since $\sqrt{\alpha t}/256\le B\le t/256$, the conditional complexity factor is $O(\sqrt t+B/\sqrt t+B/\sqrt x)=O(\sqrt t)$. The first term comes from the first layer, the middle term bounds $\sum_{j>0}(B/t_{j-1})\sqrt{t_j}$, and the last comes from the unrestricted tail. Sum the layerwise conditional expected errors $O(\exp(t_i)\sqrt{t/d_i})$ and apply Markov's inequality. Choosing $C'$ sufficiently large makes the conditional probability of representation failure at most $1/64$ per step. Thus the probability of at least $T/8$ steps with representation failure is at most $\exp(-c'T)$. At most $T/4$ steps violate a truncation bound. For the second-round average errors use $\xi=x^{-3}$ on each side. Since $D/T\le B/C$ and $T=\Omega(D/t)$, the preceding $\eta/8$ bound still applies. If the test continued throughout, the representatives on at least $5T/8$ steps would contradict the two cuts and these average error bounds. Each test is conditional on the existing transcript, so the joint failure probability of the $O(1+\ln t)$ tests is $o(1)$, to which we add the coarse estimation failure probability.
+
+The final test has $\eta\in(\alpha/(16x),\alpha/(10x)]$. Summing geometric series in inverse powers of $\eta$ yields
+\[
+ \sum T=O(D/\sqrt{\alpha t}),\quad
+ \sum nTk=O(nDx^2/\alpha^2),\quad
+ \sum nTd_0=O\!\left(\frac{nDx^2}{\alpha^2}\exp(2t)\sqrt{t/\alpha}\right).
+\]
+Each rectangle still has fewer than $n$ entries. Since $D=x/y$ and eventually $\exp(2t)=\sqrt y$, the total cost is $o(nx^3)$. Combining the tests with direct coarse estimation gives $O(D/\max\{\alpha,\sqrt{\alpha\ln y}\})$ rounds for $1\le\alpha\le y$.
+
+\paragraph{A common construction for the binary lower bounds.}
+The public prefix chain of \hyperlink{proof-lower}{Appendix A.5.2} has $h$ segments of length $L$, $P=hL+1$, alphabet size $m=\lceil x^{16}\rceil$, and $R$ secret positions in each row group. The strong and weak inner values differ by at least $1/(2hP)$. In the first $hL$ rounds, each selected address contributes at most $1/(Rm)$ to the probability of a first discrepancy from the common simulated transcript. Embed the inner game $A$ in the upper-left block $3/4+A/4$ of an outer two-action game. The other three blocks in reading order are $1/2-1/k_C,\ 1/2-1/k_R,\ 1/2$, with $k_R,k_C\ge4$. Write $z=3/4+\operatorname{val}(A)/4-1/2+1/k_R+1/k_C$. The exact optimal special-group masses for the two players are $1/(k_Rz)$ and $1/(k_Cz)$, respectively, and the outer value is $1/2-1/(k_Rk_Cz)$, where $1/4\le z\le1$. Thus the strong and weak values differ by at least $1/(8k_Rk_ChP)\ge1/(16k_Rk_Ch^2L)$. When $k_C=4$, the special row mass is at most $2/k_R$.
+
+Encode payoffs by cyclic $0$--$1$ blocks and duplicate labels uniformly. In the one-sided construction with $k_C=4$, take $H_0=16hk_RP$. In the other construction take $H_0=16hk_Rk_CP$. Set $R=m^L\lfloor n/(H_0m^L)\rfloor$ to obtain order $n'=H_0R$, then pad to order $n$ by duplicating fixed actions. Spreading mass uniformly over phases and copies and giving the final padding labels zero mass preserves the saddle point. Concentration can occur only within the special group, so relative entropy is at most $\ln4$ plus the special mass times a bound on the logarithm of the group size, namely $x$ for rows and $\ln(Pm^L)$ for columns. The $\ln4$ covers grouping and padding. The public address map translates one physical query into at most one inner query in the same round.
+
+First take $1\le\alpha\le y$. If $D\ge10^5y$, set
+$k_R=\lceil4x/D\rceil,\ k_C=4,\ L=\lfloor x/(8192k_Ry)\rfloor,\ h=\lfloor\sqrt{y/\alpha}\rfloor$. Then $L\ge2$, $hL=\Omega(D/\sqrt{\alpha y})$, and $k_Rh^2L\le x/(8192\alpha)$, so the value separation is at least $128\alpha/x$. Row and column entropies are bounded by $\ln4+2x/k_R$ and $\ln4+\ln P+17yL$, respectively, both at most $D$.
+If $2\cdot10^5\sqrt{\alpha y}\le D\le10^5y$, set $L=1$,
+$h=\lfloor D/(10^5\sqrt{\alpha y})\rfloor,\ k_R=\lceil16x/D\rceil,\ k_C=\max\{4,\lceil256y/D\rceil\}$. Using $k_R\le17x/D$ and $k_C\le500256y/D$ gives $k_Rk_Ch^2\le x/(1024\alpha)$ and a separation of at least $64\alpha/x$. The two entropies are at most $\ln4+4x/k_R$ and $\ln4+4\ln(Pm)/k_C$, both at most $D$. For both choices $H_0\le x$ and $H_0m^L=o(n)$, so $n'\ge n/2$ and $Rm\ge nx^{15}/2$. If the worst-case expected cost is $q$, truncate before a round that would exceed $\lceil12q\rceil$. At radius $\alpha/(2x)$ the two acceptable intervals are disjoint, and the truncated distinguishing success is at least $7/12$. The common simulated transcript gives upper bound $1/2+\lceil12q\rceil/(Rm)$, incompatible with $q\le cnx^3$. For smaller $D$ only a constant lower bound is needed. The all-zero and all-one matrices force at least one round.
+
+\paragraph{Coarse accuracy and fixed round counts.}
+For $D\ge128y$ and integers $1\le b\le x$, the one-sided construction also permits
+$L_0=\lfloor D/(128y)\rfloor,\ h=\lceil b/L_0\rceil,\ L=\lceil b/h\rceil,\ k_R=\lceil8x/D\rceil,\ k_C=4$.
+Then $L\le L_0$, $b\le hL\le2b$, $H_0=O(x^3)$, and $m^L\le\exp(17D/128)$, so $Rm=\Omega(nx^{13})$. Both entropies are still at most $D$. Since $h\le1+256by/D$ and $P\le2b+1$, half the value separation is at least a constant times
+\[
+                      \frac{D}{xb(1+by/D)} .
+\]
+When $y\le\alpha\le x/2$, take $b=\lfloor c_1D/\alpha\rfloor$ with $c_1$ sufficiently small. The expression, including the constant, exceeds $\alpha/(2x)$. For bounded $D/\alpha$, zero rounds are again impossible. Conversely, for fixed $1\le b\le D/(128y)$ the same expression forces error $\Omega(D/(xb))$. For $b\ge4$ use coarse estimation with $w=8192(D+1)/(xb)$. If $w\ge1$, return $1/2$. Otherwise the round count is at most $2+2048(D+1)/(xw)+2w/x\le b$ and the cost is $O(nx^2b^2/(D+1))=o(nx^3)$. For $b\le3$ the one-round error $O(D/x)$ of H.1 suffices. This gives matching bounds $\Theta(D/(xb))$ in the stated range.\hfill$\square$

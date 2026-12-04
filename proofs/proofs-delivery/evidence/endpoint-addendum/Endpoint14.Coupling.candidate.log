@@ -1,0 +1,13 @@
+Endpoint14\Coupling.lean:116:4: error: Type mismatch: After simplification, term
+  FreshGuess.varying_coordinates (fun k => (coords k).symm) row letter event fun k r m z h =>
+    Eq.mp
+      (congr
+        (congrArg And
+          (congrFun' (congrArg Eq (congrArg Prod.fst (Equiv.apply_symm_apply (coords k) (r, m, z)))) (row k)))
+        (congrFun' (congrArg Eq (congrArg Prod.fst (congrArg Prod.snd (Equiv.apply_symm_apply (coords k) (r, m, z)))))
+          (letter k)))
+      (necessary k ((coords k).symm (r, m, z)) h)
+ has type
+  ∑ ω, @ite ℕ (∃ k, event k ω) Fintype.decidableExistsFintype 1 0 ≤ slots * Fintype.card Z
+but is expected to have type
+  ∑ u, @ite ℕ (∃ k, event k u) (Nat.decidableExistsFin fun k => event k u) 1 0 ≤ slots * Fintype.card Z

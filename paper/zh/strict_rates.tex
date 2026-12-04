@@ -1,0 +1,148 @@
+\par\Needspace{5\baselineskip}
+\pdfbookmark[2]{H.2 熵半径、目标误差与批数}{strict-rate-bookmark}
+\hypertarget{strict-rate-proof}{}\subsection*{H.2\quad 熵半径、目标误差与批数}
+
+沿用 $x=\ln n,\ y=\ln x$，比较策略的余量为 $\tau=1/(16x)$。目标误差为
+$\alpha/(2x)$，其中 $1\le\alpha\le x/2$。下文的上界均在每条路径上计费。
+
+\paragraph{中小半径的上界。}
+固定 $0<\gamma<1$，设 $D\le x^{1-\gamma}$，取 $t=\gamma y/8$，可设 $t\ge4$。
+当 $\alpha\ge t$，H.1 的分块粗估取宽度 $w=\alpha/x$ 即可。它用
+$O(1+(D+1)/\alpha)$ 批、$O(n(D+1)x^2/\alpha^2)$ 次查询；
+当 $\alpha\ge y$，相同保证对全部 $D\le x$ 成立，费用一致为 $o(nx^3)$。
+以下取 $\alpha<t$。先粗估到 $w=\sqrt{\alpha t}/x$，失败率至多 $1/6$。
+若输出宽度超限即结束；若宽度已达标则取中点。否则在区间内放置间距至多
+$\alpha/(4x)$ 的网格，并行检验 $m=O(\sqrt{t/\alpha})$ 个内部阈值 $z$。
+对每一阈值令
+\[
+ \eta=\alpha/(8x),\qquad B=\sqrt{\eta xt}/64,\qquad
+ T=\lceil C_0(1+D/B)\rceil .
+\]
+每次检验从两侧完整熵球开始。在一次迭代中，依
+\hyperlink{multiscale-estimation}{附录 F.4} 从两侧当前可行域的熵极小点取样。
+取 $t_0=t,\ t_{i+1}=\min(2t_i,x/10)$ 直至 $t_H=x/10$；置 $b_i=B/t_i$ 及
+\[
+ d_i=\lceil C_\gamma\exp(2t_i)y(i+1)^4/\eta^2\rceil,\qquad
+ k=\lceil C_1(1+B)/\eta^2\rceil .
+\]
+第一批读首层整线及各层候选间的交叉矩形。局部策略在前 $i+1$ 层之外的
+质量至多 $b_i$。对未读格补零后，求局部鞍点，再从其两侧各抽 $k$ 个行动，
+第二批读其整线，得到经验策略 $\hat p,\hat q$。行域加入切割
+$p^\top A\hat q\ge z+\eta$，列域加入切割 $\hat p^\top Aq\le z-\eta$。若行域变空，
+固定的行比较策略不可能始终满足所有行切割，故真值至多 $z+\eta+\tau$；
+同理列域变空给出下界 $z-\eta-\tau$。超过 $T$ 步仍未取得标签即结束并报告失败。
+
+说明为何即使新中心取决于本步记录，检验仍能结束。条件于先前历史和对侧样本，
+F.4 的统一表示估计取每层失败率 $x^{-6}$，其复杂度括号至多为常数倍的
+\[
+ \sqrt y+\sum_{j=1}^{H}\frac{B}{t_{j-1}}\sqrt{t_j+y}
+       +\frac{10B}{x}\sqrt{x+y}=O_\gamma(\sqrt y).
+\]
+此处 $B=O(t)$，除最后一层外 $t_j$ 翻倍。将
+$O_\gamma(\exp(t_i)\sqrt{y/d_i})$ 对 $i$ 求和，每侧没有越过截断界的新中心
+均有误差至多 $\eta/16$ 的局部代表，误差对所有局部对手同时成立。
+两侧、各阈值、各步及各层的并界总计 $O(xy^{3/2})$ 项，故总失败率为 $o(1)$。
+在一个阈值内，每侧熵投影的相对熵移动量之和至多 $D$；任一侧越界花费超过
+$B/2$，共至多 $4D/B\le T/4$ 个越界步。另由 F.4 的条件指数矩，
+取 $\xi=1/[100(m+1)]$，每侧以至少 $1-\xi$ 的概率将 $T$ 步平均经验误差限制为
+\[
+ \sqrt{\frac{D+T\ln2+\ln(1/\xi)}{2kT}}\le\eta/8 .
+\]
+这里 $D/T\le B/C_0$，$\ln(1/\xi)=O(1+\ln t)=O(1+B)$。
+停止当步取回已消失一侧的旧中心，保留已抽取的误差，后续增量置零。
+若始终无标签，至少 $3T/4$ 步中两个新中心均有代表。用两份代表代入局部鞍点
+不等式，表示误差与补零误差合计至多 $2\eta/16+4b_0b_H<\eta$，因为
+$4b_0b_H=40\eta/64^2$。两切割却相距 $2\eta$，每个这样的步骤要求两侧
+经验误差之和至少为 $\eta$，与上述平均界矛盾。故各阈值都有标签。把粗估
+两端分别当作下界和上界标签，取第一个上界标签及其前一标签，无需标签单调。
+它们给出的区间宽度至多 $\alpha/(4x)+2(\eta+\tau)<\alpha/x$。
+总失败率至多 $1/6+o(1)+2m\xi<1/3$。
+
+并行阈值共用批次，批数为 $O_\gamma(1+D/\sqrt{\alpha y})$；逐阈值累计
+$mT=O_\gamma(\sqrt y+D)$。每步首层和第二批的整线数分别为
+$O_\gamma(x^{2+\gamma/4}y)$ 和 $O(x^2(1+y))$；交叉矩形边长
+$O_\gamma(n^{1/5}x^2y^6)$，面积为 $o(n)$。代入 $D\le x^{1-\gamma}$
+得一致的 $o_\gamma(nx^3)$ 总费用。
+
+\paragraph{过渡半径 $D=x/y$。}
+此处取 $t=\max\{4,(\ln y)/4\}$。当 $\alpha\ge t$，仍直接粗估到 $\alpha/x$。
+若 $\alpha<t$，先粗估至 $W_0=\sqrt{\alpha t}/x$，宽度合格时可扩至恰好 $W_0$。
+以后逐次检验当前区间的中点，取 $\eta=W/16$。当 $W>\alpha/x$，
+$\eta+\tau\le W/8$，故一个标签即可将宽度缩为 $5W/8$。每个中点重新从
+全熵球开始，沿用前段的 $B,b_i,k,t_i$，改取
+\[
+ T=\lceil C D/B\rceil,\qquad
+ d_i=\lceil C'\exp(2t_i)t(i+1)^4/\eta^2\rceil .
+\]
+改用\hyperlink{capped-threshold}{附录 F.8} 的样本槽权重上界。
+由于 $\sqrt{\alpha t}/256\le B\le t/256$，其条件复杂度括号为
+$O(\sqrt t+B/\sqrt t+B/\sqrt x)=O(\sqrt t)$：第一项来自首层，中项由
+$\sum_{j>0}(B/t_{j-1})\sqrt{t_j}$ 控制，末项来自自由尾部。
+对每层的条件期望误差 $O(\exp(t_i)\sqrt{t/d_i})$ 求和后用 Markov 不等式，
+适当增大 $C'$，每步表示失败的条件概率至多 $1/64$。故至少 $T/8$ 步表示失败
+的概率至多 $\exp(-c'T)$。越界步仍至多 $T/4$；两侧第二批平均误差界分别取
+$\xi=x^{-3}$，由 $D/T\le B/C$、$T=\Omega(D/t)$ 仍有上述 $\eta/8$ 界。
+若检验不结束，至少 $5T/8$ 步的代表与两切割矛盾。每次检验都条件于已有记录，
+$O(1+\ln t)$ 次检验的联合失败概率为 $o(1)$，再计入粗估失败率即可。
+
+末次检验的 $\eta$ 在 $(\alpha/(16x),\alpha/(10x)]$ 中，逆幂几何求和给出
+\[
+ \sum T=O(D/\sqrt{\alpha t}),\quad
+ \sum nTk=O(nDx^2/\alpha^2),\quad
+ \sum nTd_0=O\!\left(\frac{nDx^2}{\alpha^2}\exp(2t)\sqrt{t/\alpha}\right).
+\]
+矩形仍各少于 $n$ 格。因 $D=x/y$ 且最终 $\exp(2t)=\sqrt y$，总费为
+$o(nx^3)$。与直接粗估合并，所需批数为 $O(D/\max\{\alpha,\sqrt{\alpha\ln y}\})$
+（$1\le\alpha\le y$）。
+
+\paragraph{二元下界的共同构造。}
+\hyperlink{proof-lower}{附录 A.5.2}的公开前缀链有 $h$ 段，每段长 $L$，
+$P=hL+1$，字母表大小 $m=\lceil x^{16}\rceil$，每个行组有 $R$ 个秘密位置。
+内层强弱值相距至少 $1/(2hP)$；前 $hL$ 批内，每个已选地址对共同模拟记录
+的首次分歧概率贡献至多 $1/(Rm)$。将内层博弈 $A$ 放入外层两行动博弈的
+左上块 $3/4+A/4$，其余三块按阅读顺序取 $1/2-1/k_C,\ 1/2-1/k_R,\ 1/2$，
+其中 $k_R,k_C\ge4$。设 $z=3/4+\operatorname{val}(A)/4-1/2+1/k_R+1/k_C$。
+两方选特殊块的精确最优质量分别为 $1/(k_Rz)$ 和 $1/(k_Cz)$，
+外层值为 $1/2-1/(k_Rk_Cz)$；$1/4\le z\le1$。所以强弱值差至少
+$1/(8k_Rk_ChP)\ge1/(16k_Rk_Ch^2L)$；当 $k_C=4$，特殊行的质量至多 $2/k_R$。
+
+用循环 $0$--$1$ 块编码格内收益，并均匀复制标签：$k_C=4$ 的单侧门控方案
+取 $H_0=16hk_RP$，另一方案取 $H_0=16hk_Rk_CP$；
+令 $R=m^L\lfloor n/(H_0m^L)\rfloor$，得到 $n'=H_0R$ 阶，再复制固定行动补至
+$n$ 阶。均匀展开相位和副本、在末次补齐标签上取零质量，保持鞍点；
+只在特殊组中可能集中，故其相对熵至多为 $\ln4$ 加上特殊质量乘以对应组的
+对数大小：行取 $x$，列取 $\ln(Pm^L)$。$\ln4$ 包含分组和补齐的开销。
+公开地址映射将一次物理查询化为同批至多一次内表查询。
+
+先取 $1\le\alpha\le y$。当 $D\ge10^5y$，令
+$k_R=\lceil4x/D\rceil,\ k_C=4,\ L=\lfloor x/(8192k_Ry)\rfloor,\
+h=\lfloor\sqrt{y/\alpha}\rfloor$。此时 $L\ge2$，$hL=\Omega(D/\sqrt{\alpha y})$，
+而 $k_Rh^2L\le x/(8192\alpha)$，值差至少 $128\alpha/x$。
+行、列熵分别至多 $\ln4+2x/k_R$ 和 $\ln4+\ln P+17yL$，均不超过 $D$。
+若 $2\cdot10^5\sqrt{\alpha y}\le D\le10^5y$，取 $L=1$，
+$h=\lfloor D/(10^5\sqrt{\alpha y})\rfloor,\ k_R=\lceil16x/D\rceil,\
+k_C=\max\{4,\lceil256y/D\rceil\}$。用 $k_R\le17x/D$、$k_C\le500256y/D$，
+得 $k_Rk_Ch^2\le x/(1024\alpha)$；值差至少 $64\alpha/x$。
+两侧熵至多 $\ln4+4x/k_R$、$\ln4+4\ln(Pm)/k_C$，均不超过 $D$。
+这两种选择都有 $H_0\le x,\ H_0m^L=o(n)$，故 $n'\ge n/2$ 且
+$Rm\ge nx^{15}/2$。若最坏输入期望费用为 $q$，在下一批会超过 $\lceil12q\rceil$
+时截断。误差半径为 $\alpha/(2x)$ 时两种合格区间不交，截断后的判别成功率
+至少为 $7/12$；共同模拟记录给出的上界为 $1/2+\lceil12q\rceil/(Rm)$，
+与 $q\le cnx^3$ 不相容。较小 $D$ 仅需常数阶下界，全零与全一矩阵迫使至少一批。
+
+\paragraph{粗精度与固定批数。}
+在 $D\ge128y,\ 1\le b\le x$（$b$ 为整数）时，上述单侧门控还可取
+$L_0=\lfloor D/(128y)\rfloor,\ h=\lceil b/L_0\rceil,\ L=\lceil b/h\rceil,\
+k_R=\lceil8x/D\rceil,\ k_C=4$。此时 $L\le L_0,\ b\le hL\le2b$，
+$H_0=O(x^3)$，$m^L\le\exp(17D/128)$，故 $Rm=\Omega(nx^{13})$。两侧熵仍
+至多为 $D$。由 $h\le1+256by/D,\ P\le2b+1$，值差的一半至少为常数倍的
+\[
+                      \frac{D}{xb(1+by/D)} .
+\]
+当 $y\le\alpha\le x/2$，取 $b=\lfloor c_1D/\alpha\rfloor$，$c_1$ 足够小，
+此式超过 $\alpha/(2x)$；若 $D/\alpha$ 有界则仍用零批不可行。
+反向固定 $1\le b\le D/(128y)$，上式给出必要误差 $\Omega(D/(xb))$。
+$b\ge4$ 时粗估取 $w=8192(D+1)/(xb)$；$w\ge1$ 可直接返回 $1/2$，
+其余情形的批数至多 $2+2048(D+1)/(xw)+2w/x\le b$，费用
+$O(nx^2b^2/(D+1))=o(nx^3)$。$b\le3$ 时 H.1 的单批误差
+$O(D/x)$ 即可。这给出该范围内双边匹配的 $\Theta(D/(xb))$。\hfill$\square$

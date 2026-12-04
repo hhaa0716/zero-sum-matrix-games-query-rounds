@@ -1,0 +1,42 @@
+\pdfbookmark[2]{F.3 Simulating multiplicative weights under the classical query budget}{s4-tight-budget}
+\hypertarget{tightbudget}{}
+\subsection*{F.3\quad Simulating multiplicative weights under the classical query budget}
+Again let $x=\log n$ and $s=1/x$. We now reduce the query budget to $O(nx^3)$. Within this budget, the classical randomized multiplicative-weights algorithm can sample one row and one column at each step and read all payoffs for these two actions. After $\Theta(x^3)$ steps it estimates the value to the required accuracy. We implement $\Theta(x^2)$ consecutive steps in two batches. The first reads a submatrix of candidate actions that suffices to select all actions in the block. The second reads the full rows and columns of the selected actions.
+
+\noindent\textbf{Proposition (simulating a block of multiplicative-weights updates in two batches).}
+There are absolute constants $C,K>0$ such that, for each sufficiently large $n$, a randomized query rule estimates the value of every $n\times n$ binary matrix to within $1/(2\log n)$ with probability at least $2/3$. On every random tape, the rule uses at most $Cn\log^3 n$ queries and $K\log n$ rounds.
+
+\textbf{The ideal process and its estimate.}
+Set $\eta=s/8$ and assign initial weight $1$ to each of the $n$ actions on either side. At the start of each step, normalize the weights on the two sides to obtain $p,q$, and draw $I\sim p$ and $J\sim q$ independently. Multiply the weight of row $i$ by $1+\eta A_{iJ}$ and that of column $j$ by $1+\eta(1-A_{Ij})$. After $T$ steps, let $r_i$ count the selected columns on which $A_{iJ}=1$ and $k_j$ the selected rows on which $A_{Ij}=0$, both with multiplicity. Write $H=\max_i r_i$ and $K'=\max_j k_j$. The uniform mixture over the $T$ sampled row indices guarantees at least $1-K'/T$. The uniform mixture over the sampled column indices holds the payoff to at most $H/T$. Consequently the midpoint $(T-K'+H)/(2T)$ estimates the value to the required accuracy whenever $H+K'\le(1+s)T$.
+
+Let $\Phi$ be the product of the two total weights. Given the history at the start of a step, write $v=p^\top A q$. Conditional independence of $I,J$ gives
+\[
+ \mathbb E[\Phi_{\rm next}\mid\text{history}]
+ =\Phi(1+\eta v)(1+\eta(1-v))\le\Phi(1+\eta/2)^2.
+\]
+Initially $\Phi=n^2$, and its final value is at least $(1+\eta)^{H+K'}$. For $0<s\le1$, the inequalities $\log(1+t)\ge t-t^2$ and $\log(1+t)\le t$ give
+\[
+ (1+s)\log(1+\eta)-2\log(1+\eta/2)\ge s^2/128 .
+\]
+Thus, for $T\ge128\log(24n^2)/s^2$, Markov's inequality bounds the probability that the ideal process violates $H+K'\le(1+s)T$ by $1/12$.
+
+\textbf{Querying the candidate submatrix in advance.}
+Partition $T=Bb$ steps into $B$ blocks of $b$ steps each. Take
+\[
+ b=\lceil x^2\rceil,\qquad B=\lceil1024x\rceil,\qquad
+ G=(1+\eta)^b,\qquad d=\lceil48TG\rceil .
+\]
+For all sufficiently large $n$, these values of $B,b$ meet the lower bound on $T$. Write $p_0,q_0$ for the distributions at the start of a block. For each step in the block, draw a pool of $d$ candidate rows from $p_0$ and a pool of $d$ candidate columns from $q_0$, independently across all pools. The first batch reads the rectangle formed by all candidate rows and all candidate columns.
+
+At any step of the block, the weight of row $i$ has grown since the start of the block by a factor $g_i=(1+\eta)^{u_i}$, where $u_i$ counts the payoffs of one in row $i$ against columns selected earlier in the block. Every previously selected column belongs to a candidate pool, so for every candidate row at the current step the rectangle contains all entries needed to calculate $g_i$. Examine the candidate rows in order, accepting each candidate $i$ with probability $g_i/G$, and select the first one accepted. If all are rejected, select the first row in the pool. The column player applies the same rule independently, computing each multiplier from the number of zero payoffs against rows selected earlier in the block. Both selections at a given step depend only on the preceding action pairs and the fresh randomness for that step. Once all choices in the block have been made, the second batch reads the full rows and columns of the $b$ selected pairs and updates all weights and cumulative scores.
+
+\textbf{Simulation error and query cost.}
+Fix the input and condition on a prefix of selected actions. The unused candidate pools and acceptance coins retain their original conditional laws given the block's starting distributions. Conditioning only on the action history suffices even though successive choices use the same rectangle. For example, a single row candidate is accepted with probability $\alpha=\sum_i p_0(i)g_i/G\ge1/G$. Conditional on an acceptance in the pool, the first accepted label has exactly the current row distribution $p_0(i)g_i/\sum_j p_0(j)g_j$. The probability that the entire pool is rejected is at most $(1-1/G)^d\le G/d$. For each label, its actual transition probability is therefore at least $1-G/d$ times its ideal probability. The two sides sample independently. Multiplying along each full history of $T$ steps shows that the probability of any ideal success event decreases by at most $1-(1-G/d)^{2T}\le 2TG/d\le1/24$ in the simulated process. Together with the ideal failure probability of at most $1/12$, this proves the stated guarantee for each input.
+
+Even if an entire pool is rejected, the algorithm selects an action from that pool. On every random tape, the query count and the round count are thus bounded, respectively, by
+\[
+   \min\{n^2,\, B[(bd)^2+2nb]\},\qquad 2B .
+\]
+Here $(bd)^2$ pays for the rectangle in the first batch and $2nb$ for the full rows and columns in the second. Caching ensures that each entry incurs a charge only once. For sufficiently large $n$, we have $\log G\le\eta b\le x/4$, so $d=O(x^3n^{1/4})$. All rectangles together cost $O(\sqrt n\,x^{11})=o(nx^3)$ queries, and all full rows and columns together cost at most $2nT=O(nx^3)$. For each fixed input, sampling and acceptance can be implemented by comparing independent uniform random variables with finitely many cumulative probabilities. The action history and query record take only finitely many values, so the success event and the query count are measurable.\hfill$\square$
+
+Under this tighter budget, \hyperlink{diagonal-lower}{Appendix F.2} still gives a lower bound of $\Omega(x/\sqrt{\log x})$ rounds for value estimation on binary matrices. The proposition gives an upper bound of $O(x)$ rounds, leaving a factor of $\sqrt{\log x}$ between the bounds for a budget of $O(nx^3)$. With $O(nx^{13/2})$ queries, \hyperlink{diagonal-upper}{Appendix F.1} attains the round bound of Appendix F.2 up to a constant factor. \hyperlink{log-theorem}{Theorem C} gives the tradeoff as the budget varies continuously.

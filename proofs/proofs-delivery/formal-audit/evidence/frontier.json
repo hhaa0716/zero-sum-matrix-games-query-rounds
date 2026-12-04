@@ -1,0 +1,10 @@
+{
+  "modules": 754,
+  "occurrences": 10891,
+  "distinct_names": 10798,
+  "external_names": 3658,
+  "unsafe_or_partial": 78,
+  "template_sha256": "1f1c2bf98d1be8cac0e07684e5e4b6a4ca2ed44a8621d31f8815012f377fa6fc",
+  "toolchain": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_sha256": "cf0d823ed73a7d555c2f95eb7e5920d5f7adb047c6ec42c88485095b50bc5127"
+}

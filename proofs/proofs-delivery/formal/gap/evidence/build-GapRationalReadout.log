@@ -1,0 +1,3 @@
+'Paper01.GapRationalReadout.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapRationalReadout.decode_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapRationalReadout.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]

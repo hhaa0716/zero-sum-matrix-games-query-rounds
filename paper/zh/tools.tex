@@ -1,0 +1,35 @@
+用本批样本表示事后选出的策略，需要同时控制所有候选者。引理 1 表示密度有界的部分，引理 2 控制历次截断留下的总质量。
+
+\noindent\textbf{引理 1（用样本列表示受限策略）。}
+设 $p\in\Dlt$，$D\ge1$，$0<\delta,\xi<1$。按 $p$ 独立抽取
+\[
+ O\!\left(\frac D\delta
+   \left[\frac{\log^2(2n)}{\delta^2}+\log\frac{2}{\delta\xi}\right]\right)
+\]
+个列号，记其集合为 $J$。以至少 $1-\xi$ 的概率，以下结论同时适用于所有逐坐标满足 $0\le u\le Dp$ 且质量 $m=\sum_j u_j\le1$ 的向量。存在支撑在 $J$ 上、质量同为 $m$ 的非负向量 $\tilde u$，使 $\|A(\tilde u-u)\|_\infty\le\delta$。对 $A^\top$ 应用同一结论即可处理行策略。
+
+\textit{证明。}
+取 $\gamma=\delta/8$。对任意 $\|z\|_1\le1$，在 $0,\pm e_1,\ldots,\pm e_n$ 上取均值为 $z$ 的分布。由 Hoeffding 不等式，存在 $k=O(\log(2n)/\gamma^2)$ 个样本，使其均值 $\bar z$ 满足 $\|A^\top(\bar z-z)\|_\infty\le\gamma$。这样的 $\bar z$ 至多有 $(2n+1)^k$ 个。随阈值变化，每个 $A^\top\bar z$ 至多产生 $n+1$ 个超阈值列集。用 $N$ 个独立列样本，每个 $p$-质量至少为 $\delta/(4D)$ 的集合被漏掉的概率至多为 $\exp[-N\delta/(4D)]$。对这些列集取并界可知，按引理给出的样本数，它们中所有达到该质量的集合同时被命中的概率至少为 $1-\xi$。
+
+上述事件只涉及固定的 $A,p$ 与样本 $J$，同时量化所有网格方向和阈值。现在可以在看到 $J$ 之后任选满足条件的 $u$ 和 $z$。令 $f=A^\top z$，以 $A^\top\bar z$ 在 $J$ 上的最大值为阈值。集合 $\{j:f_j>\max_{j'\in J}f_{j'}+2\gamma\}$ 包含在相应的超阈值列集中，而后者未被样本命中。因此该集合的 $p$-质量小于 $\delta/(4D)$，$u$-质量小于 $\delta/4$。用 $|f_j|\le1$ 得
+\[
+ z^\top Au\le m\max_{j\in J}z^\top A_{:j}+2\gamma m+\delta/2 .
+\]
+对所有 $\|z\|_1\le1$ 应用凸分离定理，即得 $Au\in m\,\mathrm{conv}\{A_{:j}:j\in J\}+\delta[-1,1]^n$。将凸组合的系数乘以 $m$ 即得到 $\tilde u$。\hfill$\square$
+
+对下一步选出的策略 $q$，用引理 1 表示 $\min(q,Dp)$，超出的质量留在原坐标。
+
+\noindent\textbf{引理 2（嵌套可行域上截断质量的总和）。}
+设 $K_1\supseteq\cdots\supseteq K_{T+1}$ 是 $\Dlt$ 中的非空紧凸集。写 $L=\lceil\log_2 n\rceil+1$，定义
+\[
+       F(z)=\sum_{j=1}^n\sum_{\ell=0}^{L}(z_j-2^{-\ell})_+ .
+\]
+在每个 $K_t$ 上取 $F$ 的极小点 $p_t$ 作为中心，并令 $r_t=(p_t+\one/n)/2$。给定 $0<\theta\le1$，令 $D=2^{8+\lceil\theta\log_2(2n)\rceil}$。记新中心 $p_{t+1}$ 超出 $D r_t$ 的总质量为 $h_t=\sum_j(p_{t+1,j}-D r_{t,j})_+$，则
+\[
+       \sum_{t=1}^T h_t\le\frac{2(L+1)}{\log_2D-4}\le\frac{8}{\theta}.
+\]
+
+\textit{证明。} 令 $p=p_t,\ q=p_{t+1}$。由凸最优性条件，可选 $g\in\partial F(p)$，使所有 $z\in K_t$ 均满足 $g^\top(z-p)\ge0$。将 $g$ 分解为各折线项的次梯度。若 $q_j>D r_{t,j}$，则 $q_j/2>(D/4)\max(p_j,1/n)$。区间 $(\max(p_j,1/n),q_j/2]$ 因而至少含有 $\log_2D-4$ 个阈值 $2^{-\ell}$。每条相应折线在 $p_j$ 的值和斜率都是零，在 $q_j$ 的值至少为 $q_j/2$。其他折线相对于次梯度的余项均非负。由 $q\in K_t$，得到
+$F(q)-F(p)\ge(\log_2D-4)h_t/2$。沿相邻中心求和，中间的势函数值抵消，再用 $0\le F\le L+1$ 即得结论。\hfill$\square$
+
+附录 A.5.1 对同一串中心分别取 $\theta=a$ 和 $1/2$，两种尾质量的总和分别至多为 $8/a$ 和 $16$。

@@ -1,0 +1,736 @@
+ColumnBatchOriginal	_private.ColumnBatchOriginal.0.Paper01.Graph.ColumnBatchOriginal.eval.match_1.eq_2	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.replay_run_succ	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	_private.ColumnBatchOriginal.0.Paper01.Graph.ColumnBatchOriginal.forward_cost	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	_private.ColumnBatchOriginal.0.Paper01.Graph.ColumnBatchOriginal.bitAt_answer	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	_private.ColumnBatchOriginal.0.Paper01.Graph.ColumnBatchOriginal.forward_eval	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.addresses.eq_1	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.replay.eq_2	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.replay.eq_def	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.prefix_accounting._proof_1_5	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.Tree.done.sizeOf_spec	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.bitAt.eq_1	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.bitAt._proof_1	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.forward.eq_2	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	_private.ColumnBatchOriginal.0.Paper01.Graph.ColumnBatchOriginal.forward_batches	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.cost.eq_2	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.cost.eq_def	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.compiled	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.prefix_accounting	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.forward.eq_1	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.cost.eq_1	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.Tree.group.sizeOf_spec	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.batches.eq_1	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.Tree.done.injEq	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.batches.eq_2	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.Tree.brecOn.eq	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.addresses.eq_2	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.replay.eq_1	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	_private.ColumnBatchOriginal.0.Paper01.Graph.ColumnBatchOriginal.advance_real	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.Tree.done.inj	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.ask.eq_1	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	_private.ColumnBatchOriginal.0.Paper01.Graph.ColumnBatchOriginal.replay.match_1.eq_2	
+ColumnBatchOriginal	_private.ColumnBatchOriginal.0.Paper01.Graph.ColumnBatchOriginal.eval.match_1.eq_1	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	_private.ColumnBatchOriginal.0.Paper01.Graph.ColumnBatchOriginal.replay.match_1.eq_1	
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.prefix_accounting._proof_1_4	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.oracle.eq_1	
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.batches.eq_def	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.Tree.group.injEq	propext,Classical.choice,Quot.sound
+ColumnBatchOriginal	Paper01.Graph.ColumnBatchOriginal.Tree.group.inj	propext,Classical.choice,Quot.sound
+ExceptionBudget	Paper01.Graph.ExceptionBudget.feasible_lower	propext,Classical.choice,Quot.sound
+ExceptionBudget	Paper01.Graph.ExceptionBudget.bounded_below	propext,Classical.choice,Quot.sound
+ExceptionFiniteLaw	Paper01.Graph.ExceptionFiniteLaw.measureReal_eq	propext,Classical.choice,Quot.sound
+ExceptionFiniteLaw	Paper01.Graph.ExceptionFiniteLaw.integral_eq	propext,Classical.choice,Quot.sound
+ExceptionFiniteLaw	Paper01.Graph.ExceptionFiniteLaw.isProbability	propext,Classical.choice,Quot.sound
+ExceptionFiniteLaw	_private.ExceptionFiniteLaw.0.Paper01.Graph.ExceptionFiniteLaw.weighted_integrable	propext,Classical.choice,Quot.sound
+ExceptionFiniteLaw	Paper01.Graph.ExceptionFiniteLaw.integrable	propext,Classical.choice,Quot.sound
+ExceptionFiniteLaw	Paper01.Graph.ExceptionFiniteLaw.event	propext,Classical.choice,Quot.sound
+ExceptionFiniteLaw	Paper01.Graph.ExceptionFiniteLaw.law.eq_1	propext,Classical.choice,Quot.sound
+ExceptionFiniteLaw	Paper01.Graph.ExceptionFiniteLaw.law._proof_1	propext,Classical.choice,Quot.sound
+ExceptionMatchEdges	Paper01.Graph.ExceptionMatchEdges.public_promises	propext,Classical.choice,Quot.sound
+ExceptionMatchEdges	Paper01.Graph.ExceptionMatchEdges.succeeds_maximum	propext,Classical.choice,Quot.sound
+ExceptionMatchEdges	Paper01.Graph.ExceptionMatchEdges.matching_size	propext,Classical.choice,Quot.sound
+ExceptionOptimal	Paper01.Graph.ExceptionOptimal.appendix_L	propext,Classical.choice,Quot.sound
+ExceptionOptimal	Paper01.Graph.ExceptionOptimal.feasible_upper	propext,Classical.choice,Quot.sound
+ExceptionOptimal	Paper01.Graph.ExceptionOptimal.optimum_bounds	propext,Classical.choice,Quot.sound
+ExceptionOptimal	Paper01.Graph.ExceptionOptimal.appendix_L._proof_1_1	propext,Quot.sound
+ExceptionOptimal	Paper01.Graph.ExceptionOptimal.uniform_remainder	propext,Classical.choice,Quot.sound
+ExceptionOptimal	Paper01.Graph.ExceptionOptimal.appendix_L._proof_1_2	propext,Quot.sound
+ExceptionOriginal	Paper01.Graph.HiddenSearch.ExceptionGraph.Original.paid_le_queryCount	propext,Classical.choice,Quot.sound
+ExceptionOriginal	Paper01.Graph.HiddenSearch.ExceptionGraph.Original.extend.eq_1	
+ExceptionOriginal	Paper01.Graph.HiddenSearch.ExceptionGraph.Original.paid.eq_1	propext,Classical.choice,Quot.sound
+ExceptionOriginal	Paper01.Graph.HiddenSearch.ExceptionGraph.Original.newBatches.eq_def	
+ExceptionOriginal	Paper01.Graph.HiddenSearch.ExceptionGraph.Original.paid.congr_simp	propext,Classical.choice,Quot.sound
+ExceptionOriginal	Paper01.Graph.HiddenSearch.ExceptionGraph.Original.respond.eq_1	
+ExceptionOriginal	_private.ExceptionOriginal.0.Paper01.Graph.HiddenSearch.ExceptionGraph.Original.compile.match_1.eq_2	
+ExceptionOriginal	Paper01.Graph.HiddenSearch.ExceptionGraph.Original.restoreList_answers	propext,Classical.choice,Quot.sound
+ExceptionOriginal	_private.ExceptionOriginal.0.Paper01.Graph.HiddenSearch.ExceptionGraph.Original.compile.match_1.eq_1	
+ExceptionOriginal	Paper01.Graph.HiddenSearch.ExceptionGraph.Original.newBatches.eq_2	
+ExceptionOriginal	Paper01.Graph.HiddenSearch.ExceptionGraph.Original.mark_admissible	propext,Classical.choice,Quot.sound
+ExceptionOriginal	Paper01.Graph.HiddenSearch.ExceptionGraph.Original.newBatches.eq_1	
+ExceptionOriginal	Paper01.Graph.HiddenSearch.ExceptionGraph.Original.compile_accounting._proof_1_9	propext,Classical.choice,Quot.sound
+ExceptionOriginal	Paper01.Graph.HiddenSearch.ExceptionGraph.Original.cells_append	propext,Classical.choice,Quot.sound
+ExceptionOriginal	Paper01.Graph.HiddenSearch.ExceptionGraph.Original.compile.eq_1	propext,Classical.choice,Quot.sound
+ExceptionOriginal	Paper01.Graph.HiddenSearch.ExceptionGraph.Original.compile.eq_def	propext,Classical.choice,Quot.sound
+ExceptionOriginal	Paper01.Graph.HiddenSearch.ExceptionGraph.Original.cells.eq_1	propext,Classical.choice,Quot.sound
+ExceptionOriginal	Paper01.Graph.HiddenSearch.ExceptionGraph.Original.compile.eq_2	propext,Classical.choice,Quot.sound
+ExceptionOriginal	Paper01.Graph.HiddenSearch.ExceptionGraph.Original.compile_accounting	propext,Classical.choice,Quot.sound
+ExceptionOriginal	Paper01.Graph.HiddenSearch.ExceptionGraph.Original.cells_respond	propext,Classical.choice,Quot.sound
+ExceptionOriginal	Paper01.Graph.HiddenSearch.ExceptionGraph.Original.extend_run	propext,Quot.sound
+ExceptionOriginal	Paper01.Graph.HiddenSearch.ExceptionGraph.Original.extend_run._proof_1_6	propext,Quot.sound
+ExceptionOriginal	Paper01.Graph.HiddenSearch.ExceptionGraph.Original.historical_run	propext,Classical.choice,Quot.sound
+ExceptionOriginal	Paper01.Graph.HiddenSearch.ExceptionGraph.Original.all_inputs_matching_lower	propext,Classical.choice,Quot.sound
+ExceptionScanOriginal	Paper01.Graph.ExceptionScanOriginal.hit_masked	propext,Classical.choice,Quot.sound
+ExceptionScanOriginal	_private.ExceptionScanOriginal.0.Paper01.Graph.ExceptionScanOriginal.program.match_1.eq_1	propext,Quot.sound
+ExceptionScanOriginal	Paper01.Graph.ExceptionScanOriginal.real_install	propext,Classical.choice,Quot.sound
+ExceptionScanOriginal	Paper01.Graph.ExceptionScanOriginal.install.eq_1	propext,Classical.choice,Quot.sound
+ExceptionScanOriginal	Paper01.Graph.ExceptionScanOriginal.marked.eq_1	propext,Classical.choice,Quot.sound
+ExceptionScanOriginal	Paper01.Graph.ExceptionScanOriginal.accounting	propext,Classical.choice,Quot.sound
+ExceptionScanOriginal	Paper01.Graph.ExceptionScanOriginal.Succeeds.eq_1	propext,Classical.choice,Quot.sound
+ExceptionScanOriginal	Paper01.Graph.ColumnBatchOriginal.eval.eq_2	propext,Classical.choice,Quot.sound
+ExceptionScanOriginal	Paper01.Graph.ExceptionScanOriginal.no_query_cost	propext
+ExceptionScanOriginal	Paper01.Graph.ExceptionScanOriginal.program.eq_2	propext,Classical.choice,Quot.sound
+ExceptionScanOriginal	_private.ExceptionScanOriginal.0.Paper01.Graph.ColumnBatchOriginal.eval.match_1.eq_2	propext,Classical.choice,Quot.sound
+ExceptionScanOriginal	Paper01.Graph.ExceptionScanOriginal.randomized_original	propext,Classical.choice,Quot.sound
+ExceptionScanOriginal	_private.ExceptionScanOriginal.0.Paper01.Graph.ColumnBatchOriginal.eval.match_1.eq_1	propext,Classical.choice,Quot.sound
+ExceptionScanOriginal	_private.ExceptionScanOriginal.0.Paper01.Graph.ExceptionScanOriginal.program.match_1.eq_2	propext,Quot.sound
+ExceptionScanOriginal	Paper01.Graph.ExceptionScanOriginal.masked.eq_1	propext,Classical.choice,Quot.sound
+ExceptionScanOriginal	Paper01.Graph.ColumnBatchOriginal.eval.eq_1	propext,Classical.choice,Quot.sound
+ExceptionScanOriginal	Paper01.Graph.ExceptionScanOriginal.decoder.eq_1	propext,Classical.choice,Quot.sound
+ExceptionScanOriginal	Paper01.Graph.ExceptionScanOriginal.program.eq_1	propext,Classical.choice,Quot.sound
+ExceptionScanOriginal	Paper01.Graph.ExceptionScanOriginal.program.eq_def	propext,Classical.choice,Quot.sound
+ExceptionScanOriginal	Paper01.Graph.ExceptionScanOriginal.groupCols.eq_1	propext,Classical.choice,Quot.sound
+ExceptionScanOriginal	Paper01.Graph.ExceptionScanOriginal.original_working_upper	propext,Classical.choice,Quot.sound
+ExceptionScanOriginal	Paper01.Graph.ColumnBatchOriginal.eval.eq_def	propext,Classical.choice,Quot.sound
+ExtensionCheck.BalancedBatches	Paper01.Graph.BalancedBatches.exists_partition._proof_1_1	propext,Quot.sound
+ExtensionCheck.BalancedBatches	Paper01.Graph.BalancedBatches.exists_balanced._proof_1_2	propext,Quot.sound
+ExtensionCheck.BalancedBatches	Paper01.Graph.BalancedBatches.exists_balanced._proof_1_3	propext,Quot.sound
+ExtensionCheck.BalancedBatches	_private.ExtensionCheck.BalancedBatches.0.Paper01.Graph.BalancedBatches.partition_sizes._proof_1_2	propext,Quot.sound
+ExtensionCheck.BalancedBatches	Paper01.Graph.BalancedBatches.exists_balanced	propext,Classical.choice,Quot.sound
+ExtensionCheck.BalancedBatches	Paper01.Graph.BalancedBatches.exists_balanced._proof_1_4	propext,Quot.sound
+ExtensionCheck.BalancedBatches	_private.ExtensionCheck.BalancedBatches.0.Paper01.Graph.BalancedBatches.sum_replicates	propext
+ExtensionCheck.BalancedBatches	Paper01.Graph.BalancedBatches.exists_partition	propext,Classical.choice,Quot.sound
+ExtensionCheck.BalancedBatches	_private.ExtensionCheck.BalancedBatches.0.Paper01.Graph.BalancedBatches.map_card_sum	propext,Quot.sound
+ExtensionCheck.BalancedBatches	_private.ExtensionCheck.BalancedBatches.0.Paper01.Graph.BalancedBatches.partition_sizes	propext,Classical.choice,Quot.sound
+ExtensionCheck.BalancedBatches	_private.ExtensionCheck.BalancedBatches.0.Paper01.Graph.BalancedBatches.partition_sizes._proof_1_1	propext,Quot.sound
+ExtensionCheck.BalancedBatches	Paper01.Graph.BalancedBatches.exists_balanced._proof_1_1	propext,Quot.sound
+ExtensionCheck.DegreeException	Paper01.Graph.DegreeException.maximum_matching_of_full_column	propext,Classical.choice,Quot.sound
+ExtensionCheck.DegreeException	Paper01.Graph.DegreeException.zero_query_size._proof_1_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.DegreeException	Paper01.Graph.DegreeException.maximum_matching_of_full_column._proof_1_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.DegreeException	Paper01.Graph.DegreeException.zero_query_size	propext,Classical.choice,Quot.sound
+ExtensionCheck.DegreeException	Paper01.Graph.DegreeException.zero_query_size._proof_1_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionLimit	Paper01.Graph.ExceptionLimit.uniform_limit	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionLimit	Paper01.Graph.ExceptionLimit.finite_error	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionRandomized	Paper01.Graph.ExceptionRandomized.nonnegative._simp_1_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionRandomized	Paper01.Graph.ExceptionRandomized.trace.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionRandomized	Paper01.Graph.ExceptionRandomized.relative_bound	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionRandomized	Paper01.Graph.ExceptionRandomized.answer.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionRandomized	Paper01.Graph.ExceptionRandomized.normalized	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionRandomized	Paper01.Graph.ExceptionRandomized.public_enumeration._simp_1_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionRandomized	Paper01.Graph.ExceptionRandomized.relative_bound._simp_1_5	propext
+ExtensionCheck.ExceptionRandomized	Paper01.Graph.ExceptionRandomized.gated_mass	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionRandomized	Paper01.Graph.ExceptionRandomized.relative_bound._simp_1_2	propext
+ExtensionCheck.ExceptionRandomized	Paper01.Graph.ExceptionRandomized.weight.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionRandomized	Paper01.Graph.ExceptionRandomized.relative_bound._simp_1_6	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionRandomized	Paper01.Graph.ExceptionRandomized.relative_bound._simp_1_7	propext
+ExtensionCheck.ExceptionRandomized	Paper01.Graph.ExceptionRandomized.relative_bound._simp_1_4	propext
+ExtensionCheck.ExceptionRandomized	Paper01.Graph.ExceptionRandomized.expectation_formula	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionRandomized	Paper01.Graph.ExceptionRandomized.nonnegative	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionRandomized	Paper01.Graph.ExceptionRandomized.expectation.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionRandomized	Paper01.Graph.ExceptionRandomized.gated_expectation	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionRandomized	Paper01.Graph.ExceptionRandomized.relative_bound._simp_1_1	propext
+ExtensionCheck.ExceptionRandomized	Paper01.Graph.ExceptionRandomized.public_enumeration	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionRandomized	Paper01.Graph.ExceptionRandomized.succeeds.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionRandomized	Paper01.Graph.ExceptionRandomized.public_enumeration._simp_1_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionRandomized	Paper01.Graph.ExceptionRandomized.randomized_upper	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionRandomized	Paper01.Graph.ExceptionRandomized.relative_bound._simp_1_3	propext
+ExtensionCheck.ExceptionScan	Paper01.Graph.ExceptionScan.column_read	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionScan	Paper01.Graph.ExceptionScan.num_batches	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionScan	Paper01.Graph.ExceptionScan.total_columns	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionScan	Paper01.Graph.ExceptionScan.working_upper._simp_1_5	propext
+ExtensionCheck.ExceptionScan	Paper01.Graph.ExceptionScan.working_upper._simp_1_3	propext
+ExtensionCheck.ExceptionScan	Paper01.Graph.ExceptionScan.working_upper._simp_1_8	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionScan	Paper01.Graph.ExceptionScan.working_upper._simp_1_9	propext
+ExtensionCheck.ExceptionScan	_private.ExtensionCheck.ExceptionScan.0.Paper01.Graph.ExceptionScan.submitted.match_1.eq_2	propext,Quot.sound
+ExtensionCheck.ExceptionScan	Paper01.Graph.ExceptionScan.submitted.eq_def	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionScan	Paper01.Graph.ExceptionScan.reserve_read	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionScan	Paper01.Graph.ExceptionScan.working_upper._proof_1_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionScan	Paper01.Graph.ExceptionScan.column_read._simp_1_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionScan	Paper01.Graph.ExceptionScan.working_upper	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionScan	_private.ExtensionCheck.ExceptionScan.0.Paper01.Graph.ExceptionScan.submitted.match_1.eq_1	propext,Quot.sound
+ExtensionCheck.ExceptionScan	Paper01.Graph.ExceptionScan.working_upper._simp_1_7	propext
+ExtensionCheck.ExceptionScan	Paper01.Graph.ExceptionScan.working_upper._simp_1_2	propext,Quot.sound
+ExtensionCheck.ExceptionScan	Paper01.Graph.ExceptionScan.working_upper._simp_1_4	propext
+ExtensionCheck.ExceptionScan	Paper01.Graph.ExceptionScan.working_upper._simp_1_6	propext
+ExtensionCheck.ExceptionScan	Paper01.Graph.ExceptionScan.submitted.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionScan	Paper01.Graph.ExceptionScan.total_columns._proof_1_4	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionScan	Paper01.Graph.ExceptionScan.submitted.eq_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionUpper	Paper01.Graph.ExceptionUpper.label_position	propext,Quot.sound
+ExtensionCheck.ExceptionUpper	Paper01.Graph.ExceptionUpper.visited_length	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionUpper	Paper01.Graph.ExceptionUpper.target_batch_mean	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionUpper	_private.ExtensionCheck.ExceptionUpper.0.Paper01.Graph.ExceptionUpper.visited.match_1.eq_2	propext,Quot.sound
+ExtensionCheck.ExceptionUpper	Paper01.Graph.ExceptionUpper.visited.eq_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionUpper	Paper01.Graph.ExceptionUpper.found	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionUpper	Paper01.Graph.ExceptionUpper.label.eq_1	
+ExtensionCheck.ExceptionUpper	Paper01.Graph.ExceptionUpper.energy_le_size	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionUpper	Paper01.Graph.ExceptionUpper.position.congr_simp	propext,Quot.sound
+ExtensionCheck.ExceptionUpper	Paper01.Graph.ExceptionUpper.volume_visited_le	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionUpper	_private.ExtensionCheck.ExceptionUpper.0.Paper01.Graph.ExceptionUpper.visited.match_1.eq_1	propext,Quot.sound
+ExtensionCheck.ExceptionUpper	Paper01.Graph.ExceptionUpper.visited.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionUpper	Paper01.Graph.ExceptionUpper.position._proof_2	propext,Quot.sound
+ExtensionCheck.ExceptionUpper	Paper01.Graph.ExceptionUpper.finite_search_bound	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionUpper	Paper01.Graph.ExceptionUpper.position.eq_1	propext,Quot.sound
+ExtensionCheck.ExceptionUpper	Paper01.Graph.ExceptionUpper.visited.eq_def	propext,Classical.choice,Quot.sound
+ExtensionCheck.ExceptionUpper	Paper01.Graph.ExceptionUpper.position._proof_1	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.done.sizeOf_spec	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.randomized_matching_cost	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.zeroPath.eq_def	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.zeroPath_pairwise	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.firstHitCost.eq_def	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.maximum_large	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.ask.injEq	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.candidate_count	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.batch_variance._simp_1_5	propext
+ExtensionCheck.HiddenSearch	_private.ExtensionCheck.HiddenSearch.0.Paper01.Graph.HiddenSearch.Tree.run.match_1.eq_1	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.graph_to_search	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.GraphTree.brecOn.eq	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.input_promise	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.columns	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	_private.ExtensionCheck.HiddenSearch.0.Paper01.Graph.HiddenSearch.Tree.run.match_1.eq_2	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.GraphTree.ask.inj	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.decode.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.zeroOutput.eq_def	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.randomized_hidden_search	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	_private.ExtensionCheck.HiddenSearch.0.Paper01.Graph.HiddenSearch.ExceptionGraph.GraphTree.run.match_1.eq_1	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.project_union	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	_private.ExtensionCheck.HiddenSearch.0.Paper01.Graph.HiddenSearch.deviations_nonneg	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.batch_variance._simp_1_6	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.batch_variance._simp_1_2	propext
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.batch_variance._simp_1_7	propext
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.batch_variance._simp_1_4	propext
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.survival_identity	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.volume.eq_def	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.matching_contains_mark	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.covered.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.appendix_L_matching_lower	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.energy.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.GraphTree.search.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.GraphTree.ask.sizeOf_spec	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.zeroPath_Fresh._simp_1_3	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.zeroPath_fresh	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.GraphTree.run.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.GraphTree.ask.injEq	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.GraphTree.search.eq_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.energy.eq_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.GraphTree.run.eq_def	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.GraphTree.search_run._simp_1_10	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.restore_correct	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.mem_covered_iff	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.fixed_tape_cost	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.zeroPath_Fresh._simp_1_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.private_tape_average	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.done.inj	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.zeroOutput.eq_2	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.GraphTree.search_run	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.zeroPath_length	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.decode_correct	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.zeroPath_Fresh	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.volume_le_card	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.zeroOutput.eq_1	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.uniform_survival_sum	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.ask.sizeOf_spec	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.exists_large_matching._proof_1_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.run.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.zeroPath.eq_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.done.injEq	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.firstHitCost.eq_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.run.eq_def	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.batch_variance._simp_1_1	propext
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.run.eq_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.firstHitCost.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.zeroPath.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.survivalSum.eq_def	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Fresh.congr_simp	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.project.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.volume_le_card._proof_1_4	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.GraphTree.done.inj	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.restore.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.covered.eq_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.bit.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.firstHitCost.congr_simp	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.project_cost	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.batch_variance._simp_1_3	propext
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.output_of_unread	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	_private.ExtensionCheck.HiddenSearch.0.Paper01.Graph.HiddenSearch.ExceptionGraph.GraphTree.run.match_1.eq_2	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.card_covered_le	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.bit.congr_simp	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.zeroPath_Fresh._simp_1_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.GraphTree.done.sizeOf_spec	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.firstHitCost_le	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.fixed_tape_bounds	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	_private.ExtensionCheck.HiddenSearch.0.Paper01.Graph.HiddenSearch.ExceptionGraph.GraphTree.search.match_1.eq_1	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.candidateCells.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.columns._simp_1_2	propext
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.batch_variance	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.fixed_tape_success	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.GraphTree.done.injEq	propext,Quot.sound
+ExtensionCheck.HiddenSearch	_private.ExtensionCheck.HiddenSearch.0.Paper01.Graph.HiddenSearch.ExceptionGraph.GraphTree.search.match_1.eq_2	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.brecOn.eq	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.GraphTree.run.eq_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.energy.eq_def	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.GraphTree.search.eq_def	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.covered.eq_def	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.ExceptionGraph.exists_large_matching	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.Tree.ask.inj	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.volume.eq_1	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.survivalSum.eq_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.HiddenSearch	_private.ExtensionCheck.HiddenSearch.0.Paper01.Graph.HiddenSearch.Fresh.match_1.eq_1	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.volume.eq_2	propext,Quot.sound
+ExtensionCheck.HiddenSearch	_private.ExtensionCheck.HiddenSearch.0.Paper01.Graph.HiddenSearch.Fresh.match_1.eq_2	propext,Quot.sound
+ExtensionCheck.HiddenSearch	Paper01.Graph.HiddenSearch.survivalSum.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.ObservedMatching	Paper01.Graph.ObservedMatching.boolean_record._simp_1_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.ObservedMatching	Paper01.Graph.ObservedMatching.valid_of_agrees	propext,Classical.choice,Quot.sound
+ExtensionCheck.ObservedMatching	Paper01.Graph.ObservedMatching.decode_read_columns	propext,Classical.choice,Quot.sound
+ExtensionCheck.ObservedMatching	Paper01.Graph.ObservedMatching.decode_correct	propext,Classical.choice,Quot.sound
+ExtensionCheck.ObservedMatching	Paper01.Graph.ObservedMatching.Witness.mk.sizeOf_spec	
+ExtensionCheck.ObservedMatching	Paper01.Graph.ObservedMatching.boolean_record._simp_1_3	propext,Classical.choice,Quot.sound
+ExtensionCheck.ObservedMatching	Paper01.Graph.ObservedMatching.decode.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.ObservedMatching	Paper01.Graph.DegreeException.columnNeighbors.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.ObservedMatching	Paper01.Graph.ObservedMatching.Witness.mk.injEq	propext
+ExtensionCheck.ObservedMatching	Paper01.Graph.ObservedMatching.size_le_active	propext,Classical.choice,Quot.sound
+ExtensionCheck.ObservedMatching	Paper01.Graph.ObservedMatching.boolean_record	propext,Classical.choice,Quot.sound
+ExtensionCheck.ObservedMatching	Paper01.Graph.ObservedMatching.Witness.mk.inj	
+ExtensionCheck.RectDual	Paper01.ExtensionCheck.RectDual.gap_reverse	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectDual	Paper01.ExtensionCheck.RectDual.pullRule.eq_1	
+ExtensionCheck.RectDual	_private.ExtensionCheck.RectDual.0.Paper01.ExtensionCheck.RectDual.run.match_1.eq_2	
+ExtensionCheck.RectDual	Paper01.ExtensionCheck.RectDual.run.eq_2	
+ExtensionCheck.RectDual	Paper01.ExtensionCheck.RectDual.value_iff	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectDual	Paper01.ExtensionCheck.RectDual.run_paid	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectDual	Paper01.ExtensionCheck.RectDual.mean_reverse	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectDual	Paper01.ExtensionCheck.RectDual.run.eq_def	
+ExtensionCheck.RectDual	Paper01.ExtensionCheck.RectDual.mean.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectDual	Paper01.ExtensionCheck.RectDual.reverse.eq_1	
+ExtensionCheck.RectDual	_private.ExtensionCheck.RectDual.0.Paper01.ExtensionCheck.RectDual.addresses_decode	propext,Quot.sound
+ExtensionCheck.RectDual	Paper01.ExtensionCheck.RectDual.reverse_reverse	propext,Quot.sound
+ExtensionCheck.RectDual	Paper01.ExtensionCheck.RectDual.decode.eq_1	
+ExtensionCheck.RectDual	Paper01.ExtensionCheck.RectDual.gap_le_iff	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectDual	_private.ExtensionCheck.RectDual.0.Paper01.ExtensionCheck.RectDual.run.match_1.eq_1	
+ExtensionCheck.RectDual	Paper01.ExtensionCheck.RectDual.paid_decode	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectDual	Paper01.ExtensionCheck.RectDual.run.eq_1	
+ExtensionCheck.RectDual	Paper01.ExtensionCheck.RectDual.run_decode	propext
+ExtensionCheck.RectDual	Paper01.ExtensionCheck.RectDual.reverse_value	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectOneBatchLimit	Paper01.ExtensionCheck.RectOneBatchLimit.value_ratio._proof_1_1	propext,Quot.sound
+ExtensionCheck.RectOneBatchLimit	_private.ExtensionCheck.RectOneBatchLimit.0.Paper01.ExtensionCheck.RectOneBatchLimit.ceil_bound	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectOneBatchLimit	Paper01.ExtensionCheck.RectOneBatchLimit.value_ratio._proof_1_2	propext,Quot.sound
+ExtensionCheck.RectOneBatchLimit	Paper01.ExtensionCheck.RectOneBatchLimit.value_ratio	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectOneBatchLimit	Paper01.ExtensionCheck.RectOneBatchLimit.fixed_class_bound	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectStrategyLimit	Paper01.ExtensionCheck.RectStrategyLimit.normalized_lower._simp_1_1	propext
+ExtensionCheck.RectStrategyLimit	Paper01.ExtensionCheck.RectStrategyLimit.normalized_lower._simp_1_3	propext
+ExtensionCheck.RectStrategyLimit	Paper01.ExtensionCheck.RectStrategyLimit.normalized_lower	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectStrategyLimit	Paper01.ExtensionCheck.RectStrategyLimit.vanishing	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectStrategyLimit	Paper01.ExtensionCheck.RectStrategyLimit.optimal_limit	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectStrategyLimit	Paper01.ExtensionCheck.RectStrategyLimit.normalized_lower._simp_1_5	propext
+ExtensionCheck.RectStrategyLimit	Paper01.ExtensionCheck.RectStrategyLimit.normalized_lower._simp_1_6	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectStrategyLimit	Paper01.ExtensionCheck.RectStrategyLimit.normalized_lower._simp_1_2	propext
+ExtensionCheck.RectStrategyLimit	Paper01.ExtensionCheck.RectStrategyLimit.normalized_lower._simp_1_7	propext
+ExtensionCheck.RectStrategyLimit	Paper01.ExtensionCheck.RectStrategyLimit.normalized_lower._simp_1_4	propext
+ExtensionCheck.RectStrategyLimit	Paper01.ExtensionCheck.RectStrategyLimit.fixed	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectValueCertificate	Paper01.ExtensionCheck.RectValueCertificate.base.eq_3	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectValueCertificate	Paper01.ExtensionCheck.RectValueCertificate.board.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectValueCertificate	_private.ExtensionCheck.RectValueCertificate.0.Paper01.ExtensionCheck.RectValueCertificate.base.match_1.eq_4	
+ExtensionCheck.RectValueCertificate	Paper01.ExtensionCheck.RectValueCertificate.certified_value	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectValueCertificate	Paper01.ExtensionCheck.RectValueCertificate.agree	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectValueCertificate	Paper01.ExtensionCheck.RectValueCertificate.base.eq_5	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectValueCertificate	_private.ExtensionCheck.RectValueCertificate.0.Paper01.ExtensionCheck.RectValueCertificate.dot_mass	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectValueCertificate	_private.ExtensionCheck.RectValueCertificate.0.Paper01.ExtensionCheck.RectValueCertificate.mean_mix	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectValueCertificate	Paper01.ExtensionCheck.RectValueCertificate.base.eq_4	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectValueCertificate	Paper01.ExtensionCheck.RectValueCertificate.binary	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectValueCertificate	_private.ExtensionCheck.RectValueCertificate.0.Paper01.ExtensionCheck.RectValueCertificate.mix._proof_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectValueCertificate	_private.ExtensionCheck.RectValueCertificate.0.Paper01.ExtensionCheck.RectValueCertificate.dot_atom	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectValueCertificate	_private.ExtensionCheck.RectValueCertificate.0.Paper01.ExtensionCheck.RectValueCertificate.sum_complement	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectValueCertificate	Paper01.ExtensionCheck.RectValueCertificate.base.eq_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectValueCertificate	Paper01.ExtensionCheck.RectValueCertificate.base.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectValueCertificate	_private.ExtensionCheck.RectValueCertificate.0.Paper01.ExtensionCheck.RectValueCertificate.dot_mass._simp_1_2	propext,Quot.sound
+ExtensionCheck.RectValueCertificate	Paper01.ExtensionCheck.RectValueCertificate.value._proof_1	propext
+ExtensionCheck.RectValueCertificate	_private.ExtensionCheck.RectValueCertificate.0.Paper01.ExtensionCheck.RectValueCertificate.atom.congr_simp	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectValueCertificate	_private.ExtensionCheck.RectValueCertificate.0.Paper01.ExtensionCheck.RectValueCertificate.mass.congr_simp	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectValueCertificate	Paper01.ExtensionCheck.RectValueCertificate.base.eq_6	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectValueCertificate	Paper01.ExtensionCheck.RectValueCertificate.base.congr_simp	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectValueCertificate	_private.ExtensionCheck.RectValueCertificate.0.Paper01.ExtensionCheck.RectValueCertificate.base.match_1.eq_5	
+ExtensionCheck.RectValueCertificate	_private.ExtensionCheck.RectValueCertificate.0.Paper01.ExtensionCheck.RectValueCertificate.mix._simp_3	propext,Quot.sound
+ExtensionCheck.RectValueCertificate	_private.ExtensionCheck.RectValueCertificate.0.Paper01.ExtensionCheck.RectValueCertificate.base.match_1.eq_6	
+ExtensionCheck.RectValueCertificate	_private.ExtensionCheck.RectValueCertificate.0.Paper01.ExtensionCheck.RectValueCertificate.base.match_1.eq_3	
+ExtensionCheck.RectValueCertificate	Paper01.ExtensionCheck.RectValueCertificate.certified_value._simp_1_11	propext
+ExtensionCheck.RectValueCertificate	_private.ExtensionCheck.RectValueCertificate.0.Paper01.ExtensionCheck.RectValueCertificate.base.match_1.eq_2	
+ExtensionCheck.RectValueCertificate	_private.ExtensionCheck.RectValueCertificate.0.Paper01.ExtensionCheck.RectValueCertificate.atom.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectValueCertificate	_private.ExtensionCheck.RectValueCertificate.0.Paper01.ExtensionCheck.RectValueCertificate.mass.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectValueCertificate	Paper01.ExtensionCheck.RectValueCertificate.reindex_value	propext,Classical.choice,Quot.sound
+ExtensionCheck.RectValueCertificate	Paper01.ExtensionCheck.RectValueCertificate.certified_value._simp_1_13	propext
+ExtensionCheck.RectValueCertificate	_private.ExtensionCheck.RectValueCertificate.0.Paper01.ExtensionCheck.RectValueCertificate.base.match_1.eq_1	
+ExtensionCheck.RegularEndToEnd	Paper01.Graph.RegularEndToEnd.finish.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularEndToEnd	_private.ExtensionCheck.RegularEndToEnd.0.Paper01.Graph.RegularEndToEnd.bind.match_1.eq_3	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularEndToEnd	_private.ExtensionCheck.RegularEndToEnd.0.Paper01.Graph.RegularEndToEnd.bind.match_1.eq_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularEndToEnd	Paper01.Graph.RegularEndToEnd.bind.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularEndToEnd	Paper01.Graph.RegularEndToEnd.run_bind	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularEndToEnd	_private.ExtensionCheck.RegularEndToEnd.0.Paper01.Graph.RegularEndToEnd.bind.match_1.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularEndToEnd	Paper01.Graph.RegularEndToEnd.bind.eq_def	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularEndToEnd	Paper01.Graph.RegularEndToEnd.sizeRule.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularEndToEnd	Paper01.Graph.RegularEndToEnd.bind.eq_3	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularEndToEnd	Paper01.Graph.RegularEndToEnd.fixed_degree_upper._simp_1_1	propext
+ExtensionCheck.RegularEndToEnd	Paper01.Graph.RegularEndToEnd.bind.eq_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularEndToEnd	Paper01.Graph.RegularEndToEnd.finish_spec	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularEndToEnd	Paper01.Graph.RegularEndToEnd.fixed_degree_upper	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.active_rows._simp_1_3	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularLift	_private.ExtensionCheck.RegularLift.0.Paper01.Graph.RegularLift.padReplies.match_3.eq_1	
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.pad_correct	propext
+ExtensionCheck.RegularLift	_private.ExtensionCheck.RegularLift.0.Paper01.Graph.RegularLift.padReplies.match_1.eq_1	
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.column_neighbors._simp_1_5	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularLift	_private.ExtensionCheck.RegularLift.0.Paper01.Graph.RegularLift.padReplies.match_1.eq_2	
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.simulate	propext
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.active_rows._simp_1_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.simulate_lift	propext,Quot.sound
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.decode_maximum	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.extend_legal	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.trace.eq_def	
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.column_degree	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.active_rows	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.padReplies.eq_def	
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.simulate_lift_first_reads	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.pull.eq_1	
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.run.eq_def	
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.distinct_filterMap_le	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularLift	_private.ExtensionCheck.RegularLift.0.Paper01.Graph.RegularLift.run.match_1.eq_1	
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.extend_maximum	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.column_neighbors._simp_1_3	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularLift	_private.ExtensionCheck.RegularLift.0.Paper01.Graph.RegularLift.run.match_1.eq_2	
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.Rule.mk.inj	
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.active_rows._simp_1_6	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.decode_legal	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.active_rows._simp_1_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.column_neighbors._simp_1_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularLift	Paper01.StarForest.active.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularLift	_private.ExtensionCheck.RegularLift.0.Paper01.Graph.RegularLift.padReplies.match_3.eq_2	
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.extend_maximum._proof_1_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.Rule.mk.injEq	propext
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.trace_pull	propext
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.run.eq_1	
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.run.eq_2	
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.padReplies.eq_1	
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.Rule.mk.sizeOf_spec	
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.decode_maximum._proof_1_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.column_neighbors._simp_1_4	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.column_neighbors._simp_1_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.trace.eq_1	
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.decode_maximum._proof_1_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.column_neighbors	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.padReplies.eq_2	
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.trace.eq_2	
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.cell_eq	
+ExtensionCheck.RegularLift	Paper01.Graph.RegularLift.active_rows._simp_1_5	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.Tree.rows.inj	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.run.eq_def	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.Record.mk.inj	propext,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.seen_eq._simp_1_5	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.regular_scan_upper._proof_1_16	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.run.eq_3	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.Tree.rows.injEq	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.Run.mk.sizeOf_spec	
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.fresh.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.Record.mk.injEq	propext,Quot.sound
+ExtensionCheck.RegularScan	_private.ExtensionCheck.RegularScan.0.Paper01.Graph.RegularScan.run.match_1.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.seen_eq._simp_1_4	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.Tree.col.sizeOf_spec	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.Tree.brecOn.eq	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.scan.eq_def	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.Valid.congr_simp	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.scan.eq_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.scan_spec	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.complete_of_no_deficit	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	_private.ExtensionCheck.RegularScan.0.Paper01.Graph.RegularScan.run.match_1.eq_3	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.insertRows.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.regular_scan_upper._proof_1_3	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.Run.mk.injEq	propext
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.Record.mk.sizeOf_spec	propext,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.Valid.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.Tree.rows.sizeOf_spec	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	_private.ExtensionCheck.RegularScan.0.Paper01.Graph.RegularScan.scan.match_1.eq_1	propext,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.fresh_nonempty	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.Tree.done.inj	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	_private.ExtensionCheck.RegularScan.0.Paper01.Graph.RegularScan.scan.match_1.eq_2	propext,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.Run.mk.inj	
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.run.eq_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.insert_spec	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.Tree.done.sizeOf_spec	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.run.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.Tree.done.injEq	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.seen_eq._simp_1_3	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.neighbors.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	_private.ExtensionCheck.RegularScan.0.Paper01.Graph.RegularScan.run.match_1.eq_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.start.eq_1	propext,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.regular_scan_upper._proof_1_15	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.seen_eq	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.Tree.col.inj	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.scan_spec._proof_1_13	propext,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.scan.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.scan_spec._proof_1_12	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.scan_spec._proof_1_10	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.scan_spec._proof_1_9	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.regular_scan_upper	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.scan_spec._proof_1_11	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.seen.eq_1	propext,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.scan_spec._proof_1_14	propext,Quot.sound
+ExtensionCheck.RegularScan	Paper01.Graph.RegularScan.Tree.col.injEq	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularUpper	_private.ExtensionCheck.RegularUpper.0.Paper01.Graph.RegularUpper.virtual.match_1.eq_2	
+ExtensionCheck.RegularUpper	Paper01.Graph.RegularUpper.terminal_correct	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularUpper	Paper01.Graph.RegularUpper.single_of_card	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularUpper	Paper01.Graph.RegularUpper.exists_maximum	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularUpper	Paper01.Graph.RegularUpper.virtual.eq_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularUpper	Paper01.Graph.RegularUpper.replies.eq_1	
+ExtensionCheck.RegularUpper	Paper01.Graph.RegularUpper.Legal.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularUpper	Paper01.Graph.RegularUpper.compress_legal	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularUpper	_private.ExtensionCheck.RegularUpper.0.Paper01.Graph.RegularUpper.replies.match_1.eq_2	
+ExtensionCheck.RegularUpper	_private.ExtensionCheck.RegularUpper.0.Paper01.Graph.RegularUpper.replies.match_1.eq_1	
+ExtensionCheck.RegularUpper	Paper01.Graph.RegularUpper.deficient_iff	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularUpper	Paper01.Graph.RegularUpper.compress.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularUpper	Paper01.Graph.RegularUpper.Plan.mk.inj	propext,Quot.sound
+ExtensionCheck.RegularUpper	Paper01.Graph.RegularUpper.query.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularUpper	_private.ExtensionCheck.RegularUpper.0.Paper01.Graph.RegularUpper.virtual.match_1.eq_1	
+ExtensionCheck.RegularUpper	Paper01.Graph.RegularUpper.replies.eq_2	
+ExtensionCheck.RegularUpper	Paper01.Graph.RegularUpper.readMissing.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularUpper	Paper01.Graph.RegularUpper.Plan.mk.injEq	propext,Quot.sound
+ExtensionCheck.RegularUpper	Paper01.Graph.RegularUpper.decoded_legal	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularUpper	Paper01.Graph.RegularUpper.virtual.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularUpper	Paper01.Graph.RegularUpper.terminalPlan._proof_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.RegularUpper	Paper01.Graph.RegularUpper.Plan.mk.sizeOf_spec	propext,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.tracks_subset	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.decodeColumn.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.tracks_remember._simp_1_3	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.emptyState.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.complete_of_one	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.tracks_remember._simp_1_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.tracks_remember._simp_1_4	propext
+ExtensionCheck.StarMatching	Paper01.StarForest.State.mk.injEq	propext,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.State.mk.sizeOf_spec	propext,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.rows_legal	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.complete_of_empty	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.Tracks.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.tracks_empty	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.State.mk.inj	propext,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.maximum_of_all	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.decodeColumn_correct	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.tracks_remember	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarMatching	Paper01.StarForest.remember.eq_1	propext,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.gather_batches._proof_1_9	propext,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.eval.eq_def	
+ExtensionCheck.StarOracle	_private.ExtensionCheck.StarOracle.0.Paper01.StarForest.LineTree.eval.match_1.eq_2	
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.eval.eq_1	
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.done.inj	
+ExtensionCheck.StarOracle	Paper01.StarForest.fixed_centres_upper._proof_1_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	_private.ExtensionCheck.StarOracle.0.Paper01.StarForest.gather.match_1.eq_1	propext,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.gather_batches._proof_1_8	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.col.inj	
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.done.injEq	propext
+ExtensionCheck.StarOracle	Paper01.StarForest.scanned.eq_def	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.gather.eq_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.gather.eq_def	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.row.sizeOf_spec	
+ExtensionCheck.StarOracle	Paper01.StarForest.gather.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.queries.eq_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.col.injEq	propext
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.batches.eq_1	
+ExtensionCheck.StarOracle	Paper01.StarForest.sizeRule.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.witnessRule.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.scanned_spec._proof_1_4	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.sizeOutput.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.gather_eval	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	_private.ExtensionCheck.StarOracle.0.Paper01.StarForest.LineTree.eval.match_1.eq_1	
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.eval.eq_2	
+ExtensionCheck.StarOracle	Paper01.StarForest.witnessOutput.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.brecOn.eq	
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.row.inj	
+ExtensionCheck.StarOracle	_private.ExtensionCheck.StarOracle.0.Paper01.StarForest.gather.match_1.eq_2	propext,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.fixed_centres_upper	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.queries_le	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.batches.eq_def	
+ExtensionCheck.StarOracle	Paper01.StarForest.gather_batches	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.queries.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.batches.eq_2	
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.col.sizeOf_spec	
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.queries.eq_def	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.output_spec	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.row.injEq	propext
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.batches.eq_3	
+ExtensionCheck.StarOracle	Paper01.StarForest.scanned.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.eval.eq_3	
+ExtensionCheck.StarOracle	Paper01.StarForest.scanned_spec	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.done.sizeOf_spec	
+ExtensionCheck.StarOracle	Paper01.StarForest.LineTree.queries.eq_3	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	Paper01.StarForest.scanned.eq_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarOracle	_private.ExtensionCheck.StarOracle.0.Paper01.StarForest.LineTree.eval.match_1.eq_3	
+ExtensionCheck.StarSquare	Paper01.StarForest.owner_of_degree_one._simp_1_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarSquare	Paper01.StarForest.all_have_mates	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarSquare	Paper01.StarForest.adjacency_upper	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarSquare	Paper01.StarForest.adjacency_upper._proof_1_2	propext,Quot.sound
+ExtensionCheck.StarSquare	Paper01.StarForest.adjacency_upper._proof_1_3	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarSquare	Paper01.StarForest.owner_of_degree_one._simp_1_2	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarSquare	Paper01.StarForest.owner_of_degree_one	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarSquare	Paper01.StarForest.active.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarSquare	Paper01.StarForest.adjacency_upper._proof_1_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarSquare	Paper01.StarForest.owner_of_degree_one._simp_1_5	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarSquare	Paper01.StarForest.adjacency_upper._proof_1_4	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarSquare	Paper01.StarForest.live.eq_1	propext,Classical.choice,Quot.sound
+ExtensionCheck.StarSquare	Paper01.StarForest.owner_of_degree_one._simp_1_3	propext,Classical.choice,Quot.sound
+RectOneBatchBudget	Paper01.ExtensionCheck.RectOneBatchBudget.Report.mk.sizeOf_spec	propext,Classical.choice,Quot.sound
+RectOneBatchBudget	Paper01.ExtensionCheck.RectOneBatchBudget.Task.strategy.sizeOf_spec	
+RectOneBatchBudget	Paper01.ExtensionCheck.RectOneBatchBudget.optimum_le	propext,Classical.choice,Quot.sound
+RectOneBatchBudget	Paper01.ExtensionCheck.RectOneBatchBudget.Promise.bounded.sizeOf_spec	
+RectOneBatchBudget	Paper01.ExtensionCheck.RectOneBatchBudget.Report.mk.injEq	propext,Classical.choice,Quot.sound
+RectOneBatchBudget	Paper01.ExtensionCheck.RectOneBatchBudget.bdd_below	propext,Classical.choice,Quot.sound
+RectOneBatchBudget	Paper01.ExtensionCheck.RectOneBatchBudget.Task.joint.sizeOf_spec	
+RectOneBatchBudget	Paper01.ExtensionCheck.RectOneBatchBudget.full_read	propext,Classical.choice,Quot.sound
+RectOneBatchBudget	Paper01.ExtensionCheck.RectOneBatchBudget.binary_allowed	propext,Classical.choice,Quot.sound
+RectOneBatchBudget	Paper01.ExtensionCheck.RectOneBatchBudget.Good._proof_1	propext
+RectOneBatchBudget	Paper01.ExtensionCheck.RectOneBatchBudget.budget_nonneg	propext,Classical.choice,Quot.sound
+RectOneBatchBudget	Paper01.ExtensionCheck.RectOneBatchBudget.Promise.binary.sizeOf_spec	
+RectOneBatchBudget	Paper01.ExtensionCheck.RectOneBatchBudget.cost.eq_1	propext,Classical.choice,Quot.sound
+RectOneBatchBudget	Paper01.ExtensionCheck.RectOneBatchBudget.Good._proof_2	propext
+RectOneBatchBudget	Paper01.ExtensionCheck.RectOneBatchBudget.Task.value.sizeOf_spec	
+RectOneBatchBudget	Paper01.ExtensionCheck.RectOneBatchBudget.Report.mk.inj	propext,Classical.choice,Quot.sound
+RectOneBatchMain	Paper01.ExtensionCheck.RectOneBatchMain.logarithmic._simp_1_8	propext
+RectOneBatchMain	Paper01.ExtensionCheck.RectOneBatchMain.all_tasks	propext,Classical.choice,Quot.sound
+RectOneBatchMain	Paper01.ExtensionCheck.RectOneBatchMain.logarithmic._simp_1_3	propext
+RectOneBatchMain	Paper01.ExtensionCheck.RectOneBatchMain.logarithmic._simp_1_5	propext
+RectOneBatchMain	Paper01.ExtensionCheck.RectOneBatchBudget.optimum.congr_simp	propext,Classical.choice,Quot.sound
+RectOneBatchMain	Paper01.ExtensionCheck.RectOneBatchMain.logarithmic	propext,Classical.choice,Quot.sound
+RectOneBatchMain	Paper01.ExtensionCheck.RectOneBatchMain.logarithmic._simp_1_4	propext
+RectOneBatchMain	Paper01.ExtensionCheck.RectOneBatchMain.logarithmic._simp_1_6	propext
+RectOneBatchMain	Paper01.ExtensionCheck.RectOneBatchMain.logarithmic._simp_1_2	propext
+RectOneBatchMain	Paper01.ExtensionCheck.RectOneBatchMain.logarithmic._simp_1_7	propext,Classical.choice,Quot.sound
+RectOneBatchOriginal	Paper01.ExtensionCheck.RectOneBatchOriginal.binary	propext,Classical.choice,Quot.sound
+RectOneBatchOriginal	Paper01.ExtensionCheck.RectOneBatchOriginal.addresses.eq_1	
+RectOneBatchOriginal	Paper01.ExtensionCheck.RectOneBatchOriginal.missed._proof_1_2	propext,Quot.sound
+RectOneBatchOriginal	Paper01.ExtensionCheck.RectOneBatchOriginal.missed._proof_1_1	propext,Quot.sound
+RectOneBatchOriginal	_private.RectOneBatchOriginal.0.Paper01.ExtensionCheck.RectOneBatchOriginal.count_heavy	propext,Classical.choice,Quot.sound
+RectOneBatchOriginal	Paper01.ExtensionCheck.RectOneBatchOriginal.hidden.eq_1	propext,Quot.sound
+RectOneBatchOriginal	Paper01.ExtensionCheck.RectOneBatchOriginal.average	propext,Classical.choice,Quot.sound
+RectOneBatchOriginal	Paper01.ExtensionCheck.RectOneBatchOriginal.count	propext,Classical.choice,Quot.sound
+RectOneBatchOriginal	Paper01.ExtensionCheck.RectOneBatchOriginal.strategy_lower	propext,Classical.choice,Quot.sound
+RectOneBatchOriginal	Paper01.ExtensionCheck.RectOneBatchOriginal.missed	propext,Quot.sound
+RectOneBatchOriginal	Paper01.ExtensionCheck.RectOneBatchOriginal.heavy	propext,Classical.choice,Quot.sound
+RectOneBatchUpper	Paper01.ExtensionCheck.RectOneBatchUpper.charge	propext,Classical.choice,Quot.sound
+RectOneBatchUpper	Paper01.ExtensionCheck.RectOneBatchUpper.correct	propext,Classical.choice,Quot.sound
+RectOneBatchUpper	Paper01.ExtensionCheck.RectOneBatchUpper.record.eq_1	propext,Classical.choice,Quot.sound
+RectOneBatchUpper	Paper01.ExtensionCheck.RectOneBatchUpper.one_batch	propext,Classical.choice,Quot.sound
+RectOneBatchUpper	Paper01.ExtensionCheck.RectOneBatchUpper.joint._proof_1	propext
+RectOneBatchUpper	Paper01.ExtensionCheck.RectOneBatchUpper.ask.eq_1	propext,Classical.choice,Quot.sound
+RectOneBatchUpper	Paper01.ExtensionCheck.RectOneBatchUpper.joint.congr_simp	propext,Classical.choice,Quot.sound
+RectOneBatchUpper	Paper01.ExtensionCheck.RectOneBatchUpper.complete_record	propext,Classical.choice,Quot.sound
+RectOriginal	Paper01.ExtensionCheck.RectOriginal.Report.mk.injEq	propext,Classical.choice,Quot.sound
+RectOriginal	Paper01.ExtensionCheck.RectOriginal.Report.mk.sizeOf_spec	propext,Classical.choice,Quot.sound
+RectOriginal	Paper01.ExtensionCheck.RectOriginal.game_value	propext,Classical.choice,Quot.sound
+RectOriginal	Paper01.ExtensionCheck.RectOriginal.cached_cost	propext,Classical.choice,Quot.sound
+RectOriginal	Paper01.ExtensionCheck.RectOriginal.transcript	propext,Classical.choice,Quot.sound
+RectOriginal	Paper01.ExtensionCheck.RectOriginal.Report.mk.inj	propext,Classical.choice,Quot.sound
+RectOriginal	Paper01.ExtensionCheck.RectOriginal.full_gap	propext,Classical.choice,Quot.sound
+RectOriginal	Paper01.ExtensionCheck.RectOriginal.good.congr_simp	propext,Classical.choice,Quot.sound
+RectOriginal	Paper01.ExtensionCheck.RectOriginal.correct_iff	propext,Classical.choice,Quot.sound
+RectOriginal	_private.RectOriginal.0.Paper01.ExtensionCheck.RectOriginal.run_eq	propext
+RectOriginal	Paper01.ExtensionCheck.RectOriginal.joint_event	propext,Classical.choice,Quot.sound
+RectOriginal	Paper01.ExtensionCheck.RectOriginal.good._proof_1	propext
+RectOriginal	_private.RectOriginal.0.Paper01.ExtensionCheck.RectOriginal.count_decode	propext,Classical.choice,Quot.sound
+RectOriginal	Paper01.ExtensionCheck.RectOriginal.entry_cost	propext,Classical.choice,Quot.sound
+RectStrategyOptimal	Paper01.ExtensionCheck.RectStrategyOptimal.vanishing	propext,Classical.choice,Quot.sound
+RectStrategyOptimal	Paper01.ExtensionCheck.RectStrategyOptimal.strategy_lower_event	propext,Classical.choice,Quot.sound
+RectStrategyOptimal	Paper01.ExtensionCheck.RectStrategyOptimal.limit	propext,Classical.choice,Quot.sound
+RectStrategyOptimal	Paper01.ExtensionCheck.RectStrategyOptimal.fixed	propext,Classical.choice,Quot.sound
+RectStrategyOptimal	Paper01.ExtensionCheck.RectStrategyOptimal.feasible_lower	propext,Classical.choice,Quot.sound
+RectValueCounting	Paper01.ExtensionCheck.RectValueCounting.balanced	propext,Classical.choice,Quot.sound
+RectValueCounting	Paper01.ExtensionCheck.RectValueCounting.missed_transcript._proof_1_2	propext,Quot.sound
+RectValueCounting	Paper01.ExtensionCheck.RectValueCounting.addresses.eq_1	
+RectValueCounting	Paper01.ExtensionCheck.RectValueCounting.fixed_tape._simp_1_2	propext,Classical.choice,Quot.sound
+RectValueCounting	Paper01.ExtensionCheck.RectValueCounting.missed_transcript	propext,Quot.sound
+RectValueCounting	_private.RectValueCounting.0.Paper01.ExtensionCheck.RectValueCounting.sum_ind	propext,Classical.choice,Quot.sound
+RectValueCounting	Paper01.ExtensionCheck.RectValueCounting.missed_transcript._proof_1_1	propext,Quot.sound
+RectValueCounting	Paper01.ExtensionCheck.RectValueCounting.fixed_tape	propext,Classical.choice,Quot.sound
+RectValueCounting	Paper01.ExtensionCheck.RectValueCounting.fixed_tape._simp_1_3	propext,Classical.choice,Quot.sound
+RectValueCounting	Paper01.ExtensionCheck.RectValueCounting.randomized_lower	propext,Classical.choice,Quot.sound
+RectValueCounting	Paper01.ExtensionCheck.RectValueCounting.residue._proof_1	
+RectValueCounting	Paper01.ExtensionCheck.RectValueCounting.fixed_tape._simp_1_1	propext,Classical.choice,Quot.sound
+RectValueOptimal	Paper01.ExtensionCheck.RectValueOptimal.vanishing	propext,Classical.choice,Quot.sound
+RectValueOptimal	Paper01.ExtensionCheck.RectValueOptimal.finite	propext,Classical.choice,Quot.sound
+RectValueOptimal	Paper01.ExtensionCheck.RectValueOptimal.infimum_ratio	propext,Classical.choice,Quot.sound
+RectValueOriginal	Paper01.ExtensionCheck.RectValueOriginal.dimensions	propext,Classical.choice,Quot.sound
+RectValueOriginal	Paper01.ExtensionCheck.RectValueCounting.accurate.eq_1	propext,Classical.choice,Quot.sound
+RectValueOriginal	_private.RectValueOriginal.0.Paper01.ExtensionCheck.RectValueOriginal.marked._proof_1	propext
+RectValueOriginal	_private.RectValueOriginal.0.Paper01.ExtensionCheck.RectValueOriginal.ordered_gap	propext,Classical.choice,Quot.sound
+RectValueOriginal	Paper01.ExtensionCheck.RectValueOriginal.one_batch_value_lower	propext,Classical.choice,Quot.sound
+RectValueOriginal	Paper01.ExtensionCheck.RectValueOriginal.separated	propext,Classical.choice,Quot.sound
+RectValueOriginal	Paper01.ExtensionCheck.RectValueCounting.residue.congr_simp	
+RectValueOriginal	Paper01.ExtensionCheck.RectValueOriginal.size_support	propext,Classical.choice,Quot.sound
+RectValueOriginal	Paper01.ExtensionCheck.RectValueOriginal.spare	propext,Classical.choice,Quot.sound
+RectValueOriginal	Paper01.ExtensionCheck.RectValueOriginal.reindexed_lower	propext,Classical.choice,Quot.sound
+RectValueOriginal	Paper01.ExtensionCheck.RectValueOriginal.estimateEvent.eq_1	propext,Classical.choice,Quot.sound
+RectValueOriginal	Paper01.ExtensionCheck.RectValueOriginal.estimateEvent._proof_1	propext
+RectValueOriginal	Paper01.ExtensionCheck.RectValueOriginal.dimensions._proof_1_1	propext,Classical.choice,Quot.sound
+RectValueOriginal	Paper01.ExtensionCheck.RectValueOriginal.separated._proof_1_2	propext,Quot.sound
+RectValueOriginal	Paper01.ExtensionCheck.RectValueOriginal.actual_value	propext,Classical.choice,Quot.sound
+RectValueOriginal	Paper01.ExtensionCheck.RectValueOriginal.separated._proof_1_1	propext,Quot.sound
+RectValueOriginal	Paper01.ExtensionCheck.RectValueOriginal.support.eq_1	propext,Classical.choice,Quot.sound
+RegularOriginal	_private.RegularOriginal.0.Paper01.Graph.RegularOriginal.advance_real	propext,Classical.choice,Quot.sound
+RegularOriginal	Paper01.Graph.RegularOriginal.prefix_accounting._proof_1_4	propext,Classical.choice,Quot.sound
+RegularOriginal	Paper01.Graph.RegularOriginal.addresses.eq_3	propext,Classical.choice,Quot.sound
+RegularOriginal	_private.RegularOriginal.0.Paper01.Graph.RegularOriginal.replay.match_1.eq_2	
+RegularOriginal	Paper01.Graph.RegularOriginal.bitAt.eq_1	propext
+RegularOriginal	Paper01.Graph.RegularOriginal.fixed_degree_original	propext,Classical.choice,Quot.sound
+RegularOriginal	_private.RegularOriginal.0.Paper01.Graph.RegularOriginal.replay.match_1.eq_1	
+RegularOriginal	Paper01.Graph.RegularOriginal.replay.eq_2	propext,Classical.choice,Quot.sound
+RegularOriginal	Paper01.Graph.RegularOriginal.addresses.eq_1	propext,Classical.choice,Quot.sound
+RegularOriginal	Paper01.Graph.RegularOriginal.prefix_accounting._proof_1_5	propext,Classical.choice,Quot.sound
+RegularOriginal	_private.RegularOriginal.0.Paper01.Graph.RegularOriginal.addresses.match_1.eq_1	propext,Classical.choice,Quot.sound
+RegularOriginal	Paper01.Graph.RegularOriginal.bitAt._proof_1	propext
+RegularOriginal	Paper01.Graph.RegularOriginal.replay_run_succ	propext,Classical.choice,Quot.sound
+RegularOriginal	Paper01.Graph.RegularEndToEnd.paid.eq_1	propext,Classical.choice,Quot.sound
+RegularOriginal	_private.RegularOriginal.0.Paper01.Graph.RegularOriginal.forward_paid	propext,Classical.choice,Quot.sound
+RegularOriginal	_private.RegularOriginal.0.Paper01.Graph.RegularOriginal.forward_out	propext,Classical.choice,Quot.sound
+RegularOriginal	_private.RegularOriginal.0.Paper01.Graph.RegularOriginal.addresses.match_1.eq_3	propext,Classical.choice,Quot.sound
+RegularOriginal	Paper01.Graph.RegularOriginal.compiled_rule_correct	propext,Classical.choice,Quot.sound
+RegularOriginal	_private.RegularOriginal.0.Paper01.Graph.RegularOriginal.bitAt_answer	propext,Classical.choice,Quot.sound
+RegularOriginal	Paper01.Graph.RegularOriginal.oracle.eq_1	
+RegularOriginal	Paper01.Graph.RegularOriginal.replay.eq_1	propext,Classical.choice,Quot.sound
+RegularOriginal	Paper01.Graph.RegularOriginal.addresses.eq_2	propext,Classical.choice,Quot.sound
+RegularOriginal	Paper01.Graph.RegularOriginal.ask.eq_1	propext,Classical.choice,Quot.sound
+RegularOriginal	Paper01.Graph.RegularOriginal.prefix_accounting	propext,Classical.choice,Quot.sound
+RegularOriginal	_private.RegularOriginal.0.Paper01.Graph.RegularOriginal.forward_batches	propext,Classical.choice,Quot.sound
+RegularOriginal	Paper01.Graph.RegularOriginal.forward.eq_3	propext,Classical.choice,Quot.sound
+RegularOriginal	_private.RegularOriginal.0.Paper01.Graph.RegularOriginal.addresses.match_1.eq_2	propext,Classical.choice,Quot.sound
+RegularOriginal	Paper01.Graph.RegularOriginal.forward.eq_2	propext,Classical.choice,Quot.sound
+RegularOriginal	Paper01.Graph.RegularOriginal.forward.eq_1	propext,Classical.choice,Quot.sound
+RegularOriginal	Paper01.Graph.RegularOriginal.replay.eq_def	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.prefix_accounting._proof_1_5	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.bitAt._proof_1	propext
+StarOriginal	_private.StarOriginal.0.Paper01.StarForest.Original.forward_queries	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.prefix_accounting	propext,Classical.choice,Quot.sound
+StarOriginal	_private.StarOriginal.0.Paper01.StarForest.Original.replay.match_1.eq_2	
+StarOriginal	_private.StarOriginal.0.Paper01.StarForest.Original.advance_real	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.forward.eq_1	
+StarOriginal	Paper01.StarForest.Original.prefix_accounting._proof_1_4	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.bitAt.eq_1	propext
+StarOriginal	_private.StarOriginal.0.Paper01.StarForest.Original.addresses.match_1.eq_3	
+StarOriginal	_private.StarOriginal.0.Paper01.StarForest.Original.bitAt_answer	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.ask.eq_1	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.replay.eq_1	propext
+StarOriginal	Paper01.StarForest.Original.compiled_rule_correct	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.replay.eq_2	propext
+StarOriginal	Paper01.StarForest.Original.addresses.eq_3	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.forward.eq_2	
+StarOriginal	_private.StarOriginal.0.Paper01.StarForest.Original.replay.match_1.eq_1	
+StarOriginal	Paper01.StarForest.Original.replay.eq_def	propext
+StarOriginal	_private.StarOriginal.0.Paper01.StarForest.Original.forward_eval	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.forward.eq_3	
+StarOriginal	Paper01.StarForest.Original.replay_run_succ	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.adjacency_original	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.oracle.eq_1	
+StarOriginal	_private.StarOriginal.0.Paper01.StarForest.Original.addresses.match_1.eq_1	
+StarOriginal	_private.StarOriginal.0.Paper01.StarForest.Original.forward_batches	propext,Classical.choice,Quot.sound
+StarOriginal	Paper01.StarForest.Original.addresses.eq_2	propext,Classical.choice,Quot.sound
+StarOriginal	_private.StarOriginal.0.Paper01.StarForest.Original.addresses.match_1.eq_2	
+StarOriginal	Paper01.StarForest.Original.addresses.eq_1	propext,Classical.choice,Quot.sound

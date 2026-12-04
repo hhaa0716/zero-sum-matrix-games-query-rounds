@@ -1,0 +1,17 @@
+{
+  "module": "RankCheck.J2Proxy",
+  "source": "RankCheck/J2Proxy.lean",
+  "source_sha256": "57e4126b1cb8a961c840d1cc624d434931d1be9932326526f228572c2977969f",
+  "object_sha256": "12cdc948b047aa0ad5a710186d95f317f2ea11d411d3ae2e3bc1bd17dc973b26",
+  "toolchain": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "manifest_sha256": "06cafabfb7455d625791646bfbd9176aea71be026a3026108fd2cc1dfa81e6cc",
+  "public_theorems": {
+    "expanded_value_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "strict_compile": "'RankCheck.J2Proxy.expanded_value_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "kernel": "replaying RankCheck.J2Proxy\n"
+}

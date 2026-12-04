@@ -1,0 +1,828 @@
+{
+  "overall_exit": 0,
+  "initial_diagonal_objects": 0,
+  "build_order": [
+    "DiagCompose",
+    "DiagGridProb",
+    "DiagAlgorithm",
+    "DiagonalCoarse",
+    "DiagParams",
+    "DiagCoarseStage",
+    "DiagWindowDecode",
+    "DiagWindowExecution",
+    "DiagTwoRate",
+    "DiagTrialEnd",
+    "DiagGoodHistory",
+    "DiagPolicyRound",
+    "DiagTrialProbability",
+    "DiagParamFacts",
+    "DiagFine",
+    "DiagFiniteUpper",
+    "DiagCoarseCost",
+    "DiagParameter",
+    "DiagProduct",
+    "DiagonalDraws",
+    "DiagonalConfidence",
+    "DiagActualDraws",
+    "DiagSpeed",
+    "DiagTotals",
+    "DiagonalBudgetArithmetic",
+    "DiagonalGateParameters",
+    "DiagonalInterpolate",
+    "DiagFrontBridge",
+    "DiagonalBinaryLower",
+    "DiagonalValueMain"
+  ],
+  "roots": [
+    "DiagonalValueMain"
+  ],
+  "endpoints": {
+    "Paper01.DiagonalValueMain.upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagonalValueMain.sublog": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagonalValueMain.lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagFiniteUpper.finite_hard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagonalBinaryLower.every_dimension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "started_utc": "2026-11-26T20:01:23.513667+00:00",
+  "finished_utc": "2026-11-26T20:05:43.725402+00:00",
+  "source_sha256": {
+    "DiagActualDraws.lean": "0b97a8f6089eb5929ac490244840910b82d21c6a4805b8b4c9cdd1dfe30ee1eb",
+    "DiagAlgorithm.lean": "808c73b3c8863126bf5460a3aaf31b83bc6f6c4895dac04be54aeea7be664416",
+    "DiagCoarseCost.lean": "6e1d8efec605e88243efbbb2df10127300734a3479592dd7e5af406488459ebf",
+    "DiagCoarseStage.lean": "6aa81c7102f82e4927e34fa25dc514e014be6f15769224d19308189edf133aa9",
+    "DiagCompose.lean": "618b61b3694ba4ca53ae96c5925196261bd6880dd8aba099b417a31aac6ee3e5",
+    "DiagFine.lean": "8a86a327f98ad8ff86f9dd0b6c1f9cc6e59ebda3c471a0cac8d9c28de7bdd52a",
+    "DiagFiniteUpper.lean": "c0a0bb0c6d611ce5ee851638e4605d6a374461e1c7fdec9a8fc118ea5152d8b3",
+    "DiagFrontBridge.lean": "0eddf2c9bcc34fd574b6fd2a885f906c23bb1fe626f6b735b41c280f36232f90",
+    "DiagGoodHistory.lean": "3e1095d57e994ae02049a3ae2e700b8021d9364f72db13da8421a0d447464fb8",
+    "DiagGridProb.lean": "036ab8cdcbb8b2227bfe456fa73ed05888749ae37506716bc1322d9e30622a7f",
+    "DiagonalBinaryLower.lean": "40de8abbd9c1250fa1bf7f95409f9390252716242bbd1496fd38cd00a82a4128",
+    "DiagonalBudgetArithmetic.lean": "35867443e46b0a73a5fc2c2ed4b806f597f80f5336decce042b4f828c2d81a7d",
+    "DiagonalCoarse.lean": "45ed39d4b9799246c5aff888fbecfeac7c20fffe46ca3b313ec7ed8061ca0aa9",
+    "DiagonalConfidence.lean": "590553412251600e7f186f7fc2b5139d4df5536407d554d2b6161dc9bf48b7e4",
+    "DiagonalDraws.lean": "5330105233a7b2667335fc44b95805d318089cf6885574471cbc00123423874a",
+    "DiagonalGateParameters.lean": "4971d4515ec34bba2ea80b7942895414a0f48899b8d8c3df2d445a1688a99061",
+    "DiagonalInterpolate.lean": "79fd1f3ba5a56a0fe8341df3da0392d9ee9c4ac33ed20920f2cb3de18c2f100c",
+    "DiagonalValueMain.lean": "9448fbb7180bfb05343a11e88f70775f82d1be0a3f25a777412fe203da42b128",
+    "DiagParameter.lean": "d9995e7356e017d6ca389bdab8a274dab7c26cedbdb036e6e54b616a9811e14f",
+    "DiagParamFacts.lean": "137ab513a18f0a21b299cb50ccdc2f01418229342eaf32b4b0c6f2bcaa8077ad",
+    "DiagParams.lean": "aba7524d0a0c609c59fc02ff877be107fdaec67157f57e4d393cdc8a4905a7c6",
+    "DiagPolicyRound.lean": "777ac62c6d77b565caa755b23d0efa596c7ed43b512b441d3c252dd14906ef37",
+    "DiagProduct.lean": "7c9d0d34de147898a02e12855d1ac59699763e874b7d0adfc480600d786d0d9b",
+    "DiagSpeed.lean": "dcfc233cc927943f216d72f235f1ee38ea39ecff1b09d281868d1c0f2f75f621",
+    "DiagTotals.lean": "c0c02ee57fcef517713757a75320c020d90f0c97e5cb70ad6373c02b795c3b7b",
+    "DiagTrialEnd.lean": "97caed5170be311c513112e5ab8f41c032721389f79fd507d181ca0a4b376168",
+    "DiagTrialProbability.lean": "ce9dd0a829b89c596003f311bd0a4478379835b97a0095143f1ea9b3dafe8edd",
+    "DiagTwoRate.lean": "d78f475c9320aa27e315636e741565b00c1ec7922d45d5b04db25d864bf2d432",
+    "DiagWindowDecode.lean": "31b4ba13aa37fb22a7d18529c0180f94901d9a70ab1cd073b238530a0900cf59",
+    "DiagWindowExecution.lean": "8b0106fd23982d03cbc8734734c4ff9a68ac63d048c0cf03afd52ac79d9b9d39",
+    "lake-manifest.json": "78a6093d31305b2c6b9699dd1aa871346a01bdb06abb94a8b10576b700972201",
+    "lakefile.toml": "315ebcdecc5fed423d43d15f3ec82d23f1f3fb2ab9d9c9e701bfa40a14cf1609",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "object_sha256": {
+    "DiagCompose": "855b742ecb7be206d82c10ed137beaae5be52a7a90e67adcb5664f4909007c33",
+    "DiagGridProb": "d49b5a2bc31da3742132bd5749243b574d25f43efc6f6f2cfd2e6c8085e85f1f",
+    "DiagonalCoarse": "3643af8b78cf616d0981f5381cb3e5980f69151292b2a93568042dc91480fbdf",
+    "DiagParams": "2387c36960842b39f5686c4e1554aea7b36ea5f90978acb75e3e37df8461c5c7",
+    "DiagWindowDecode": "daafd89ea7de03e018ddfd886fae5cfc8209efa7514c52262e17a670e23478d3",
+    "DiagAlgorithm": "43a09e0b51ab1b612bebb4afaa9c9ced3c638659edb6f4d2c5eb7193c247a88c",
+    "DiagCoarseStage": "5d185522ed6f4ad2608fa892c7c97e3e10d998dc1ede6fd58cde3399385a5085",
+    "DiagWindowExecution": "de13d5c47fa3d99dd7472a004bc9e263348d441e37ef7cbfcd4a680f03ba81c7",
+    "DiagTwoRate": "78a31bbd5a6c44ddfcc9c8ebb256db70dd3b0f82a7a553ef9687e4814fc6474a",
+    "DiagParamFacts": "1fd0b8c562cf52c7e535b3415e084645dd6eea07c66dfd933560bfaa68fb4efb",
+    "DiagTrialEnd": "14711f25f61e457bb50b3ddb1a7f713dda3da0bedfe8ffe0ddd40c1cf638d2e8",
+    "DiagCoarseCost": "cf436ec089d92ff48def4314a66557dbde403097ee6f8972bb04e80d506a7ec9",
+    "DiagGoodHistory": "022337df1d2fee2005395724e6d1623723181936cfe02df8a659431fe383a502",
+    "DiagParameter": "9130c3734cf46dcf1f6c25276a5f0688211d2d17751d261be733bcebd3a063d5",
+    "DiagPolicyRound": "de5c28abeaa5e7b21a869fdba423711c03b4928bb44e297316788a13442317b5",
+    "DiagProduct": "6df1f5a467d570a3a2661e8f8717fe2dac491d614057ce2a7ab3d96c43a97b69",
+    "DiagTrialProbability": "b1e39b1c9218f004157f525bf02cb3d14dbd475dea7c388777e4bb6953aaf1f5",
+    "DiagonalDraws": "b1f18609e73d054db2f3cbdc85d1a8a52aa517b74d1305b72966b1c293f5b6e2",
+    "DiagonalConfidence": "15d5c5b621a8bfaf9bf6806c6bde7c054f30aa11a3f325874fc0d6f3680a9cad",
+    "DiagFine": "228562eee142a6f178939e1791398d4b2aa2fa969bc74da8f0645b1ab18ae63d",
+    "DiagSpeed": "1d2c229305ebc1439c4fb8a2fdc77c541ef123f3d155aa07a18f9c1b78662c63",
+    "DiagActualDraws": "b4c0e3bd927e1a237e2b6c78f38ca8e8ccdb17ef8d5ad4ddaf95064950eaa5b2",
+    "DiagonalBudgetArithmetic": "80bde3f5fd896b718ff57ce710f1bfbd795cfdc7c2f9bec62e74d445d65406a9",
+    "DiagFiniteUpper": "36a19f8e58aa10e606d0332cefe3a68e8560d4a4ae519a390238e9cefba4c770",
+    "DiagTotals": "a5b3ad200281042e2af3ea73c3cee6b8b073dce77848c40826fcc4bb55574d86",
+    "DiagonalGateParameters": "296e31542a348de5168bb05cfa083a06c164957db64721ad7e8d8cbc05a7dbfb",
+    "DiagonalInterpolate": "f57c22e313b12c1d4ea0feee05d563d557b0e2816f4a53ff0e685af3f6bd0b99",
+    "DiagFrontBridge": "af39c724aecd40476be8ab3dcd8e269c5d7b65f06719cf028fb33b1a747fb72f",
+    "DiagonalBinaryLower": "28497a578beccfe493de629cf8afd00719bb7256c0c200d16ccd7a1d7df6a7e0",
+    "DiagonalValueMain": "3258f10b6f55f914dfde0f776fcbcc96e65e095d7d0f7c8b89168c2bcadccf07"
+  },
+  "public_axioms": {
+    "BinaryReduction.CrossMain.decoder.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BinaryReduction.CrossMain.queryRule.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BinaryReduction.DiagonalCoarse.queryRule_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagActualDraws.C.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagActualDraws.eventual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagActualDraws.finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagAlgorithm.HardAlgorithm.hasAlgorithm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagAlgorithm.algorithm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagAlgorithm.hard_algorithm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagCoarseCost.bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagCoarseStage.actual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagCoarseStage.out.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagCoarseStage.rule.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagCompose.decode_run": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Paper01.DiagCompose.join.eq_1": [],
+    "Paper01.DiagCompose.paid_append": [
+      "propext"
+    ],
+    "Paper01.DiagCompose.run_join": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Paper01.DiagCompose.run_prefix": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Paper01.DiagFine.bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagFine.out.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagFine.rule.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagFiniteUpper.finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagFiniteUpper.finite_hard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagFront.binary_block": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagGoodHistory.init": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagGoodHistory.step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagGoodHistory.terminal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagGridProb.finite_coarse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagGridProb.select_success": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagGridProb.selected_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagGridProb.selected_stat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagGridProb.two_stage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParameter.Bounds.amax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParameter.Bounds.apos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParameter.Bounds.big": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParameter.Bounds.cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParameter.Bounds.invtol": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParameter.Bounds.iter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParameter.Bounds.large": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParameter.Bounds.mesh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParameter.Bounds.steps_lin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParameter.Bounds.tol": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParameter.at_dimension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParameter.bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParams.L.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParams.a_le_quarter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParams.a_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParams.coarse_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParams.coarse_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParams.d.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParams.delta_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParams.e_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParams.error_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParams.intervals_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParams.precision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParams.s_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParams.s_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParams.xi_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagParams.xi_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagPolicyRound.excludes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagProduct.cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagProduct.log_absorb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagSpeed.eventually_beats": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagSpeed.little_o": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagTotals.paid_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagTotals.rounds_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagTotals.rounds_sublog": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagTrialEnd.excludes_of_round": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagTrialEnd.excludes_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagTrialEnd.finish_trial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagTrialProbability.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagTrialProbability.success": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagTwoRate.centers_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagTwoRate.find_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagWindowDecode.finish_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagWindowExecution.finishHist.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagWindowExecution.out.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagWindowExecution.out_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagWindowExecution.out_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagWindowExecution.resources": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagWindowExecution.success": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagWindowExecution.transcript.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagonalBinaryLower.budget_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagonalBinaryLower.every_dimension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagonalBudgetArithmetic.normalize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagonalConfidence.actual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagonalConfidence.from_polylog": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagonalConfidence.polylog_le_dimension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagonalConfidence.terminal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagonalDraws.finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagonalGateParameters.choose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagonalGateParameters.eventual_hypotheses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagonalInterpolate.bracket": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagonalValueMain.lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagonalValueMain.sublog": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.DiagonalValueMain.upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.FrontBlind.pay.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.FrontHistory.Xcenter.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.FrontHistory.Ycenter.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.FrontHistory.center.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.FrontHistory.output.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "predecessor_libraries": {
+    "frontier": {
+      "count": 107,
+      "sha256": "e74bb9f7c29f15243241304fb6ff28f76d0219a6b7f5d0f6721fe221ba91a437"
+    },
+    "base": {
+      "count": 286,
+      "sha256": "4c0c68e15bc81dfb6079c3794a1820969ead7550081afd99ac25f9a55392f975"
+    }
+  },
+  "external_revisions": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "kernel_replayed": [
+    "DiagActualDraws",
+    "DiagAlgorithm",
+    "DiagCoarseCost",
+    "DiagCoarseStage",
+    "DiagCompose",
+    "DiagFine",
+    "DiagFiniteUpper",
+    "DiagFrontBridge",
+    "DiagGoodHistory",
+    "DiagGridProb",
+    "DiagParamFacts",
+    "DiagParameter",
+    "DiagParams",
+    "DiagPolicyRound",
+    "DiagProduct",
+    "DiagSpeed",
+    "DiagTotals",
+    "DiagTrialEnd",
+    "DiagTrialProbability",
+    "DiagTwoRate",
+    "DiagWindowDecode",
+    "DiagWindowExecution",
+    "DiagonalBinaryLower",
+    "DiagonalBudgetArithmetic",
+    "DiagonalCoarse",
+    "DiagonalConfidence",
+    "DiagonalDraws",
+    "DiagonalGateParameters",
+    "DiagonalInterpolate",
+    "DiagonalValueMain"
+  ],
+  "independent_lake_build_exit": 0,
+  "lake_library_roots": [
+    "DiagActualDraws",
+    "DiagAlgorithm",
+    "DiagCoarseCost",
+    "DiagCoarseStage",
+    "DiagCompose",
+    "DiagFine",
+    "DiagFiniteUpper",
+    "DiagFrontBridge",
+    "DiagGoodHistory",
+    "DiagGridProb",
+    "DiagParamFacts",
+    "DiagParameter",
+    "DiagParams",
+    "DiagPolicyRound",
+    "DiagProduct",
+    "DiagSpeed",
+    "DiagTotals",
+    "DiagTrialEnd",
+    "DiagTrialProbability",
+    "DiagTwoRate",
+    "DiagWindowDecode",
+    "DiagWindowExecution",
+    "DiagonalBinaryLower",
+    "DiagonalBudgetArithmetic",
+    "DiagonalCoarse",
+    "DiagonalConfidence",
+    "DiagonalDraws",
+    "DiagonalGateParameters",
+    "DiagonalInterpolate",
+    "DiagonalValueMain"
+  ],
+  "lake_build_log_sha256": "0404cffcd4a11b5bb9880b6b120e15d32c3c8d729a82d0117c1491927694099c",
+  "explicit_source_theorems": [
+    "BinaryReduction.DiagonalCoarse.queryRule_correct",
+    "Paper01.DiagActualDraws.eventual",
+    "Paper01.DiagActualDraws.finite",
+    "Paper01.DiagAlgorithm.HardAlgorithm.hasAlgorithm",
+    "Paper01.DiagAlgorithm.algorithm",
+    "Paper01.DiagAlgorithm.hard_algorithm",
+    "Paper01.DiagCoarseCost.bounds",
+    "Paper01.DiagCoarseStage.actual",
+    "Paper01.DiagCompose.decode_run",
+    "Paper01.DiagCompose.paid_append",
+    "Paper01.DiagCompose.run_join",
+    "Paper01.DiagCompose.run_prefix",
+    "Paper01.DiagFine.bounds",
+    "Paper01.DiagFiniteUpper.finite",
+    "Paper01.DiagFiniteUpper.finite_hard",
+    "Paper01.DiagFront.binary_block",
+    "Paper01.DiagGoodHistory.init",
+    "Paper01.DiagGoodHistory.step",
+    "Paper01.DiagGoodHistory.terminal",
+    "Paper01.DiagGridProb.finite_coarse",
+    "Paper01.DiagGridProb.select_success",
+    "Paper01.DiagGridProb.selected_measurable",
+    "Paper01.DiagGridProb.selected_stat",
+    "Paper01.DiagGridProb.two_stage",
+    "Paper01.DiagParameter.at_dimension",
+    "Paper01.DiagParameter.bounds",
+    "Paper01.DiagParams.a_le_quarter",
+    "Paper01.DiagParams.a_pos",
+    "Paper01.DiagParams.coarse_le_one",
+    "Paper01.DiagParams.coarse_pos",
+    "Paper01.DiagParams.delta_pos",
+    "Paper01.DiagParams.e_pos",
+    "Paper01.DiagParams.error_bound",
+    "Paper01.DiagParams.intervals_pos",
+    "Paper01.DiagParams.precision",
+    "Paper01.DiagParams.s_le_one",
+    "Paper01.DiagParams.s_pos",
+    "Paper01.DiagParams.xi_lt_one",
+    "Paper01.DiagParams.xi_pos",
+    "Paper01.DiagPolicyRound.excludes",
+    "Paper01.DiagProduct.cost",
+    "Paper01.DiagProduct.log_absorb",
+    "Paper01.DiagSpeed.eventually_beats",
+    "Paper01.DiagSpeed.little_o",
+    "Paper01.DiagTotals.paid_bound",
+    "Paper01.DiagTotals.rounds_bound",
+    "Paper01.DiagTotals.rounds_sublog",
+    "Paper01.DiagTrialEnd.excludes_of_round",
+    "Paper01.DiagTrialEnd.excludes_prefix",
+    "Paper01.DiagTrialEnd.finish_trial",
+    "Paper01.DiagTrialProbability.measurable",
+    "Paper01.DiagTrialProbability.success",
+    "Paper01.DiagTwoRate.centers_step",
+    "Paper01.DiagTwoRate.find_step",
+    "Paper01.DiagWindowDecode.finish_correct",
+    "Paper01.DiagWindowExecution.out_eq",
+    "Paper01.DiagWindowExecution.out_measurable",
+    "Paper01.DiagWindowExecution.resources",
+    "Paper01.DiagWindowExecution.success",
+    "Paper01.DiagonalBinaryLower.budget_lower",
+    "Paper01.DiagonalBinaryLower.every_dimension",
+    "Paper01.DiagonalBudgetArithmetic.normalize",
+    "Paper01.DiagonalConfidence.actual",
+    "Paper01.DiagonalConfidence.from_polylog",
+    "Paper01.DiagonalConfidence.polylog_le_dimension",
+    "Paper01.DiagonalConfidence.terminal",
+    "Paper01.DiagonalDraws.finite",
+    "Paper01.DiagonalGateParameters.choose",
+    "Paper01.DiagonalGateParameters.eventual_hypotheses",
+    "Paper01.DiagonalInterpolate.bracket",
+    "Paper01.DiagonalValueMain.lower",
+    "Paper01.DiagonalValueMain.sublog",
+    "Paper01.DiagonalValueMain.upper"
+  ],
+  "additional_generated_theorem_declarations": [
+    "BinaryReduction.CrossMain.decoder.congr_simp",
+    "BinaryReduction.CrossMain.queryRule.congr_simp",
+    "Paper01.DiagActualDraws.C.eq_1",
+    "Paper01.DiagCoarseStage.out.congr_simp",
+    "Paper01.DiagCoarseStage.rule.congr_simp",
+    "Paper01.DiagCompose.join.eq_1",
+    "Paper01.DiagFine.out.congr_simp",
+    "Paper01.DiagFine.rule.congr_simp",
+    "Paper01.DiagParameter.Bounds.amax",
+    "Paper01.DiagParameter.Bounds.apos",
+    "Paper01.DiagParameter.Bounds.big",
+    "Paper01.DiagParameter.Bounds.cap",
+    "Paper01.DiagParameter.Bounds.invtol",
+    "Paper01.DiagParameter.Bounds.iter",
+    "Paper01.DiagParameter.Bounds.large",
+    "Paper01.DiagParameter.Bounds.mesh",
+    "Paper01.DiagParameter.Bounds.steps_lin",
+    "Paper01.DiagParameter.Bounds.tol",
+    "Paper01.DiagParams.L.eq_1",
+    "Paper01.DiagParams.d.eq_1",
+    "Paper01.DiagWindowExecution.finishHist.congr_simp",
+    "Paper01.DiagWindowExecution.out.congr_simp",
+    "Paper01.DiagWindowExecution.transcript.congr_simp",
+    "Paper01.FrontBlind.pay.eq_1",
+    "Paper01.FrontHistory.Xcenter.eq_1",
+    "Paper01.FrontHistory.Ycenter.eq_1",
+    "Paper01.FrontHistory.center.congr_simp",
+    "Paper01.FrontHistory.output.congr_simp"
+  ],
+  "portable_replay_exit": 0,
+  "portable_replay_log_sha256": "6405a0ce53292df80ca022ac2e92f4846bbda7dafca901402f3dcf47a174b8fb"
+}

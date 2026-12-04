@@ -1,0 +1,12 @@
+{
+  "ZeroPublicCausal": "4b50ee1abf8e60ee495e4f4dc7aa40e6b7c7f1084c299c7a815a5d363125068b",
+  "ZeroPublicFinal": "fd90bc356b0e67a3abef7c2e9c89869865e6048ee3917d1acc148054b21ea01d",
+  "ZeroPublicMeas": "f2cc7324d6af1e5997250046272c2d48093cf793c92d14764feeac39e8d8a624",
+  "ZeroPublicProduct": "4803ce8c96f83f347900afe7fe8be6e48c6a0fb820cacb5036249112b9c38ba2",
+  "ZeroPublicRisk": "de225032a149e8402c8566874b88466f2ae357014802728c671f8b4a46908a02",
+  "ZeroPublicSampler": "f0cbe27cf1bac61df34a3e6980bc5faa5634c11cf758dc4853465cd4fc97fa63",
+  "ZeroPublicScale": "f3b9d9a587fd2880837cb05df937d83e59ff102952e9e4bce95094a93f69c39b",
+  "ZeroPublicSchedule": "b0711619b9267f877cb9c2f2d433c8d474a1ca96d169e13a7928d56020ce6561",
+  "ZeroPublicSingleton": "5722681af0612e7a8cdad4e7d6ddb615de9822168884181dd1597c830b759b79",
+  "ZeroPublicSolver": "5e717f1d5745845ef98d5ee4007ddfbe9df18be2ba7fa182f3171f713e96ca0b"
+}

@@ -1,0 +1,2 @@
+'Paper01.GapEndRead.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapEndRead.observable' depends on axioms: [propext, Classical.choice, Quot.sound]

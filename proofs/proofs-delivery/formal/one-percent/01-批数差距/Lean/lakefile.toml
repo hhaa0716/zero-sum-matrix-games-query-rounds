@@ -1,0 +1,12 @@
+name = "BatchGapAudit"
+version = "0.1.0"
+defaultTargets = ["BatchGapAudit"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[require]]
+name = "CrossCompleteAudit"
+path = "../../Lean01-NearLinear-Complete/lean"
+
+[[lean_lib]]
+name = "BatchGapAudit"
+roots = ["BatchGapAudit", "FloorUpper", "GuardCollision", "GuardExpected", "GuardForced", "GuardHardRisk", "GuardNoisePayoffs", "GuardNoiseRisk", "GuardPairPayoffs", "GuardPayoffs", "GuardReplay", "GuardScale", "GuardTraceRisk", "MixtureObstruction", "TunedOriginal", "TunedUpper", "VerifiedWindow"]

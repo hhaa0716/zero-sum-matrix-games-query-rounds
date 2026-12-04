@@ -1,0 +1,3 @@
+'Paper01.DiagonalValueMain.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.DiagonalValueMain.sublog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.DiagonalValueMain.lower' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,14 @@
+{
+  "SparsePrivateWitness": "e77e1fe25e4dfc3f3afea5b7ffb636502a37b29d9e076d55dff2e46489ebd72e",
+  "SparseProtocol": "3e5e960dd5b09e15b1121ef0d63f88fce01c403ef025eb277ba856ce3ac11ac0",
+  "SparseProtocolCost": "964af1e15004e9dcaf7bdf99fc579892d9fce88f5bfbe8135b5a27b7adc41549",
+  "SparseRates": "41643b7d86ec177b3d8a6978ae9a6e73a54954b628ceaba8dc6ce6b3c6e1d3cf",
+  "SparseRun": "38c359915336528f94786eb3c132464906b162d1212f73ff1d17b45caca3cbd0",
+  "SparseSchedule": "5ed11d717b8039afa3cf1cd4bff54e3f4c7b2673c0d5e13196d8dc3729db5d7d",
+  "SparseScheduleCost": "d0d1d93f1c88efa641853a96f83c5693e62fd07c2447de5d16b17934efb9be3a",
+  "SparseTerminal": "c461b1a2f7dbdfd56485b8f3aca4caf3f6f8d9170d5473428e392f46480f5ed5",
+  "SparseUpper": "34a0fc96fa9f7d7f396e7d2d6fa35081b3ec0f1f379231d14241eaf9c0b15d19",
+  "StageBudget": "1209d9dcba0f95f3b501094e31d7d06622d39d483325212ea9c169e4eb385600",
+  "TerminalCompletion": "9b5ceb9cc6300029c44ded74c0bdfd9eff4a1ef059e99342723c51c63472e89b",
+  "ThresholdCounts": "6b003c79023e30753d9d099183075238180e3d58ef7f2c18a8a77a00df2a331b"
+}

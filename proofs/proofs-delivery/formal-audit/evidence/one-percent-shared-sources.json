@@ -1,0 +1,13 @@
+{
+  "handoff_members": 220,
+  "math_source_files_including_drivers": 192,
+  "package_roots": [
+    "01-201批/Lean",
+    "01-201批/Upper",
+    "01-批数差距/Lean",
+    "Lean01-NearLinear-Complete/lean"
+  ],
+  "matching_shared_modules_checked": 114,
+  "git_revisions_checked": 0,
+  "verified": true
+}

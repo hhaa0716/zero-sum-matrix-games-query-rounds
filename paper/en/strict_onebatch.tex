@@ -1,0 +1,50 @@
+\par\Needspace{5\baselineskip}
+\pdfbookmark[2]{H.1 Optimal one-round error and coarse multiround estimates}{nav-h-onebatch}
+\hypertarget{strict-one-proof}{}\subsection*{H.1\quad Optimal one-round error and coarse multiround estimates}
+
+\paragraph{A single predetermined round.}
+Set $t_0=y/8$ and $t_{j+1}=\min(2t_j,x/10)$, stopping at $t_H=x/10$.
+At layer $j$, independently draw $d_j=\lceil e^{2t_j}x^2 y(j+1)^4\rceil$ uniform samples with replacement on each side. Read the full lines of the first layer and the rectangle between all samples on the two sides. The full lines cost $O(nx^{9/4}y)$, and the rectangle has side lengths at most $O(n^{1/5}x^2 y^6)$, for a combined cost of $o(nx^3)$. Write $b_j=\min(1,2(D+1)/t_j)$. On each side restrict local strategies to place mass at most $b_j$ outside the union of the first $j+1$ layers for every $j$. Fill unread entries with zeros and output the value over these two strategy sets.
+
+\paragraph{Uniformity against an opponent selected from the transcript.}
+Fix a true comparator $p$. Define $p^{(i)}=\min(p,e^{t_i}U)$ coordinatewise,
+$p^{(-1)}=0$, $u_i=p^{(i)}-p^{(i-1)}$, and $u_*=p-p^{(H)}$.
+The inequality $r\ln r-r+1\ge(t-1)(r-e^t)_+$ for $r\ge0,\ t>1$ gives
+$\|(p-e^tU)_+\|_1\le D/(t-1)$. Assign a sampled slot with label $a$ in layer $i$ weight $n u_i(a)/d_i$, retaining the final tail $u_*$. In expectation each empirical layer recovers its true weights. Independence between the two sides allows us to condition first on the labels drawn at each opposing layer. Take $N_j=d_j$ for a sampled layer and $N_*=n$ for the unrestricted tail. By Hoeffding's inequality, the empirical payoff error for layer $i$ is, simultaneously at every label in layer $j$, at most
+\[
+ C_0e^{t_i}\sqrt{(\ln(2N_j)+y)/d_i}.
+\]
+The failure probability can be made at most $x^{-6}$ for each of the $O(y^2)$ layer pairs. The same bound with $N_j=1$ controls the total mass error of layer $i$. Exchange the two sides and take a union bound.
+
+Rescale the empirical weights in layer $i$ to total mass $\|u_i\|_1$. This adds at most that layer's mass error to its payoff error. If its empirical mass is zero, put the required mass on any slot in the layer. The truncation bound implies that the resulting layers together with $u_*$ form a feasible local strategy. Group opposing labels by the first layer in which they appear, including the unsampled tail as the last group. Their masses are at most $1,b_0,\ldots,b_H$, respectively. Since $\ln(2d_j)=O(t_j+y)$ and $t_j$ grows geometrically until capped, the logarithmic factors from the opposing groups satisfy
+\[
+ \sqrt y+\sum_{j=1}^H b_{j-1}\sqrt{t_j+y}+b_H\sqrt{x+y}
+     =O\bigl(\sqrt y+(D+1)/\sqrt y\bigr).
+\]
+Multiplying by $e^{t_i}/\sqrt{d_i}$ and summing over $i$ bounds the payoff error of the representative relative to the original strategy by $O((1+(D+1)/y)/x)$, uniformly against all local opponents. An unread entry avoids both first layers and all samples on at least one side. Any local strategy pair therefore places mass at most $2b_0b_H$ on unread entries. The two representatives bound the local game value from opposite sides. Adding $\tau$ and the zero-filling error gives the one-round upper bound of Theorem D.
+
+\paragraph{Hiding the difference in one base entry.}
+Take $R=\lfloor n/x^6\rfloor$ and $m=\lceil x^{10}\rceil$. Independently hide one special label uniformly among $R$ row labels and one among $m$ column labels. First suppose $D\ge\sqrt y$. Put $\beta=1/\lceil256x/D\rceil$ and $\sigma=1/\lceil256\max(1,y/D)\rceil$. Ordering the groups as special, ordinary, the two base matrices are
+\[
+ \begin{pmatrix}u&1/2-\sigma\\1/2-\beta&1/2\end{pmatrix},
+ \qquad u\in\{3/4,1\},\qquad z_u=u-1/2+\beta+\sigma .
+\]
+Equalizing the two actions gives optimal masses $\beta/z_u,\sigma/z_u$ on the special row and column, respectively, and value $1/2-\beta\sigma/z_u$. The values are separated by at least $\beta\sigma/4$.
+Expand the rational payoffs using cyclic binary blocks of period $e=4/(\beta\sigma)$, with $ec$ ones in each row and column of the block for payoff $c$. Spread the optimal strategies uniformly over the ordinary labels within their group and then uniformly over phases. Every pure deviation earns the corresponding base payoff, preserving the value and saddle point. Make $\lfloor n/(eR)\rfloor$ and $\lfloor n/(em)\rfloor$ complete copies on the two sides, respectively, then pad with copies of fixed actions. Give equal mass to complete copies and zero mass to the remainder. Since $e=O(xy)$, the complete copies occupy more than half the dimension. On a side with $K$ base labels and special mass $u'$, the final relative entropy is at most $2\ln2+u'\ln K$. Using $1/z_u\le4$, $\ln R\le x$, and $\ln m\le11y$ shows that both sides satisfy the radius $D$.
+
+The physical-to-base address map is common to both matrices and independent of the secrets. Within a single round, a given random tape selects exactly the same addresses on both matrices. Each address hits the special intersection with probability $1/(Rm)$. Averaging over the random query count under the expected budget, the common-transcript coupling for an equal mixture of the two matrices bounds distinguishing success by $1/2+Cnx^3/(2Rm)=1/2+o(1)$. Error below half the value separation would distinguish them with probability $2/3$, a contradiction.
+
+To cover $D=0$, keep the same address layout but use group matrix
+$M^{-1}\bigl(\begin{smallmatrix}u&1/4\\1/4&1/2\end{smallmatrix}\bigr)$, where $M=\lceil128x\rceil$. The values differ by $1/(48M)$. Use the same expansion with period $4M$. A uniform mixture on the complete copies has expected payoff in $[0,1/M]$ against every opposing physical pure action. The uniform distribution on the padded actions differs from this mixture by at most $4M\max(R,m)/n=o(1/x)$ in total variation. Thus the physical uniform strategy on each side is $\tau$-optimal and has relative entropy zero. The coupling still applies, giving an $\Omega(1/x)$ lower bound for every $D$. Combining this with the construction for $D\ge\sqrt y$ proves the one-round claim.
+
+\paragraph{The coarse interval for subsequent rounds.}
+For $1/x\le w\le1$, an interval of width at most $w$ containing the value can be obtained with probability at least $5/6$ in $O(1+(D+1)/(xw))$ rounds and $O(n(D+1)/w^2)$ queries per path. Set
+$\eta=w/8,\ \lambda=\ln(1+\eta),\ N=\lceil1024(D+1)/w^2\rceil$.
+Start every action on each side at weight $1/n$, so both initial totals are $1$. At each step sample $I,J$ independently from the current normalized row and column weights. Multiply the weight of row $i$ by $1+\eta A_{iJ}$ and the weight of column $j$ by $1+\eta(1-A_{Ij})$. Let $Z_R,Z_C$ be the weight totals after $N$ steps. Apply the log-sum variational inequality with the true comparators and use $\ln(1+\eta u)\ge u\lambda$. The interval
+\[
+ \left[1-\tau-\frac{\ln Z_C+D}{\lambda N},\
+              \tau+\frac{\ln Z_R+D}{\lambda N}\right]
+\]
+then contains $v$ deterministically. If the current mixed payoff is $m'$, the conditional expected growth factor of the product of the two totals is $(1+\eta m')(1+\eta(1-m'))\le(1+\eta/2)^2$. By Markov's inequality, with probability at least $11/12$ the interval width is at most
+$2\tau+(2D+\ln12)/(\lambda N)+[2\ln(1+\eta/2)-\lambda]/\lambda\le w$.
+Divide the steps into blocks of length $\ell\le\lceil x/w\rceil$ as in \hyperlink{tightbudget}{Appendix F.3}. First read the rectangle of candidates drawn in advance for rejection sampling, then the selected full lines. For general rational payoffs, each candidate's cumulative weight multiplier is a product of observed entries' update factors in the rectangle. Every factor lies in $[1,1+\eta]$, so the same acceptance probability applies (see \hyperlink{joint-var}{Appendix F.5}). For each step and each side, draw $\lceil(1+\eta)^{\lceil x/w\rceil}\ln(48N)\rceil$ candidates in advance. The probability of any discrepancy from the ideal trajectory is at most $1/24$. Since the density multiplier is $O(n^{1/8})$ and the block length is $O(x^2)$, each block reads at most $n\ell$ rectangular entries and $2n\ell$ entries on full lines. The same caps hold if any candidate pool produces no accepted sample.

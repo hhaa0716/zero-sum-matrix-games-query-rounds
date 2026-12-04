@@ -1,0 +1,2 @@
+'Paper01.Upper.CachedCompiler.cached_causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.Upper.CachedCompiler.compile' depends on axioms: [propext, Classical.choice, Quot.sound]

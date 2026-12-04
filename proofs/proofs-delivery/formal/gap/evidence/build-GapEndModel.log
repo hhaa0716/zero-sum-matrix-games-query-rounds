@@ -1,0 +1,3 @@
+'Paper01.GapEndModel.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapEndModel.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapEndModel.performance' depends on axioms: [propext, Classical.choice, Quot.sound]

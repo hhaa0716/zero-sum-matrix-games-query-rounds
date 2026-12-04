@@ -1,0 +1,2 @@
+'Paper01.TightBinaryReader.read_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.TightBinaryReader.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]

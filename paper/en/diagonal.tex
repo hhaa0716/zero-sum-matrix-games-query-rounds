@@ -1,0 +1,45 @@
+\pdfbookmark[2]{F.1 Coarse value estimation and parallel tests at nearby thresholds}{s4-diag-upper}
+\hypertarget{diagonal-upper}{}\subsection*{F.1\quad Coarse value estimation and parallel tests at nearby thresholds}
+Throughout this appendix, write $x=\log n$ and $y=\log x$, and set $s=1/x$. First run the uniform hitting algorithm of Theorem B(i) at accuracy $u=x^{-3/4}$ to obtain an estimate $c$. Its proof uses the initial sampling parameter $L_0=1+\lceil\log(6(n+1)n^k)\rceil$, where $k$ is the support bound for the empirical strategies in the coarse estimation step. On either side, the probability of missing any large violation set is at most $(n+1)n^k\exp(-L_0)\le1/[6\exp(1)]$. A union bound over the two sides shows that the coarse interval $[c-u/2,c+u/2]$ contains the true value with probability at least $5/6$. On every random path this stage uses $O(x^{3/4})$ rounds and $O(n x^{23/4})$ queries.
+
+Divide the coarse interval of width $u$ into $M=\lceil 2u/s\rceil$ equal pieces. The grid spacing is at most $s/2$. At the grid points, run the two-scale threshold tests of \hyperlink{proof-upper}{Appendix A.5.1} in parallel. Put $M_0=\lceil2\sqrt x\rceil$, so $M\le M_0$ for $x\ge1$. Use the same sampling parameters throughout:
+\[
+ e=\frac{s}{4},\qquad \delta=\frac e{16},\qquad a=\frac{y}{4x},\qquad
+ T=\left\lceil\frac{321}{\sqrt{ae}}\right\rceil,\qquad
+ \xi=\frac{1}{72(M_0+1)(T+1)} .
+\]
+For the small and large truncation scales, respectively, take $b=a,1/4$ in $D_b=2^{8+\lceil b\log_2(2n)\rceil}$. At any real threshold $v$, a row certificate guarantees $\val(A)\ge v-e$, and a column certificate guarantees $\val(A)\le v+e$. The two feasibility constraints in Appendix A.5.1 and the contradiction derived from them apply even when $v$ lies outside the interval. In particular, if both sides remain feasible after an update, then some tail mass exceeds its threshold, $b_S=\sqrt{e/a}/4$ at the small scale or $b_L=\sqrt{ae}/4$ at the large scale. Weight the small-scale tail masses by $a$ and the large-scale masses by $1$. Each such step consumes at least $\sqrt{ae}/4$ in weighted mass. By Lemma~2, across both sides the small-scale tail masses sum to at most $16/a$ and the large-scale masses to at most $16/(1/4)=64$. Thus the total weighted mass is at most $80$. Our choice of $T$ guarantees a certificate if all samples succeed.
+
+Use a fresh random tape for the fine estimation step. Conditional on any coarse interval containing the true value, the conditional failure probabilities of the four coverage events and the two empirical approximations at each step of each threshold test sum to at most $6\xi$. A union bound over steps and thresholds gives probability at least $1-6(M+1)T\xi\ge11/12$ that all certificates are valid. Write the grid points as $v_0<\cdots<v_M$. When the coarse step succeeds, the endpoints give $\val(A)\ge v_0$ and $\val(A)\le v_M$ directly. For each interior point, use the threshold test to label it as a lower bound if it returns a row strategy and an upper bound if it returns a column strategy. If $j$ is the index of the first upper-bound label from the left, then $j-1$ carries a lower-bound label, even if the interior labels are nonmonotone. Whether the labels come from endpoints or tests, $v_{j-1}-e\le\val(A)\le v_j+e$. Return the midpoint of the two grid points. Its error is at most $u/(2M)+e\le s/2$. The probability that the coarse estimate fails or that it succeeds and the fine step fails is at most $1/6+1/12$. Hence the success probability on each input is at least $2/3$.
+
+\textbf{Cost on every random path.}
+Decoding uses only the $M-1$ interior replies. To match the formalized parallel rule, we charge for all $M+1=O(x^{1/4})$ grid points. Since $n^a=x^{1/4}$, $\delta^{-1}=64x$, and $\log(1/\xi)=O(\log x)$, the two sample sizes from Lemma~1 and the empirical strategy sample size satisfy
+\[
+             d_S=O(x^{21/4}),\qquad d_L=O(n^{1/4}x^5),\qquad k=O(x^3).
+\]
+In each step at each threshold, first read the full rows and columns of the small sample and the remaining entries of the rectangle induced by the large sample. Then read the full rows and columns in the supports of the empirical strategies. The fine estimation step therefore costs at most
+\[
+ (M+1)T(2nd_S+d_L^2+2nk)
+   =O\!\left(\frac{n x^{13/2}+\sqrt n\,x^{45/4}+n x^{17/4}}{\sqrt y}\right).
+\]
+For all sufficiently large $n$, we have $x^{19/4}\le\sqrt n$, so $n x^{13/2}$ also absorbs the rectangle term. Combining the queries across all thresholds takes two rounds per step. The total, including the coarse step, is $O(x^{3/4})+2T=O(x/\sqrt y)$ rounds. Both resource bounds hold even on tapes on which the coarse interval misses the value or sampling fails in the fine step.
+
+\par\Needspace{5\baselineskip}
+\pdfbookmark[2]{F.2 A hidden prefix whose length grows with the dimension}{s4-diag-lower}
+\hypertarget{diagonal-lower}{}\subsection*{F.2\quad A hidden prefix whose length grows with the dimension}
+Use the binary construction of \hyperlink{proof-lower}{Appendix A.5.2} with $h$ segments of $L$ letters each and an alphabet of size $m$. Put $D=2h(hL+1)$. The matrix has dimension $Dm^L$, and the strong and weak instances differ in value by at least $1/D$. When $D<x$, their acceptable value intervals of radius $1/(2x)$ are disjoint. For an algorithm using at most $hL$ rounds, let $q$ be its worst-case expected query count. Truncate before the queries would exceed $B=\lceil12q\rceil$. By Markov's inequality the success probability on the actual input is still at least $7/12$. Along the simulated transcript, each address causing an early divergence must guess both a hidden row and an unrevealed letter, an event of probability at most $m^{-(L+1)}$. The strong and weak instances are equiprobable, so $7/12\le1/2+B/m^{L+1}$. Consequently $q\ge m^{L+1}/288$ whenever $m^{L+1}\ge24$. This constant is independent of $h,L$.
+
+For a target dimension $n$, take
+\[
+ h=\lfloor\sqrt y\rfloor,\qquad L=\left\lfloor\frac{x}{16y}\right\rfloor,\qquad
+ D=2h(hL+1),\qquad m=\left\lfloor(n/D)^{1/L}\right\rfloor .
+\]
+For all sufficiently large $n$, we have $hL\ge x/(64\sqrt y)$ and $D\le x/8+2\sqrt y<x$. Also $(x-\log D)/L\ge 16y(1-\log x/x)\ge 9y$, so $m\ge x^9/2\ge L$. Padding from dimension $Dm^L$ to $n$ increases the dimension by only a constant factor:
+\[
+ Dm^L\le n<D(m+1)^L\le Dm^L\exp(L/m)<3Dm^L .
+\]
+Padding duplicates actions and preserves the value. A single original address suffices to answer each query to the enlarged matrix. Thus every algorithm for dimension $n$ that succeeds on each input and uses at most $x/(64\sqrt y)$ rounds satisfies
+\[
+ q\ \ge\ \frac{m^L m}{288}\ \ge\ \frac{nm}{864D}\ \ge\ \frac{n x^8}{1728}.
+\]
+This exceeds $Cn x^7$ when $x>1728C$, proving the explicit lower bound in \hyperlink{log-theorem}{Theorem C} for $p=7$ even for value estimation alone on binary matrices.\hfill$\square$

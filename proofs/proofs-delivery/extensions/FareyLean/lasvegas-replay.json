@@ -1,0 +1,20 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "jobs": 1,
+  "modules": {
+    "FareySeparation": {
+      "source_sha256": "98d2825b49e0bfcb9021ee084e3a30a06c2f8d8007d041260ad7c9467e6983a2",
+      "object_sha256": "2aecfb52c9b741350f44272fb8b12c8c7aa72d5208d273c25ca2e5828aa071e7",
+      "output": "'Paper01.FareySeparation.separation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareySeparation.sharp_pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareySeparation.least_positive_difference' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "FareyLasVegas": {
+      "source_sha256": "469707bab68c1c4d9871e74950f5cd2c13d7c80e0d458e9157f6375f9fa6cedc",
+      "object_sha256": "c6a8190d56d1f56a088f762e162b63d28d7ab34be5ddab85a369cd861c66b5ab",
+      "output": "'Paper01.FareyLasVegas.round_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyLasVegas.postprocess' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyLasVegas.window' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyLasVegas.margin' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  },
+  "kernel": [
+    "checked FareySeparation",
+    "checked FareyLasVegas"
+  ]
+}

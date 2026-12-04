@@ -1,0 +1,80 @@
+\par\Needspace{5\baselineskip}
+\pdfbookmark[2]{F.8 限制样本权重的中点检验}{s4-capped-threshold}
+\hypertarget{capped-threshold}{}\subsection*{F.8\quad 限制样本权重的中点检验}
+
+\noindent\textbf{定理（可任意缓慢逼近三次对数预算）。}
+记 $x=\log n$、$s=1/x$。存在绝对常数 $C,n_0$，使对每个 $n\ge n_0$ 和每个 $4\le t\le x/10$，一个事先确定的随机查询规则在每张 $[0,1]$ 有理方阵上，以至少 $2/3$ 的概率同时给出误差至多 $s/2$ 的估值和满间隙至多 $s$ 的策略对。每条运行路径上的批数和付费条目数分别至多为
+\[
+       Cx/\sqrt t,\qquad Cnx^3\bigl(1+\exp(2t)\sqrt t\bigr).
+\]
+因此，对任何事先给定、趋于无穷的预算因子 $g(n)$，在 $O(nx^3g(n))$ 次查询下均可使用 $o(x)$ 批。例如，对充分大的 $n$ 取 $t=\min\{x/10,\log(1+g(n))/4\}$ 即可。严格 $O(nx^3)$ 预算下的次线性于 $x$ 的批数仍是开放问题。
+
+\textbf{限制每个样本获得的质量。}
+沿用\hyperlink{variable-budget}{F.6} 的粗估与逐阶段中点检验。当前区间宽 $W>s$ 时，记容差为 $\eta=W/8$，故 $1/(8x)<\eta\le \sqrt t/(8x)$。仍从 $t_0=t$ 逐层加倍，最后封顶于 $t_H=x/10$。取
+\[
+\begin{gathered}
+ B=\sqrt{\eta xt}/64,\quad b_i=B/t_i,\quad D_i=\exp(t_i),\quad
+ T=\lceil C_1x/B\rceil,\\
+ d_i=\left\lceil C_2 D_i^2\eta^{-2}(i+1)^4t\right\rceil,\qquad
+ k=\left\lceil C_3(1+B)\eta^{-2}\right\rceil .
+\end{gathered}
+\]
+其中 $C_1,C_2,C_3$ 是充分大的绝对常数。在每步的每一侧，从旧熵中心 $p$ 独立抽取各层的 $d_i$ 个行动，以 $\widehat p_i$ 表示该层的经验分布。两侧独立抽样。允许的局部策略集 $L$ 由所有可写成 $\sum_{i=0}^H v_i+w$ 的概率分布组成，其中
+\[
+ 0\le v_i\le D_i\widehat p_i,\qquad w\ge0,\qquad
+ \|w\|_1+\sum_{j>i}\|v_j\|_1\le b_i\quad(0\le i\le H).
+\]
+坐标不等式保留每个行动的出现次数。等价地，第 $i$ 层每个抽样位置可以分得至多 $D_i/d_i$ 的质量。该集为非空紧凸集，取 $v_0=\widehat p_0$ 即见非空。其在前 $i+1$ 层样本并集之外的质量仍至多 $b_i$。依 F.6 读首层整线及所有层之间的交叉矩形后，对任意一对局部策略，把未知格补零的收益误差至多 $2b_0b_H$。在补零表上求局部鞍点，以每侧 $k$ 个鞍点策略样本的整线作第二批，照旧更新可行域。
+
+\textbf{带质量上限的收益表示。}
+固定输入、步初历史（含此前已用的私有随机数）及本步对侧首批的抽样标签。这些条件已确定对侧局部集 $L_{\rm opp}$，本侧第 $i$ 层样本仍按旧中心 $p$ 独立同分布。先在这些条件下作统一估计，待两批回答到齐后再代入新中心。令 $Z=\operatorname{conv}(L_{\rm opp}\cup(-L_{\rm opp}))$，$V$ 为本侧一个行动对所有对侧行动的真实收益向量，对 $z\in Z$ 写 $f_z=\langle z,V\rangle\in[-1,1]$。若 $\mu$ 为概率分布，$D\ge1$、$0\le m\le1$，则有
+\[
+ \max_{0\le u\le D\mu,\,\|u\|_1=m}\langle u,f\rangle
+   =\min_{|a|\le1}\bigl\{ma+D\,\mathbb E_\mu(f-a)_+\bigr\}
+ \qquad(-1\le f\le1).
+\]
+右端给出任意可行 $u$ 的上界。按 $f$ 降序填入各坐标的可用质量 $D\mu_j$，直到总量达到 $m$，并以最后填入的收益为 $a$ 即得等号。$m=0$ 时取 $a=1$。
+
+定义 $U_i=\sup_{z\in Z,\,|a|\le1}|(\mathbb E_p-\mathbb E_{\widehat p_i})(f_z-a)_+|$。于是每个 $0\le u\le D_ip$、$\|u\|_1=m\le1$，均可由某个 $0\le v\le D_i\widehat p_i$、$\|v\|_1=m$ 表示，使
+\[
+      \sup_{z\in L_{\rm opp}}|\langle u-v,f_z\rangle|\le D_iU_i .
+\]
+事实上，对每个 $z\in Z$，上面的支持函数恒等式使经验可行集的最优收益距真实可行集的最优收益至多 $D_iU_i$。在 $z\in Z$ 和经验可行的 $v$ 之间对双线性函数 $\langle u-v,f_z\rangle$ 交换极大与极小，得到一个对所有 $z$ 同时有效的 $v$。集合 $Z$ 关于原点对称，从而误差可取绝对值。这是对所有 $m,u$ 同时成立的确定性蕴含，允许两者依赖本步两批回答。
+
+\textbf{表示误差的条件均值。}
+对本侧 $d=d_i$ 个固定样本与独立随机符号 $\sigma_\ell$，记 $S_j=\sum_{\ell=1}^d \sigma_\ell V_{\ell,j}$。每个坐标均有 $\Pr(|S_j|>h)\le 2\exp(-h^2/(2d))$。对侧第 $j$ 层的总质量上限取 $M_0=1$、$M_j=b_{j-1}$（$j\ge1$）。设该层的 $d_j$ 个抽样位置指向坐标 $a_h$。若同一标签出现 $r$ 次，其总质量上限为 $rD_j/d_j$，可将实际分配给该标签的质量均分到这 $r$ 个位置。对任意位置权重 $v_h\in[0,D_j/d_j]$ 且 $\sum_h v_h\le M_j$，
+\[
+ \sum_h v_h |S_{a_h}|
+ \le M_j u+\frac{D_j}{d_j}\sum_h(|S_{a_h}|-u)_+ .
+\]
+逐坐标积分尾界，右端的符号期望至多 $M_j u+(2D_jd/u)\exp(-u^2/(2d))$。各坐标可相关，权重也可在见到符号后选取。取 $u=\sqrt{2d\log(2\mathrm eD_j/M_j)}$ 得 $C M_j\sqrt{d(1+\log(D_j/M_j))}$。最后的自由分量贡献至多 $b_H\sqrt{2d\log(2n)}$。通过对称化及正部函数的收缩不等式，加入阈值 $|a|\le1$ 只在符号和中增加 $\mathbb E|\sum_\ell\sigma_\ell|\le\sqrt d$。因此
+\[
+   \mathbb E[U_i\mid\text{此前历史及对侧样本}]
+     \le \frac{C}{\sqrt{d_i}}\!
+       \left(1+\sum_{j=0}^H M_j\sqrt{1+\log(D_j/M_j)}
+                    +b_H\sqrt{\log(2n)}\right)
+     \le C'\sqrt{t/d_i}.
+\]
+最后一步用到 $c\sqrt t\le B\le C t^{3/4}$。首层贡献为 $O(\sqrt t)$。对 $j\ge1$ 有 $1+\log(D_j/M_j)=O(t_j)$ 且 $t_j\le2t_{j-1}$，故这些层的总贡献为 $O(B/\sqrt t)$，末次封顶也包含在此估计中。自由分量贡献 $O(B/\sqrt x)$。
+
+\textbf{只需多数步骤具有代表。}
+在一侧把各层的表示误差相加，定义 $E=\sum_i D_iU_i$。由样本数和 $\sum_{i\ge0}(i+1)^{-2}<\infty$，有 $\mathbb E[E\mid\text{此前历史}]\le C\eta/\sqrt{C_2}$。取 $C_2$ 足够大，使每一侧 $E>\eta/16$ 的条件概率至多 $1/128$。将两侧中有一侧超出此界的步骤称为坏步。坏步的条件概率至多 $1/64$，两侧的坏事件无须独立。若已提前终止，将剩余坏步指示变量设为零。对每个指示变量 $I_\ell$ 都有 $\mathbb E[2^{I_\ell}\mid\text{此前历史}]\le1+1/64$，从而
+\[
+   \Pr\!\left(\sum_{\ell=1}^T I_\ell\ge T/8\ \middle|\ \text{阶段初始历史}\right)
+        \le 2^{-T/8}(1+1/64)^T\le \exp(-cT).
+\]
+这里固定输入，坏步指示可由该步的抽样标签和旧中心决定。若所需的样本标签未全部体现在查询记录中，可在证明的历史中保留算法此前使用的私有随机数。
+
+设两侧更新后的可行域均非空。若一侧的新中心 $q$ 满足 $h_i=\|(q-D_i p)_+\|_1\le b_i$ 对所有 $i$ 成立，则把 $q$ 分解为 $\min(q,D_0p)$、各相邻截断之差以及剩余尾部。对每一段截断差使用同质量的经验表示，并保留尾部本身。这样，第 $i$ 层之后的总质量正好为 $h_i$，新代表属于 $L$。在非坏步，其对所有局部对手的误差至多 $\eta/16$。某侧若有 $h_i>b_i$，则按\hyperlink{multiscale-estimation}{F.4} 的熵投影估计消耗超过 $B/2$ 的相对熵。两侧总消耗至多 $2x$。取 $C_1\ge16$，这样的越界步数至多 $T/4$。
+
+在坏步少于 $T/8$ 的事件上，若始终没有出证，则至少 $5T/8$ 步既非坏步又未越界。在其中每一步，行、列两个新中心的经验切割阈值相差 $2\eta$。用两份代表对同一个局部鞍点比较时，表示及补零的总误差至多 $2(\eta/16)+4b_0b_H<\eta$，故该步两项第二批经验误差之和至少为 $\eta$。另一方面，\hyperlink{variable-budget}{F.6} 的第二批熵估计在这里原样成立。取 $C_3$ 足够大，以至少 $1-2x^{-3}$ 的阶段条件概率，两侧跨 $T$ 步的误差总和至多 $\eta T/4$，矛盾。若到第 $T$ 步仍未出证，算法停止并返回预定输出，这条路径计入失败概率。每份已返回的单侧证书均由可行域变空时的分离定理给出，可用已读整线确定性核验。\par
+每阶段的条件失败概率至多 $\exp(-cT)+2x^{-3}$。由于 $B=O(t^{3/4})$、$t\le x/10$，各阶段都有 $T\ge c'x^{1/4}$。在 $O(1+\log t)$ 个阶段上求和，精估的失败概率对充分大的 $n$ 小于 $1/6$。粗估失败概率至多 $1/6$，故同一次运行的两个输出合计成功概率至少为 $2/3$。
+
+\textbf{收费。}
+每步仍用两批。各阶段容差按比例 $5/8$ 下降，故 $\sum_{\rm stages}\eta^{-a}=O_a(x^a)$（固定 $a>0$）。由 $T=O(\sqrt{x/(\eta t)})$ 得 $\sum T=O(x/\sqrt t)$。按 F.6，粗估及全部第二批整线收费 $O(nx^3)$。新的首层整线收费满足
+\[
+   \sum_{\rm stages} 2nT d_0
+       = O\!\left(n\exp(2t)\sqrt{xt}\sum_{\rm stages}\eta^{-5/2}\right)
+       = O\!\left(nx^3\exp(2t)\sqrt t\right).
+\]
+各层样本总数不超过 F.6 的上限（允许调整绝对常数），故每步交叉矩形的条目数至多 $n$。这些上限对提前终止及失败的运行均成立。\hfill$\square$

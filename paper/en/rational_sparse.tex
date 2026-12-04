@@ -1,0 +1,84 @@
+\par\Needspace{6\baselineskip}
+\hypertarget{rational-sparse}{}\noindent\textbf{The promised lower bound on the value determines the leading term in the worst-case round complexity.}
+Fix a rational number $c=a/b\in(0,1)$ in lowest terms and a budget constant
+$C>0$. Write $\lambda=-\ln(1-c)$, $K_c=\ln(4/[c^2(1-c)])$, and
+$T=\lfloor(y-K_c)/\lambda\rfloor$. Assume $aT+b\le d$ and $dy=o(x^3)$.
+For example, these assumptions hold when $y=o(d)$ and $d=o(x^3/y)$.
+Consider binary square matrices with at most $d$ ones per column and value
+$v\ge c$. The three tasks are to estimate the value within $1/(2x)$, to find a
+strategy pair with full saddle-point gap at most $1/x$, and to achieve both
+on the same success event. With success probability at least $2/3$ and
+expected query cost at most $Cnx^3$ on each input, the optimal
+\emph{worst-case number of rounds} for each task is
+\[
+  \left(\frac{2}{-\ln(1-c)}+o(1)\right)\ln\ln n .
+\]
+In particular, for $c=1/2$ the bound is $(2+o(1))\log_2\ln n$. The
+worst-case round count is the supremum over all promised inputs and random tapes.
+
+\emph{Upper bound.} In the row-expansion algorithm of this section, set the
+score threshold for adding a row to $\theta=\sqrt{dy/x^3}=o(1)$. Use the
+interval certificate from this section. Fix the set $F$ obtained after reading
+the support columns in the final round, and choose an optimal row strategy
+for $A_{*,F}$ with value $U$. For each expansion, let $\mu,\mu'$ be the mass
+this strategy assigns to unread rows before and after expansion, respectively.
+Let $w$ be the value of the game on the rows read before expansion and all
+columns. Each row left out has score at most $\theta$, so
+\[
+ (1-\theta)\mu'\le(1-w)\mu-(U-w)
+   =(1-U)\mu-(U-w)(1-\mu)\le(1-c)\mu .
+\]
+The final optimal column strategy for the restricted game is also supported
+on $F$. Against this strategy, each queried row scores at most $w$ and each
+remaining row scores at most one, so $U-w\le\mu$. Set
+$k=\lceil\ln x/\ln((1-\theta)/(1-c))\rceil$. After $k$ expansions,
+$U-w\le1/x$. Return the midpoint of the interval, an optimal row strategy of
+$A_{S,*}$, and an optimal column strategy of $A_{*,F}$. These strategies
+guarantee a payoff of at least $w$ and at most $U$, respectively, so the same
+run solves the joint task.
+Each expansion adds at most $d/\theta$ rows. The algorithm starts by querying
+one row. In the first $O_c(1)$ expansions the support size of a vertex solution
+for the column player is at most the number of queried rows, which is
+$O_c(1+d/\theta)$. Thereafter $\mu\le c/2$, so $w\ge c/2$, and the support
+size of the column vertex is at most $2d/c$.
+Including the final round of column queries, the algorithm uses at most $2k+2$
+rounds. Its cost on each path is $O_c(ndy/\theta)=o(nx^3)$, so it satisfies
+the budget for the prescribed constant $C$.
+
+\emph{Lower bound.} In the construction of this section with $T$ layers of
+hidden rows and a secret word, set each logical payoff before the first
+mismatch to $c$. Implement it with a circulant binary block of order $b$ having
+exactly $a$ ones in each row and column. The payoff at a mismatch remains one.
+At the first $T$ positions the full secret word pays $c$ in both matrices.
+At the final position it pays one only in the strong matrix.
+Every physical column has at most $aT+b$ ones. Uniform mixing over the $b$
+phases of an action realizes its logical payoff.
+In the weak matrix the first row guarantees $c$, and the full word bounds
+the payoff above by $c$. For the strong matrix, set
+$h=c/[1-(1-c)^{T+1}]$. Give hidden row $i$ mass $h(1-c)^i$, and for each
+first-mismatch position $j$, give one corresponding word mass $h(1-c)^{T-j}$
+($0\le i,j\le T$, with $j=T$ denoting the full word). Both distributions
+have total mass one. Summing the geometric series shows that the row
+distribution earns $h$ against every column type and the column distribution
+yields the same payoff against every hidden row. Let $s=1/x$. Since
+$\delta=h-c\ge c(1-c)^{T+1}\ge4s/c$, the acceptable value intervals of
+the two matrices are disjoint.
+
+The acceptable row strategies are also disjoint. If the output has full
+saddle-point gap at most $s$, its row strategy guarantees at least $v-s$
+against every column strategy. Denote its total mass on all phases of
+$X_T$ by $z$. Against the uniform mixture over the column phases of the full word,
+the payoff is at most $c(1-z)$ in the weak matrix and at most $c(1-z)+z$ in
+the strong matrix. Hence the weak matrix requires $z\le s/c$, whereas the
+strong matrix requires $z\ge(\delta-s)/(1-c)>s/c$.
+
+Take the hidden-row pool to have size $\lfloor n/b\rfloor$. After phase
+expansion the number of columns is $b\lceil x^6\rceil^T=o(n)$.
+The phase blocks are public, and a physical query still reads only one bit.
+Along the common transcript of this section, the probability that a single
+new address produces the first discrepancy on either matrix is at most
+$(T+1)/[\lceil x^6\rceil(\lfloor n/b\rfloor-T)]$. The same truncation and
+averaging argument over random tapes gives a fixed weak matrix on which the
+algorithm must reach round $2T+1$ with constant probability. The worst-case
+number of rounds is thus at least $2T+1$, with the claimed leading term.
+\hfill$\square$

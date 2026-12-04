@@ -1,0 +1,14 @@
+{
+  "FrontProbeRandom": "7421ef8854efca7b5aa2949353785abdd981ae5f6df6e7c5c6f12df49fea02c7",
+  "FrontQuadraticOpt": "e899d9d6ca7fe873b9b0536da4dddfce3fa1760f535b59d0a852a249f7df2854",
+  "FrontQuadraticRead": "ee73f972ed8aa66e792c40c7968d9e657cd370b864e5ad8d8eb27f18f9a3d3f4",
+  "FrontQueryRate": "7408d9c78e811ac62f6d7ed43b539d5dcb0efb5a77838aa40e323a35523f7c0a",
+  "FrontRates": "4eca7876bcb4c38163204f5edf176f1dab5c49146337431af683c42dd40620a5",
+  "FrontRatesAll": "55762b4eb9d2c1a4f8d3908a60c57408a7cd6dfe22fe0a359e4dc1c4e999a992",
+  "FrontRoundRandom": "b3365503518c2f973a9c36e105a0b89329a49f41ab4d57ce9155e50e31f26af2",
+  "FrontSearchCore": "b66fbaf0a1565b81d2a5e5cf67641194df5243c13acd725f90fdc3bebdee2238",
+  "FrontSearchMass": "0dc1e2aa4eeb85f04862c79bf974790b461faf18b57cfcabaa26750492acfa00",
+  "FrontSearchTransfer": "15028eb9cab13f61a40c4d22d2af012e0131a5449f7c410de2f2867da3d5183c",
+  "FrontSearchWitness": "27cefe3578fdffcb457ebb7183255cc659e7ecfe386d7892c30ce4311b27a17f",
+  "FrontSingleLayer": "933648988f6a7505ea8468908d464411926a4f60fe12210add2f7e478996a384"
+}

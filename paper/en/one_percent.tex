@@ -1,0 +1,78 @@
+\pdfbookmark[2]{C.1 Why 200 rounds are insufficient}{sub-c-1}
+\subsection*{C.1\quad Why 200 rounds are insufficient}
+
+\textbf{Theorem C.1.} There exist constants $c>0$ and $n_0$ such that the following holds for every $n\ge n_0$. Choose either the task of estimating the value to within $1/200$ or that of finding a strategy pair with full saddle-point gap at most $1/100$. If a private-coin algorithm uses at most $200$ rounds and succeeds in the chosen task with probability at least $2/3$ on every binary matrix, then
+\[
+   \max_{A\in\{0,1\}^{n\times n}} \mathbb E[\text{number of queries made on $A$}]
+      \ \ge\ c\,n^{1+1/990}.
+\]
+Together with Theorem B(i), this bounds the optimal number of rounds under a near-linear query budget for each of the three tasks on each of the two input classes by
+\[
+     201\le B_{0,t}(1/100)\le203 .
+\]
+The same $c,n_0$ work for both individual tasks. The bound holds separately for all six combinations of input class and task. Whether their optima coincide is open. If the fixed-accuracy budget is further restricted to $O(n\log(2n))$, the lower bound still applies and the \hyperlink{near-single-log}{single-logarithm algorithm of Appendix A.6} still gives a joint upper bound of $203$ rounds.
+
+\textit{Proof.} If two game values differ by exactly $1/100$, the intervals of admissible estimates, each of radius $1/200$, meet at their midpoint. We therefore construct two binary matrices that are hard to distinguish in the first $200$ rounds and whose values differ by strictly more than $1/100$.
+
+\textbf{The strong and weak matrices.} First take $n=L^{4950}$ for a sufficiently large integer $L$. A uniform random permutation of the columns generates nested column sets $T_0\supset\cdots\supset T_{99}=U$, with $|T_b|=L^{4950-5(b+1)}$ for $0\le b\le98$ and $|U|=L^{1800}$. The terminal column $j_\circ$ is hidden uniformly in $U$. Independently of the column permutation, draw two independent uniform row permutations. The first selects $99$ distinct marked rows. The second generates nested row sets $G\subset F$ of sizes $|G|=L^{1300}$ and $|F|=L^{2000}$.
+
+Draw an independent background bit for each entry in advance, with probability $p=L^{-600}$ of a one. The two matrices share these bits on all nonterminal columns. Entries in columns outside $T_0$ are one. Marked row $b$ is one on $T_b\setminus T_{b+1}$, and every row in $F$ is one on $U\setminus\{j_\circ\}$. All remaining nonterminal entries take their background bits. The actual terminal column is zero throughout the weak matrix and is one precisely on $G$ in the strong matrix. Its auxiliary background bits remain available to the simulator. Repeated queries to an entry always return the same actual payoff.
+
+Let $H$ be the event that in each nonterminal column at least a fraction $p/2$ of the background bits on $G$ are one. Conditional on $G$, Hoeffding's inequality for each column followed by a union bound gives $\Pr(H^c)\le n\exp(-|G|p^2/2)=n\exp(-L^{100}/2)$. Write $v_+=(100-99p/2)^{-1}>1/100$. Give weight $v_+$ to the uniform distribution on $G$ and add weight $(1-p/2)v_+$ to each of the $99$ marked rows. The total mass is one. On $H$, each column in an ordinary layer $T_b\setminus T_{b+1}$ receives a payoff contribution of $(1-p/2)v_+$ from its marked row and at least $pv_+/2$ from the distribution on $G$. Every column in $U$ is one on $G$ in the strong matrix. Thus $\val(A^+)\ge v_+$. The weak matrix always has value zero, so the admissible estimation intervals are disjoint. Also on $H$, any strategy pair $(x,y)$ with full gap at most $1/100$ in the strong matrix satisfies $\min_j(x^\top A^+)_j\ge\val(A^+)-1/100$. Testing the terminal column gives $x(G)\ge v_+-1/100\ge\gamma$, where $\gamma=99p/20000$.
+
+\textbf{Probability of transcript divergence.} Fix the private random tape and impose a pathwise cap $B$ on the number of entry addresses submitted. In each round the addresses are chosen before the labels are revealed. Round $1$ reveals $T_0$. The simulator answers with ones outside $T_0$ and background bits inside. For $0\le b\le98$, round $2b+2$ reveals marked row $b$ and temporarily treats it as covering all of $T_b$. Round $2b+3$ reveals $T_{b+1}$ and restricts its coverage to $T_b\setminus T_{b+1}$. In the first $199$ rounds the simulator uses only the ordinary layers revealed so far, taking the Boolean OR with the background bit at each queried entry. Put $V=T_{98}$, so $|V|=L^{4455}$. When the addresses for round $199$ are chosen, the deepest known set is $V$. The simulator reveals $U$ only when answering. In round $200$ it answers from the complete weak matrix once all addresses have been chosen.
+
+Fix all background bits and the ordinary prefix revealed before a round. This determines the addresses for the simulated round. Divergence on an ordinary layer requires hitting both an unrevealed marked row and a deeper column set. In round $1$ this requires hitting a marked row and $T_0$. Each ratio of consecutive column-set sizes, including $|T_0|/n$, is at most $L^{-5}$. The ordinary-layer risk per address is therefore at most $[99/(n-99)]L^{-5}\le198/(nL^5)$. Three further discrepancies are possible. In the first $199$ rounds the simulator can miss the prescribed entries on $F\times U$. In round $200$ it can query a difference between the strong and weak matrices on $G\times\{j_\circ\}$. In the first $199$ rounds it can also use a background one in the terminal column. Along the simulated path the respective risks are bounded by
+\[
+  B\frac{|F|}{n}\frac{|U|}{|V|},\qquad
+  B\frac{|G|}{n|U|},\qquad B\frac{p}{|V|}.
+\]
+The first two bounds use independence of the row and column permutations. For the third, fix the background bits and the ordinary prefix at the start of the round. This determines which entries with background bit one are being read for the first time. For each such entry the conditional probability that its column is terminal is at most $1/|V|$. Now fix the ordinary row and column sets and their marked rows, and average over the background bits. Changing an entry's own bit leaves all answers before its first query unchanged and hence leaves unchanged whether it is selected in the first $199$ rounds. The expected number of distinct background ones read along the simulated path is therefore at most $pB$. This proves the third bound even when addresses depend on previous noise. Each of the three bounds is at most $B/(nL^5)$. At the first divergence of a real path, the differing address must belong to the batch selected by the simulator in that round. A union bound over the simulated addresses gives divergence probability at most $201B/(nL^5)$.
+
+Conditional on the complete permutations specifying the ordinary layers, on $F$, and on all background bits, the simulator's output is determined, while $G$ remains uniform among subsets of $F$ of its prescribed size. The simulated row strategy thus assigns expected mass at most $|G|/|F|$ to $G$. Its probability of assigning mass at least $\gamma$ is at most $|G|/(|F|\gamma)=O(L^{-100})$. Adding the probabilities of $H^c$ and of transcript divergence transfers the bounds to the real matrices. For value estimation, choose the strong and weak matrices with equal probability. On $H$ a single simulated estimate can be correct for at most one of them, so the average success probability is at most $1/2+201B/(nL^5)+o(1)$. For the strategy task on the strong matrix the corresponding bound is $201B/(nL^5)+o(1)$.
+
+Let $q$ be the worst-input expected number of paid queries and take $B=\lceil12q\rceil$. As in Appendix A.5.2, on every input the measurable event that the original algorithm succeeds and pays for at most $B$ queries has probability at least $7/12$. For each fixed private tape, the truncated rule succeeds for every realization of the generating labels on which this original event occurs. Weighting the labels by their original distribution and integrating the original event over the private tape yields $q=\Omega(nL^5)=\Omega(n^{1+1/990})$. For a general dimension $n$, choose $L$ with $L^{4950}\le n<(L+1)^{4950}$. Duplicate actions as in Appendix A.5.2. The virtual transcript and success event are preserved on each tape, and the smaller matrix incurs at most the number of paid queries to the larger one on that tape. Truncation and averaging may use the measurable cost on the larger matrix. For sufficiently large $L$ the two dimensions are within a constant factor, so the same pair $c,n_0$ works for all sufficiently large dimensions.
+
+The general rational input class contains these binary matrices and therefore also rules out $200$ rounds. For the joint task, on each private tape any realization of the labels yielding joint success also yields a correct estimate. Weighting the labels by their original distribution and integrating the original algorithm's joint success event over the private tape gives the same conclusion.\hfill$\square$
+
+\pdfbookmark[2]{C.2 When 201 rounds suffice}{sub-c-2}
+\subsection*{C.2\quad When 201 rounds suffice}
+
+We give three settings in which $201$ rounds suffice. The first allows slack that tends to zero. In the second, the transcript certifies the joint output of the particular run. The third permits value estimation under a separation promise on the global value. All three apply to rational matrices in $[0,1]$ of arbitrary rank, with query budgets that hold on every random tape. Write $v=\val(A)$ for the value, $z$ for its estimate, and $(x,y)$ for the strategy pair.
+
+\textbf{Accuracy that tightens with dimension.} Fix a positive integer $d$ and let
+\[
+ e_n=\frac{1}{100(2\log(2n))^d}.
+\]
+On every input, with probability at least $2/3$, the outputs of a $201$-round algorithm satisfy both
+\[
+     |z-v|\le 1/200+e_n/2,\qquad \gap_A(x,y)\le 1/100+e_n .
+\]
+In the algorithm with the $\log^2(2n)$ budget from Theorem B(i), use $u=e_n$ to set the sample sizes and the local tolerance $\delta(u)=u^2/[2(1+u)]$. After $101$ stages form the averages that omit opposite extrema. The resulting interval has width at most $1/100+2\delta(u)\le1/100+e_n$, and the pathwise query count is $O_d(n\log^{5d+2}(2n))$. For every finite $n$ the slack $e_n$ is strictly positive, and $e_n\to0$ as $n\to\infty$.
+
+\textbf{Early stopping certified by the transcript.} Take $u=1/200$. At the end of round $201$, check whether all queries planned so far were executed in full and compute the range $D=\max_t w_t-\min_t w_t$ of the $101$ local values. Both are determined by the tape and the transcript. If all queries were executed, mix the stage strategies with equal weights. Write $S=\sum_t w_t$, $w_-=\min_t w_t$, and $w_+=\max_t w_t$. Each pure action can violate its bound at most once, so the transcript gives the endpoints of a value interval as
+\[
+   \ell=\frac{S-w_+}{101}-\delta(u),\qquad
+   v_{\rm up}=\frac{S+1-w_-}{101}+\delta(u).
+\]
+Its width is $(1+D)/101+2\delta(u)$, and its midpoint supplies the estimate. Since $\delta(u)=1/80400$, this width is at most $1/100$ when $D\le301/40200$. If all planned queries were executed and $D$ meets this threshold, the algorithm returns immediately and both outputs meet the original accuracy requirements. On all other paths it continues from the same transcript for two more rounds and decodes using averages that omit opposite extrema. On the uniform hitting event of Theorem B(i), the interval on this branch has width at most $1/101+2\delta(u)\le1/100$. The worst-case bounds for the complete algorithm are $203$ rounds and $O(n\log^2(2n))$ queries. On every input its joint output is correct with probability at least $2/3$.
+
+\textbf{Separation of the global value from grid points.} Fix $\eta>0$ in advance for all inputs. Suppose that for every $j=1,\ldots,99$ the game value satisfies either $v=j/100$ or $|v-j/100|\ge\eta$. Under this promise, $201$ rounds and $O_\eta(n\log^2(2n))$ queries suffice to estimate the value to within $1/200$ with probability at least $2/3$ on every input.
+
+Set $k=100$. Choose $0<\sigma\le1/k$ depending only on $\eta$ so that $\delta=\delta(\sigma)$ satisfies $R=(3k+1)(k+1)\delta=30401\delta<\min\{\eta,1/k\}$. Use the parameter $\sigma$, the hard budget, and the first $k+1$ stages of Theorem B(i), recording the local values $w_i$. Call $z\in[0,1]$ a candidate value if it satisfies the grid promise and there are $a_i,b_i\in[0,1]$, with each sequence summing to at most one, such that
+\[
+        w_i-\delta-w_i b_i\le z\le w_i+\delta+(1-w_i)a_i\qquad(1\le i\le k+1).
+\]
+On a path where the planned queries were executed in full, take $a_i,b_i$ to be the masses that optimal row and column strategies assign to the respective sets of violating rows and columns at stage $i$. On each side these sets are disjoint across stages, including the final sets defined from the true matrix. Splitting the optimal strategies' payoffs at each stage into contributions from violating and nonviolating actions gives the two inequalities for the true value.
+
+Suppose two candidate values $l<u$ are separated by $d=u-l>1/k$. Use the $a_i$ for $u$ and the $b_i$ for $l$. Clip $w_i$ to $[l,u]$ to obtain $c_i$, and put $r_i=c_i-l$, $t_i=u-c_i$. Then $t_i\le(1-c_i)a_i+\delta$ and $r_i\le c_i b_i+\delta$ still hold. Indeed, the affine functions $c+(1-c)a_i$ and $c(1-b_i)$ are nondecreasing in $c$, and the corresponding distance vanishes at either endpoint. Add the two inequalities and use $a_i\ge t_i-\delta$, $b_i\ge r_i-\delta$, and $r_i+t_i=d\le1$ to obtain
+\[
+    2r_it_i\le(1-l)a_i+u b_i-d+3\delta .
+\]
+Since $\min(r_i,t_i)\le 2k r_it_i$, summing and using $1-kd<0$ gives $\sum_i\min(r_i,t_i)\le3k(k+1)\delta$. Assign each $c_i$ to its nearer endpoint, breaking ties arbitrarily, and let $q$ be the number assigned to the upper endpoint. For these terms use $d=r_i+t_i$ and $\sum_i r_i\le u+(k+1)\delta$. The analogous argument for the lower endpoint then gives
+\[
+             qd\le u+R,\qquad (k+1-q)d\le1-l+R .
+\]
+The inequality $R<1/k<d$ rules out $q=0,k+1$. Substituting $u=l+d$ into the same two bounds gives $|u-q/k|\le R$ and $|l-(q-1)/k|\le R$. For each internal grid point, the promise and $R<\eta$ force the corresponding candidate to equal that point. At the endpoints we have $u\le1$ if $q=k$, and $l\ge0$ if $q=1$. Thus $u-l\le1/k$, a contradiction. If the candidate set is nonempty, return the midpoint of its supremum and infimum. Otherwise return a preset value. On the uniform hitting event the true value belongs to the candidate set, so the midpoint error is at most $1/(2k)$.
+
+The accompanying Lean proofs cover the quantitative lower bound of Theorem C.1 in all sufficiently large dimensions, the $[201,203]$ window for each of the three tasks on each input class, and the three guarantees in this subsection. For each task at the original accuracy on all inputs, it remains open whether the optimal number of rounds is $201$, $202$, or $203$.

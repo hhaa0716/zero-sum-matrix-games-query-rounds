@@ -1,0 +1,12 @@
+name = "TightBudgetOverlay"
+version = "0.1.0"
+defaultTargets = ["TightBudgetOverlay"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[require]]
+name = "DiagonalOverlay"
+path = "../../diagonal/project"
+
+[[lean_lib]]
+name = "TightBudgetOverlay"
+roots = ["TightActualBinary", "TightBatchMachine", "TightBinaryModel", "TightBinaryReader", "TightBlock", "TightBudgetLower", "TightCompression", "TightCross", "TightFamilyCertificate", "TightFamilyLargeRun", "TightFamilySparseRun", "TightFamilyValue", "TightFlat", "TightFullTable", "TightGeneralParams", "TightGeometric", "TightImplemented", "TightLargeBinaryCost", "TightLineRule", "TightMWBasic", "TightMWIdeal", "TightMWMarkov", "TightMWPotential", "TightMWReadout", "TightMWScalar", "TightNativeProbe", "TightOuter", "TightParamBounds", "TightParams", "TightPool", "TightPoolLaw", "TightPoolPair", "TightPrefixCost", "TightPrefixRead", "TightPrefixSearch", "TightProbability", "TightPublicFamily", "TightSmallOracle", "TightSparsePolicy", "TightState", "TightTails", "TightTape", "TightTerminalRead", "TightValueBounds", "TightValueMain", "TightWeights"]

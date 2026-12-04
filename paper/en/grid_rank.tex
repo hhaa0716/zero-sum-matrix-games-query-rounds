@@ -1,0 +1,48 @@
+\pdfbookmark[2]{J.6 From approximate rank to optimal round counts on a fixed grid}{nav-j-grid-rank}
+\hypertarget{j-grid-rank}{}\subsection*{J.6\quad From approximate rank to optimal round counts on a fixed grid}
+We retain the entrywise perturbation promise of J.4, with $e=s/20$, and assume a given rank bound $r\ge1$. Neither the hidden matrix $B$ nor its factors are given to the algorithm. We first bound the number of queries by the dimension of the hidden space. For discrete payoffs, high accuracy then translates this bound into direct control of the rank of the observed matrix.
+
+\noindent\textbf{Lemma (sampling bound for general rational payoffs).}
+For $0<s\le1$, value estimation and strategy computation can be performed jointly within $2\lceil 5/(3s)\rceil+1$ rounds. On every promised input the output is correct on every random tape, at an expected cost of
+$O\bigl(\min\{n^2,n(r+1)s^{-1}\log(2/s)\}\bigr)$. Alternatively, the same order of cost can be enforced on every path with joint success probability at least $2/3$ on every promised input.
+
+\emph{Restricted strategies.} Set $\eta=s/40$ and $T=1+\lceil5/(3s)\rceil$. Initially draw $m$ uniform labels with replacement independently on each side. At each stage first read the rectangle between the retained row and column sets $I,J$. In it find strategies $p_t,q_t$, each supported on at most $r+1$ actions, satisfying
+\[
+             u_t-\ell_t\le 2e,\qquad
+             u_t=\max_{i\in I}(Aq_t)_i,\quad
+             \ell_t=\min_{j\in J}(p_t^\top A)_j .
+\]
+Such supports always exist. At a saddle point of $B_{I,J}$, preserve the vector of all row payoffs and, separately, that of all column payoffs. Each vector lies in a space of dimension at most $r$, so Carathéodory's theorem gives a representation with $r+1$ terms. Passing back to the measured matrix shifts each endpoint by at most $e$. The algorithm enumerates supports and solves rational linear programs, selecting a feasible solution in a fixed order. In each of the first $T-1$ stages it uses one round to scan the full lines of the two supports. It retains permanently every row satisfying $(Aq_t)_i>u_t+2e+2\eta$ and every column satisfying $(p_t^\top A)_j<\ell_t-2e-2\eta$. The final stage omits the scan.
+
+\emph{Uniform control of adaptive choices.} Fix the input and a witness $B$. In the column space of $B$, take an $\eta$-net of the radius-$(1+e)$ ball in the infinity norm. This net approximates the payoff vector $Bq$ of every mixed strategy, and a volume comparison bounds its size by $H=(1+2(1+e)/\eta)^r$. For each net point, order the row labels by decreasing coordinate, breaking ties by label. Let $D_R$ be the largest number of labels preceding the first initial sample in any such order. Then
+\[
+ \Pr(D_R\ge k)\le\min\{1,H\exp(-mk/n)\},\qquad
+ \mathbb E D_R\le n(1+\log H)/m.
+\]
+The first bound sums the probabilities of missing the first $k$ labels over all net points. Integrating the decreasing tail bound gives the second. For the selected $q_t$, take a net point $f$ approximating $Bq_t$. Every newly added row has $f_i>u_t+e+\eta$, while this coordinate is at most $u_t+e+\eta$ for every initially sampled row. Thus at most $D_R$ rows are added in this stage, regardless of which samples informed the choice of strategy. Applying the argument to $-B^\top$ gives $D_C$. The two dominating variables are independent because each depends only on the initial samples on its own side.
+
+\emph{Accuracy and cost.} Write $w_t=(u_t+\ell_t)/2$ and $\delta=3e+2\eta$. Any row exceeds $w_t+\delta$ at most once, and any column falls below $w_t-\delta$ at most once. A violating action is retained permanently, and the final stage requires no further scan. Discard a stage minimizing $w_t$ from the row strategies and a stage maximizing $w_t$ from the column strategies, then average each remaining list. By the trimmed-extrema calculation in Appendix A.6.1, the two guarantees are at most $1/(T-1)+2\delta\le s$ apart. Their midpoint estimates the value (equivalently, use the computable interval in that calculation).
+Write $L=1+\log H$. If $n\le TL$, read the whole matrix in one round. Otherwise take $m=\lceil\sqrt{nTL}\rceil$. The queried rectangles are nested and the expected area of the largest is at most
+$\mathbb E[(m+TD_R)(m+TD_C)]\le(m+TnL/m)^2\le9nTL$.
+Scanning the two supports costs at most $2nT(r+1)$ additional queries, and caching caps the total at $n^2$. Before issuing a round, return a fixed output if its cost would raise the total above three times the upper bound on the expected cost. Markov's inequality gives the claimed pathwise version.\hfill$\square$
+
+\medskip
+\noindent\textbf{Theorem (hidden approximate rank on a fixed grid).}
+Fix an integer $h\ge1$ and suppose the entries of $A$ lie in $\{0,1/h,\ldots,1\}$. Under the promise of J.4, for every $0<s\le1$ the joint task uses $O_h(r)$ rounds and $O_h(\min\{n^2,n(r+1)^2\})$ queries, with the same success guarantees and two budget conventions as above. Binary matrices correspond to $h=1$. Moreover, put $x=\log n$, $y=\log x$, and $s=1/x$. For any fixed $0<c<2$ and $1\le r\le x^{2-c}$, under a strict $O(nx^3)$ entry budget each of value estimation alone, strategy computation alone, and the joint task has optimal round count
+\[
+                         \Theta_{h,c}\!\bigl(\min\{r,x/\sqrt y\}\bigr).
+\]
+The value error is $s/2$ and the full gap is $s$. Probability and budget quantifiers for the upper and lower bounds are as at the start of this appendix.
+
+\emph{A minor bound.} Fix an integer $K\ge2$. If the actual rank is at least $Kr$, choose a nonsingular $Kr$-by-$Kr$ minor $M$. The nonzero determinant of the integer matrix $hM$ has absolute value at least one, so $|\det M|\ge h^{-Kr}$. On the other hand, the Frobenius norm of $M$ is at most $Kr$ and its distance in that norm from the corresponding submatrix of $B$ is at most $Kre$. By the singular-value formula for best rank-$r$ approximation, the sum of squares of the last $(K-1)r$ singular values of $M$ is at most $(Kre)^2$. Bound the geometric mean by the root mean square separately for the first $r$ and the last $(K-1)r$ singular values. This gives
+\[
+ |\det M|\le
+ \left[K\left(\frac K{\sqrt{K-1}}\right)^{K-1}r^{K/2}e^{K-1}\right]^r .
+\]
+Whenever the bracketed quantity is less than $h^{-K}$, we have $\operatorname{rank}A<Kr$.
+
+\emph{Guarantee at all accuracies.} Take $K=4$. If $s\le h^{-4/3}r^{-2/3}$, then $e=s/20$ gives
+$4(4/\sqrt3)^3r^2e^3<h^{-4}$. The deterministic interpolation in J.1 solves the observed game exactly in $O(r)$ rounds and $O(n(r+1)^2)$ entries. If $s>h^{-4/3}r^{-2/3}$, then $1/s=O_h(r^{2/3})$ and $s^{-1}\log(2/s)=O_h(r)$, so the sampling lemma suffices. Here $h$ is fixed in advance. A denominator growing with the input cannot be absorbed into an absolute constant.
+
+\emph{Strict budget.} Fix an integer $K>2/c$. If $r\le x^{2-c}$ and $e=1/(20x)$, then
+$r^{K/2} e^{K-1}\le 20^{1-K}x^{1-Kc/2}\to0$. Hence the actual rank is less than $Kr$ in sufficiently large dimensions. Also $Kr\le x^{2-c/2}$, so the joint algorithms in J.1 and J.2 applied with rank bound $Kr$ give the asserted round count and hard budget. Both hard families of J.3 are binary matrices of exact rank at most $r$ and allow $B=A$. Thus their lower bounds for each task apply under the grid and approximate-rank promises. The strict-budget conclusion also permits $h$ to grow with $n$ provided $h^2r\le x^{2-c}$. Indeed, in the minor bound $h^K r^{K/2}=(h^2r)^{K/2}$, so the same choice $K>2/c$ still gives $\operatorname{rank}A<Kr$. In this case the constants in the upper and lower round bounds depend only on $c$.\hfill$\square$

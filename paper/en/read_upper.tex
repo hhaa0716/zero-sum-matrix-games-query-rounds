@@ -1,0 +1,57 @@
+The algorithm samples initial rows and columns independently and uniformly with replacement. At each stage it first chooses strategies on the retained rows and columns, then checks all pure actions for gains against these strategies.
+
+\par\smallskip
+{\small\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{5pt}
+\noindent\begin{tabularx}{\linewidth}{@{}l p{.35\linewidth} X@{}}
+\toprule
+Stage $t$ & Entries still to be read & Computation after the replies\\
+\midrule
+Round 1 & The submatrix on the retained rows and columns
+ & Run $K$ learning steps in the submatrix. Record the empirical strategies $x_t,y_t$ and the mean payoff $h_t$ of the sampled pairs.\\
+Round 2 & Full rows in the support of $x_t$ and full columns in the support of $y_t$
+ & Compute $(x_t^\top A)_j$ for every column and $(Ay_t)_i$ for every row. Permanently retain actions whose cumulative gain exceeds the threshold.\\
+\bottomrule
+\end{tabularx}}\par\smallskip
+The strategies $x_t,y_t$ are marginal action frequencies. The mean $h_t$ uses the $K$ pairs actually played. The first round of each stage produces all three quantities, so the final stage needs no scan. The $T$ stages take at most $2T-1$ rounds.
+
+\readhead{Permanent retention leaves only one stage at worst-case gain}
+At stage $t$, row $i$ gains $(Ay_t)_i-h_t$ and column $j$ gains $h_t-(x_t^\top A)_j$. Each action keeps $T$ cumulative gain records. Record $q$ omits stage $q$, so the decoder can later drop any one stage. After each scan, each side sets its threshold to the largest gain over \emph{all initial actions and all records} on that side. An action with any record strictly above the threshold participates in learning from the next stage onward.
+
+For every record, multiplicative weights gives the following upper bound on cumulative gain after the action first participates: $R=O(\sqrt{T\log(2n)/K})$. Initial actions participate throughout, so every threshold is at most $R$. For any other action, let $b$ be its first stage above threshold, or $b=T$ if it never crosses. Each record is at most $R$ before $b$ and gains at most another $R$ after $b$. Only stage $b$ incurs a worst-case bound of $1-h_b$ for a row or $h_b$ for a column.
+
+\readhead{The row strategy drops a minimum, the column strategy a maximum}
+Write $S=\sum_t h_t$, $h_-=\min_t h_t$, and $h_+=\max_t h_t$. Form $\bar x$ by averaging the $x_t$ equally after dropping one stage attaining $h_-$. Across the remaining stages, any column can lower the cumulative payoff by at most $h_++2R$. Form $\bar y$ by averaging the $y_t$ equally after dropping one stage attaining $h_+$. Across these stages, any row can raise the cumulative payoff by at most $1-h_-+2R$. The records cover both omissions, giving
+\[
+ \frac{\overbrace{S-h_-}^{\text{row sum}}-(h_++2R)}{T-1}
+ \ \le\ \min_j(\bar x^\top A)_j\ \le\ \val(A)\ \le\
+ \max_i(A\bar y)_i\ \le\
+ \frac{\overbrace{S-h_+}^{\text{column sum}}+(1-h_-+2R)}{T-1}.
+\]
+For example, if the three stage payoffs are $1/5,1/2,4/5$, the row player averages stages 2 and 3 and the column player stages 1 and 2. The endpoints are $1/4-R$ and $3/4+R$.
+
+\readout{Both numerators contain $S-h_--h_+$, so the interval has width exactly $(1+4R)/(T-1)$. Set $\Delta=s(T-1)-1>0$ and choose $4R\le\Delta$. The full saddle-point gap is then at most $s$. The interval midpoint, computed from the recorded $h_t$ and the known $R$, estimates the value to within $s/2$.}
+
+\clearpage
+\readhead{How large can the adaptively grown submatrix become?}
+Let $I,J$ be the final retained sets. The queried submatrices are nested, so caching limits their total cost to $|I||J|$ entries. Scanning the supports costs at most another $2nK(T-1)$. Both sets depend on the same history of play. We bound their expected product by bounding their second moments separately.
+
+\readhead{Which initial samples suffice to reproduce play?}
+First consider the uncorrected sampling rule. Each action has one copy per omitted stage $q$. Repeated initial samples of the same action count as one action. For each step and side, draw a random permutation of all copies' tickets in advance. Each participating copy makes tickets available according to its weight. The first available ticket wins. Fix the input, ticket orders and column sample. Protect one representative position for each initial row label actually played, and one for an initial label attaining the threshold at each scan. This protects at most $d=T(K+1)$ positions. Delete any other positions simultaneously, leaving a nonempty sample. Each winning ticket remains available, so play and payoffs agree, and the surviving copies receive the same weight updates. A witness to each threshold also survives. Replaying the run step by step thus preserves play and the sets strictly above threshold on both sides.
+
+\readhead{Holding out two positions counts simultaneous violations}
+From $m+2$ independent uniform row samples, hold out a uniformly chosen ordered pair of distinct positions $(p,q)$. Run on the remaining $m$, and let $P$ be the union of the row sets strictly above threshold at the scans. Every initial row contributes to the threshold, so none belongs to $P$. Conditional on the positions, remaining samples, column sample and ticket orders, the two held-out labels are independent and uniform. Both belong to $P$ with probability $(|P|/n)^2$.
+
+Now fix the full sample and ticket orders. If both labels belong to $P$ after both deletions, at least one position was protected in the full run. Otherwise both deletions preserve its violation set, which contains neither initial label. Delete a protected position first. The other position must now be protected by the same argument. There are at most $d$ choices at each deletion and two deletion orders, hence at most $2d^2$ qualifying ordered pairs, even when the two labels coincide. Taking $m=\lceil\sqrt{nd}\rceil$ gives
+\[
+  \mathbb E\!\left[(|P|/n)^2\right]\le
+  \frac{2d^2}{(m+2)(m+1)},\qquad
+  \mathbb E|I|^2,\ \mathbb E|J|^2\le 12nd .
+\]
+The second bound uses $|I|\le m+|P|$ and the same count for columns. Cauchy--Schwarz gives $\mathbb E[|I||J|]\le12nd$ even with dependence between the two sides.
+
+\readhead{Success on each input and cost on every path}
+Including support scans, the complete run costs at most $14nd$ in expectation on each input. The cumulative-gain bound can also fail if the total weight crosses its limit. Bounding its expected one-step growth under the actual ticket law puts this probability at most $1/[8(2n)^3]$. A zero-error variant substitutes a pair that does not increase the weight (\hyperlink{near-cumulative-log}{Appendix A.6.1}).
+
+\readout{Count the new addresses before issuing each round. Stop if the bill would exceed $\min\{n^2,45nd\}$. By Markov's inequality this has probability at most $14/45$. Adding the weight-crossing probability gives less than $1/3$, so on each input the algorithm meets both accuracy targets within budget with probability at least $2/3$.}
+
+If $T\ge n$ or $d\ge n$, read the entire matrix in one round. In the sampling branch, take $K$ to be a sufficiently large constant multiple of $T\log(2n)/\Delta^2$ so that $4R\le\Delta$. The query bound is $O(nT^2\log(2n)/\Delta^2)$. With $T=\lceil(1+\gamma)/s\rceil+1$ we have $\Delta\ge\gamma$, yielding the classical budget $O_\gamma(ns^{-2}\log(2n))$ for fixed $\gamma$. The five-round window uses $T=\lceil1/s\rceil+2$, for which $\Delta\ge s$ gives $O(ns^{-4}\log(2n))$.

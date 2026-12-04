@@ -1,0 +1,14 @@
+{
+  "FrontBitRegular": "ae2a2a4a21cb07419d828dca4168dd1133b39726d686bd20f1f5f6474f150dd1",
+  "FrontBitSpec": "dafbf4c61d7a862c9b9615deca736884d0cbbb440b516b6e5022ca7706ac2004",
+  "FrontBitTransfer": "5d9b5cbfe3fad56e79c3d992de424c7952b2559d114fb0f3c70713709d3566be",
+  "FrontBitWitness": "fd506507eecd95e73162151ff984dcd7c66009c0dc49b2a0042a64d8851be0fb",
+  "FrontBlind": "0766aba1ab606ca4b77c4f43b569ce7036e35c19cc3582da825748a3f9e12372",
+  "FrontBudget": "f32e9ec5cfea9b04ffb8f24e7d15e547998f2cd6eebbebfbb5c9044ab2a06e7c",
+  "FrontCellMeasure": "6533d6dd087335eaf5c9e056b545487b9e5ee4be1fbaf56156f066c72608a08c",
+  "FrontCenterSampling": "5e4d8911894d264df4cfb504ded4b5d0c9e93abb0125d18d27af10813cb9eab6",
+  "FrontCert": "657c7e17f0ef9090aa7db06f48c3f34c0d0c2df338389dc2d0041df8428c1035",
+  "FrontCirculant": "34e839f1dec7239a6e6bbec385328ebc8612670dbd19c9010854c692d9cb10d3",
+  "FrontCoarseCount": "a9503907510360eb3abfdb6607ff3808bd9c256f89450abe3775053931d8cd74",
+  "FrontCoarsePay": "707b81d12431bdbf2326a5841440940cc93a791db4d7a710d026ab0585654363"
+}

@@ -1,0 +1,1 @@
+'Paper01.TightActualBinary.of_private_rule' depends on axioms: [propext, Classical.choice, Quot.sound]

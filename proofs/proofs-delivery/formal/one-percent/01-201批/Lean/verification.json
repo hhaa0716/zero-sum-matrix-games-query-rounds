@@ -1,0 +1,1445 @@
+{
+  "base_manifests_sha256": {
+    "../../01-批数差距/Lean": "d8eefd4dfcddd045232eb5b899cf0e521ddaab18024fc1ba784db9b2db7ac51e",
+    "../../Lean01-NearLinear-Complete/lean": "abc388f38ee3c0ff54c961a5603dd5ed370cf03727b7d67e49a79abc2621629f"
+  },
+  "principal_theorems": [
+    "BinaryReduction.PairEndToEnd.one_percent",
+    "Paper01.PairUniform.one_percent"
+  ],
+  "accepted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "pinned_git_revisions": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "local_addon_oleans_at_start": 0,
+  "sources_in_default_target": [
+    "FullAdaptiveUnion",
+    "GeoRectangle",
+    "GeoShell",
+    "GuardGeometry",
+    "GuardGeometryScale",
+    "NoiseConcentration",
+    "NoiseExploreBase",
+    "NoiseExponential",
+    "NoiseExposure",
+    "NoiseFiber",
+    "NoiseLaplace",
+    "NoiseWorld",
+    "NoisyTerminalCharge",
+    "PairAdaptive",
+    "PairBase",
+    "PairBoardFacts",
+    "PairCouple",
+    "PairDeterministic",
+    "PairEndToEnd",
+    "PairEnvelope",
+    "PairExpected",
+    "PairFinite",
+    "PairFiniteInput",
+    "PairFirst",
+    "PairGeneralDeterministic",
+    "PairHardRisk",
+    "PairHiddenMass",
+    "PairLabelRisk",
+    "PairLabels",
+    "PairMappedQuery",
+    "PairNoiseRisk",
+    "PairPadGame",
+    "PairPadTransfer",
+    "PairPowerExtend",
+    "PairRiskCore",
+    "PairRiskCount",
+    "PairScale",
+    "PairScaleLimit",
+    "PairScaleReady",
+    "PairSharperGeometry",
+    "PairSharperHardRisk",
+    "PairSharperPointwise",
+    "PairSharperScale",
+    "PairSharperTransfer",
+    "PairShell",
+    "PairUniform",
+    "PairUniformBase",
+    "PairVisible"
+  ],
+  "audit_module": "Pair201Audit",
+  "warnings_as_errors": true,
+  "default_build_exit": 0,
+  "audit_build_exit": 0,
+  "print_axioms_exit": 0,
+  "kernel_replay_exit": 0,
+  "original_interface_exact_typecheck": true,
+  "kernel_replayed_modules": [
+    "FullAdaptiveUnion",
+    "GeoRectangle",
+    "GeoShell",
+    "GuardGeometry",
+    "GuardGeometryScale",
+    "NoiseConcentration",
+    "NoiseExploreBase",
+    "NoiseExponential",
+    "NoiseExposure",
+    "NoiseFiber",
+    "NoiseLaplace",
+    "NoiseWorld",
+    "NoisyTerminalCharge",
+    "PairAdaptive",
+    "PairBase",
+    "PairBoardFacts",
+    "PairCouple",
+    "PairDeterministic",
+    "PairEndToEnd",
+    "PairEnvelope",
+    "PairExpected",
+    "PairFinite",
+    "PairFiniteInput",
+    "PairFirst",
+    "PairGeneralDeterministic",
+    "PairHardRisk",
+    "PairHiddenMass",
+    "PairLabelRisk",
+    "PairLabels",
+    "PairMappedQuery",
+    "PairNoiseRisk",
+    "PairPadGame",
+    "PairPadTransfer",
+    "PairPowerExtend",
+    "PairRiskCore",
+    "PairRiskCount",
+    "PairScale",
+    "PairScaleLimit",
+    "PairScaleReady",
+    "PairSharperGeometry",
+    "PairSharperHardRisk",
+    "PairSharperPointwise",
+    "PairSharperScale",
+    "PairSharperTransfer",
+    "PairShell",
+    "PairUniform",
+    "PairUniformBase",
+    "PairVisible"
+  ],
+  "all_dimensions_query_bound_exact_typecheck": true,
+  "replayed_in_final_audit": [
+    "PairGeneralDeterministic",
+    "PairMappedQuery",
+    "PairPadGame",
+    "PairPadTransfer",
+    "PairPowerExtend",
+    "PairSharperGeometry",
+    "PairSharperHardRisk",
+    "PairSharperPointwise",
+    "PairSharperScale",
+    "PairSharperTransfer",
+    "PairUniform",
+    "PairUniformBase"
+  ],
+  "earlier_replays_reused_by_exact_source_and_transitive_olean_hash": [
+    "FullAdaptiveUnion",
+    "GeoRectangle",
+    "GeoShell",
+    "GuardGeometry",
+    "GuardGeometryScale",
+    "NoiseConcentration",
+    "NoiseExploreBase",
+    "NoiseExponential",
+    "NoiseExposure",
+    "NoiseFiber",
+    "NoiseLaplace",
+    "NoiseWorld",
+    "NoisyTerminalCharge",
+    "PairAdaptive",
+    "PairBase",
+    "PairBoardFacts",
+    "PairCouple",
+    "PairDeterministic",
+    "PairEndToEnd",
+    "PairEnvelope",
+    "PairExpected",
+    "PairFinite",
+    "PairFiniteInput",
+    "PairFirst",
+    "PairHardRisk",
+    "PairHiddenMass",
+    "PairLabelRisk",
+    "PairLabels",
+    "PairNoiseRisk",
+    "PairRiskCore",
+    "PairRiskCount",
+    "PairScale",
+    "PairScaleLimit",
+    "PairScaleReady",
+    "PairShell",
+    "PairVisible"
+  ],
+  "kernel_method": "LeanChecker.replayFromImports with exact project-local module names",
+  "build_summaries": [
+    "Build completed successfully (3852 jobs).",
+    "Build completed successfully (3852 jobs)."
+  ],
+  "theorems": [
+    {
+      "module": "FullAdaptiveUnion",
+      "name": "Paper01.FullAdaptiveUnion.adaptive_union",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "FullAdaptiveUnion",
+      "name": "Paper01.FullAdaptiveUnion.product_charge",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GeoRectangle",
+      "name": "Paper01.GeoRectangle.cell_count",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GeoShell",
+      "name": "Paper01.GeoShell.conditional",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardGeometry",
+      "name": "Paper01.Geo.final_discrepancy",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardGeometry",
+      "name": "Paper01.Geo.rect_early",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardGeometry",
+      "name": "Paper01.Geo.shell_early",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardGeometry",
+      "name": "Paper01.Geo.terminal_early",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardGeometryScale",
+      "name": "Paper01.GuardGeometryScale.combined",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardGeometryScale",
+      "name": "Paper01.GuardGeometryScale.final_rate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardGeometryScale",
+      "name": "Paper01.GuardGeometryScale.first",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardGeometryScale",
+      "name": "Paper01.GuardGeometryScale.noise",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardGeometryScale",
+      "name": "Paper01.GuardGeometryScale.ratios",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardGeometryScale",
+      "name": "Paper01.GuardGeometryScale.rect",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardGeometryScale",
+      "name": "Paper01.GuardGeometryScale.shape",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "NoiseConcentration",
+      "name": "Paper01.Full201.Noise.deficient_card",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "NoiseExploreBase",
+      "name": "Paper01.NoiseExposure.fresh_marked_sum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "NoiseExploreBase",
+      "name": "Paper01.NoiseExposure.mem_seen",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "NoiseExploreBase",
+      "name": "Paper01.NoiseExposure.seen_iff_of_agree_off",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "NoiseExploreBase",
+      "name": "Paper01.NoiseExposure.seen_le_queryCount",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "NoiseExponential",
+      "name": "Paper01.Full201.Noise.exp_le_weight",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "NoiseExponential",
+      "name": "Paper01.Full201.Noise.moment_le_exp",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "NoiseExposure",
+      "name": "Paper01.NoiseExposure.sum_fresh_marked_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "NoiseExposure",
+      "name": "Paper01.NoiseExposure.sum_marked_eq",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "NoiseExposure",
+      "name": "Paper01.NoiseExposure.sum_marked_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "NoiseFiber",
+      "name": "Paper01.NoiseFiber.coord_count",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "NoiseLaplace",
+      "name": "Paper01.Full201.Noise.sum_laplace",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "NoiseWorld",
+      "name": "Paper01.Full201.Noise.bad_density",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "NoiseWorld",
+      "name": "Paper01.Full201.Noise.bad_density_hoeffding",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "NoiseWorld",
+      "name": "Paper01.Full201.Noise.bad_density_scaled",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "NoisyTerminalCharge",
+      "name": "Paper01.NoisyTerminalCharge.noisy_terminal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairAdaptive",
+      "name": "Paper01.PairAdaptive.last_weak",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairAdaptive",
+      "name": "Paper01.PairAdaptive.same_trace_F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairBase",
+      "name": "Paper01.PairBase.binary",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairBase",
+      "name": "Paper01.PairBase.mem_low",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairBoardFacts",
+      "name": "Paper01.PairBoardFacts.gap_mass",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairBoardFacts",
+      "name": "Paper01.PairBoardFacts.separated",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairBoardFacts",
+      "name": "Paper01.PairBoardFacts.strong_certificate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairBoardFacts",
+      "name": "Paper01.PairBoardFacts.value_separation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairBoardFacts",
+      "name": "Paper01.PairBoardFacts.weak_value",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairCouple",
+      "name": "Paper01.PairAdaptive.agrees",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairDeterministic",
+      "name": "Paper01.PairDeterministic.certificates",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairEndToEnd",
+      "name": "BinaryReduction.PairEndToEnd.excluded",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairEndToEnd",
+      "name": "BinaryReduction.PairEndToEnd.one_percent",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairEnvelope",
+      "name": "BinaryReduction.PairEnvelope.dim_pos",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairEnvelope",
+      "name": "BinaryReduction.PairEnvelope.transfer",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairExpected",
+      "name": "BinaryReduction.PairExpected.least_window",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairExpected",
+      "name": "BinaryReduction.PairExpected.necessary",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairExpected",
+      "name": "BinaryReduction.PairExpected.no_algorithm",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairExpected",
+      "name": "BinaryReduction.PairExpected.obstruction_of_family",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairFinite",
+      "name": "Paper01.PairFinite.certificates",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairFiniteInput",
+      "name": "Paper01.PairFiniteInput.parameters",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairFiniteInput",
+      "name": "Paper01.PairFiniteInput.shellNested",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairFirst",
+      "name": "Paper01.NoiseExposure.earlier_fresh",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairFirst",
+      "name": "Paper01.NoiseExposure.exists_fresh_of_queried",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairGeneralDeterministic",
+      "name": "Paper01.PairGeneralDeterministic.certificates",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairHardRisk",
+      "name": "Paper01.PairCoupled.bad_cap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairHiddenMass",
+      "name": "Paper01.PairHiddenMass.mass_tail",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairLabelRisk",
+      "name": "Paper01.PairAdaptive.label_risk",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairLabels",
+      "name": "Paper01.PairLabels.low_card",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairLabels",
+      "name": "Paper01.PairLabels.low_subset",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairLabels",
+      "name": "Paper01.PairLabels.zero_mem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairMappedQuery",
+      "name": "Paper01.PairMappedQuery.query_count",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "module": "PairMappedQuery",
+      "name": "Paper01.PairMappedQuery.restore_run",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "module": "PairNoiseRisk",
+      "name": "Paper01.PairAdaptive.noise_risk",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairPadGame",
+      "name": "Paper01.PairPadGame.binary",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairPadGame",
+      "name": "Paper01.PairPadGame.good_iff",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairPadGame",
+      "name": "Paper01.PairPadGame.project_surjective",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "module": "PairPadTransfer",
+      "name": "Paper01.PairPadTransfer.restrict",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairPowerExtend",
+      "name": "Paper01.PairPowerExtend.bracket",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairPowerExtend",
+      "name": "Paper01.PairPowerExtend.compare_cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairPowerExtend",
+      "name": "Paper01.PairPowerExtend.extend",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairRiskCore",
+      "name": "Paper01.PairRiskCore.gap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairRiskCore",
+      "name": "Paper01.PairRiskCore.value",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairRiskCore",
+      "name": "Paper01.PairRiskCore.value_disjoint",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairRiskCount",
+      "name": "Paper01.PairRiskCount.fiber_or",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairRiskCount",
+      "name": "Paper01.PairRiskCount.merge",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairRiskCount",
+      "name": "Paper01.PairRiskCount.ordinary",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairRiskCount",
+      "name": "Paper01.PairRiskCount.product_filter",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScale",
+      "name": "Paper01.PairScale.bounds",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScale",
+      "name": "Paper01.PairScale.density_ratio",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScale",
+      "name": "Paper01.PairScale.early",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScale",
+      "name": "Paper01.PairScale.first_mul",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScale",
+      "name": "Paper01.PairScale.last_terminal",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScale",
+      "name": "Paper01.PairScale.last_width",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScale",
+      "name": "Paper01.PairScale.mass_ratio",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScale",
+      "name": "Paper01.PairScale.parameters",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScale",
+      "name": "Paper01.PairScale.shell",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScale",
+      "name": "Paper01.PairScale.step_mul",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScale",
+      "name": "Paper01.PairScale.tail_rates",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScaleLimit",
+      "name": "Paper01.PairScaleLimit.capped_budget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScaleLimit",
+      "name": "Paper01.PairScaleLimit.collision_tendsto",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScaleLimit",
+      "name": "Paper01.PairScaleLimit.density_tendsto",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScaleLimit",
+      "name": "Paper01.PairScaleLimit.dimensions_cofinal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScaleLimit",
+      "name": "Paper01.PairScaleLimit.mass_tendsto",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScaleLimit",
+      "name": "Paper01.PairScaleLimit.small_errors",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScaleReady",
+      "name": "Paper01.PairScaleReady.antitone",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScaleReady",
+      "name": "Paper01.PairScaleReady.chernoff_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScaleReady",
+      "name": "Paper01.PairScaleReady.choose",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScaleReady",
+      "name": "Paper01.PairScaleReady.choose_any",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScaleReady",
+      "name": "Paper01.PairScaleReady.core_inside",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScaleReady",
+      "name": "Paper01.PairScaleReady.density_eq",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScaleReady",
+      "name": "Paper01.PairScaleReady.guard_sizes",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "module": "PairScaleReady",
+      "name": "Paper01.PairScaleReady.mass_eq",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairSharperGeometry",
+      "name": "Paper01.PairSharperGeometry.combined",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairSharperGeometry",
+      "name": "Paper01.PairSharperGeometry.core_lt",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairSharperGeometry",
+      "name": "Paper01.PairSharperGeometry.first",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairSharperGeometry",
+      "name": "Paper01.PairSharperGeometry.nested",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairSharperGeometry",
+      "name": "Paper01.PairSharperGeometry.ratios",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairSharperGeometry",
+      "name": "Paper01.PairSharperGeometry.shape",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairSharperHardRisk",
+      "name": "Paper01.PairSharperHardRisk.bad_cap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairSharperPointwise",
+      "name": "Paper01.PairSharperPointwise.certificates",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairSharperPointwise",
+      "name": "Paper01.PairSharperPointwise.power_cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairSharperScale",
+      "name": "Paper01.PairSharperScale.admissible_cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairSharperScale",
+      "name": "Paper01.PairSharperScale.density_tendsto",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairSharperScale",
+      "name": "Paper01.PairSharperScale.exponent",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairSharperScale",
+      "name": "Paper01.PairSharperScale.geometry",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairSharperScale",
+      "name": "Paper01.PairSharperScale.residuals",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairSharperScale",
+      "name": "Paper01.PairSharperScale.tails",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairSharperTransfer",
+      "name": "Paper01.PairSharperTransfer.budget_small",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairSharperTransfer",
+      "name": "Paper01.PairSharperTransfer.colors_pos",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairSharperTransfer",
+      "name": "Paper01.PairSharperTransfer.dimension_pos",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairSharperTransfer",
+      "name": "Paper01.PairSharperTransfer.lower_of_certificates",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairShell",
+      "name": "Paper01.PairShell.last_region",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairShell",
+      "name": "Paper01.PairShell.prefix_answer",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairShell",
+      "name": "Paper01.PairShell.real_answer",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairShell",
+      "name": "Paper01.PairShell.shell_answer",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairShell",
+      "name": "Paper01.PairShell.shell_terminal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairShell",
+      "name": "Paper01.PairShell.sizes_self",
+      "axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PairUniform",
+      "name": "Paper01.PairUniform.one_percent",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairUniformBase",
+      "name": "Paper01.PairUniformBase.budget_nonneg",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairUniformBase",
+      "name": "Paper01.PairUniformBase.from_powers",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairVisible",
+      "name": "Paper01.PairAdaptive.batch_visible",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairVisible",
+      "name": "Paper01.PairAdaptive.fresh_visible",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "PairVisible",
+      "name": "Paper01.PairAdaptive.trace_visible",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "sha256": {
+    "axioms.txt": "c08ef0240b5c54eebdb7aebc8e242e50281e9da7da1c89b130abcee4a4baf653",
+    "FullAdaptiveUnion.lean": "4ead607086e241400a444d002b840b7f2a3fb0fbc45c398b0c310bd60b971bdd",
+    "GeoRectangle.lean": "4806f5dffbc4caf41fe2e0bab61656a6e021576abb766b28af7cfd0a074cc165",
+    "GeoShell.lean": "71c5ad2ccfab2c481e0fe75c42998d2827c15a5db7e56aaff56b96d0345ccad7",
+    "GuardGeometry.lean": "69bcf66f7d4174d4d004f802b417f252c95ebacdca670a1b6bf1c120322fb810",
+    "GuardGeometryScale.lean": "041ea8e2fe4935fe9c263e048b608dea8324d9299415aa9b4bf1f8282658967d",
+    "kernel-replay.txt": "21e448f1740db3bc4d805034000b30c99bab414e026a542a939a093ea7e7b4a7",
+    "lake-manifest.json": "a18792027c559be1148a8d4581a72bf186fb28a93c3efca1d781ccf892fe2d1e",
+    "lakefile.toml": "54d280e8074bed4b659838f30b1377f0afec8a0d2592e064b8574bb5c1bf90f2",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "NoiseConcentration.lean": "847a1e95c497b1b3a5e95eabbb54bbae509c903907f8b7348985010b5e0afaeb",
+    "NoiseExploreBase.lean": "621e34a75cef0ea76b3c7fcb903c0855d30bdd1c9047017ea15fb66b83b37586",
+    "NoiseExponential.lean": "7f63d53108a2e960e8fa8311663cd8f039d6c5fe7641cb05262c24bad8489b26",
+    "NoiseExposure.lean": "180fef952ed522a3d8f3d5b63f8158d543c02b15e8834680886cb7056e670e42",
+    "NoiseFiber.lean": "36ea2fce7e4054f1a44fd76a05df6ef9e44bbb49ec404c125d4d9c5f9bfe4960",
+    "NoiseLaplace.lean": "c7391cf360b9d4af7d34c3d76efc5a44840c85bcb75a8b33f223e20e855132dc",
+    "NoiseWorld.lean": "3b4f427128a44a6745ea8e2a44e19711e516ff6d239560336ab4df4ef63ca9f3",
+    "NoisyTerminalCharge.lean": "a2ce8b92bd561b6c22633fc956aeed5d2c6512c3ae4204883ece22b564f1ee56",
+    "Pair201Audit.lean": "6871c8648c4fd42e7e92dca0e5a78d3a009c94a2da19f9c80af3e41b528b8e8b",
+    "PairAdaptive.lean": "3db2a1018bca81e8edf6e598aebb0bde291b393640060497d9d19a6c46cb78fd",
+    "PairBase.lean": "0377f58657224255929964204b6ec0fcd94dde7819dae6a4e68d3f8a8902d3dd",
+    "PairBoardFacts.lean": "10f5b692df5f6cbc8bc8b651b6dbca6b378c27d5157de8aefe44de09bf7aae56",
+    "PairCouple.lean": "89d89a927dc2769c86571f9ae20335a7aa89d70997a321c20a8693350ecd9b6b",
+    "PairDeterministic.lean": "4dbb6993e6a6bc74444efefc78bf5428578b902cea12f4e9c8a584a64a5cceed",
+    "PairEndToEnd.lean": "958ac4b1bd2cccd112f77b49f2825204446db1187a6dbab5cc715c7be738f406",
+    "PairEnvelope.lean": "33b0c9b1beb84728e5e0205c3c0eae4ec3f0d1f0b4a31aba17629218f2fa1b7a",
+    "PairExpected.lean": "bcdcc3cb92a6d9eba12c200b6010e421e3113f419bcc7f20c8b5f5017f39f340",
+    "PairFinite.lean": "0fc0a792dda30736602eb42c383325357b1fa5166cfb76cbd33275e7696a8199",
+    "PairFiniteInput.lean": "d7440de27e8a21502e629654fff04c2370bc3b59cc6c23011c93587857868079",
+    "PairFirst.lean": "8b1543da87b4b01ca8448894ed28f376a4dde72d045dd62ce2f9a444ee5557e7",
+    "PairGeneralDeterministic.lean": "7a9c7d5cadabec5ad6d70effe636f5a3eb89fe84b1264a07066b99ff1934d7e1",
+    "PairHardRisk.lean": "b76df3c97539a0f47699104218ad90059a7ff6769f85194076bf3745f6ebc323",
+    "PairHiddenMass.lean": "ccd54051a3696d9857ad87d63f3f027585d5773bc4c1e544045de8d212202761",
+    "PairLabelRisk.lean": "c5746e7491d0bd180499d81829a8a7060e7ca00602459697dd695c0b7d5f466b",
+    "PairLabels.lean": "c0480a9d37946e691141db591d3feb38355c578cf32e4181f7ac7693978d17c9",
+    "PairMappedQuery.lean": "abac84667973bd9f4dfc68ab160393fc909c06bc84348cc651bea855a58d2007",
+    "PairNoiseRisk.lean": "90b86f50cd49f1735296934bd7aab921f1f6c0023c951c51264cd6945f819b16",
+    "PairPadGame.lean": "9a446cb95963513491e5061cac5a91844e1086c2ccb93db72d0f424f214d5261",
+    "PairPadTransfer.lean": "951f97b2a6f50111393b67ba16205cb733754e34e205f9f3a59de19fa05995da",
+    "PairPowerExtend.lean": "080ca3241f05808ade1055c5ea07dc7be132bd23a1245a14de40bc5c852a9cb4",
+    "PairRiskCore.lean": "ba9505fa56cb934c95a648f2f897b4df45881fdb4c1f679ec8cf91751f0c2532",
+    "PairRiskCount.lean": "ecba94ac023e1da884b41f49f00b618763ee7c8bf4562a52c8d46dedac604416",
+    "PairScale.lean": "2220b1040aa54cd42ce9e7fc696076ab14c388ee36522a035bffd19e3d22c8d2",
+    "PairScaleLimit.lean": "b1d4805f4dba8d62e245952db5852cefd417e4d506b037bcaf51d4b2ae6109ec",
+    "PairScaleReady.lean": "4ae47b865a2597d6cead70cb502b27b8ae5e35e4b30be96e94cac957886c9ba2",
+    "PairSharperGeometry.lean": "f230da6e8eb680e93e3f5abc0882af3aa58a28bef7061d24999df10696759033",
+    "PairSharperHardRisk.lean": "c6e230b0f4c5ee3f864dbfcc887192f55f0d3c641244e26d12c36539886c92e7",
+    "PairSharperPointwise.lean": "6de6bf610adb4084a66ff175fed792d51d25ea24654c8a8ffc11974f0a64e4ed",
+    "PairSharperScale.lean": "3e39bd22fc9f5a0198a378614ecb73ac6e45c58fb6cfb35961e677086d900d2d",
+    "PairSharperTransfer.lean": "30e41de550f8b4269fb7586b8543fd7423bcb25630df13f344965a3416a4161b",
+    "PairShell.lean": "276537ee6e8d67a71603ee387ae29f19cb7dfdfe4f4b5e8c54dc3a2b26e57475",
+    "PairUniform.lean": "a0268a5843f284830bc0e5e637916fd0175043a351f2ab3930be22267c047e27",
+    "PairUniformBase.lean": "fd72e0ec104dc5dc8515a7c534bb2c0f7fce4169b9595591f644ab89368452ac",
+    "PairVisible.lean": "2148b15f60330b3d2eacae1207ca4796850a39a91aba8a07e9065c20d27109d5",
+    "README.md": "e0a76795ab5d4b5c20abf870bf6017baea53a2673aacf6000878a30fe84d7941"
+  },
+  "checked_utc": "2026-11-26T18:31:42.771531+00:00"
+}

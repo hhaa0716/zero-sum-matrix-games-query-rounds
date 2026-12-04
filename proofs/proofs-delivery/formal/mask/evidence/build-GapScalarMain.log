@@ -1,0 +1,2 @@
+'Paper01.GapScalarMain.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapScalarMain.accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]

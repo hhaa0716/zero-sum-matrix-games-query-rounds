@@ -1,0 +1,4 @@
+'BinaryReduction.ScannerWholeBridge.at_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryReduction.ScannerWholeBridge.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryReduction.ScannerWholeBridge.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryReduction.ScannerWholeBridge.classical_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

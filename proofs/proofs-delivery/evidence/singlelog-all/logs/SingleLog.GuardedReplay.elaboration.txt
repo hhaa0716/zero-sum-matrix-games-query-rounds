@@ -1,0 +1,4 @@
+'Paper01.SingleLog.GuardedReplay.guarded_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.GuardedReplay.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.GuardedReplay.initial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.GuardedReplay.replay' depends on axioms: [propext, Classical.choice, Quot.sound]

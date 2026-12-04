@@ -1,0 +1,3 @@
+'Paper01.GapEndLowerMain.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapEndLowerMain.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapEndLowerMain.fixed_band' depends on axioms: [propext, Classical.choice, Quot.sound]

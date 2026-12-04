@@ -1,0 +1,9 @@
+{
+  "modules": 145,
+  "identical": 145,
+  "differences": [],
+  "closure_equal": true,
+  "closure_sha256": "78cb295553056c4c403708e778438ab4579f428d25018aab3260c87cf40c8fc5",
+  "fresh_evidence_sha256": "f0fd2a3fc7137091334a0ae33500e48f9d03494aa8aaeb57767e79454043aef3",
+  "independent_evidence_sha256": "a26a38a3e7951c14e90fc326029837075c5e6078f46959494149fcab49525efb"
+}

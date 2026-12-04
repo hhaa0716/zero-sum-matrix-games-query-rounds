@@ -1,0 +1,41 @@
+\noindent\textbf{摘要}\quad
+给定读取收益条目的预算，求解零和矩阵博弈需要等待多少批答复？对收益在 $[0,1]$ 内的有理方阵及精度 $0<s\le1$，任取固定的 $0<\gamma\le1$，用经典量级的 $O_\gamma(ns^{-2}\log(2n))$ 个条目，在 $(2+2\gamma)/s+O(1)$ 批内即可同时把估值误差控制到 $s/2$、策略的满鞍点间隙控制到 $s$。固定 $0<s<1/4$ 时，近线性预算下仅估计二元方阵的值也至少需要 $2\lceil1/s\rceil-2$ 批。上界跨阶段累计收益偏差，并从少数保留样本重放每一步选择，由此控制已读矩形的期望面积。当 $s=1/\ln n$ 时，我们在二元及固定分母网格收益上确定了一段隐藏近似秩范围内的最优批数。一般二元输入在严格预算下的最优批数仍然开放。
+
+\papersection{1\quad 保住经典查询量，需要等多少批？}{经典查询量与批数}{reader-model}
+一批发出一千个不同地址，只等一次答复，却要为一千个条目付费。Grigoriadis 与 Khachiyan 给出了矩阵博弈的随机近似算法\pr{2}。Goldberg 与 Roth 的条目查询实现每步读一行一列，再更新抽样分布，以 $O(s^{-2}\log(2n))$ 批、$O(ns^{-2}\log(2n))$ 次查询达到精度 $s$\pr{1}。
+
+\noindent\textbf{模型与任务}\quad
+$A$ 为未知的 $n$ 阶 $[0,1]$ 有理方阵。算法用独立于输入的私有随机性和此前答复一次选定下一批地址，首次读取条目时付费，批间计算不限。行方最大化、列方最小化。记 $\Dlt$ 为概率单纯形，$v=\val(A)=\max_{p\in\Dlt}\min_j(p^\top A)_j$。联合任务要求对每张输入以至少 $2/3$ 的概率，在同一次运行中给出满足以下两式的估值 $z$ 和策略 $p,q\in\Dlt$：
+\[
+ \underbrace{|z-v|\le s/2}_{\text{估值误差}}
+ \qquad\qquad
+ \underbrace{\gap_A(p,q)=\max_i(Aq)_i-\min_j(p^\top A)_j\le s}_{\text{列策略允许的最高收益与行策略保证的收益之差}} .
+\]
+
+\pdfbookmark[2]{主定理 A　查询预算与最优批数}{reader-overview-A}
+\readtheorem{A}{额外查询指数与精度同阶时，最优批数的量级转变}{\hyperlink{mainclaim}{附录 A.5}}
+固定 $0<s<1$ 和 $0\le a<1$。预算 $n^{1+a+o(1)}$ 约束充分大维数上的最坏输入期望查询数；批数上限覆盖所有正维数。在一般有理方阵和二元方阵上，估值、求策略和联合任务各自满足下式，其中比较常数对 $a,s$ 一致：
+\[
+ \text{最优批数} =
+ \begin{cases}
+   \Theta(1/s),           & 0\le a\le s,\\[2pt]
+   \Theta(1/\sqrt{sa}),   & s<a<1 .
+ \end{cases}
+\]
+
+\pdfbookmark[2]{主定理 B　近线性预算的首项系数}{reader-overview-B}
+\readtheorem{B}{近线性端点 $a=0$ 的最优批数首项为 $2/s$}{\hyperlink{nearlinearproof}{附录 A.6}}
+定理 A 在这里给出 $\Theta(1/s)$ 批。比较首项时，先固定 $s$ 让维数增长，再令 $s$ 趋于零。两项联合算法适用于一般有理方阵，查询数和批数逐路径受限；仅估值下界来自配套稿\pr{14}。
+\par\smallskip
+{\renewcommand{\arraystretch}{1.24}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{任务} & \textbf{条目查询预算} & \textbf{批数界}\\
+\midrule
+\hyperlink{near-cumulative-log}{联合上界（经典查询量）} & $O_\gamma(ns^{-2}\log(2n))$ & $\le 2\lceil(1+\gamma)/s\rceil+1$\\
+\hyperlink{near-cumulative-log}{联合上界（五批窗口）} & $O(ns^{-4}\log(2n))$ & $\le 2\lceil1/s\rceil+3$\\
+\addlinespace[2pt]
+\hyperlink{hidden-last-column}{二元方阵，仅估值} & $n^{1+o(1)}$ & $\ge 2\lceil1/s\rceil-2$\\
+\bottomrule
+\end{tabular*}}\par\smallskip
+\noindent 两项上界适用于 $0<s\le1$。\textbf{经典查询量}允许预先选定 $0<\gamma\le1$，查询常数可依赖 $\gamma$。\textbf{五批之差}比较第二行与第三行，下界适用于 $0<s<1/4$。在 $s=1/100$ 时，\hyperlink{percentproof}{附录 C} 将近线性预算下的范围收窄至 $[201,203]$ 批。全文对数均取自然底。

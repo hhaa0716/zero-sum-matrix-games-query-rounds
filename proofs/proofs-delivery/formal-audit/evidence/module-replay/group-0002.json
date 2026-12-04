@@ -1,0 +1,12 @@
+{
+  "CrossCompress": "76aeadd32a83986de3e2aab88731725bdefedf44d6311cb0e73ef64c30576b4a",
+  "CrossExplicitCompiler": "ffb1149259077dbcc059fcab0e87be6d678aba75d83abb39ba602c381066e3c0",
+  "CrossGoodCost": "a50f9dbdc9991de84007103673a98e60e6280db5f6a00ad78d99ebfd1f7478ac",
+  "CrossHistory": "6a08c2cdd7ea97867173216df486942ea733be615a37ed8bb63c3afe92d99888",
+  "CrossHit": "34013fbef6bae0f71200d1d77b1d13ee20f87220635521b9859cdcd83b44d458",
+  "CrossLocal": "0fa2e8f28db71638e64ca851689bf4ceb50f214ef7bea7348ca46000e7eb479b",
+  "CrossLogSize": "d8b2734f044d19e0ae76509506ae751d0fd80bfd4d04de5ab6c47cfbcf4a7253",
+  "CrossMain": "fe1366df1f25a48468928f963e48eeb8bb3b613a7a26cb0d5c1f9a7885b9f3b2",
+  "CrossNearLinear": "05e08b2cdb9fec1f0e3c3536e5417bab4581bbea78c4e914ce94b5f57cb13109",
+  "CrossOptimal": "910dbd1bf6cde52ba5322fec621351ec0844d0f53b859f55606840e9d05f0758"
+}

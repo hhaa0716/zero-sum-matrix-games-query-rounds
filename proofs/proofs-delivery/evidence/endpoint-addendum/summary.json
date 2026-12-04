@@ -1,0 +1,47 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "strict_warnings": true,
+  "directly_imported_baseline_proof_modules": 10,
+  "baseline_local_modules": 14,
+  "added_modules": [
+    "Endpoint14.BatchSample",
+    "Endpoint14.Projection",
+    "Endpoint14.ReplayPhase",
+    "Endpoint14.TreeDual",
+    "Endpoint14.TreeInstance",
+    "Endpoint14.TreeWeights",
+    "Endpoint14.WordFamily"
+  ],
+  "fresh_local_modules": 21,
+  "replayed_local_modules": 21,
+  "transitive_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "local_theorem_declarations": 675,
+  "additional_theorem_declarations": 393,
+  "theorems_by_module": {
+    "AdaptiveTranscript": 38,
+    "Endpoint14": 0,
+    "Endpoint14.Amortized": 22,
+    "Endpoint14.BatchSample": 71,
+    "Endpoint14.Calibration": 21,
+    "Endpoint14.Copies": 6,
+    "Endpoint14.Density": 24,
+    "Endpoint14.Examples": 19,
+    "Endpoint14.Fibers": 10,
+    "Endpoint14.FreshGuess": 3,
+    "Endpoint14.Midpoint": 1,
+    "Endpoint14.Phase": 30,
+    "Endpoint14.Projection": 20,
+    "Endpoint14.ReplayPhase": 39,
+    "Endpoint14.Separation": 11,
+    "Endpoint14.TreeDual": 109,
+    "Endpoint14.TreeInstance": 49,
+    "Endpoint14.TreeWeights": 81,
+    "Endpoint14.Weights": 10,
+    "Endpoint14.WordFamily": 24,
+    "HiddenPathValues": 87
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "module": "RankCheck.Capped",
+  "source": "RankCheck/Capped.lean",
+  "source_sha256": "6cba8867c9ead696bb7b96e64514ae9d8333b081e971fbf7844585d3c1c6cfb0",
+  "object_sha256": "b1613825cf6bd8073e9707297bab6e6254e4aa8d33d4da84b5245d58ad9a4c2e",
+  "toolchain": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "manifest_sha256": "06cafabfb7455d625791646bfbd9176aea71be026a3026108fd2cc1dfa81e6cc",
+  "public_theorems": {
+    "weight_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "quad_le_psi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "psi_lip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "increment_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "primal_le_dual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exists_threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "capped_duality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "strict_compile": "",
+  "kernel": "replaying RankCheck.Capped\n"
+}

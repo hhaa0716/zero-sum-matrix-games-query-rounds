@@ -1,0 +1,14 @@
+{
+  "GroupedUniformRates": "2d926a02e330a334fb28a6caafaae45867c505ad2b70cf8fb12947494904d905",
+  "GuardCollision": "fc6a28fd5e1a2b0bb84fec7b7ee29fbf1d6bde595db8e3c4e2d4eb301de7b1c3",
+  "GuardExpected": "45400d39f1503a09530403226dc4fecfebaa1affe91ece24dc5cb00d95963420",
+  "GuardForced": "69addc210d053431dfc3b3d9a11d0de00588b4135e6b8e4c067a1ac4cef9fc30",
+  "GuardGeometry": "4a37eeffd1e8d7abf253b022b7ba796eda3be399774e91baadac1417fd447a9f",
+  "GuardGeometryScale": "d76347fcfdcaccdff4d44bac6614968641b0d56f1e994d3d0bd7769e1d6f0630",
+  "GuardHardRisk": "a03bc973f1262ccc32409f26fca0df8adb58da77ee0ef16b8b1d23108bdcd0fd",
+  "GuardNoisePayoffs": "6241a4f74a0ca8b0c4e8f501be22ddefff9c902b89e3f3512dfbc72bc6c6a831",
+  "GuardNoiseRisk": "02361a2441ed85b4a7d0cdd43af2e2491316524307f557b9d0fd0978872fb451",
+  "GuardPairPayoffs": "ff16493f3bb9a6b269e81c888d293e2afb95ef9c5eaf0db0ffd4ebbff3781baf",
+  "GuardPayoffs": "334c53737927475aa3a8e87baf8f6dfc4470f613956d0526c428bb108ba84497",
+  "GuardReplay": "18f705348d644f27d8ee2f8965167b63dc334a18a57f370af2129b122b2ffdd5"
+}

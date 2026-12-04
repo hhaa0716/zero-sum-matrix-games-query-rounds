@@ -1,0 +1,1 @@
+'Paper01.GapEndPaidBridge.phase' depends on axioms: [propext, Classical.choice, Quot.sound]

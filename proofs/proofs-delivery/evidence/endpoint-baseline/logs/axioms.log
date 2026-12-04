@@ -1,0 +1,296 @@
+MODULE	AdaptiveTranscript
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.run_length	propext
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.queryCount_succ	propext
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.queryCount.eq_def	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.follows.eq_1	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.follows.eq_def	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.queryCount.eq_1	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.run_eq_on_simulated_queries._proof_1_1	propext,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.Experiment.success_count_le._proof_1_2	propext,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.Experiment.success_count_le._proof_1_3	propext,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.follows.eq_2	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.run.eq_2	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.capped_run_eq_when_affordable._proof_1_1	propext,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.capped_run_eq_when_affordable	propext,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.run_eq_on_simulated_queries._proof_1_5	propext,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.follows_run	propext
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.capped.eq_1	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.Experiment.mk.injEq	propext,Classical.choice,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.sum_fin_batch_lengths	propext,Classical.choice,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.Experiment.success_count_le._proof_1_4	propext,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.run.eq_def	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.sum_range_batch_lengths	propext,Classical.choice,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.Experiment.mk.inj	propext,Classical.choice,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.queryCount.eq_2	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.Experiment.success_count_le._proof_1_5	propext,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.bit_runs_eq_unless_hit	propext,Classical.choice,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.Experiment.success_count_le	propext,Classical.choice,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.run_eq_on_simulated_queries	propext,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.run.eq_1	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.Experiment.success_count_le._proof_1_6	propext,Quot.sound
+THEOREM	AdaptiveTranscript	_private.AdaptiveTranscript.0.Paper01.Adaptive.run.match_1.eq_1	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.Experiment.success_count_le._proof_1_1	propext,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.not_correct_for_both	propext,Classical.choice,Quot.sound
+THEOREM	AdaptiveTranscript	_private.AdaptiveTranscript.0.Paper01.Adaptive.run.match_1.eq_2	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.Experiment.mk.sizeOf_spec	propext,Classical.choice,Quot.sound
+THEOREM	AdaptiveTranscript	_private.AdaptiveTranscript.0.Paper01.Adaptive.queryCount.match_1.eq_1	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.Experiment.estimate_eq_of_not_bad	propext,Classical.choice,Quot.sound
+THEOREM	AdaptiveTranscript	_private.AdaptiveTranscript.0.Paper01.Adaptive.queryCount.match_1.eq_2	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.capped_budget	propext
+MODULE	Endpoint14
+MODULE	Endpoint14.Amortized
+THEOREM	Endpoint14.Amortized	_private.Endpoint14.Amortized.0.Endpoint14.Amortized.fast.match_1.eq_1	
+THEOREM	Endpoint14.Amortized	Endpoint14.Amortized.fast.eq_1	
+THEOREM	Endpoint14.Amortized	Endpoint14.Amortized.slow_contraction._proof_1_5	propext,Quot.sound
+THEOREM	Endpoint14.Amortized	Endpoint14.Amortized.cap_clears_group._proof_1_1	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Amortized	Endpoint14.Amortized.slow_contraction	propext,Quot.sound
+THEOREM	Endpoint14.Amortized	Endpoint14.Amortized.slow_contraction._proof_1_6	propext,Quot.sound
+THEOREM	Endpoint14.Amortized	Endpoint14.Amortized.split._proof_1_7	propext,Quot.sound
+THEOREM	Endpoint14.Amortized	Endpoint14.Amortized.slow.eq_1	
+THEOREM	Endpoint14.Amortized	Endpoint14.Amortized.slow.eq_2	
+THEOREM	Endpoint14.Amortized	Endpoint14.Amortized.fast_paid._proof_1_4	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Amortized	_private.Endpoint14.Amortized.0.Endpoint14.Amortized.fast.match_1.eq_2	
+THEOREM	Endpoint14.Amortized	Endpoint14.Amortized.fast.eq_2	
+THEOREM	Endpoint14.Amortized	Endpoint14.Amortized.fast.eq_def	
+THEOREM	Endpoint14.Amortized	Endpoint14.Amortized.slow.eq_def	
+THEOREM	Endpoint14.Amortized	Endpoint14.Amortized.split._proof_1_8	propext,Quot.sound
+THEOREM	Endpoint14.Amortized	Endpoint14.Amortized.split	propext,Quot.sound
+THEOREM	Endpoint14.Amortized	Endpoint14.Amortized.cap_clears_group._proof_1_2	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Amortized	Endpoint14.Amortized.cap_clears_group._proof_1_3	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Amortized	Endpoint14.Amortized.fast_paid	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Amortized	Endpoint14.Amortized.slow_contraction._proof_1_4	propext,Quot.sound
+THEOREM	Endpoint14.Amortized	Endpoint14.Amortized.cap_clears_group	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Amortized	Endpoint14.Amortized.fast_paid._proof_1_5	propext,Classical.choice,Quot.sound
+MODULE	Endpoint14.Calibration
+THEOREM	Endpoint14.Calibration	_private.Endpoint14.Calibration.0.Endpoint14.Calibration.withUnits.match_1.eq_3	propext
+THEOREM	Endpoint14.Calibration	_private.Endpoint14.Calibration.0.Endpoint14.Calibration.withWeights._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Calibration	Endpoint14.Calibration.withUnits._sparseCasesOn_1.else_eq	propext
+THEOREM	Endpoint14.Calibration	Endpoint14.Calibration.unit_block_strong	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Calibration	_private.Endpoint14.Calibration.0.Endpoint14.Calibration.onCore._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Calibration	_private.Endpoint14.Calibration.0.Endpoint14.Calibration.withUnits.match_1.eq_1	propext
+THEOREM	Endpoint14.Calibration	_private.Endpoint14.Calibration.0.Endpoint14.Calibration.onCore.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Calibration	_private.Endpoint14.Calibration.0.Endpoint14.Calibration.withWeights._simp_1	propext,Quot.sound
+THEOREM	Endpoint14.Calibration	Endpoint14.Calibration.withUnits.eq_1	propext
+THEOREM	Endpoint14.Calibration	_private.Endpoint14.Calibration.0.Endpoint14.Phase.Entry.pay.match_1.eq_2	
+THEOREM	Endpoint14.Calibration	Endpoint14.Calibration.withUnits._sparseCasesOn_2.else_eq	propext
+THEOREM	Endpoint14.Calibration	Endpoint14.Calibration.withUnits.eq_2	propext
+THEOREM	Endpoint14.Calibration	_private.Endpoint14.Calibration.0.Endpoint14.Calibration.withWeights.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Calibration	_private.Endpoint14.Calibration.0.Endpoint14.Phase.Entry.pay.match_1.eq_3	
+THEOREM	Endpoint14.Calibration	_private.Endpoint14.Calibration.0.Endpoint14.Calibration.onCore._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Calibration	_private.Endpoint14.Calibration.0.Endpoint14.Calibration.withWeights._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Calibration	_private.Endpoint14.Calibration.0.Endpoint14.Calibration.withUnits.match_1.eq_2	propext
+THEOREM	Endpoint14.Calibration	Endpoint14.Calibration.unit_block_weak	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Calibration	Endpoint14.Calibration.withUnits.eq_3	propext
+THEOREM	Endpoint14.Calibration	Endpoint14.Calibration.binary_strong_and_weak	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Calibration	_private.Endpoint14.Calibration.0.Endpoint14.Phase.Entry.pay.match_1.eq_1	
+MODULE	Endpoint14.Copies
+THEOREM	Endpoint14.Copies	Endpoint14.Copies.repeated_value	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Copies	Endpoint14.Copies.repeatActions.eq_1	
+THEOREM	Endpoint14.Copies	Endpoint14.Copies.retain.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Copies	Endpoint14.Copies.retain._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Copies	Endpoint14.Copies.repeated_column_flips	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Copies	Endpoint14.Copies.retain._proof_1	propext,Classical.choice,Quot.sound
+MODULE	Endpoint14.Density
+THEOREM	Endpoint14.Density	Endpoint14.Density.column_density	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Density	Endpoint14.Density.avg.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Density	Endpoint14.Density.column_density._simp_1_2	propext
+THEOREM	Endpoint14.Density	Endpoint14.Density.column_density._simp_1_6	propext
+THEOREM	Endpoint14.Density	Endpoint14.Density.column_density._simp_1_4	propext
+THEOREM	Endpoint14.Density	Endpoint14.Density.column_density._simp_1_7	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Density	Endpoint14.Density.row_density._simp_1_5	propext
+THEOREM	Endpoint14.Density	Endpoint14.Density.row_density._simp_1_3	propext
+THEOREM	Endpoint14.Density	Endpoint14.Density.column_density._simp_1_8	propext
+THEOREM	Endpoint14.Density	Endpoint14.Density.value_enclosed	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Density	Endpoint14.Density.row_sum	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Density	Endpoint14.Density.row_density	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Density	Endpoint14.Density.row_density._simp_1_8	propext
+THEOREM	Endpoint14.Density	Endpoint14.Density.sparse_row_density	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Density	Endpoint14.Density.midpoint_zero_query	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Density	Endpoint14.Density.column_density._simp_1_3	propext
+THEOREM	Endpoint14.Density	Endpoint14.Density.column_density._simp_1_5	propext
+THEOREM	Endpoint14.Density	Endpoint14.Density.sparse_column_density	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Density	Endpoint14.Density.row_density._simp_1_6	propext
+THEOREM	Endpoint14.Density	Endpoint14.Density.row_density._simp_1_2	propext
+THEOREM	Endpoint14.Density	Endpoint14.Density.row_density._simp_1_7	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Density	Endpoint14.Density.row_density._simp_1_4	propext
+THEOREM	Endpoint14.Density	Endpoint14.Density.column_sum	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Density	_private.Endpoint14.Density.0.Endpoint14.Density.signed_sum_bound	propext,Classical.choice,Quot.sound
+MODULE	Endpoint14.Examples
+THEOREM	Endpoint14.Examples	_private.Endpoint14.Examples.0.Endpoint14.Examples.rowTrue._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Examples	_private.Endpoint14.Examples.0.Endpoint14.Examples.rowTrue._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Examples	_private.Endpoint14.Examples.0.Endpoint14.Examples.colTrue.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Examples	_private.Endpoint14.Examples.0.Endpoint14.Examples.rowFalse._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Examples	Endpoint14.Examples.four_with_negative	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Examples	_private.Endpoint14.Examples.0.Endpoint14.Examples.colTrue._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Examples	_private.Endpoint14.Examples.0.Endpoint14.Examples.rowFalse.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Examples	_private.Endpoint14.Examples.0.Endpoint14.Phase.Entry.pay.match_1.eq_1	
+THEOREM	Endpoint14.Examples	_private.Endpoint14.Examples.0.Endpoint14.Phase.Entry.pay.match_1.eq_2	
+THEOREM	Endpoint14.Examples	Endpoint14.Examples.four.eq_1	propext
+THEOREM	Endpoint14.Examples	_private.Endpoint14.Examples.0.Endpoint14.Examples.rowFalse._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Examples	_private.Endpoint14.Examples.0.Endpoint14.Examples.colFalse.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Examples	_private.Endpoint14.Examples.0.Endpoint14.Examples.colFalse._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Examples	_private.Endpoint14.Examples.0.Endpoint14.Examples.colTrue._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Examples	_private.Endpoint14.Examples.0.Endpoint14.Examples.rowTrue.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Examples	Endpoint14.Examples.four_binary_values	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Examples	Endpoint14.Examples.four_without_negative	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Examples	_private.Endpoint14.Examples.0.Endpoint14.Phase.Entry.pay.match_1.eq_3	
+THEOREM	Endpoint14.Examples	_private.Endpoint14.Examples.0.Endpoint14.Examples.colFalse._proof_2	propext,Classical.choice,Quot.sound
+MODULE	Endpoint14.Fibers
+THEOREM	Endpoint14.Fibers	Endpoint14.Fibers.value	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Fibers	Endpoint14.Fibers.paired_values._proof_1_1	propext,Quot.sound
+THEOREM	Endpoint14.Fibers	Endpoint14.Fibers.board.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Fibers	Endpoint14.Fibers.uniform._simp_1	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Fibers	Endpoint14.Fibers.uniform._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Fibers	Endpoint14.Fibers.uniform._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Fibers	Endpoint14.Fibers.encoded	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Fibers	Endpoint14.Fibers.uniform.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Fibers	Endpoint14.Fibers.paired_values	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Fibers	Endpoint14.Fibers.uniform.congr_simp	propext,Classical.choice,Quot.sound
+MODULE	Endpoint14.FreshGuess
+THEOREM	Endpoint14.FreshGuess	Endpoint14.FreshGuess.one	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.FreshGuess	Endpoint14.FreshGuess.varying_coordinates	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.FreshGuess	Endpoint14.FreshGuess.batch	propext,Classical.choice,Quot.sound
+MODULE	Endpoint14.Midpoint
+THEOREM	Endpoint14.Midpoint	Endpoint14.Midpoint.public_density_algorithm	propext,Classical.choice,Quot.sound
+MODULE	Endpoint14.Phase
+THEOREM	Endpoint14.Phase	Endpoint14.Phase.Entry.pay.eq_3	propext,Quot.sound
+THEOREM	Endpoint14.Phase	Endpoint14.Phase.splitStrategy.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Phase	Endpoint14.Phase.split_payoff._simp_1_3	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Phase	Endpoint14.Phase.sum_phases	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Phase	_private.Endpoint14.Phase.0.Endpoint14.Phase.Entry.pay.match_1.eq_3	
+THEOREM	Endpoint14.Phase	_private.Endpoint14.Phase.0.Endpoint14.Phase.Entry.pay.match_1.eq_2	
+THEOREM	Endpoint14.Phase	_private.Endpoint14.Phase.0.Endpoint14.Phase.bit.match_1.eq_3	
+THEOREM	Endpoint14.Phase	Endpoint14.Phase.bit.eq_1	propext,Quot.sound
+THEOREM	Endpoint14.Phase	Endpoint14.Phase.symmetric	propext,Quot.sound
+THEOREM	Endpoint14.Phase	_private.Endpoint14.Phase.0.Endpoint14.Phase.Entry.pay.match_1.eq_1	
+THEOREM	Endpoint14.Phase	Endpoint14.Phase.Entry.pos.sizeOf_spec	
+THEOREM	Endpoint14.Phase	Endpoint14.Phase.Entry.ofNat_ctorIdx	
+THEOREM	Endpoint14.Phase	_private.Endpoint14.Phase.0.Endpoint14.Phase.bit.match_1.eq_2	
+THEOREM	Endpoint14.Phase	Endpoint14.Phase.column_flips	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Phase	_private.Endpoint14.Phase.0.Endpoint14.Phase.bit.match_1.eq_1	
+THEOREM	Endpoint14.Phase	Endpoint14.Phase.bit.eq_3	propext,Quot.sound
+THEOREM	Endpoint14.Phase	Endpoint14.Phase.instDecidableEqEntry._proof_1	
+THEOREM	Endpoint14.Phase	Endpoint14.Phase.split_payoff	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Phase	Endpoint14.Phase.instDecidableEqEntry._proof_2	
+THEOREM	Endpoint14.Phase	Endpoint14.Phase.split_payoff._simp_1_2	propext,Quot.sound
+THEOREM	Endpoint14.Phase	Endpoint14.Phase.Entry.zero.sizeOf_spec	
+THEOREM	Endpoint14.Phase	Endpoint14.Phase.binary_value	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Phase	Endpoint14.Phase.Entry.neg.sizeOf_spec	
+THEOREM	Endpoint14.Phase	Endpoint14.Phase.binary_board_entries	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Phase	Endpoint14.Phase.splitStrategy._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Phase	Endpoint14.Phase.binaryBoard.eq_1	propext,Quot.sound
+THEOREM	Endpoint14.Phase	Endpoint14.Phase.bit.eq_2	propext,Quot.sound
+THEOREM	Endpoint14.Phase	Endpoint14.Phase.splitStrategy._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Phase	Endpoint14.Phase.Entry.pay.eq_1	propext,Quot.sound
+THEOREM	Endpoint14.Phase	Endpoint14.Phase.Entry.pay.eq_2	propext,Quot.sound
+MODULE	Endpoint14.Separation
+THEOREM	Endpoint14.Separation	Endpoint14.Separation.eventual_advantage._simp_1_3	propext
+THEOREM	Endpoint14.Separation	Endpoint14.Separation.eventual_advantage._simp_1_5	propext
+THEOREM	Endpoint14.Separation	Endpoint14.Separation.eventual_advantage._simp_1_1	propext
+THEOREM	Endpoint14.Separation	_private.Endpoint14.Separation.0.Endpoint14.Separation.x_tendsto	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Separation	Endpoint14.Separation.eventual_advantage	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Separation	_private.Endpoint14.Separation.0.Endpoint14.Separation.y_tendsto	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Separation	Endpoint14.Separation.eventual_advantage._simp_1_2	propext
+THEOREM	Endpoint14.Separation	Endpoint14.Separation.eventual_advantage._simp_1_4	propext
+THEOREM	Endpoint14.Separation	Endpoint14.Separation.eventual_advantage._simp_1_7	propext
+THEOREM	Endpoint14.Separation	Endpoint14.Separation.eventual_advantage._simp_1_6	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Separation	Endpoint14.Separation.ratio_diverges	propext,Classical.choice,Quot.sound
+MODULE	Endpoint14.Weights
+THEOREM	Endpoint14.Weights	Endpoint14.Weights.payoff_push	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Weights	Endpoint14.Weights.payoff_normalize	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Weights	Endpoint14.Weights.payoff_normalize._simp_1_2	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Weights	Endpoint14.Weights.certificate_of_raw_bounds	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Weights	Endpoint14.Weights.push._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Weights	Endpoint14.Weights.normalize._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Weights	Endpoint14.Weights.push._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Weights	Endpoint14.Weights.normalize._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Weights	Endpoint14.Weights.push.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	Endpoint14.Weights	Endpoint14.Weights.normalize.eq_1	propext,Classical.choice,Quot.sound
+MODULE	HiddenPathValues
+THEOREM	HiddenPathValues	HiddenPath.Strategy.total	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.middle.eq_1	
+THEOREM	HiddenPathValues	HiddenPath.point.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.payoff_mark	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.rowSupport_card	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.payoff_sub	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.rowSupport.eq_2	propext,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.Strategy.mk.injEq	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.uniformRow._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.signed._proof_1	propext
+THEOREM	HiddenPathValues	HiddenPath.Strategy.mk.sizeOf_spec	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.rowSupport.eq_1	propext,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.activeRow.eq_1	propext,Quot.sound
+THEOREM	HiddenPathValues	_private.HiddenPathValues.0.HiddenPath.signed.match_1.eq_2	
+THEOREM	HiddenPathValues	HiddenPath.edgeTail.eq_1	propext
+THEOREM	HiddenPathValues	HiddenPath.length_pos	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.RealStrategy.mk.inj	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.Strategy.nonneg	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.payoff_norm	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.Strategy.toReal._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.matrix.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.Strategy.mk.inj	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	_private.HiddenPathValues.0.HiddenPath.colSupport.match_1.eq_2	
+THEOREM	HiddenPathValues	HiddenPath.outside_colSupport._simp_1_13	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.payoff_const._simp_1_2	propext,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.point._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	_private.HiddenPathValues.0.HiddenPath.signed.match_1.eq_4	
+THEOREM	HiddenPathValues	HiddenPath.columns._simp_1	propext
+THEOREM	HiddenPathValues	HiddenPath.uniformRow.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.RealStrategy.mk.injEq	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.outside_colSupport._simp_1_14	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.colSupport_card	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.nominal_payoff	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.outside_colSupport	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.mark.eq_1	propext,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.Strategy.mk.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.row_signed._simp_1_8	propext,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.Strategy.toReal._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.value_on	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.payoff_norm._simp_1_2	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.columns._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	_private.HiddenPathValues.0.HiddenPath.baseline.match_1.eq_1	
+THEOREM	HiddenPathValues	_private.HiddenPathValues.0.HiddenPath.signed.match_1.eq_3	
+THEOREM	HiddenPathValues	HiddenPath.step.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.baseline.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.columns._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.uniform_ok	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.last.eq_1	
+THEOREM	HiddenPathValues	HiddenPath.uniformRow._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.RealStrategy.nonneg	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.baseline.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	_private.HiddenPathValues.0.HiddenPath.baseline.match_1.eq_2	
+THEOREM	HiddenPathValues	HiddenPath.degree_two	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.rowSupport.eq_3	propext,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.row_signed	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	_private.HiddenPathValues.0.HiddenPath.colSupport.match_1.eq_1	
+THEOREM	HiddenPathValues	HiddenPath.signed.eq_3	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.real_saddle_of_hasValue	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	_private.HiddenPathValues.0.HiddenPath.signed.match_1.eq_1	
+THEOREM	HiddenPathValues	HiddenPath.ordinary.eq_1	
+THEOREM	HiddenPathValues	HiddenPath.falling_ok	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.value_off	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.payoff_point	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.signed.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.payoff.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.realPayoff.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.point._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.columns.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.falling.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.RealStrategy.mk.sizeOf_spec	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.uniformCol.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.signed.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.exact_gap	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.outside_rowSupport	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.rowSupport.eq_4	propext,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.edgeHead.eq_1	propext,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.outside_colSupport._simp_1_15	propext
+THEOREM	HiddenPathValues	_private.HiddenPathValues.0.HiddenPath.pair_card_le_two	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.RealStrategy.total	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.lengthQ.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.value_unique	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.realPayoff_swap	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.signed.eq_4	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.colSupport.eq_1	propext,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.matrix_mem_unit	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.payoff_const	propext,Classical.choice,Quot.sound
+THEOREM	HiddenPathValues	HiddenPath.colSupport.eq_2	propext,Quot.sound

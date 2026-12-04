@@ -1,0 +1,12 @@
+checked GapInterMain
+checked GapRadOpponent
+checked GapRadLayer
+checked GapExecCenter
+checked GapTierWidth
+checked GapThresholdProbability
+checked GapTierPrecision
+checked GapEndLowerTrivial
+checked GapEndMargin
+checked GapEndProtocol
+checked GapEndModelCap
+checked GapRationalSupportBridge

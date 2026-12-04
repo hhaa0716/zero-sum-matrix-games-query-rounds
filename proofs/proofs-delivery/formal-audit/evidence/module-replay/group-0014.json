@@ -1,0 +1,14 @@
+{
+  "EarlyPublicPlan": "8c933c9450533ad0a1a372bdc5654c0abb982a3efcf465c248bec1195cdb9c9d",
+  "EarlyPublicProbability": "652239d8de81a79005e42bc987e67b6f0fa0b76ee1c513b8938c1dd79b0add6a",
+  "EarlyPublicRaw": "d99d7d1bcc7ff1a9a079fdfcd29e59ec7871fb433b860970ad408f825fff41c1",
+  "EarlyPublicRun": "2c7d6d4bfcaca3beb392e8ddac8dd4da3e2fcc6652f3a054163b77a321f7f75d",
+  "EarlyPublicStage": "4daeb7a11822e1006e3240e0fdaa480b7883b1481fde4e7ddb7974517cbedb4e",
+  "EmpiricalStep": "cdb1490a9eba92b96a347c03529f5bd6380e5674e750c8e3f985d4d0d2395f3e",
+  "EstimatorBound": "2cf4382f08c817994aa7e387e850239350d3ec8c60de20860c0e845831a3b300",
+  "EstimatorLower": "654b3b0ca3513e357c490d34514eab41dc17af5a17f22f47810b0dc49fb4a836",
+  "FiniteImageLaw": "d0763e087582dd852fd4f7e326d836cb13c7c0d2ba8f635975c244a12ecd3ea1",
+  "FixedDenseBudget": "a0fb7c05c4864045c77522200e35a92512eb7c45539d4731e0e9576710d67a8c",
+  "FloorUpper": "2ddacda81a7002422cee37bfbea36c8ccc8e31f77b237f22a494e91057c1009c",
+  "FrontAllPrecision": "468b7915f45d9e464ad8799ef286ab119f82e1f29e19e49964a4db01691cf0a3"
+}

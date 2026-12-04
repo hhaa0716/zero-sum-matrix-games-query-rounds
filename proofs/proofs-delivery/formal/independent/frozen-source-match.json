@@ -1,0 +1,10 @@
+{
+  "proof_sources_byte_identical": 113,
+  "only_changed_lean_file": "CrossCompleteAudit.lean",
+  "lake_config_text_matches_after_newline_normalization": true,
+  "cold_driver_sha256": "23efcd4e4079fa3465fd61f968e70c35f89e7635ff1e155b8d7dda73865f6885",
+  "frozen_driver_sha256": "e516e443748b1c3f62b53abb600c0b7cb0ccbefa0184edb4b10dff3d808c33f4",
+  "frozen_driver_extra_commands": 506,
+  "frozen_audits_printed_here": 506,
+  "frozen_driver_output_matches_publisher": true
+}

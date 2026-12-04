@@ -1,0 +1,3 @@
+'Paper01.SingleLog.IndexedTape.uniform_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.IndexedTape.uniform_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.IndexedTape.uniform_probability_event' depends on axioms: [propext, Classical.choice, Quot.sound]

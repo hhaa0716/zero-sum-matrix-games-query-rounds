@@ -1,0 +1,2 @@
+'Paper01.GapCertMain.resource' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapCertMain.adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]

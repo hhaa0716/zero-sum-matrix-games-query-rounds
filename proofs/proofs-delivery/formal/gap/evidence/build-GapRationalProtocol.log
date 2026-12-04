@@ -1,0 +1,2 @@
+'Paper01.GapRationalProtocol.postprocess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapRationalProtocol.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]

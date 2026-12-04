@@ -1,0 +1,1991 @@
+{
+  "overall_exit": 0,
+  "initial_tight_objects": 0,
+  "build_order": [
+    "TightCompression",
+    "TightMWBasic",
+    "TightMWReadout",
+    "TightBinaryModel",
+    "TightPool",
+    "TightCross",
+    "TightState",
+    "TightBlock",
+    "TightWeights",
+    "TightOuter",
+    "TightImplemented",
+    "TightFlat",
+    "TightPoolLaw",
+    "TightPoolPair",
+    "TightTape",
+    "TightMWPotential",
+    "TightMWScalar",
+    "TightMWMarkov",
+    "TightMWIdeal",
+    "TightProbability",
+    "TightActualBinary",
+    "TightParams",
+    "TightGeometric",
+    "TightParamBounds",
+    "TightGeneralParams",
+    "TightTails",
+    "TightFullTable",
+    "TightBudgetLower",
+    "TightValueBounds",
+    "TightValueMain",
+    "TightPrefixRead",
+    "TightPrefixSearch",
+    "TightNativeProbe",
+    "TightLineRule",
+    "TightTerminalRead",
+    "TightSmallOracle",
+    "TightPrefixCost",
+    "TightFamilyValue",
+    "TightBatchMachine",
+    "TightSparsePolicy",
+    "TightFamilyCertificate",
+    "TightFamilySparseRun",
+    "TightBinaryReader",
+    "TightFamilyLargeRun",
+    "TightPublicFamily",
+    "TightLargeBinaryCost"
+  ],
+  "roots": [
+    "TightValueMain",
+    "TightPublicFamily",
+    "TightLargeBinaryCost"
+  ],
+  "endpoints": {
+    "Paper01.TightValueMain.uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightValueMain.inverse_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightValueMain.explicit_curve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBudgetLower.classical_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightActualBinary.finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPublicFamily.main": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightLargeBinaryCost.exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightLargeBinaryCost.concrete_diagonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "started_utc": "2026-11-26T20:28:50.289461+00:00",
+  "finished_utc": "2026-11-26T20:36:38.835440+00:00",
+  "source_sha256": {
+    "lake-manifest.json": "50a1ed1a98e4cd6c974e0a7d91c94b26fde5848d9a62e24361ac20fa94c71257",
+    "lakefile.toml": "73bb2def048116ace74a09fa90321014f10c78c541d9106ec02178e9a6dd5a8d",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "TightActualBinary.lean": "acc6c7806e42bae4e1cf366ce70ca7fb5f29205abe4dac2e88c8a3b14a4176e7",
+    "TightBatchMachine.lean": "571b3999d9c55441962df13517c93f5af78e58f49d91a413f7f928c5eac27d13",
+    "TightBinaryModel.lean": "1b177ff9670e3afb1f0e2be71cbfb1bb7bca7dd90a5b32b5efd89cb546d2fdf8",
+    "TightBinaryReader.lean": "dfd376a67549add61275e7baa123a173b5631462f42069abc34c2ebe19faaebf",
+    "TightBlock.lean": "30bcd08b721df630f58c23fb10499adfed8f0e7c268b36b7d032afd81393c8e2",
+    "TightBudgetLower.lean": "f6a0c75b90db270709a228420b4cf3a5154d3415b4af1e74b13072bb44da719a",
+    "TightCompression.lean": "33a407a2751e03de8ceef86d6fc55e1c7237ff3e899f84c52e32f2aace17c449",
+    "TightCross.lean": "937da844bddbaec3a124d03a602007330f8b6d26f7819db26c51dd235216ec52",
+    "TightFamilyCertificate.lean": "1df4316d30c90ec9c76e7554a7e3430836bc82b95e4164b2c11b92863cebb9bd",
+    "TightFamilyLargeRun.lean": "aca73af60a55e644ea7c9b4b8d1ad0570f79fc37df01a38d23fdda13791c39db",
+    "TightFamilySparseRun.lean": "1f22ba4c6541c4bd4192daf942e5102cd719d957176d0c9dd4f1b163fc1a18c4",
+    "TightFamilyValue.lean": "d4b997f3835eb5543260933623b15030340d2c2a16f1366f0e12dca1fd566bba",
+    "TightFlat.lean": "d37a3388493e7a0bc2066a18b0261060c125d4830080df8aacdf65669cee321e",
+    "TightFullTable.lean": "e55fbcd17f39092ad6ad66dc6c09dce4dcf20093b3b43a0279731b64ccf1be47",
+    "TightGeneralParams.lean": "aaefdcf6871ddf86ef7bf6f808db9de0c8d386139c0b4e44858052fe1f62ecf2",
+    "TightGeometric.lean": "46192ab1ddb60f634394553548901a742b3cd260a9c434d8768c447af00d1b99",
+    "TightImplemented.lean": "7717b5b606557ddd6d10d3d50db427b184fb5c0892e9692b27bb682b0b05641b",
+    "TightLargeBinaryCost.lean": "16c420a612cc961cd12c1bff13e59e577bbae06e8597fe0360bfefc0625cdc42",
+    "TightLineRule.lean": "24803143e2fd0f81f4e94ac63c1bfed2011ddda9efbd4cefdd72d309dbc26bef",
+    "TightMWBasic.lean": "2fe9ff0b16f3885e87e851c9a8df9f66cb2bcd3147733563289efc6e4f556edf",
+    "TightMWIdeal.lean": "ae4cd28aff3bd2054c92c56c3624b82a311bcb9706d90be61e998772cad9e36f",
+    "TightMWMarkov.lean": "6d349b2f40d30a7f4b4737210cb7f346185b6df4775d73500c6867fccb6dba3a",
+    "TightMWPotential.lean": "2f72e5796237652900111cbf6860572efbab2aff58df781b5531491363a29c39",
+    "TightMWReadout.lean": "574941c701fb4ae6d2a91653b2fabc8ef8c44750d4ac7613b56c52f3a49e2506",
+    "TightMWScalar.lean": "509006da832a320b08f80360557e7d3114848f775229fcad849dee323a01bc53",
+    "TightNativeProbe.lean": "b8d95a69c9f49cfac7359ca18c78b574d037c300acce41bed8d2addec18e47ce",
+    "TightOuter.lean": "c85a7857b30a8bae01b35bc7771d0e01f595730e5862531df2a64c873f25d777",
+    "TightParamBounds.lean": "ba759ffc78805f43412a9766f722661e1b5c16dbd9fe8381b275ae131f356567",
+    "TightParams.lean": "28d6b17101a9eb210f9cd3da34831ce6c67617dd5f1d3ba0fe32db29cabff6af",
+    "TightPool.lean": "ec2a9793f65d335a3f907e834ae379c60d29218d5a506c6432b932a669184414",
+    "TightPoolLaw.lean": "47f036ea3b838b694ed869b2eb146802055a9cc0b2ae44e908ef82307e273c9c",
+    "TightPoolPair.lean": "7d73e1d212f9bc6276883c0e386b00f4e7ee22ea54b0adbd1746a5513c939b65",
+    "TightPrefixCost.lean": "7d85724ec4fb5d625efe600f24f19311b1e6a16be20849535d942ae5b55cbce2",
+    "TightPrefixRead.lean": "ede79df5b4680d7f884aa912426517d6198605db516ed907523b20a8f449f2d0",
+    "TightPrefixSearch.lean": "59a59525c23cf9d2e6bd39d7c695a1559dadefce58d6599823852cfb1994bb6e",
+    "TightProbability.lean": "20e24e92b3161b4ba4f8bfe7da10354f773b6dd899e078702ad1d1f6c2aeb2db",
+    "TightPublicFamily.lean": "6c7e87e399fe7704f102096b6eae452537730d93e2cb4f1fcfea1ca6d980ef6a",
+    "TightSmallOracle.lean": "e58b97a6b94e518a75a5add9ec510d89c93f81bc30e215da7ecccb5d1cefbd4b",
+    "TightSparsePolicy.lean": "2ef42e6004c6de304e2c70422db85cc256643834914e1b37a527b703d8698f3e",
+    "TightState.lean": "67782e71ac2a351f0cc4442fb7aa5fdf2cffc502804e7e535ad60c7eddf2b1d4",
+    "TightTails.lean": "3af9ee8d5fda25c7ce10d9abc28200153bc06d629fbb06fd403e010b18cad0d9",
+    "TightTape.lean": "aad2ba7581f114f83ad7fd20fbe796109aa77b62a7115f7ee754b219f5211444",
+    "TightTerminalRead.lean": "cbbc2aa422c89b42e693983147c3ab017b6d05930ec1158ce602da2359fe9ce6",
+    "TightValueBounds.lean": "f3041ca505c0b995064345f5891c3d63a1ce86a0269d70d44edecae8c3c4abc7",
+    "TightValueMain.lean": "cd29d6d8e316eab8baf736023e223b57342d8228332265ac19296af7cee2420c",
+    "TightWeights.lean": "e2244d14a4a30e11a348fa16855b758afb1fbfc57f6358dce235f5e53ee30369"
+  },
+  "object_sha256": {
+    "TightPrefixRead": "0a79dde8d264e61b1b8f4f84affd447016aa523b1598a765da152858bc0279bb",
+    "TightPrefixSearch": "d9023ed59f9cbe43c2b252a9ab58bdb6727166871d3b12a2e2a4528c06e522ea",
+    "TightNativeProbe": "a19a51924940468a150e3847a106d1016d922cfc4be1d986319abaac5d0e7e0b",
+    "TightLineRule": "51899732cba7c37ace560b09a6068e4fd73b0c422ab24d938fcd089266891681",
+    "TightTerminalRead": "a8c02015845328a6909a3536a4be30803f7cb9e152dfdd2de0c26531d60ba174",
+    "TightSmallOracle": "210aee438d677aeaef5b72537715c547c2936320d3abfd5190530b5b85a450b8",
+    "TightPrefixCost": "bb8d31d1a3aa03009d6e96489460ea1850189222863fbf55c4962549b1fefcb0",
+    "TightFamilyValue": "e279a4695e4a2de4642313e3de8667a73e49123e2b08b2d8244d2fae7f570116",
+    "TightBatchMachine": "edc803bf94d7db28f7ffd2bcf2bcb2d43a1fdc36a4a9d09ee4cf0201dc4496a1",
+    "TightSparsePolicy": "4cf49dcaad27f559233e8ba7d4e0bec0857278330d6fe4ff4bb0141d3ecf47b7",
+    "TightFamilyCertificate": "619299b3ea0b7180225ccae118bce1a995b4ff44c4f5a3d0e862689a0c15f075",
+    "TightFamilySparseRun": "0ec4049b967ca0e898aa437486d6e00276e3dd13da75c873927b276802732e1f",
+    "TightBinaryReader": "1c0e429193fdd18fd8fb8c591a72f25670878a6f65e97d151fd2ec97db91cd8d",
+    "TightFamilyLargeRun": "9b355b3aad16549bd66dba64958b677616ea0632b93d9625a92ec3a86ea59fe8",
+    "TightPublicFamily": "09d2c3099fbc76b751efc3ae1f06331709713a84b073b4cf416bed1e302982d3",
+    "TightLargeBinaryCost": "5332fe34aafd43015b960a955d870ef53f7b3a302fadc52bb0358f07f7e3d419",
+    "TightMWBasic": "3c6f892a5c056f0427b30136ffc9f3a90206fa3648fe19dcb841dd7b2f3961a1",
+    "TightMWPotential": "763bde10aef7988bd36cf4ad85ada37eb0beb4c6cb406af95e2c368c5a0fbb93",
+    "TightMWReadout": "97a07781aaf4dc1932566e7cc623b24a127b9565beaaddc2142bf9548c2ffdfe",
+    "TightMWScalar": "5e0fcf117a226a097e9976d8560485495ad697c0c56aca14821d3713b8db3a03",
+    "TightMWMarkov": "fd5c60fc9136bb31bc5a640e5f6211ecfc88ebfb81756bde4ddae474bb02a433",
+    "TightMWIdeal": "7e58519d6b814effd3de7794f2ff4e2068e36d3257be8f73b987590cc7289a3e",
+    "TightBudgetLower": "0c7e01476ece664995fd6c133bc7c1a0096a9faba29c3fe46fb7518d6dfd4b0a",
+    "TightCross": "e7162fdcd4c220e177b7b7f351957d6b8e7bd51aa4faee512a1847f5b5903ed1",
+    "TightPool": "a1512d1d9f7dae602cedc54ac72257761779c15cc25d6497283aa1586a8b7c64",
+    "TightCompression": "c05ab931fd89acac00f578e9aa081a2833394ab6cd1b8cb70b7f1f3056e358dd",
+    "TightWeights": "4e746b8736e7af3d007ebb0afbe4ea63d7acf836c5abd88f9bad2811df87b5ab",
+    "TightState": "b3d872548326ee75c7d4cabd8d5fa65c2c29d45bbd12e0402d483e751c7b6aac",
+    "TightBinaryModel": "9f3506170cf1482981aca305f09bfb7ded7601d84e5ef671aad13e2f439b06da",
+    "TightBlock": "f749eab8e464a104bea8010929053fc2962ebc84cbed096a535cae341b93d34b",
+    "TightPoolLaw": "245dfe410d99a9cceeabe08425ad0f7c7012c4f1cf294ece8b8354ad13cb35c0",
+    "TightTape": "e92318a25f4b51d28ba7ea9606c3cdfdb8120bdfae47361d0ce9dea041b052f6",
+    "TightOuter": "bd2ed2bc381a6fb13a2134702fc3fb078afc6ab0b31687e51a6dc1327d7b34df",
+    "TightParams": "4421a3a66824b11ecdafd8feb938fcdea826d8e0cee628ad7f2d99a22271583f",
+    "TightPoolPair": "3105d8f7534b023b07847eee1a4b2e4d45d5ea69c4657581b8f0aef758d7176c",
+    "TightImplemented": "6a08257dc063a48de99bc0b0cb0787781a91a296577f2894d0936dfa71d9a495",
+    "TightFlat": "b922f9085163f7d126f55bb617112ae21649dbc9e378ece57668db584a71e959",
+    "TightGeometric": "9308bc85fe3a37c214f90833bc85287bc9ae2842db97587b32a2002b3b060c17",
+    "TightParamBounds": "99064ac105930a66bf129c9d263009c73203306065163be91765a9f6a54c2344",
+    "TightGeneralParams": "328dd4026fe52325118d841c24f0af39169a5d5a89f21d49fd2814c26c398a09",
+    "TightProbability": "16902f298f37e495ed29a7ea64d208cf456d3716a19f149922ad239095ceb4a9",
+    "TightFullTable": "e2d3749913ec026dd724dfc853a09bd9a23f3c89fa83f4a46e61def93b667890",
+    "TightTails": "6adb669c4f66cde6691dbc3d85b57d9f4a2abd615f1315d2ea2e19f9de355c23",
+    "TightValueBounds": "864f88c69528971b0cfa113305636155e916e3a7e74040eb898bd0c846dce93f",
+    "TightActualBinary": "d823b06010844468d69bb44c40678aad9370c728e9689d3b4e34751f9ec02186",
+    "TightValueMain": "819b2a2a4c680103ab091648c510d4f98ce5803222fde9c60e82014b89d4da0d"
+  },
+  "public_axioms": {
+    "BinaryReduction.FrontTwoBatch.budget.eq_1": [
+      "propext"
+    ],
+    "BinaryReduction.FrontTwoBatch.state.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BinaryReduction.FrontTwoBatch.state.eq_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BinaryReduction.FrontTwoBatch.state.eq_def": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.FrontGame.board.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.FrontGame.colTag.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.PairPadGame.pad.eq_1": [
+      "propext"
+    ],
+    "Paper01.TightActualBinary.bits.eq_1": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Paper01.TightActualBinary.finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightActualBinary.of_private_rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightActualBinary.real_bits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBatchMachine.Encoding.local_read": [],
+    "Paper01.TightBatchMachine.Encoding.mk.congr_simp": [],
+    "Paper01.TightBatchMachine.Encoding.mk.inj": [],
+    "Paper01.TightBatchMachine.Encoding.mk.injEq": [
+      "propext"
+    ],
+    "Paper01.TightBatchMachine.Encoding.mk.sizeOf_spec": [],
+    "Paper01.TightBatchMachine.Machine.local_step": [],
+    "Paper01.TightBatchMachine.Machine.mk.congr_simp": [],
+    "Paper01.TightBatchMachine.Machine.mk.inj": [],
+    "Paper01.TightBatchMachine.Machine.mk.injEq": [
+      "propext"
+    ],
+    "Paper01.TightBatchMachine.Machine.mk.sizeOf_spec": [],
+    "Paper01.TightBatchMachine.ask.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBatchMachine.cost_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBatchMachine.decode.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBatchMachine.decode.eq_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBatchMachine.decode.eq_def": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBatchMachine.lift_iterate": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Paper01.TightBatchMachine.lift_paid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBatchMachine.paid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBatchMachine.replay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBinaryReader.encoding.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBinaryReader.probe.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBinaryReader.probe.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBinaryReader.read_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBinaryReader.simulate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBinaryReader.width": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.acc.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.bitBoard.eq_1": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.block.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.block.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.block_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.candidates.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.cols_slot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.exec.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.exec.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.exec.eq_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.exec.eq_def": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.exec_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.exec_local": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.exec_supported": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.liftRect.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.move.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.pick.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.pick.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.pick_local": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.pick_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.rows_slot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.selectFromRect_actual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.step.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.step.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightBlock.supported.eq_1": [],
+    "Paper01.TightBudgetLower.classical_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightCompression.agrees": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightCompression.code_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightCompression.law_prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightCompression.preserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightCompression.signature.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightCross.Kernel.mk.inj": [],
+    "Paper01.TightCross.Kernel.mk.injEq": [
+      "propext"
+    ],
+    "Paper01.TightCross.Kernel.mk.sizeOf_spec": [],
+    "Paper01.TightCross.actual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightCross.first_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightCross.next_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightCross.rect.eq_1": [],
+    "Paper01.TightCross.state_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightCross.states.eq_1": [],
+    "Paper01.TightCross.states.eq_2": [],
+    "Paper01.TightCross.states.eq_def": [],
+    "Paper01.TightFamilyCertificate.certificate_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightFamilyCertificate.exceptional_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightFamilyCertificate.idle_pay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightFamilyLargeRun.correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightFamilyLargeRun.host.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightFamilyLargeRun.host.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightFamilyLargeRun.queryRule.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightFamilySparseRun.certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightFamilySparseRun.machine_verdict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightFamilySparseRun.machine_width": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightFamilySparseRun.verdict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightFamilyValue.binary_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightFamilyValue.values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightFlat.exec_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightFlat.outer_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightFlat.path.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightFlat.sample.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightFlat.segment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightFullTable.exact_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightGeneralParams.finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightGeneralParams.resources": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightGeometric.fail_exp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightGeometric.fail_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightGeometric.fail_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightGeometric.tail_actual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightGeometric.tail_direct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightImplemented.actual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightImplemented.kernel.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightImplemented.next_fromHist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightImplemented.report_fromHist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightImplemented.states_fromHist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightLargeBinaryCost.concrete_diagonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightLargeBinaryCost.exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightLargeBinaryCost.prescribed_radix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightLineRule.count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightLineRule.expand.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightLineRule.expand_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightLineRule.lookup.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightLineRule.trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightLineRule.unpack.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightLineRule.unpack.eq_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightLineRule.unpack.eq_def": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMW.colP.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMW.colP_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMW.colP_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMW.colScore.eq_1": [],
+    "Paper01.TightMW.colScore_cons": [
+      "propext"
+    ],
+    "Paper01.TightMW.ev.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMW.ev.eq_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMW.ev.eq_def": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMW.ev_phi_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMW.phi.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMW.phi_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMW.rowP.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMW.rowP_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMW.rowP_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMW.rowScore.eq_1": [],
+    "Paper01.TightMW.rowScore_cons": [
+      "propext"
+    ],
+    "Paper01.TightMW.step.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMW.step_phi_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMW.w.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMW.w_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMW.ws.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMW.ws_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMW.z.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMW.z_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMW.zs.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMW.zs_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMWIdeal.success": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMWMarkov.bad_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMWMarkov.ev_add_eq_one_of_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMWMarkov.ev_mul_le_of_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMWReadout.board.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMWReadout.colMix.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMWReadout.gap_value_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMWReadout.interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMWReadout.potential_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMWReadout.rowMix.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMWReadout.value_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMWScalar.bad_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightMWScalar.mean_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightNativeProbe.bitReply.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightNativeProbe.bit_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightNativeProbe.onLine.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightNativeProbe.public_col": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightNativeProbe.test_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightOuter.outer.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightOuter.outer.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightOuter.outer.eq_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightOuter.outer.eq_def": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightOuter.outer_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightParams.finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightParams.resources": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightParams.tail_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightParams.x.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.coinDist.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.first.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.first.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.first.eq_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.first.eq_def": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.first_local": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.first_meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.first_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.first_none": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.first_some": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.label.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.label.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.mass.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.mass.eq_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.mass_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.one.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.one_atom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.one_meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.pair_atom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.pick_atom_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.pick_meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.slot.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.slot.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.slot_atom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.successRate.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPool.successRate_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixCost.large": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixCost.large_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixCost.small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixCost.small_terminal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixCost.stages_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixCost.stages_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixRead.decoded_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixRead.headHit.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixRead.head_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixRead.prefixHit.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixRead.prefix_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixRead.shellHit.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixRead.shell_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixRead.signal_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixRead.strong.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixRead.terminal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixSearch.Agrees.eq_1": [],
+    "Paper01.TightPrefixSearch.candidates.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixSearch.candidates_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixSearch.chosen.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixSearch.chosen.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixSearch.chosen.eq_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixSearch.extend.congr_simp": [
+      "propext"
+    ],
+    "Paper01.TightPrefixSearch.extend.eq_1": [
+      "propext"
+    ],
+    "Paper01.TightPrefixSearch.invariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixSearch.recover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixSearch.rule.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPrefixSearch.rule_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightProbability.actual_success": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightProbability.certified.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightProbability.rate_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightProbability.sample_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightProbability.tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPublicFamily.main": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightPublicFamily.valueAt.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightSmallOracle.correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.State.done.inj": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.State.done.injEq": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.State.done.sizeOf_spec": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.State.fetch.inj": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.State.fetch.injEq": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.State.fetch.sizeOf_spec": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.State.search.inj": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.State.search.injEq": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.State.search.sizeOf_spec": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.batch.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.batch.eq_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.batch.eq_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.exceptions.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.existsCertificate.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.machine.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.run.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.run.eq_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.run.eq_def": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.run_done": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.search_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.step.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.step.eq_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.step.eq_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.step_local": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.valid.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.verified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightSparsePolicy.width": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightState.S.mk.inj": [],
+    "Paper01.TightState.S.mk.injEq": [
+      "propext"
+    ],
+    "Paper01.TightState.S.mk.sizeOf_spec": [],
+    "Paper01.TightState.atIndex.eq_1": [
+      "propext"
+    ],
+    "Paper01.TightState.colAnchor_val": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightState.ofFn_atIndex": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Paper01.TightState.rowAnchor_val": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightState.start_eq": [
+      "propext"
+    ],
+    "Paper01.TightState.update_lines": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Paper01.TightTape.event_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightTerminalRead.cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightTerminalRead.prior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightTerminalRead.result": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightTerminalRead.rule.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightTerminalRead.rule.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightValueBounds.assemble": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightValueMain.explicit_curve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightValueMain.inverse_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightValueMain.uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightWeights.colDist.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightWeights.col_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightWeights.col_tilt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightWeights.mult_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightWeights.multiplier.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightWeights.rowDist.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightWeights.row_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.TightWeights.row_tilt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.ValueQueryModel.observe.eq_1": []
+  },
+  "predecessor_libraries": {
+    "diagonal": {
+      "count": 30,
+      "sha256": "4b019557c796f144c609bb02ed6cec484a0a27c58ce064498bc1ff49c62931b1"
+    },
+    "frontier": {
+      "count": 107,
+      "sha256": "e74bb9f7c29f15243241304fb6ff28f76d0219a6b7f5d0f6721fe221ba91a437"
+    },
+    "base": {
+      "count": 286,
+      "sha256": "4c0c68e15bc81dfb6079c3794a1820969ead7550081afd99ac25f9a55392f975"
+    }
+  },
+  "predecessor_source_registry": {
+    "diagonal": {
+      "count": 33,
+      "sha256": "2afa271a8ac587bb1a1271768f77b46bdad6e29e5b918174862438cd4c8a01c4"
+    },
+    "frontier": {
+      "count": 110,
+      "sha256": "637fd1e9fe2e9066761e5261f7b2f7b4266777978de929fca48888218cfd3d8f"
+    },
+    "base": {
+      "count": 289,
+      "sha256": "3b8297f8c784301ed8d9aef1529abd9fad3d398c18722c4842df08877e87a13d"
+    }
+  },
+  "predecessor_source_bundle_sha256": "ebb6baaa107ec093f3d2c349b60eadb84c8ab83c5482c064ef8efed0a3193607",
+  "external_revisions": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "kernel_replayed": [
+    "TightActualBinary",
+    "TightBatchMachine",
+    "TightBinaryModel",
+    "TightBinaryReader",
+    "TightBlock",
+    "TightBudgetLower",
+    "TightCompression",
+    "TightCross",
+    "TightFamilyCertificate",
+    "TightFamilyLargeRun",
+    "TightFamilySparseRun",
+    "TightFamilyValue",
+    "TightFlat",
+    "TightFullTable",
+    "TightGeneralParams",
+    "TightGeometric",
+    "TightImplemented",
+    "TightLargeBinaryCost",
+    "TightLineRule",
+    "TightMWBasic",
+    "TightMWIdeal",
+    "TightMWMarkov",
+    "TightMWPotential",
+    "TightMWReadout",
+    "TightMWScalar",
+    "TightNativeProbe",
+    "TightOuter",
+    "TightParamBounds",
+    "TightParams",
+    "TightPool",
+    "TightPoolLaw",
+    "TightPoolPair",
+    "TightPrefixCost",
+    "TightPrefixRead",
+    "TightPrefixSearch",
+    "TightProbability",
+    "TightPublicFamily",
+    "TightSmallOracle",
+    "TightSparsePolicy",
+    "TightState",
+    "TightTails",
+    "TightTape",
+    "TightTerminalRead",
+    "TightValueBounds",
+    "TightValueMain",
+    "TightWeights"
+  ],
+  "earlier_cold_modules": [
+    "TightPrefixRead",
+    "TightPrefixSearch",
+    "TightNativeProbe",
+    "TightLineRule",
+    "TightTerminalRead",
+    "TightSmallOracle",
+    "TightPrefixCost",
+    "TightFamilyValue",
+    "TightBatchMachine",
+    "TightSparsePolicy",
+    "TightFamilyCertificate",
+    "TightFamilySparseRun",
+    "TightBinaryReader",
+    "TightFamilyLargeRun",
+    "TightPublicFamily",
+    "TightLargeBinaryCost",
+    "TightMWBasic",
+    "TightMWPotential",
+    "TightMWReadout",
+    "TightMWScalar",
+    "TightMWMarkov",
+    "TightMWIdeal",
+    "TightBudgetLower"
+  ],
+  "subset_evidence_sha256": "b8a5a3f6946ceb47a1ee826b33bab2b014f9aa27da87dfb5e9fdb9317e79c69e",
+  "independent_lake_build_exit": 0,
+  "lake_library_roots": [
+    "TightActualBinary",
+    "TightBatchMachine",
+    "TightBinaryModel",
+    "TightBinaryReader",
+    "TightBlock",
+    "TightBudgetLower",
+    "TightCompression",
+    "TightCross",
+    "TightFamilyCertificate",
+    "TightFamilyLargeRun",
+    "TightFamilySparseRun",
+    "TightFamilyValue",
+    "TightFlat",
+    "TightFullTable",
+    "TightGeneralParams",
+    "TightGeometric",
+    "TightImplemented",
+    "TightLargeBinaryCost",
+    "TightLineRule",
+    "TightMWBasic",
+    "TightMWIdeal",
+    "TightMWMarkov",
+    "TightMWPotential",
+    "TightMWReadout",
+    "TightMWScalar",
+    "TightNativeProbe",
+    "TightOuter",
+    "TightParamBounds",
+    "TightParams",
+    "TightPool",
+    "TightPoolLaw",
+    "TightPoolPair",
+    "TightPrefixCost",
+    "TightPrefixRead",
+    "TightPrefixSearch",
+    "TightProbability",
+    "TightPublicFamily",
+    "TightSmallOracle",
+    "TightSparsePolicy",
+    "TightState",
+    "TightTails",
+    "TightTape",
+    "TightTerminalRead",
+    "TightValueBounds",
+    "TightValueMain",
+    "TightWeights"
+  ],
+  "lake_build_log_sha256": "8f485ec4ffaf05a449f161d5bb6f65bc9476868beaac465369cd3ce7ad9eeec2",
+  "explicit_source_theorems": [
+    "Paper01.TightActualBinary.finite",
+    "Paper01.TightActualBinary.of_private_rule",
+    "Paper01.TightActualBinary.real_bits",
+    "Paper01.TightBatchMachine.cost_le",
+    "Paper01.TightBatchMachine.lift_paid",
+    "Paper01.TightBatchMachine.paid",
+    "Paper01.TightBatchMachine.replay",
+    "Paper01.TightBinaryReader.read_eq",
+    "Paper01.TightBinaryReader.simulate",
+    "Paper01.TightBlock.block_length",
+    "Paper01.TightBlock.cols_slot",
+    "Paper01.TightBlock.exec_length",
+    "Paper01.TightBlock.exec_local",
+    "Paper01.TightBlock.exec_supported",
+    "Paper01.TightBlock.pick_local",
+    "Paper01.TightBlock.pick_mem",
+    "Paper01.TightBlock.rows_slot",
+    "Paper01.TightBlock.selectFromRect_actual",
+    "Paper01.TightBudgetLower.classical_budget",
+    "Paper01.TightCompression.agrees",
+    "Paper01.TightCompression.code_measurable",
+    "Paper01.TightCompression.preserve",
+    "Paper01.TightCross.actual",
+    "Paper01.TightCross.first_eq",
+    "Paper01.TightCross.next_eq",
+    "Paper01.TightCross.state_eq",
+    "Paper01.TightFamilyCertificate.certificate_iff",
+    "Paper01.TightFamilyCertificate.exceptional_card",
+    "Paper01.TightFamilyCertificate.idle_pay",
+    "Paper01.TightFamilyLargeRun.correct",
+    "Paper01.TightFamilySparseRun.certificate",
+    "Paper01.TightFamilySparseRun.machine_verdict",
+    "Paper01.TightFamilySparseRun.machine_width",
+    "Paper01.TightFamilySparseRun.verdict",
+    "Paper01.TightFamilyValue.binary_values",
+    "Paper01.TightFamilyValue.values",
+    "Paper01.TightFlat.exec_length",
+    "Paper01.TightFlat.outer_eq",
+    "Paper01.TightFlat.segment",
+    "Paper01.TightFullTable.exact_value",
+    "Paper01.TightGeneralParams.finite",
+    "Paper01.TightGeneralParams.resources",
+    "Paper01.TightGeometric.fail_exp",
+    "Paper01.TightGeometric.fail_linear",
+    "Paper01.TightGeometric.fail_log",
+    "Paper01.TightGeometric.tail_actual",
+    "Paper01.TightGeometric.tail_direct",
+    "Paper01.TightImplemented.actual",
+    "Paper01.TightImplemented.next_fromHist",
+    "Paper01.TightImplemented.report_fromHist",
+    "Paper01.TightImplemented.states_fromHist",
+    "Paper01.TightLargeBinaryCost.concrete_diagonal",
+    "Paper01.TightLargeBinaryCost.exact",
+    "Paper01.TightLargeBinaryCost.prescribed_radix",
+    "Paper01.TightLineRule.count",
+    "Paper01.TightLineRule.expand_length",
+    "Paper01.TightLineRule.trace",
+    "Paper01.TightMW.colP_pos",
+    "Paper01.TightMW.colP_sum",
+    "Paper01.TightMW.ev_phi_le",
+    "Paper01.TightMW.rowP_pos",
+    "Paper01.TightMW.rowP_sum",
+    "Paper01.TightMW.step_phi_le",
+    "Paper01.TightMW.w_pos",
+    "Paper01.TightMW.ws_pos",
+    "Paper01.TightMW.z_pos",
+    "Paper01.TightMW.zs_pos",
+    "Paper01.TightMWIdeal.success",
+    "Paper01.TightMWMarkov.bad_mass",
+    "Paper01.TightMWMarkov.ev_add_eq_one_of_length",
+    "Paper01.TightMWMarkov.ev_mul_le_of_length",
+    "Paper01.TightMWReadout.gap_value_correct",
+    "Paper01.TightMWReadout.interval",
+    "Paper01.TightMWReadout.potential_lower",
+    "Paper01.TightMWReadout.value_correct",
+    "Paper01.TightMWScalar.bad_mass",
+    "Paper01.TightMWScalar.mean_bound",
+    "Paper01.TightNativeProbe.bit_correct",
+    "Paper01.TightNativeProbe.public_col",
+    "Paper01.TightNativeProbe.test_correct",
+    "Paper01.TightOuter.outer_length",
+    "Paper01.TightParams.finite",
+    "Paper01.TightParams.resources",
+    "Paper01.TightParams.tail_budget",
+    "Paper01.TightPool.first_local",
+    "Paper01.TightPool.first_meas",
+    "Paper01.TightPool.first_mem",
+    "Paper01.TightPool.first_none",
+    "Paper01.TightPool.first_some",
+    "Paper01.TightPool.mass_total",
+    "Paper01.TightPool.one_atom",
+    "Paper01.TightPool.one_meas",
+    "Paper01.TightPool.pair_atom",
+    "Paper01.TightPool.pick_atom_lower",
+    "Paper01.TightPool.pick_meas",
+    "Paper01.TightPool.slot_atom",
+    "Paper01.TightPool.successRate_mem",
+    "Paper01.TightPrefixCost.large",
+    "Paper01.TightPrefixCost.large_certificate",
+    "Paper01.TightPrefixCost.small",
+    "Paper01.TightPrefixCost.small_terminal",
+    "Paper01.TightPrefixCost.stages_le",
+    "Paper01.TightPrefixCost.stages_spec",
+    "Paper01.TightPrefixRead.decoded_eq",
+    "Paper01.TightPrefixRead.head_iff",
+    "Paper01.TightPrefixRead.prefix_iff",
+    "Paper01.TightPrefixRead.shell_iff",
+    "Paper01.TightPrefixRead.signal_eq",
+    "Paper01.TightPrefixRead.terminal_iff",
+    "Paper01.TightPrefixSearch.candidates_length",
+    "Paper01.TightPrefixSearch.invariant",
+    "Paper01.TightPrefixSearch.recover",
+    "Paper01.TightPrefixSearch.rule_cost",
+    "Paper01.TightProbability.actual_success",
+    "Paper01.TightProbability.rate_lower",
+    "Paper01.TightProbability.sample_bound",
+    "Paper01.TightProbability.tail",
+    "Paper01.TightPublicFamily.main",
+    "Paper01.TightSmallOracle.correct",
+    "Paper01.TightSparsePolicy.run_done",
+    "Paper01.TightSparsePolicy.search_correct",
+    "Paper01.TightSparsePolicy.step_local",
+    "Paper01.TightSparsePolicy.verified",
+    "Paper01.TightSparsePolicy.width",
+    "Paper01.TightState.colAnchor_val",
+    "Paper01.TightState.ofFn_atIndex",
+    "Paper01.TightState.rowAnchor_val",
+    "Paper01.TightState.start_eq",
+    "Paper01.TightState.update_lines",
+    "Paper01.TightTape.event_bound",
+    "Paper01.TightTerminalRead.cost",
+    "Paper01.TightTerminalRead.prior",
+    "Paper01.TightTerminalRead.result",
+    "Paper01.TightValueBounds.assemble",
+    "Paper01.TightValueMain.explicit_curve",
+    "Paper01.TightValueMain.inverse_log",
+    "Paper01.TightValueMain.uniform",
+    "Paper01.TightWeights.col_append",
+    "Paper01.TightWeights.col_tilt",
+    "Paper01.TightWeights.mult_bounds",
+    "Paper01.TightWeights.row_append",
+    "Paper01.TightWeights.row_tilt"
+  ],
+  "additional_generated_theorem_declarations": [
+    "BinaryReduction.FrontTwoBatch.budget.eq_1",
+    "BinaryReduction.FrontTwoBatch.state.eq_1",
+    "BinaryReduction.FrontTwoBatch.state.eq_2",
+    "BinaryReduction.FrontTwoBatch.state.eq_def",
+    "Paper01.FrontGame.board.eq_1",
+    "Paper01.FrontGame.colTag.eq_1",
+    "Paper01.PairPadGame.pad.eq_1",
+    "Paper01.TightActualBinary.bits.eq_1",
+    "Paper01.TightBatchMachine.Encoding.local_read",
+    "Paper01.TightBatchMachine.Encoding.mk.congr_simp",
+    "Paper01.TightBatchMachine.Encoding.mk.inj",
+    "Paper01.TightBatchMachine.Encoding.mk.injEq",
+    "Paper01.TightBatchMachine.Encoding.mk.sizeOf_spec",
+    "Paper01.TightBatchMachine.Machine.local_step",
+    "Paper01.TightBatchMachine.Machine.mk.congr_simp",
+    "Paper01.TightBatchMachine.Machine.mk.inj",
+    "Paper01.TightBatchMachine.Machine.mk.injEq",
+    "Paper01.TightBatchMachine.Machine.mk.sizeOf_spec",
+    "Paper01.TightBatchMachine.ask.eq_1",
+    "Paper01.TightBatchMachine.decode.eq_1",
+    "Paper01.TightBatchMachine.decode.eq_2",
+    "Paper01.TightBatchMachine.decode.eq_def",
+    "Paper01.TightBatchMachine.lift_iterate",
+    "Paper01.TightBinaryReader.encoding.eq_1",
+    "Paper01.TightBinaryReader.probe.congr_simp",
+    "Paper01.TightBinaryReader.probe.eq_1",
+    "Paper01.TightBinaryReader.width",
+    "Paper01.TightBlock.acc.congr_simp",
+    "Paper01.TightBlock.bitBoard.eq_1",
+    "Paper01.TightBlock.block.congr_simp",
+    "Paper01.TightBlock.block.eq_1",
+    "Paper01.TightBlock.candidates.congr_simp",
+    "Paper01.TightBlock.exec.congr_simp",
+    "Paper01.TightBlock.exec.eq_1",
+    "Paper01.TightBlock.exec.eq_2",
+    "Paper01.TightBlock.exec.eq_def",
+    "Paper01.TightBlock.liftRect.eq_1",
+    "Paper01.TightBlock.move.congr_simp",
+    "Paper01.TightBlock.pick.congr_simp",
+    "Paper01.TightBlock.pick.eq_1",
+    "Paper01.TightBlock.step.congr_simp",
+    "Paper01.TightBlock.step.eq_1",
+    "Paper01.TightBlock.supported.eq_1",
+    "Paper01.TightCompression.law_prob",
+    "Paper01.TightCompression.signature.eq_1",
+    "Paper01.TightCross.Kernel.mk.inj",
+    "Paper01.TightCross.Kernel.mk.injEq",
+    "Paper01.TightCross.Kernel.mk.sizeOf_spec",
+    "Paper01.TightCross.rect.eq_1",
+    "Paper01.TightCross.states.eq_1",
+    "Paper01.TightCross.states.eq_2",
+    "Paper01.TightCross.states.eq_def",
+    "Paper01.TightFamilyLargeRun.host.congr_simp",
+    "Paper01.TightFamilyLargeRun.host.eq_1",
+    "Paper01.TightFamilyLargeRun.queryRule.congr_simp",
+    "Paper01.TightFlat.path.congr_simp",
+    "Paper01.TightFlat.sample.eq_1",
+    "Paper01.TightImplemented.kernel.congr_simp",
+    "Paper01.TightLineRule.expand.eq_1",
+    "Paper01.TightLineRule.lookup.eq_1",
+    "Paper01.TightLineRule.unpack.eq_1",
+    "Paper01.TightLineRule.unpack.eq_2",
+    "Paper01.TightLineRule.unpack.eq_def",
+    "Paper01.TightMW.colP.eq_1",
+    "Paper01.TightMW.colScore.eq_1",
+    "Paper01.TightMW.colScore_cons",
+    "Paper01.TightMW.ev.eq_1",
+    "Paper01.TightMW.ev.eq_2",
+    "Paper01.TightMW.ev.eq_def",
+    "Paper01.TightMW.phi.eq_1",
+    "Paper01.TightMW.phi_empty",
+    "Paper01.TightMW.rowP.eq_1",
+    "Paper01.TightMW.rowScore.eq_1",
+    "Paper01.TightMW.rowScore_cons",
+    "Paper01.TightMW.step.eq_1",
+    "Paper01.TightMW.w.eq_1",
+    "Paper01.TightMW.ws.eq_1",
+    "Paper01.TightMW.z.eq_1",
+    "Paper01.TightMW.zs.eq_1",
+    "Paper01.TightMWReadout.board.eq_1",
+    "Paper01.TightMWReadout.colMix.eq_1",
+    "Paper01.TightMWReadout.rowMix.eq_1",
+    "Paper01.TightNativeProbe.bitReply.eq_1",
+    "Paper01.TightNativeProbe.onLine.eq_1",
+    "Paper01.TightOuter.outer.congr_simp",
+    "Paper01.TightOuter.outer.eq_1",
+    "Paper01.TightOuter.outer.eq_2",
+    "Paper01.TightOuter.outer.eq_def",
+    "Paper01.TightParams.x.eq_1",
+    "Paper01.TightPool.coinDist.eq_1",
+    "Paper01.TightPool.first.congr_simp",
+    "Paper01.TightPool.first.eq_1",
+    "Paper01.TightPool.first.eq_2",
+    "Paper01.TightPool.first.eq_def",
+    "Paper01.TightPool.label.congr_simp",
+    "Paper01.TightPool.label.eq_1",
+    "Paper01.TightPool.mass.eq_1",
+    "Paper01.TightPool.mass.eq_2",
+    "Paper01.TightPool.one.congr_simp",
+    "Paper01.TightPool.slot.congr_simp",
+    "Paper01.TightPool.slot.eq_1",
+    "Paper01.TightPool.successRate.eq_1",
+    "Paper01.TightPrefixRead.headHit.eq_1",
+    "Paper01.TightPrefixRead.prefixHit.eq_1",
+    "Paper01.TightPrefixRead.shellHit.eq_1",
+    "Paper01.TightPrefixRead.strong.eq_1",
+    "Paper01.TightPrefixSearch.Agrees.eq_1",
+    "Paper01.TightPrefixSearch.candidates.eq_1",
+    "Paper01.TightPrefixSearch.chosen.congr_simp",
+    "Paper01.TightPrefixSearch.chosen.eq_1",
+    "Paper01.TightPrefixSearch.chosen.eq_2",
+    "Paper01.TightPrefixSearch.extend.congr_simp",
+    "Paper01.TightPrefixSearch.extend.eq_1",
+    "Paper01.TightPrefixSearch.rule.congr_simp",
+    "Paper01.TightProbability.certified.congr_simp",
+    "Paper01.TightPublicFamily.valueAt.eq_1",
+    "Paper01.TightSparsePolicy.State.done.inj",
+    "Paper01.TightSparsePolicy.State.done.injEq",
+    "Paper01.TightSparsePolicy.State.done.sizeOf_spec",
+    "Paper01.TightSparsePolicy.State.fetch.inj",
+    "Paper01.TightSparsePolicy.State.fetch.injEq",
+    "Paper01.TightSparsePolicy.State.fetch.sizeOf_spec",
+    "Paper01.TightSparsePolicy.State.search.inj",
+    "Paper01.TightSparsePolicy.State.search.injEq",
+    "Paper01.TightSparsePolicy.State.search.sizeOf_spec",
+    "Paper01.TightSparsePolicy.batch.eq_1",
+    "Paper01.TightSparsePolicy.batch.eq_2",
+    "Paper01.TightSparsePolicy.batch.eq_3",
+    "Paper01.TightSparsePolicy.exceptions.eq_1",
+    "Paper01.TightSparsePolicy.existsCertificate.eq_1",
+    "Paper01.TightSparsePolicy.machine.eq_1",
+    "Paper01.TightSparsePolicy.run.eq_1",
+    "Paper01.TightSparsePolicy.run.eq_2",
+    "Paper01.TightSparsePolicy.run.eq_def",
+    "Paper01.TightSparsePolicy.step.eq_1",
+    "Paper01.TightSparsePolicy.step.eq_2",
+    "Paper01.TightSparsePolicy.step.eq_3",
+    "Paper01.TightSparsePolicy.valid.eq_1",
+    "Paper01.TightState.S.mk.inj",
+    "Paper01.TightState.S.mk.injEq",
+    "Paper01.TightState.S.mk.sizeOf_spec",
+    "Paper01.TightState.atIndex.eq_1",
+    "Paper01.TightTerminalRead.rule.congr_simp",
+    "Paper01.TightTerminalRead.rule.eq_1",
+    "Paper01.TightWeights.colDist.congr_simp",
+    "Paper01.TightWeights.multiplier.eq_1",
+    "Paper01.TightWeights.rowDist.congr_simp",
+    "Paper01.ValueQueryModel.observe.eq_1"
+  ],
+  "portable_replay_exit": 0,
+  "portable_replay_log_sha256": "4dbfc557948489215f55503a0e82f3a1e20327171e14d4b821e312f6d9618233"
+}

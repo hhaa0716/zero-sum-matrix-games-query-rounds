@@ -1,0 +1,685 @@
+{
+  "overall_exit": 0,
+  "initial_gap_objects": 0,
+  "build_order": [
+    "GapInterDefs",
+    "GapInterFinite",
+    "GapInterCost",
+    "GapInterMain",
+    "GapRationalReadout",
+    "GapRationalProtocol",
+    "GapRationalSparseGeometry",
+    "GapRationalScale",
+    "GapGameLP",
+    "GapExtremeMax",
+    "GapRationalDirectional",
+    "GapRationalMinor",
+    "GapRationalVertex",
+    "GapBoundedCramer",
+    "GapGameDenominator",
+    "GapRationalSparse"
+  ],
+  "roots": [
+    "GapInterMain",
+    "GapRationalSparse"
+  ],
+  "endpoints": {
+    "Paper01.GapInterMain.upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterMain.lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterFinite.finite_hard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterCost.rates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalSparse.uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalSparse.growing_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalSparse.promise_of_sparse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "started_utc": "2026-11-27T01:10:30.987101+00:00",
+  "finished_utc": "2026-11-27T01:30:31.626528+00:00",
+  "source_sha256": {
+    "GapBoundedCramer.lean": "11a9c622dfa52c2d208e4d3cf096db0f313108b9f6166f4cd381bc40e8d32d8c",
+    "GapExtremeMax.lean": "0ee8817412f17a8e7653f9647ac0038672bd0d7bb6f2565538f4eca810778b0d",
+    "GapGameDenominator.lean": "03b800ef645f4b5a4ceed8307b5e85b474fb01bcc07bc9412d14be191706a5ba",
+    "GapGameLP.lean": "5214ad5aee20518af6dbfc4e2da2c27acf2bf6783ddf67c3c10c44b792444836",
+    "GapInterCost.lean": "dfdb3e5b65584735f117ea10a2ed9781d461197ac35965eb094581cadee01445",
+    "GapInterDefs.lean": "b4a85826484d2242e1609d3e59823dbbaa162a882869b1d48e9581926ebd7de7",
+    "GapInterFinite.lean": "685cea772ac159da959c6c6db1fc0a18004dfec7ba9478a63b8236f78ee6dab9",
+    "GapInterMain.lean": "f2b62779431a01fd3d0d4bf78322cc5a27f33fe8fc1dd986761756b7ba3b03b4",
+    "GapRationalDirectional.lean": "3e5fc0f278297660b26be030d976e1cfcb16ee0ff9aa272e07b23a93beb4f7b3",
+    "GapRationalMinor.lean": "1e886d7497c0ac68baf23da5798e905b32a42a50556cc0a909e623a17df306b5",
+    "GapRationalProtocol.lean": "d993df5904f5bbde5d8bef562e43fae635152a227e6891377a980f9cfe1af2b5",
+    "GapRationalReadout.lean": "1e18b4dd8ca6bf87c323659b89027e05da8a5bb593e9fde9abcff0c3f3440713",
+    "GapRationalScale.lean": "8207a8511f9af763f9f1d329d0016c0449ec27f26debd727a6aec10e059afa35",
+    "GapRationalSparse.lean": "5b8987365e7210d8cc125c9efed14d8d4fa4ac5e1260f0671865b309ebc725f4",
+    "GapRationalSparseGeometry.lean": "13ca9325de63cea4641ab1c4dd1f446f45e660045280d6ac46d44ae73bb28a48",
+    "GapRationalVertex.lean": "e44eccc57358a4c7422a31a0cb2345bb6a2847449e298c8e5119358d5fca7b43",
+    "lake-manifest.json": "d6adbdd637907e57380acd1e58761f30cb9ac298f4ac0f100c8ef7d33e4a8fdb",
+    "lakefile.toml": "eee055369e04c994271dae1605dd3b8c46492c83e6e5bc688fdf1a8dbdfcfb2a",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "object_sha256": {
+    "GapInterDefs": "3ecaad909165e0798c86e122ab6851c3af98decff4b57bc1698cf98cccc4a670",
+    "GapRationalReadout": "28ef5656ed34416c25ac741f0da78bef18788b13526b2d6c40e699a330dd5d71",
+    "GapRationalSparseGeometry": "5e9b3caf60e598ca6bee6a5745286898e25c0eef773bf19178147a7106373e35",
+    "GapInterFinite": "fe5c29f86671497f72914e7b28e0e5930fe98f5962dc6fd47c46ac7d1f4131f9",
+    "GapInterCost": "a37322fbf4f47913e270baa4ea4e7aef44aab45ce7fab19f041613b5386f1ad5",
+    "GapRationalProtocol": "ab84c9ee3bc2071d9bb94cf6a16d1fc02454acabace55e34213a310bccc8deb2",
+    "GapRationalScale": "77168c33ce94242b4c910d05d14cea1cc7c41e616fc181ef6b0888ba0a2e9659",
+    "GapInterMain": "750d9805f87d24b685ae38df6859e184dd3b25600996e6c555ad2127155c2128",
+    "GapGameLP": "420072485919d6e34901fd51ed7677daa4460c86e371423ed07b6fa968184497",
+    "GapExtremeMax": "e799fd6de1cc0ceec2536e610c3ab0bb600808b86346eac90c95fe89b9be48ad",
+    "GapRationalDirectional": "86d2f1ff362e03f7cc809cf5c7b8abac6431ed17ff679f5c5070f56913bf16f8",
+    "GapRationalMinor": "1d605976126f3049f131453fec7488ec2d6ce02ecac3a0faabfb308d1359c4d1",
+    "GapBoundedCramer": "ad75fd42a32d99531543843d918a17cda6a1f61754673b15e0ef4f71acf4a452",
+    "GapRationalVertex": "4c888531e2b2f9911f06281c3bcbf62d54b2cf098b5ded4f7719051f561fd3ac",
+    "GapGameDenominator": "6fd5d5b06dfaeff5ae915bc9f816d4b0627db80e718ebc978cbe5e31aa1f3d71",
+    "GapRationalSparse": "b39bca3cf5b82382ca57461c5a4ec01821a680d1583685c8258b673fc367493f"
+  },
+  "public_axioms": {
+    "GapRationalMinor.exists_int_minor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapBoundedCramer.coordinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapBoundedCramer.coordinate_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapBoundedCramer.det_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapExtremeMax.coordinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapExtremeMax.endpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapGameDenominator.rational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapGameDenominator.rectangular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapGameLP.coeff.eq_1": [
+      "propext"
+    ],
+    "Paper01.GapGameLP.coeff.eq_2": [
+      "propext"
+    ],
+    "Paper01.GapGameLP.coeff.eq_3": [
+      "propext"
+    ],
+    "Paper01.GapGameLP.coeff.eq_4": [
+      "propext"
+    ],
+    "Paper01.GapGameLP.coeff.eq_5": [
+      "propext"
+    ],
+    "Paper01.GapGameLP.coeff.eq_6": [
+      "propext"
+    ],
+    "Paper01.GapGameLP.coeff_abs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapGameLP.compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapGameLP.mem_region": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapGameLP.optimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapGameLP.rhs.eq_1": [],
+    "Paper01.GapGameLP.rhs.eq_2": [],
+    "Paper01.GapGameLP.rhs.eq_3": [],
+    "Paper01.GapGameLP.rhs.eq_4": [],
+    "Paper01.GapGameLP.rhs.eq_5": [],
+    "Paper01.GapGameLP.rhs_abs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterCost.rates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterFinite.fine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterFinite.finite_hard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterFinite.mesh_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterFinite.mesh_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterFinite.out₀.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterFinite.out₁.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterFinite.pilot_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterFinite.precision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterFinite.rule₀.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterFinite.rule₁.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterMain.lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterMain.upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalProtocol.postprocess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalProtocol.uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalProtocol.val.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalReadout.approximate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalReadout.decode.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalReadout.decode_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalReadout.precision_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalReadout.precision_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalReadout.separation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalScale.consequences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalScale.factorial_fourth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalSparse.growing_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalSparse.promise_of_sparse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalSparse.uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalSparseGeometry.column_bracket": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalSparseGeometry.mean_complement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalSparseGeometry.row_bracket": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalSparseGeometry.saddle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalVertex.direction_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalVertex.tight_rows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "predecessor_libraries": {
+    "tight": {
+      "count": 46,
+      "sha256": "79784db46f21808b4f3067460c91105ad5bd3df61667e2c0868ee42d9c86c691"
+    },
+    "diagonal": {
+      "count": 30,
+      "sha256": "4b019557c796f144c609bb02ed6cec484a0a27c58ce064498bc1ff49c62931b1"
+    },
+    "frontier": {
+      "count": 107,
+      "sha256": "e74bb9f7c29f15243241304fb6ff28f76d0219a6b7f5d0f6721fe221ba91a437"
+    },
+    "base": {
+      "count": 286,
+      "sha256": "4c0c68e15bc81dfb6079c3794a1820969ead7550081afd99ac25f9a55392f975"
+    }
+  },
+  "predecessor_source_registry": {
+    "tight": {
+      "count": 49,
+      "sha256": "2d610a7eff73aad838c3e0ad5179d5a88b0b4c1db37db917652485455167e41f"
+    },
+    "diagonal": {
+      "count": 33,
+      "sha256": "2afa271a8ac587bb1a1271768f77b46bdad6e29e5b918174862438cd4c8a01c4"
+    },
+    "frontier": {
+      "count": 110,
+      "sha256": "637fd1e9fe2e9066761e5261f7b2f7b4266777978de929fca48888218cfd3d8f"
+    },
+    "base": {
+      "count": 289,
+      "sha256": "3b8297f8c784301ed8d9aef1529abd9fad3d398c18722c4842df08877e87a13d"
+    }
+  },
+  "predecessor_source_bundle_sha256": "09fe88a869334007c213ebb1f2f14e28e5864328b034451ec7ab987a8dce9575",
+  "external_revisions": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "kernel_replayed": [
+    "GapBoundedCramer",
+    "GapExtremeMax",
+    "GapGameDenominator",
+    "GapGameLP",
+    "GapInterCost",
+    "GapInterDefs",
+    "GapInterFinite",
+    "GapInterMain",
+    "GapRationalDirectional",
+    "GapRationalMinor",
+    "GapRationalProtocol",
+    "GapRationalReadout",
+    "GapRationalScale",
+    "GapRationalSparse",
+    "GapRationalSparseGeometry",
+    "GapRationalVertex"
+  ],
+  "audit_driver_sha256": {
+    "kernel-replay-0": "8f8d59d9210cf10d25eb1dc1c6c82512c47b37729490303e592f15bb9e13986f",
+    "kernel-replay-1": "af6363b2479c3ce3f6b559cc1d97ff6ccaf010de9000c4489a0330609d35c48d",
+    "inventory": "c98d07d5193fc3d5907132c7dc53240e9ee4abfdab4167b9893be891da4f9eb2",
+    "axioms": "2d2cf1821887c46dca078116314bdf6c6438e6f4c571c3e71baebdefbdea66f9"
+  },
+  "audit_log_sha256": {
+    "kernel-replay-0": "7f5a2a7cec248b4499922b3894dc29967a865ede6221c48ed79ebf641e4b8842",
+    "kernel-replay-1": "418a768836403227b25ea40949947593cc3ef3063a8378d19b83759e738213e5",
+    "inventory": "2e1faffccb0a03c4bf048cbe33ded3992c5001d3cb6fcc9f0cf2c81f79aae858",
+    "axioms": "aef2d0389273ad560bbd37dfe97e7e400ba8e4b523952fc517b027c67cfba949"
+  },
+  "predecessor_source_registry_file_sha256": "91f11ff0aba9d092e3c45be1500c013f42eb7769268d8dc2dcfb9699abe3bf3d",
+  "independent_lake_build_exit": 0,
+  "lake_library_roots": [
+    "GapBoundedCramer",
+    "GapExtremeMax",
+    "GapGameDenominator",
+    "GapGameLP",
+    "GapInterCost",
+    "GapInterDefs",
+    "GapInterFinite",
+    "GapInterMain",
+    "GapRationalDirectional",
+    "GapRationalMinor",
+    "GapRationalProtocol",
+    "GapRationalReadout",
+    "GapRationalScale",
+    "GapRationalSparse",
+    "GapRationalSparseGeometry",
+    "GapRationalVertex"
+  ],
+  "lake_build_log_sha256": "d7a5156391bbab5d124f73905160dead3791db0d41ffeeda92c1e0ad378b8eca",
+  "lake_artifact_sha256": {
+    "GapInterDefs": {
+      "ir/GapInterDefs.c": "bfb006f71b1e41ac14304ad4f5229a836d5d4a81108e63d2154ae92cabaf6d71",
+      "ir/GapInterDefs.c.hash": "a638537737cf61bfd59591840fdbd5023b63dfd831ad6ece917e37d966623c77",
+      "ir/GapInterDefs.setup.json": "b17a4c7fc279e7b18a77c060e65e36c93b681720c556e58a58f34bcba11f14cc",
+      "lib/lean/GapInterDefs.ilean": "5c6883bcf9a27fff70b5d95e3d45ba5f61e5945921e972c2b53a95255164117a",
+      "lib/lean/GapInterDefs.ilean.hash": "8e92c072463761f98afdd33c3b32d804fa714a4d97c24411720f4e7becb5ea3e",
+      "lib/lean/GapInterDefs.olean": "d5830152562dba74cee50e67bedf90d2f93f49b001ba9c52390bcdf85e869076",
+      "lib/lean/GapInterDefs.olean.hash": "5ddfaa026b4648a55b74e6ec39b82af819e52cd76e2edcfbceb69c90921cbaba",
+      "lib/lean/GapInterDefs.trace": "d714ad9cf2ffa6eda1a80e7b94f269e8da5d1d48f05837719e61995a47792724"
+    },
+    "GapInterFinite": {
+      "ir/GapInterFinite.c": "75c1c0d3ec40497d6af68a7f07946f90000c9eca4dc04e46fd3ab52a3ab0cd4a",
+      "ir/GapInterFinite.c.hash": "d84569fa41fd0f34b59b7a456ef93d5441287f2845ade4d3bc60c38f3815e4fc",
+      "ir/GapInterFinite.setup.json": "10f837507553bd3a572b3157925f5b92ca6287a8ffcfd0d08915fe84f3bd3132",
+      "lib/lean/GapInterFinite.ilean": "7318ea3a56253be713b661e1997e4b3695391620e0d8353b4e49553075c8a5e4",
+      "lib/lean/GapInterFinite.ilean.hash": "ca753fff52fd6d70a318e4fe5d649ec8b048c226bcc43a81cea21c4c83d43ad7",
+      "lib/lean/GapInterFinite.olean": "90822f1441e4aac2fc5ed0fba7c2a63b8a48ab89bfa7a70291c71165d067934c",
+      "lib/lean/GapInterFinite.olean.hash": "39c2dec978730b7abd73a1910395e345a8e1c0c33dfe103e85b9f6f0ce574796",
+      "lib/lean/GapInterFinite.trace": "d715e84171060496b951160ec0e37a8b61dbd68492a66c00b0a10d6d0954e562"
+    },
+    "GapInterCost": {
+      "ir/GapInterCost.c": "990a59a7bdda3db9f8fa5a7b5227b4c2e48d9012c8e81cbd7e3ba083ba862b29",
+      "ir/GapInterCost.c.hash": "a8b06b95965224aeb7fb5a0bea792db9045ddeb7887e447fe1644acc5ccda40c",
+      "ir/GapInterCost.setup.json": "0c3e2a56c89fa8e0c352d3a4742e134df322f3b0a0f46b8a825a5f3f24405e79",
+      "lib/lean/GapInterCost.ilean": "39ff75795cc202fc2f7a7172eaa19273bc96afa84d9d51ad205ccc7826442553",
+      "lib/lean/GapInterCost.ilean.hash": "ee9616ec70be6b800a0356149f826e84bb4a941260a450e2cb8b524939744290",
+      "lib/lean/GapInterCost.olean": "8096e039abe51f310ffef654fe210f4ca0f1b76c20760b2df13d5e8967b2f07e",
+      "lib/lean/GapInterCost.olean.hash": "1930f2d403bd97d9d7539e91c8afbf252e7eb63ef0e855f60ebe95cf6d1d23ec",
+      "lib/lean/GapInterCost.trace": "0200e4d7f45b07b30044b21d1c94f9eaca9d05a83ba237728c90f738cbac5d91"
+    },
+    "GapInterMain": {
+      "ir/GapInterMain.c": "eeffcb65b78d82be24b6427acca0cfe06b59000d3730304160c92c10fc921f89",
+      "ir/GapInterMain.c.hash": "568ebdf0d9ba2c4fba6644ee4b59f7de53fc390816e1067ea5ba665b7565a83f",
+      "ir/GapInterMain.setup.json": "74e8649b764894d72139317caccf0cfb8d0e72350d13fc767754e3dead6b8b07",
+      "lib/lean/GapInterMain.ilean": "82390d6c4aa587276dae3dec544f9537a2f61eac1d6671a4da43131107941a6b",
+      "lib/lean/GapInterMain.ilean.hash": "5487ea06363bd7a0f53458f47a1be97dd79d4617ba5aaf8e7f4d0b086b1c82e6",
+      "lib/lean/GapInterMain.olean": "ae494a18cf2974ca470498af2fa0be0f4fbd07ec145423ff16bcf5db9ff3b073",
+      "lib/lean/GapInterMain.olean.hash": "cdb987b18310dcb765800a22aa910ca8f584195da1e52bc0c9b098bc9c0f7992",
+      "lib/lean/GapInterMain.trace": "93176b2a93de24d53a75c6001b5c8f76e62350e0316baba9191b78cb3c6c84c8"
+    },
+    "GapRationalReadout": {
+      "ir/GapRationalReadout.c": "f207344c6b4a46227d10c19de8a344d1e2008540e5091a7cbfc8b1006b230af8",
+      "ir/GapRationalReadout.c.hash": "9e95ce040af15f83f04c7074548e84511d4fca3e9307ddbafb86409e5fdb29e5",
+      "ir/GapRationalReadout.setup.json": "963ac120af06d5ac3b2388c784b39812c04f68d523395121f3b4522a35f500c6",
+      "lib/lean/GapRationalReadout.ilean": "1767897008555bd11e722a049330a160b6883539d0c1e097533096dfdeb7f4db",
+      "lib/lean/GapRationalReadout.ilean.hash": "dd37bdc048916125df97908c177a29adc48e570404a218a8995a723ca9fd97b0",
+      "lib/lean/GapRationalReadout.olean": "cb1f3cde01844696fb9ceb8dc6d73b0a34a8689154e62798f11c2d2a330b0ba8",
+      "lib/lean/GapRationalReadout.olean.hash": "b7274e55f61f6fbb849ab627a9cbe2747de671bbf76d771bc244b4cdde7d5879",
+      "lib/lean/GapRationalReadout.trace": "1d01a756b66264fe269d5cee6fb28f6f40d1bb604de4d6b7556c38ca0b4d1e66"
+    },
+    "GapRationalProtocol": {
+      "ir/GapRationalProtocol.c": "9d2a29b05b8ed0dc121b38cd8cec68ed60eb6237f1a5cc01b599b14f6993255d",
+      "ir/GapRationalProtocol.c.hash": "d5c370adbce205519edcf7d36d0e3aaa290f609ba06b8b6aaf5d2a5675579328",
+      "ir/GapRationalProtocol.setup.json": "0d22ab39c9bc8bd03a49846fd33024ef46413d2593abbd7b5e6fc1ef86f9c114",
+      "lib/lean/GapRationalProtocol.ilean": "94c42a78cbbe7d7e8f982a144d63f924b4e3cbf3640d6794647c6553e2e7f031",
+      "lib/lean/GapRationalProtocol.ilean.hash": "231da8ba15dd5b3121b17a87f18a3debb9dcf41a7f30a12876a43d61fa05a956",
+      "lib/lean/GapRationalProtocol.olean": "13f08961ddc215f29f5ae8a2d51301ee599388acda2bd8e681bf67456dedb993",
+      "lib/lean/GapRationalProtocol.olean.hash": "148e36de06b1fd795c10ee44564e7e9d0914364672b46b821d35afbc4a98157f",
+      "lib/lean/GapRationalProtocol.trace": "0a6c93f68dc406188f46405ba751eeb3ad45bfa766bce23116f81f8a83b704ab"
+    },
+    "GapRationalSparseGeometry": {
+      "ir/GapRationalSparseGeometry.c": "0f38f95d2da70594254e1a23f6e2e826c2133fec630116cbf435c9e444ad6e45",
+      "ir/GapRationalSparseGeometry.c.hash": "15b61beefa816751b96dca75c55650b3590464879e954e8d4fe047ee1870b090",
+      "ir/GapRationalSparseGeometry.setup.json": "3399e12b522dea1da6cb2960e605473fb0b4af9b41292f4c8aa06f95820183d2",
+      "lib/lean/GapRationalSparseGeometry.ilean": "68b8a541dce9a3c600f6c99af3cb006547018bba16284800d595dfb9a994bb17",
+      "lib/lean/GapRationalSparseGeometry.ilean.hash": "d0a1e88c07f234796e61a6924cba61dd419c3e92a09e9217710ee04a2378c4d6",
+      "lib/lean/GapRationalSparseGeometry.olean": "ee9b0d0d3d4ef3f4bee81276fd0ec210e722aaf8026231b56ba8ca02f0edb5cf",
+      "lib/lean/GapRationalSparseGeometry.olean.hash": "6f3256ccc2c5b203560978ab6a20136032e5ae3028cc12ed795123b772af2c66",
+      "lib/lean/GapRationalSparseGeometry.trace": "e43a103c286c2c7d990cca8ed83ffa89340ddde1f9dad7b6458d3394fd71b86c"
+    },
+    "GapRationalScale": {
+      "ir/GapRationalScale.c": "e3c468a17c5bbe05532de852cd1c7bd63362eb77c5faccb95aee326e455e6520",
+      "ir/GapRationalScale.c.hash": "00591e0c449e94a820992c8b1932f4fd1b3dc31b9e044aaec86d4e7c0375cac0",
+      "ir/GapRationalScale.setup.json": "ab176c5a516221d06545e96bac37c2a7eecc7c662cfe30ab677ae54084034335",
+      "lib/lean/GapRationalScale.ilean": "521f7c0a3c5bf9d85b12341203630c342c1761e4b0f0410c25386f2066cc7d75",
+      "lib/lean/GapRationalScale.ilean.hash": "0011c0e2bb78f3e6edcbadee0dc465de63ef9fc04c034579c74d07cd094f7d67",
+      "lib/lean/GapRationalScale.olean": "c9f83e4c17f2885c5d2f363d1e15b6ff652c043a7f2165bd923175c355cc2bde",
+      "lib/lean/GapRationalScale.olean.hash": "3cfb248a76d27751cba2e95ff913e7f1af16ce193b911f38d564ca923c466725",
+      "lib/lean/GapRationalScale.trace": "57bce82e90d471d724cab69c21335b6bcb1b5dc58cd8cd57fc21fea5c40e739b"
+    },
+    "GapGameLP": {
+      "ir/GapGameLP.c": "8ab4e2fcfacd70f072404291e96a31032658a84a905d60284d575025f29ba61c",
+      "ir/GapGameLP.c.hash": "da4598185099406f3c01aa7edae4c4e2d293065a2bc40a1c250e81a82430f4d9",
+      "ir/GapGameLP.setup.json": "431b9ca40204a3a3a423ce2d21069a408fdf5a89e22ca615d317ab8252dfcf87",
+      "lib/lean/GapGameLP.ilean": "3580e99bed439c1e44372ace7db8ab078691c50bf4dbd4527c8e7f9a8dcf3350",
+      "lib/lean/GapGameLP.ilean.hash": "8816391fcc8089a0795d996eac3763987b7eff6e18c7c3c49d7c6541e9373ee3",
+      "lib/lean/GapGameLP.olean": "5cafedb3bc4b548a8f78c886af297124cc3f64376add669b1a457808ba780c3c",
+      "lib/lean/GapGameLP.olean.hash": "09792a4bfbbaf675554de440a232dd45bc9e997988f16b84b23c5b7a75d5499d",
+      "lib/lean/GapGameLP.trace": "04f6900da28ef0d3a9cb9f13e2729d706a0993bb03bcd4b1b50add24d680638d"
+    },
+    "GapExtremeMax": {
+      "ir/GapExtremeMax.c": "a62f44f3ff33bbc6a31a5ed9e82515c536232ab55da2d9a0ae8f294fc8f38295",
+      "ir/GapExtremeMax.c.hash": "27ef7055a9500cb08c88676206fe5a1e84b201a9928e9b41a0b4d6eaf59305aa",
+      "ir/GapExtremeMax.setup.json": "e893a828a5c582962fd7e31162b86e4309b1498d1ab6194f68cf4b94cf6ad2b3",
+      "lib/lean/GapExtremeMax.ilean": "e97d85e79e8bb37bab31398c4421034c214ce17c66705a7b884cf1676eb1e091",
+      "lib/lean/GapExtremeMax.ilean.hash": "13cb498e99309c9d9063efb086cda903f4a461d6701d6d4a39db86b8416c6835",
+      "lib/lean/GapExtremeMax.olean": "54b28031b7032254ed73293855f82638000e4648d729b69a1fc7abff39b92a4b",
+      "lib/lean/GapExtremeMax.olean.hash": "99889a47cc22b266340f8e249716cfddd809a6f98941161e8441477971d45012",
+      "lib/lean/GapExtremeMax.trace": "f72ac24a5f425a56ce932c961098f3af40795107f06ab3e245d528e46326d514"
+    },
+    "GapRationalDirectional": {
+      "ir/GapRationalDirectional.c": "6756e3499f09f6a3616aeeaf192b1d85c2c2c2806c02602226ed3d6bdf4acc4e",
+      "ir/GapRationalDirectional.c.hash": "2feb3c1519372a66593ecb59f365da113bfa1cfd83c5ada152289cabf0b2b6af",
+      "ir/GapRationalDirectional.setup.json": "0dd1505c10cc9b070dd7aa1f90d54446ee16410fca91a21a4b09380fb9a119da",
+      "lib/lean/GapRationalDirectional.ilean": "27c2faa6db8ba3df814ef53320fc907f1e0865a3f1d9ebe86cf0e354bbdf4e01",
+      "lib/lean/GapRationalDirectional.ilean.hash": "35ea9752aae3e12ae3bc5dc9fe9c6510be7bb27af89968309cba9d7ad2e6c2d0",
+      "lib/lean/GapRationalDirectional.olean": "a923fe61406d0fd3d776e84fd1e1e0f8b1fdab0f2ad589adf4068c04d947c08a",
+      "lib/lean/GapRationalDirectional.olean.hash": "1008b37c7fcb23b9723b04e751d1534601fbdf4fd7d70ea70bafd27b9ff9f5d8",
+      "lib/lean/GapRationalDirectional.trace": "ba21981d8e4ec124a4bb5b83187db2a13cdde2867c5ecb551f3dfa115027205f"
+    },
+    "GapRationalMinor": {
+      "ir/GapRationalMinor.c": "e81d95cca71ab85eb625e2013c16d0a302bffa554fd0000c7b2bc43fc4e53387",
+      "ir/GapRationalMinor.c.hash": "049b318c62eab3ee3013b5f14927f064bd371d205ebbaffcc17dfe3ca6b2db05",
+      "ir/GapRationalMinor.setup.json": "ccd7122a3cae8b68578e643bb2344e8af4f686c9047192865a888f836c26616c",
+      "lib/lean/GapRationalMinor.ilean": "3adcea261bd93561267a14340fd0c96244abd222ca15a37141fa3350e6dfba6a",
+      "lib/lean/GapRationalMinor.ilean.hash": "9382623c78da737b63c5444f16a2e612542468ea09119a4e74a9432429202c89",
+      "lib/lean/GapRationalMinor.olean": "c7b9d4de7043510325f446498ec021c2573ee48af7b2978a2d50f147b1e9ca50",
+      "lib/lean/GapRationalMinor.olean.hash": "cc779e6aa4415637b79886ed8d833286b9726cc967d79e9e29db8be4ab69146c",
+      "lib/lean/GapRationalMinor.trace": "a18f3457c530202c0cf8901d37a69756eddb607c2679ae7ca7885f0047481ef8"
+    },
+    "GapRationalVertex": {
+      "ir/GapRationalVertex.c": "75a770c7910b5cbd8e3fadad45629bfdce9fcfeff3afc28815bdf76c4da7e914",
+      "ir/GapRationalVertex.c.hash": "fe551ab5e461adcca9319ae6bb01af289b368b6caa9e3100141def081f21305e",
+      "ir/GapRationalVertex.setup.json": "893cdd22886b6bfdcc09e807220e5b760dc4816c3728acc3a66a8b53636bc6f5",
+      "lib/lean/GapRationalVertex.ilean": "230345b064c22bfcf9765496c11ebf0c257612e5353a1da71b2642d641619df5",
+      "lib/lean/GapRationalVertex.ilean.hash": "d634544ef6b07925918e45374836ee1416fcd9f89d89b860b9bd615735e4ff9c",
+      "lib/lean/GapRationalVertex.olean": "a3a0a2a924e8cb32330f8e79254436d31c7b03a2e8d9dc815de592b62b61688c",
+      "lib/lean/GapRationalVertex.olean.hash": "8918827e23a95a35b3becfcba307c13e5a62be11357f5b9fa6af732f93111f2a",
+      "lib/lean/GapRationalVertex.trace": "bc8b5d3053c686875234089304069aa4ee0a14aec59cfc699aa9599f961a029d"
+    },
+    "GapBoundedCramer": {
+      "ir/GapBoundedCramer.c": "b9bc43f9183868d73eef79d2fe609fd842813d4afa9196812295295a6fd1618c",
+      "ir/GapBoundedCramer.c.hash": "ac916c59e15920afc36cdfa439c93e59fe423846c95ba0ee45010e8dc6e181e9",
+      "ir/GapBoundedCramer.setup.json": "8a5a2ba953a1eb5b2d6a8435af0d77016fd342f3968f1255dad97b593495c329",
+      "lib/lean/GapBoundedCramer.ilean": "50aa9493364ae36852ec493d8e119cc38d4a9a6e663a0fb1c229b19b947121a5",
+      "lib/lean/GapBoundedCramer.ilean.hash": "3b9e9b005ea50ec8cca5e28e0145c68c13068d71796e792357690e4688278fa9",
+      "lib/lean/GapBoundedCramer.olean": "ee4ffcdcda09645871e917fdc9f723c87559259e5e0173c5a622e0b05dbb7eb8",
+      "lib/lean/GapBoundedCramer.olean.hash": "3bd5287b42a110a6f293e1812fb94181819985b998fe507207ae69b555592ea1",
+      "lib/lean/GapBoundedCramer.trace": "00dd93be1bee068142278aeeba60abc7d6761039ee1ae0b5e3650d5fbf2e08d7"
+    },
+    "GapGameDenominator": {
+      "ir/GapGameDenominator.c": "9bae43775c467a79a6d6538920f272430f402b2da3f5ab9c5b4618b5b1b09f73",
+      "ir/GapGameDenominator.c.hash": "4e97d9d1ae6e413d72e2597b706ba27b3668b2f968eb7bbc98fc91c55e99e9d5",
+      "ir/GapGameDenominator.setup.json": "42f98cb52e61683523dae4454d8f6a896a093d2bc1961013a2fce71ec4ec5ca9",
+      "lib/lean/GapGameDenominator.ilean": "dd4c86090b4d27d4a3c8fbc6800619a219b828c0f3229dad323f531916f1b2c5",
+      "lib/lean/GapGameDenominator.ilean.hash": "df746f4e6722065a0edd7f40303ac77bdaa09a23f296f9a24d55998446183f23",
+      "lib/lean/GapGameDenominator.olean": "8c1db52344a676f13e2bcf276c34886681de0b05465eb2a9ddda4b598c4b36bd",
+      "lib/lean/GapGameDenominator.olean.hash": "015051db4d0f8e32c4e91380cfce1887414bf60b066552201e856bc28bf85b38",
+      "lib/lean/GapGameDenominator.trace": "5a6dd578205795a8043a01cdba6333f83839e6a89ed1889cbecd6e8f82aa4511"
+    },
+    "GapRationalSparse": {
+      "ir/GapRationalSparse.c": "e6f721c624854e94b585e4b49df90946d5e55ea7f5f5547d491531182ce9b60f",
+      "ir/GapRationalSparse.c.hash": "2571d840add8867abb6c3201ac9adf3f9f82dd24fa72e4ebf2183b6243cbc074",
+      "ir/GapRationalSparse.setup.json": "ed29ce9c1747ba11367e7a615f508ee5235bed9ba57a24a2aa498cc8d3bde96c",
+      "lib/lean/GapRationalSparse.ilean": "dde22bed9a71c315e81abf0d6f89a7b263f5f058255d2f2f34b3b4b444719175",
+      "lib/lean/GapRationalSparse.ilean.hash": "43e3207a55ce4b0f12455c181681bd7bf5c054824c0b8768b86c90606b108072",
+      "lib/lean/GapRationalSparse.olean": "022246525cdec018a2158bbbbfe9382d55ba4f165dc75e25376542024af3dc69",
+      "lib/lean/GapRationalSparse.olean.hash": "56a847cbba1c58ee0e275961e64f94744d09578dd6e9483314ec44a38006ed80",
+      "lib/lean/GapRationalSparse.trace": "01ee43ee17922e9c5c6dc180cf16edec1bccd04d3afdfe6de0e92c19f1562f8a"
+    }
+  },
+  "lake_reused_prior_modules": {},
+  "explicit_source_theorems": [
+    "GapRationalMinor.exists_int_minor",
+    "Paper01.GapBoundedCramer.coordinate",
+    "Paper01.GapBoundedCramer.coordinate_identity",
+    "Paper01.GapBoundedCramer.det_bound",
+    "Paper01.GapExtremeMax.coordinate",
+    "Paper01.GapExtremeMax.endpoint",
+    "Paper01.GapGameDenominator.rational",
+    "Paper01.GapGameDenominator.rectangular",
+    "Paper01.GapGameLP.coeff_abs_le",
+    "Paper01.GapGameLP.compact",
+    "Paper01.GapGameLP.mem_region",
+    "Paper01.GapGameLP.optimum",
+    "Paper01.GapGameLP.rhs_abs_le",
+    "Paper01.GapInterCost.rates",
+    "Paper01.GapInterFinite.fine",
+    "Paper01.GapInterFinite.finite_hard",
+    "Paper01.GapInterFinite.mesh_le",
+    "Paper01.GapInterFinite.mesh_pos",
+    "Paper01.GapInterFinite.pilot_bounds",
+    "Paper01.GapInterFinite.precision",
+    "Paper01.GapInterMain.lower",
+    "Paper01.GapInterMain.upper",
+    "Paper01.GapRationalProtocol.postprocess",
+    "Paper01.GapRationalProtocol.uniform",
+    "Paper01.GapRationalReadout.approximate",
+    "Paper01.GapRationalReadout.decode_eq",
+    "Paper01.GapRationalReadout.precision_le_one",
+    "Paper01.GapRationalReadout.precision_pos",
+    "Paper01.GapRationalReadout.separation",
+    "Paper01.GapRationalScale.consequences",
+    "Paper01.GapRationalScale.factorial_fourth",
+    "Paper01.GapRationalSparse.growing_exact",
+    "Paper01.GapRationalSparse.promise_of_sparse",
+    "Paper01.GapRationalSparse.uniform",
+    "Paper01.GapRationalSparseGeometry.column_bracket",
+    "Paper01.GapRationalSparseGeometry.mean_complement",
+    "Paper01.GapRationalSparseGeometry.row_bracket",
+    "Paper01.GapRationalSparseGeometry.saddle",
+    "Paper01.GapRationalVertex.direction_zero",
+    "Paper01.GapRationalVertex.tight_rows"
+  ],
+  "additional_generated_theorem_declarations": [
+    "Paper01.GapGameLP.coeff.eq_1",
+    "Paper01.GapGameLP.coeff.eq_2",
+    "Paper01.GapGameLP.coeff.eq_3",
+    "Paper01.GapGameLP.coeff.eq_4",
+    "Paper01.GapGameLP.coeff.eq_5",
+    "Paper01.GapGameLP.coeff.eq_6",
+    "Paper01.GapGameLP.rhs.eq_1",
+    "Paper01.GapGameLP.rhs.eq_2",
+    "Paper01.GapGameLP.rhs.eq_3",
+    "Paper01.GapGameLP.rhs.eq_4",
+    "Paper01.GapGameLP.rhs.eq_5",
+    "Paper01.GapInterFinite.out₀.congr_simp",
+    "Paper01.GapInterFinite.out₁.congr_simp",
+    "Paper01.GapInterFinite.rule₀.congr_simp",
+    "Paper01.GapInterFinite.rule₁.congr_simp",
+    "Paper01.GapRationalProtocol.val.congr_simp",
+    "Paper01.GapRationalReadout.decode.eq_1"
+  ],
+  "portable_replay_exit": 0,
+  "portable_replay_log_sha256": "e4bfb9a2628cf5ff823278c879023dac664fbcf679c61cedd594a3ddd7334eb0"
+}

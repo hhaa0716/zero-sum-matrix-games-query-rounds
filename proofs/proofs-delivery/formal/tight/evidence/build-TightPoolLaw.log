@@ -1,0 +1,2 @@
+'Paper01.TightPool.first_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.TightPool.first_none' depends on axioms: [propext, Classical.choice, Quot.sound]

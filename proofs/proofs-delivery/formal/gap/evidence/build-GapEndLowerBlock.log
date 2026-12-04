@@ -1,0 +1,3 @@
+'Paper01.GapEndLowerBlock.big_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapEndLowerBlock.hidden_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapEndLowerBlock.big_oracle' depends on axioms: [propext, Quot.sound]

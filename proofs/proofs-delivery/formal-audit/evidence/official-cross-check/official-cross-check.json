@@ -1,0 +1,25 @@
+{
+  "toolchain": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "FrontAllPrecision": {
+      "olean_sha256": "468b7915f45d9e464ad8799ef286ab119f82e1f29e19e49964a4db01691cf0a3",
+      "log_sha256": "f2b46e60861f81bde5a69c634e9adf34d9d9851a0edc34239ab28a7c9250f04e",
+      "exit_code": 0
+    },
+    "CrossMain": {
+      "olean_sha256": "fe1366df1f25a48468928f963e48eeb8bb3b613a7a26cb0d5c1f9a7885b9f3b2",
+      "log_sha256": "e5581d1520186ee67734ae893bad9be5624541a00843be759090828f40037fb9",
+      "exit_code": 0
+    },
+    "PairWholeWindow": {
+      "olean_sha256": "af697b9ee9223ab32bef637ee286ddaceaadb2addef075bd2a46f36fb020b51c",
+      "log_sha256": "f06b85627451f9c56df5305bf329466244d9efbf631a81e2a6982563904eab62",
+      "exit_code": 0
+    },
+    "TightValueMain": {
+      "olean_sha256": "819b2a2a4c680103ab091648c510d4f98ce5803222fde9c60e82014b89d4da0d",
+      "log_sha256": "6446d1496216f9a79e9ca53122d91e82d6e0a890313ea64247bbcfc8da26eb64",
+      "exit_code": 0
+    }
+  }
+}

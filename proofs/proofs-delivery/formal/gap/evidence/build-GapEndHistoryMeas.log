@@ -1,0 +1,2 @@
+'Paper01.GapEndHistoryMeas.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapEndHistoryMeas.many' depends on axioms: [propext, Classical.choice, Quot.sound]

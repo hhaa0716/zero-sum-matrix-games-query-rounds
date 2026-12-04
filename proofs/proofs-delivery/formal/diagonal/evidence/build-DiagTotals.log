@@ -1,0 +1,3 @@
+'Paper01.DiagTotals.paid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.DiagTotals.rounds_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.DiagTotals.rounds_sublog' depends on axioms: [propext, Classical.choice, Quot.sound]

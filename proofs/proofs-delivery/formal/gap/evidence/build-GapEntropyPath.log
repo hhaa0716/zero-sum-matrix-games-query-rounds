@@ -1,0 +1,1 @@
+'Paper01.GapEntropy.path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

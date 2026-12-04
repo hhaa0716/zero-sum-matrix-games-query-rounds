@@ -1,0 +1,37 @@
+\par\Needspace{8\baselineskip}
+\pdfbookmark[3]{J.4.1 One column and one row suffice for hidden approximate rank one}{nav-j-rank-one}
+\hypertarget{j-rank-one}{}\subsubsection*{J.4.1\quad One column and one row suffice for hidden approximate rank one}
+Let $A$ be an $n$-by-$n$ rational matrix with entries in $[0,1]$, and fix $\delta\ge0$ in advance.
+Suppose there exists a real matrix $B$ with $\operatorname{rank}B\le1$ and
+$|A_{ij}-B_{ij}|\le\delta$ for every entry. A deterministic algorithm reads at most $2n-1$ entries
+in two rounds and returns a pair of pure strategies with full saddle-point gap at most $4\delta$,
+together with a value estimate of error at most $2\delta$. Entries of $B$ may have either sign.
+The algorithm only queries $A$.
+
+Fix a column $c$. Read it in full and choose a row $u$ maximizing $M=A_{uc}$. Read row $u$
+and choose a column $j$ minimizing $L=A_{uj}$. The entry at the intersection is charged once.
+If $M-L\le4\delta$, return $(u,c)$ with the payoff interval $[L,M]$. Otherwise, return $(u,j)$
+with the interval $[L,L+4\delta]$ justified below. In both cases, report the midpoint as the value estimate.
+
+It remains to show that in the second case every row $i$ satisfies $A_{ij}\le L+4\delta$.
+Put $P=B_{uc}$. Since $M-L>4\delta$ and $L\ge0$, we have $P>3\delta$. Also
+$A_{ic}\le M$, so $-\delta\le B_{ic}\le P+2\delta$, and $-\delta\le B_{uj}\le P$.
+The rank bound gives $B_{ij}=B_{ic}B_{uj}/P$. If $B_{uj}\ge0$, then
+$B_{ij}-B_{uj}\le2\delta B_{uj}/P\le2\delta$. Replacing each of the two entries of $B$ by its
+counterpart in $A$ gives the desired $4\delta$ bound. If $B_{uj}<0$, then
+$B_{ij}\le\delta^2/P\le\delta$, so $A_{ij}\le2\delta\le L+4\delta$. The argument uses $B$ only
+to certify the output. At $\delta=0$ the same rule gives an exact pure saddle point and the game value.
+On the fixed grid $\{0,1/h,\ldots,1\}$, the full gap of a pure strategy pair is a nonnegative
+integer multiple of $1/h$. Thus $4\delta<1/h$ already guarantees an exact pure saddle point.
+In this case the algorithm returns the queried entry at that saddle point as the exact value.
+
+\emph{Why value estimation alone can require a second round.}
+Take a binary matrix whose row $r$ consists of ones and whose other rows are zero. A second matrix
+agrees with the first except for a zero at $(r,c')$. Both have rank at most one, and their values
+are $1$ and $0$, respectively. Draw $r,c'$ independently and uniformly, and run the algorithm on
+both matrices with the same private random tape. A one-round algorithm selects its set $S$ of entries
+before seeing any answers. Its transcripts differ with probability at most $\mathbb E|S|/n^2$.
+With absolute error strictly below $1/2$, a common transcript is correct on at most one of the two
+matrices. Success probability at least $2/3$ on each input therefore implies
+$\mathbb E|S|\ge n^2/3$.
+For the strategy-only task, let $q$ be the column strategy. On the weak input, full gap at most $s<1$ requires $q_{c'}\ge1-s$. Row $r$ earns $1-q_{c'}$, while column $c'$ is identically zero. Conditional on the private tape and $r$, the strong input's output is independent of $c'$. At most $1/(1-s)$ columns can receive the required mass. The average success probability on the weak input is therefore at most $\mathbb E|S|/n^2+1/[n(1-s)]$, which must be at least $2/3$. Set $s=1/\ln n$ and $\delta=1/(20\ln n)$. The two-round algorithm meets both accuracy requirements. Under the strict $O(n\ln^3 n)$ budget, each of the three tasks requires exactly two rounds in all sufficiently large dimensions.

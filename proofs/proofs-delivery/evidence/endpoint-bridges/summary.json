@@ -1,0 +1,26 @@
+{
+  "base_modules_bound": 21,
+  "newly_strictly_compiled_and_replayed": [
+    "Endpoint14.AddressBridge",
+    "Endpoint14.Coupling",
+    "Endpoint14.ParameterBridge"
+  ],
+  "theorem_declarations_by_module": {
+    "Endpoint14.AddressBridge": 39,
+    "Endpoint14.Coupling": 11,
+    "Endpoint14.ParameterBridge": 36
+  },
+  "total_theorem_declarations": 86,
+  "transitive_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "source_sha256": {
+    "Endpoint14.Coupling": "7f1e69dc792874ae7371a7ce05fad82bb6b771b9fd19c476a45289d0cfc76f50",
+    "Endpoint14.ParameterBridge": "ff6845bf3cbef8ef84f7550d5fd2bb4db9ae30711b98cfe154093239b3515421",
+    "Endpoint14.AddressBridge": "c738648dc7502557c8a4977f29e0c80f9cf8e06225ff3503e19b9f93cbc93a74"
+  },
+  "audit_sha256": "92646ec5f9e0ce68a226c295f36f0e3b2c7fd469d1782e97332ef4706fa078ed",
+  "base_archive_sha256": "b0756c679428f86d67f466bd96fa3cfc1110ed6f68a5954c39caf3a986cc8799"
+}

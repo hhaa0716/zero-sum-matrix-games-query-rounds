@@ -1,0 +1,53 @@
+\pdfbookmark[4]{Accumulation across stages and dependence on accuracy}{nav-near-cumulative-log}\hypertarget{near-cumulative-log}{}
+\par\medskip\noindent\textbf{Accumulation across stages and proof of Theorem B(i$'$).}
+The previous algorithm requires a small local gap in each stage. The final output, however, uses only sums of stage payoffs, with each side omitting exactly one stage. We keep $T$ weights per action, one for each possible omitted stage. In this way fewer full rows and columns suffice to control cumulative deviations. Updating a weight only on designated rounds follows the specialist-experts algorithm \pr{35}.
+
+Take an integer $T$ with $1<s(T-1)$ and $T\le\lceil2/s\rceil+1$, and put $\Delta=s(T-1)-1$. We show that $2T-1$ batches and $O(nT^2\Delta^{-2}\log(2n))$ entries suffice. For $T=\lceil1/s\rceil+2$ we have $\Delta\ge s$. For $T=\lceil(1+\gamma)/s\rceil+1$ we have $\Delta\ge\gamma$. These give the two parameter choices in the theorem.
+
+\emph{Choosing strategies and scanning.}
+Let $E=nT$, $B=32E(2n)^3$, and set
+\[
+  \eta=1/\lceil8T/\Delta\rceil,\quad
+  K=\lceil72T\log(B)/\Delta^2\rceil,\quad M=TK,\quad d=M+T .
+\]
+If $T\ge n$ or $d\ge n$, read the whole matrix in one batch. Otherwise take $m=\lceil\sqrt{nd}\rceil$ initial slots on each side, sampled independently as before. Each row action $i$ has $T$ weights $W_{i,q}$, all initially one. The column actions have analogous weights. In stage $t$, weight $W_{i,q}$ participates in selection and updating whenever $i$ has been retained and $t\ne q$. After reading the current rectangle, run $K$ steps on it. At each step the sides independently draw an action copy in proportion to its participating weight and play its action. We specify the finite-tape implementation and correction below. Write $(i_z,j_z)$ for the chosen actions and $p_z=A_{i_zj_z}$ for the observed payoff. Each participating row copy multiplies its weight by $1+\eta(A_{ij_z}-p_z)$, and each participating column copy multiplies its weight by $1+\eta(p_z-A_{i_zj})$. Other weights are unchanged, and all weights carry over between stages.
+
+Let $x_t,y_t$ be the empirical marginals in this stage and let $h_t=K^{-1}\sum_zp_z$ be the common payoff benchmark. Each of the first $T-1$ stages uses one batch to scan the full rows and columns of the supports, obtaining all of $Ay_t,x_t^\top A$. For row $i$, define
+\[
+ c_i(t,q)=\sum_{a\le t,\ a\ne q}\big((Ay_a)_i-h_a\big).
+\]
+The row threshold is the maximum of $c_i(t,q)$ over all \emph{initial} row labels and all $q$. Permanently retain any row that strictly exceeds the threshold for some $q$. On the column side do the same for deviations $h_a-(x_a^\top A)_j$. The final stage produces $x_T,y_T,h_T$ from the rectangle already read and proceeds directly to decoding.
+
+\emph{Cumulative deviations certify both sides.}
+Suppose first that the sum of all weights stays at most $B$. For every copy, the sum of its deviations over participating steps in any prefix is at most $\log(B)/\eta+\eta M$, since $\log(1+\eta g)\ge\eta g-\eta^2$ for $|g|\le1$. In units of stage-average payoff the bound becomes
+\[
+ R=\log(B)/(\eta K)+\eta T\le\Delta/4.
+\]
+Here $\Delta/(9T)\le\eta\le\Delta/(8T)$. Initial actions are retained from the first stage, so every threshold is at most $R$.
+
+Fix a row $i$ and an omitted stage $q$. If $i$ was retained initially, its cumulative deviation is at most $R$. Otherwise, let $b$ be the first stage in which it crosses a threshold, taking $b=T$ if it never does. Its deviation through $b-1$ is at most $R$, since it still satisfied the threshold at the previous check (and the empty sum is zero). Stage $b$ adds at most $1-h_b$. Thereafter the participating steps of copy $(i,q)$ cover exactly the remaining nonomitted stages, with total deviation again at most $R$. Thus, writing $h_-=\min_t h_t$, $h_+=\max_t h_t$, this row's deviation over all nonomitted stages is at most $1-h_-+2R$. The corresponding column deviation is at most $h_++2R$. Write $S=\sum_t h_t$. Average the row strategies after omitting a stage attaining $h_-$, and the column strategies after omitting a stage attaining $h_+$. This gives
+\[
+ \frac{S-h_--h_+-2R}{T-1}
+ \le \min_j(\bar x^\top A)_j\le\val(A)\le\max_i(A\bar y)_i
+ \le \frac{S-h_--h_++1+2R}{T-1}.
+\]
+The width is $(1+4R)/(T-1)\le s$, and the midpoint is computed directly from the $h_t$.
+
+\emph{Accuracy on every tape and query cost.}
+The two players draw independently within a step. With exact weight-proportional draws, conditional on the opponent's action, each player's expected sampled payoff equals the average under its participating weights. The expected one-step change in the total weight is therefore zero. The actual rule uses independent ticket permutations on its finite private tape for each player and step. Take $H=\lceil64M(2n)^3 2^M\rceil$. Reserve $H2^M$ tickets per copy. A participating copy offers its first $\lfloor H W_{i,q}\rfloor$ tickets, and the earliest available ticket wins. Each update factor lies in $[1/2,2]$, so every weight throughout the run lies in $[2^{-M},2^M]$.
+
+We bound the crossing probability directly under the ticket distribution. Split each exact ticket mass $HW_{i,q}$ into its integer part and its remainder. The remainders constitute at most an $\varepsilon=2^M/H$ fraction of the participating mass on each side. The exact distribution is a mixture of the first-ticket distribution and a distribution on the remainders. Hence the two sampling means differ by at most $\varepsilon$ for every payoff in $[0,1]$. Conditional on the history and the opponent's current action, the expected increase on each side is at most $\eta\varepsilon$ times its participating weight. Write $Z$ for the combined weight. The next step satisfies $\mathbb E[Z'\mid\text{history}]\le(1+\eta\varepsilon)Z$. This inequality also holds if we freeze the weight on its first crossing above $B$. Iterate for $M$ steps and apply Markov's inequality to the terminal stopped weight to obtain
+\[
+ \Pr(\text{the uncorrected run ever crosses }B)
+ \le \frac{2E}{B}(1+\eta\varepsilon)^M
+ \le \frac{4E}{B}=\frac{1}{8(2n)^3}.
+\]
+Here $Z_0=2E$ and $\eta M\varepsilon\le1/[64(2n)^3]<\log 2$. For pathwise accuracy, use the following correction. When a proposed action pair would take the weight above $B$, substitute a pair in the known rectangle that does not increase the weight, using a choice rule fixed in advance. Such a pair exists by the zero expected increase under exact sampling. The two runs agree until the first correction. The rule checks every subsequent step too, so its pathwise accuracy guarantee includes the final stage.
+
+First bound the cost of the uncorrected trajectory. On each side protect every initial label actually selected and one label attaining the initial-sample threshold in each scan, breaking ties by smallest index and keeping a single representative slot per label. At most $M+T=d$ slots on each side are protected. Fix all ticket permutations and the opposite sample. If any unprotected slots on this side are deleted together and the initial sample remains nonempty, the copies of the remaining actions retain their participation status and weights, and the original winning tickets and threshold witnesses remain available. An action that loses its last initial slot no longer participates as an initial action. Its score never strictly exceeded the threshold on the original trajectory, so it is never readmitted during replay. All new scores on both sides depend only on the actions already selected and the $h_t$. The deleted initial labels never exceeded the threshold on the original trajectory. Induction over steps and stages shows that both sides make the same strategy choices and have the same unions of violations. Since the union $P$ of strict violations is disjoint from the initial labels on its side, the preceding leave-two-out count gives $\mathbb E|P|^2\le2nd$. Thus the final set size on each side has second moment at most $12nd$, and the expected area of the last rectangle is at most $12nd$. Support scans cost at most another $2nKT\le2nd$. The expected charge of the uncorrected run is therefore at most $14nd$.
+
+For the pathwise budget in Theorem B(i$'$), use the uncorrected run itself. Before sending a batch, check the new entries. If they would bring the total above $\min\{n^2,45nd\}$, stop and return a fixed output. The distinct-entry count of the complete run is always at most $n^2$. By Markov's inequality, truncation has probability at most $14/45$. When the run is affordable and its weight never crosses the cap, the cumulative-deviation argument certifies the output. On each input the sum of the two failure probabilities is at most $14/45+1/64<1/3$.
+
+For zero error with expected charges, use the corrected rule. It agrees with the uncorrected run up to the first crossing, and caching limits every path to $n^2$ entries. Its expected charge is therefore at most $14nd+n^2/[8(2n)^3]\le15nd$. Both rules decode directly at the last stage.
+
+Since $0<\Delta\le2$, when $T<n$ we have $d=O(T^2\Delta^{-2}\log(2n))$. For $d\ge n$ the full-matrix branch also meets this budget. For $T\ge n$ the full-matrix bound follows directly from $\Delta\le2$. Every branch uses at most $2T-1$ batches.\hfill$\square$

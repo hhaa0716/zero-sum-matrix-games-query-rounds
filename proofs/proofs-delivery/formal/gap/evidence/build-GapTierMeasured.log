@@ -1,0 +1,2 @@
+'Paper01.GapTierMeasured.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapTierMeasured.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]

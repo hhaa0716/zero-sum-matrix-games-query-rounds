@@ -1,0 +1,12 @@
+checked GapInterFinite
+checked GapRadHinge
+checked GapRadConcentration
+checked GapEntropyTail
+checked GapTierLog
+checked GapThresholdGood
+checked GapTightPilot
+checked GapEndLowerBand
+checked GapEndHistoryMeas
+checked GapEndLaw
+checked GapEndResultMeas
+checked GapRationalSparse

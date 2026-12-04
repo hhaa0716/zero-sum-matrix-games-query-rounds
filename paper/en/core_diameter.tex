@@ -1,0 +1,37 @@
+\par\Needspace{7\baselineskip}
+\pdfbookmark[2]{I.13 The submatrix of extremal rows and columns}{i-core-diameter}
+\hypertarget{core-diameter}{}\subsection*{I.13\quad The submatrix of extremal rows and columns}
+Suppose the mean payoff of every action is public. Half the rows have mean $U=(1+W)/2$ and the rest have mean $L=(1-W)/2$. Half the columns have mean $L$ and the rest have mean $U$, where $0<W\le1/8$. Let $S$ be the set of high-mean rows and $T$ the set of low-mean columns. If every entry of $S\times T$ is also given for free, how much uncertainty remains? The values of any two binary tables consistent with the same public information differ by at most
+\[
+ \Phi(W)=\frac{WU}{U+W}=\frac{W(1+W)}{1+3W}.
+\]
+This bound holds for every admissible table. It is attained when $n=8m$, $18\mid m$ and $W=18k/m$ for a positive integer $k$ in the stated range.
+
+\emph{A common interval for all consistent completions.}
+Let $w=\val(A_{S,T})$. Set $g=W,l=L,u=U$ in the \hyperlink{cross-scores}{interval $[D,H]$ of I.12} obtained from the cross block. The decrease in width is
+\[
+ W-(H-D)=W\left[\frac{(w-L)_+}{W+w}+\frac{(U-w)_+}{W+1-w}\right].
+\]
+The bracketed expression is concave on $[L,U]$ and has the same value $W/(W+U)$ at the two endpoints. Outside this interval its value only increases. Hence $H-D\le\Phi(W)$.
+
+\emph{Two completions attaining the bound.}
+Partition the rows into $P,J,O$ in proportions $1/4,1/4,1/2$ and the columns into $T,B,F$ in proportions $1/2,1/8,3/8$. Set $S=P\cup J$ and use the three row groups, in order, as the coordinates of
+\[
+ r=(U,U,L)^\top,\quad a=(U,U-4W/3,U-4W/3)^\top,\quad
+ z=2r-a,\quad b=(0,4U/3,4U/3)^\top .
+\]
+Take $(a,z,z)$ and $(a,b,(4z-b)/3)$ as the columns of the two quotient matrices. All entries belong to $[0,1]$, both matrices have row means $r$ and column means $(L,U,U)$, and they agree entrywise on $S\times T$. Under the stated divisibility conditions, each group splits into subgroups of size $m$. Expand each payoff $t/m$ into the same binary circulant block of order $m$ with exactly $t$ ones per row and per column. The resulting binary tables have identical labeled marginals and identical cross blocks. Dividing mass uniformly among the phases transfers each strategy certificate below to every physical action of the opponent.
+
+In the first matrix the $P$ row is constant at $U$, and the uniform column strategy bounds the payoff above by $U$. For the second matrix, let $h=W/(U+W)$. The column player places mass $h$ on group $B$ and the rest on group $T$. The coordinatewise identity $Ua+Wb=U^2\mathbf1$ gives the upper bound $d=U^2/(U+W)$. The row player mixes the $P$-group strategy with weight $h$ into the uniform strategy on all rows. This gives exactly $d$ against $T,B$ and at least $d$ against $F$. The difference between the two values is therefore exactly $U-d=\Phi(W)$.
+
+Let $t=1/\ln n$. If $\Phi(W)\le t$, reporting the midpoint of the interval above gives an estimate within $t/2$. If $\Phi(W)>t$, then at the admissible grid points above the two tables have disjoint intervals of valid estimates. With the same transcript an algorithm cannot give a valid estimate with probability $2/3$ on each table. For $W=t+Kt^2+o(t^2)$ we have $\Phi(W)=t+(K-2)t^2+o(t^2)$. Hence when $K<2$ the cross block always suffices. When $K>2$ there are two indistinguishable completions even with the entire cross block given for free. For the latter construction one may take $18\mid m$ and round $W$ to the above grid at a cost of $O(1/n)$. At $K=2$ one must compare the exact $\Phi(W)$ with $t$. This criterion measures the uncertainty left by the given transcript. In the entry-query model, purchasing the whole cross block takes $n^2/4$ queries, and entries outside the block may also narrow the interval.
+
+\paragraph{How many rounds within the cross block suffice on the first-grid-point hard family of I.12?}
+Consider the binary tables of order $N=4zm$ constructed in I.12. For now require correctness only on this family. The word-row indices, the label pool at every level, the phases of the circulant expansion and the first letter of the first segment are public. The complete word in each segment, the active label at each level and the strong/weak bit are hidden. Queries within $S\times T$ alone determine the value in at most $2T_0-1$ rounds and $O(N/\ln N)$ entries on every path, where $T_0=h\ell=\Theta(\ln N/\sqrt{\ln\ln N})$ is the total depth. The common-transcript lower bound in I.12 grants the same public indices and even permits queries anywhere in the table. Thus under the strict budget this particular hard family has optimal round complexity $\Theta(\ln N/\sqrt{\ln\ln N})$.
+
+\emph{Following the secret words one level at a time.}
+Here $S\times T$ consists precisely of the first row type crossed with the first column type of I.12. In each circulant block of order $2z$, a single source payoff bit determines whether every row has $t_0=z-1-(4hT_0+2)$ or $t_1=z-1+(4hT_0+2)$ ones. Choose a public phase at which the two circulant patterns differ. A single physical entry then reveals the source bit. Use word rows with phase index zero throughout, and fix a root index. Suppose the correct prefix of length $d\ge1$ in the current segment is known. If $d<\ell$, choose two extensions with different next letters and fill the remaining positions arbitrarily. If $d=\ell$, use the complete word. In one round query these word rows against every label in the pool at the current depth, at element phase $1$ (whose background bit is one). At least one word matches exactly $d$ letters and changes the one at the active label to zero, identifying the label. The sole exception is a full match in the final segment when the payment is omitted. An all-ones pool then identifies the high value, and a zero at the final level identifies the low value.
+
+If the current segment is unfinished, choose one extension for each possible next letter. At the label just identified, query all these words at the same phase. Only the correct letter moves the deduction past the current level and gives answer one. Every other letter gives zero. If a segment has just ended and another follows, use element phase $0$ (background zero) at the same known label. This label is the source for the next segment, and only word rows that guess its first letter correctly change the bit to one. Thus $T_0$ label-location rounds alternate with $T_0-1$ letter-identification rounds, since the initial letter is given. Each location round reads at most $2R$ entries, and each identification round at most $a_0$ entries. With the pool size $R$ and alphabet size $a_0$ of I.12, the total is at most $2T_0R+(T_0-1)a_0=O(m)=O(N/\ln N)$.
+
+For correctness on all binary tables, the decoded words and labels give the column certificate of I.12 on the low-value side or its row certificate on the high-value side. For the opposite certificate one only needs to mix uniformly over the two row types (or column types) and their phases for the same source action. The two candidate strategies have total support $O(z(hT_0+T_0+1))=O(\ln^2 N)$. In one more round, read the full rows and columns of these supports and test the exact saddle-point conditions against all pure actions. If decoding or verification fails, invoke the general fallback algorithm. On the original family verification always succeeds, using at most $2T_0$ rounds and $O(N\ln^2 N)$ queries in total. The final verification may query entries outside the cross block.

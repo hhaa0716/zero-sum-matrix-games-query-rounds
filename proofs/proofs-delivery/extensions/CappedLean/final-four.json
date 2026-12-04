@@ -1,0 +1,32 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "jobs": 1,
+  "modules": {
+    "CappedAsymptotic": {
+      "source_sha256": "6698e96073a1d52f46dc2343bdef502b9e73363eb3c12c788b99b3d3f2a51b09",
+      "object_sha256": "6f3289c44ef52b5f29830ef2e68cb6093965765320ae7fbe03560dcdfa195f37",
+      "output": "'Capped.Asymptotic.scale_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Capped.Asymptotic.scale_range' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Capped.Asymptotic.batches_littleO' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Capped.Asymptotic.charge_factor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Capped.Asymptotic.queries_bigO' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CappedBadSteps": {
+      "source_sha256": "62e4c2522b6ce9f05d6d6726bb2eb3e2bb8bc3b7a9500ace1478e09c9759e5f1",
+      "object_sha256": "1fb9eabc7b24240f34a0ea7626ca8d4986dae2abfd0ed07bca87d3e7274e7607",
+      "output": "'Capped.BadSteps.eval_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Capped.BadSteps.stage_tail' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Capped.BadSteps.stage_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CappedLocal": {
+      "source_sha256": "6b5916aa10c1448f81baeb1f9a6b8a2814600f6e7a652de4ae0585b52c634e18",
+      "object_sha256": "b3394b44c22ddca7960740bdf49c4f34e807c2a3170adf7664590553d784f0eb",
+      "output": "'Capped.Local.suffix_mass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Capped.Local.compose_error' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Capped.Local.certified_representation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Capped.Local.cut_separation' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CappedSupport": {
+      "source_sha256": "592556713318811be873363680edf1162954c0230e2a7f8c03a543a096c2f263",
+      "object_sha256": "1c87edc1a29223ef62838bc598fa04f58e695392f5adbec1ff333f45bf96998f",
+      "output": "'Capped.Support.paper_identity' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  },
+  "kernel": [
+    "checked CappedAsymptotic",
+    "checked CappedBadSteps",
+    "checked CappedLocal",
+    "checked CappedSupport"
+  ]
+}

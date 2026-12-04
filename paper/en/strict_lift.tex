@@ -1,0 +1,38 @@
+\par\Needspace{5\baselineskip}
+\pdfbookmark[2]{H.3 Prefix matrices under arbitrary biregular encodings}{nav-h-lift}
+\hypertarget{strict-lift-proof}{}\subsection*{H.3\quad Prefix matrices under arbitrary biregular encodings}
+
+Take the strong and weak prefix matrices $A$ of Appendix A.5.2. Here $x=\ln n$, $y=\ln x$,
+$1\le \alpha\le y$, and $D\in\{x/y,x\}$. For the sufficiently small constant $\kappa$ in the lower bound of H.2, let
+\[
+ b=\lfloor\kappa D/\sqrt{\alpha y}\rfloor,\quad L_0=\lfloor D/(128y)\rfloor,\quad
+ h=\lceil b/L_0\rceil,\quad L=\lceil b/h\rceil,\quad P=hL+1 .
+\]
+Set $k=\lceil8x/D\rceil$, $e=8hk$, $m=\lceil x^{16}\rceil$,
+$H_0=2eP$, $t=\lfloor n/(H_0m^L)\rfloor$, and $R=tm^L$.
+Matrix $A$ has $PR$ rows and $Pm^L$ columns. The special block of the outer game is $3/4+A/4$, and the upper-right, lower-left, and lower-right blocks are constant at $1/4,\,1/2-1/k,\,1/2$, respectively. The two row groups have equal size, as do the two column groups. Each base entry of payoff $v$ may independently use any binary block of order $e$ with $ev$ ones in each row and each column. Make $t$ copies of each expanded column, choose any one row and any one column and add $u=n-H_0R$ copies of each, then arbitrarily permute the physical rows and columns. Only the numerical parameters are public.
+
+The weak matrix of Appendix A.5.2 has value $v_W=1/2$. In the strong matrix, splitting the mass equally among the $P$ active rows yields $v_S=1/2+1/(2hP)$ against every column. Conversely, fix an active row $g$. If it is a shell row, use the terminal column of each preceding segment and a first-symbol mismatch column of each later segment, selecting in its own segment a column lying exactly in its shell. If $g$ is a gateway, use terminal columns in all preceding segments and mismatch columns from that gateway onward. With equal mass on the segments the prefix corrections cancel, leaving only $g$ elevated by $1/(2h)$. Averaging these $P$ tests gives the upper bound on the strong value.
+Substituting into the outer two-action game gives exact values $F(v_W),F(v_S)$, where
+\[
+ F(v)=\tfrac12-\frac{1}{4k(1/2+v/4+1/k)} .
+\]
+By biregularity, spreading a saddle point uniformly over phases protects against every physical pure deviation. Split mass equally among complete column copies and give padding actions zero mass. The values are preserved, and the algorithm need only determine whether the last segment has an exit.
+
+\paragraph{Identifying the root and phase groups.}
+Draw $Ch^2x$ full columns and $Cx$ full rows uniformly with replacement from the physical actions, rounding the sample sizes up. Before padding, the population means of ordinary rows, nonroot special rows, and root rows are, respectively,
+$1/2-1/(2k),\,9/16+O(1/m),\,9/16+1/(16h)+O(1/m)$.
+The means of ordinary and special columns are $3/8,\,11/16-1/(2k)+O(1/(PR))$. These formulas hold for every phase. Row and column sums in each block are fixed, a shell or gateway changes the background on only an $O(1/m)$ proportion of special columns, and a special column is corrected on only a constant number of base rows. Padding perturbs the means by at most $u/n=o(1/h)$. Identify special rows, root rows, and special columns by sample means strictly exceeding $17/32$, $9/16+1/(32h)$, and $1/2$, respectively. Hoeffding's inequality and a union bound over $2n$ labels give simultaneous correctness with probability $1-o(1)$.
+
+The physical rows corresponding to a base row form one group. When a group has its usual $e$ rows, read and average them. On each physical column their average is exactly the base payoff. If a group has $e+u$ rows with $u>0$, draw $d=\lceil C(n/t)x\rceil$ random physical columns and query only their intersections with this group. Any two distinct full row vectors differ on at least $t$ columns. Thus the probability of a sample signature missing any genuine distinction is at most $n^2\exp(-dt/n)$. Read one representative full row per signature and record its multiplicity $N_j$. For each type with $N_j\ge u+1$, subtract $u$ from its multiplicity and divide the resulting counts by $e$. This yields at most $e$ candidate distributions over representative rows, one of which is the true phase average. The active roles are distinct, so the correct path can encounter padding in only one role and a single branching suffices.
+
+\paragraph{From one gateway to the next.}
+Among marked special columns, select those with payoff at least $1/16$ below the current gateway background. These form the first prefix set $S_1$ of this segment. The background is $7/8+1/(8h)$ at the root and $7/8$ at other gateways. At level $j$ draw $Cx$ fresh full columns from $S_j$. For $j<L$, the target shell is $S_j\setminus S_{j+1}$ and before padding occupies a fraction $1-1/m$ of $S_j$. The target row therefore has mean $7/8+(1-1/m)/8$ in every phase. For any other nonroot special row, the positive correction covers at most a fraction $1/m$ of $S_j$, giving mean at most $7/8+1/(8m)$. Each nonempty prefix contains at least $et$ original physical columns, so padding perturbs its conditional mean by at most
+$u/(et)\le 2H_0^2m^{2L}/(en)=o(1/h)$.
+The nonroot special rows whose sample means exceed $15/16$ recover exactly the shell's phase group with high probability. After reading the group, remove from $S_j$ all columns with phase-averaged payoff one. What remains is $S_{j+1}$. At $j=L$ apply the same threshold to find the exit, whose target mean is one. The weak matrix has no exit in its last segment. Each step uses fresh samples conditional on the correct branch's history. A union bound over $O(nP)$ events shows that this branch incurs no sampling misclassification with probability $1-o(1)$.
+
+\paragraph{Decision rule and hard budget.}
+A branch that traverses all $P$ roles splits mass equally among them, using its proposed phase distribution within each role. All its support rows have been fully read. Declare the matrix strong if this strategy earns strictly more than $7/8$ on every marked special column. If no branch gives such a certificate, declare it weak. When the labels are correct, mixing uniformly over the terminal columns of the weak segments and expanding across phases holds each special row to at most $7/8$, so no incorrect guess can pass. The correct strong branch earns $7/8+1/(8hP)$ on every special column. The per-input success probability is therefore at least $2/3$ for all sufficiently large $n$.
+
+Cap every branch at $P$ roles. Terminate it if a required column pool is empty, a group has an unexpected size, a role repeats, it encounters a second oversized group, there are more than $e$ signatures, or no feasible guess exists. Branches run in parallel, with at most one signature-sampling step in total. Each path uses $O(P)$ rounds and
+$O(nh^2x+neP(x+e)+(e+u)d)$ entries. For both choices of $D$, we have $h=O(1+\sqrt{y/\alpha})$, $eP=O(x/\alpha)$, and $e=O(y^{3/2})$. Also $m^L\le n^{17/128}$, so $(e+u)d\le n^{34/128}\operatorname{poly}(x)=o(n)$ and the total is $o(nx^3)$. The cyclic encoding in H.2 belongs to this family and separates the values by strictly more than $\alpha/x$. Hence under an $O(nx^3)$ budget and at error $\alpha/(2x)$, the family's optimal round complexity is $\Theta(D/\sqrt{\alpha y})$. The decoder uses the stated prefix structure and the common encoding across copies of a column.

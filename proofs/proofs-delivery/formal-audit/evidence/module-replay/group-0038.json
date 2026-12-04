@@ -1,0 +1,14 @@
+{
+  "GapThresholdPay": "7bed29c203ecf0e37a258b852d24d81b452b9b89ea61c65657b685faafc9eca6",
+  "GapThresholdProbability": "20ef27c27c86d79936b31af92d2e6def520cbadc204c61e416db8c09a448adfc",
+  "GapThresholdTransfer": "2141e6564a8ccfcbd113fc39c8d2d21e3c00ccbddae789cf0d290077df34fe3e",
+  "GapTierBalance": "548dd2ee87a3995ec3154e3426b969625f3e97ea547ad91bcb3597de0a56d6bb",
+  "GapTierCompose": "9829938004fda56c630bc47377178460c0d86c8101d3707d33ebe6031d919423",
+  "GapTierCost": "d5b97d897497f9ede0ad5cf7403e0d4ea14127b3f57e89dbb6bed90cf44cb927",
+  "GapTierFirst": "d1cfcb0a8b707d43a3619f9344fd0be961d60f03a08f9cdbf3e16897c1b49fd1",
+  "GapTierFirstUse": "c96d08476c90ec6f17f2a3627149e6d983c6fe8b1aa21f774edcf1c1cd2dfde4",
+  "GapTierLevels": "d610c076cc798b83867b51fc8873a14e53b53d5df4ecd1019003b19fe7a606fa",
+  "GapTierLog": "c8cd5e87f03a105dd3e66cbcdcd61761347c744d7d80dadbc4368dda8fe81501",
+  "GapTierMain": "5bb65a6806cd394caf1483feeb1c5ee6f26c2c5d345a8856f5bc23a3afcf405d",
+  "GapTierMeas": "0c91eefc11a5d5992ccff955aff76eb665ffbecec3834b188ad51926a438f169"
+}

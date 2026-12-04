@@ -1,0 +1,3 @@
+'Paper01.GapCertGap.conditional_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapCertGap.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapCertGap.two_sides' depends on axioms: [propext, Classical.choice, Quot.sound]

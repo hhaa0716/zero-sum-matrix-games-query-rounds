@@ -1,0 +1,2 @@
+'Paper01.GapEndLowerTrivial.all_tapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapEndLowerTrivial.trivial' depends on axioms: [propext, Classical.choice, Quot.sound]

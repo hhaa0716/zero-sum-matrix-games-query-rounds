@@ -1,0 +1,14 @@
+{
+  "FrontBatchOpt": "85e2447cbf4bbe4b6e6b3bfd4854844c9cc183d2b7bb0c8286d6aaf9d6ca69a5",
+  "FrontBitAllPrecision": "b0dad5ea1729de48a864fd9aa0653f7154cdeb40db7fc036e1409f682b8abd26",
+  "FrontBitBlocks": "26de8ad334cd055e50ef3fce256e49ae533ab59bb7b09dd7d1e5268f269f136e",
+  "FrontBitCell": "1e4b665ddb16a63bcb0d79749738cf4a875ea22e5c1d739734b1885a598f1263",
+  "FrontBitDeadline": "56945f26c608daad76a892b89a6602086dbc3bce35925be2636d944963063cba",
+  "FrontBitDeadlineCost": "e5292df681ae95729c841eddcb4f01abee0d22919c3fae37430d25a2d293c091",
+  "FrontBitFinite": "314459e1108f00175de2c4375b7d891653c5367eec21ff7d004a9ccdbadff907",
+  "FrontBitFiniteCore": "01a5b8881189a7424395744343bb3dc7584a865750660dd944af64fb49d5b9cf",
+  "FrontBitGrid": "d8145ad74706fee68d71a9af3bf5de7857067ae9b92f267241e3f37e2422c89d",
+  "FrontBitPay": "c8207a7318723e1b2e18dd6ed1c8aaaee4106a78b11cba387364f64984986117",
+  "FrontBitRateCore": "8acf8171e48b9bed69dffbdb0f8bf8a55b5048c656c6b92644fa546ed00c5495",
+  "FrontBitRates": "0798b7d6261f98f06710ad74f1f1656dbf9c477ec64c7d022d32dae59321cf13"
+}

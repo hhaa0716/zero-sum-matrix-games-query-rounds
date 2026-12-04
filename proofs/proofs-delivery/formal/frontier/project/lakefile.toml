@@ -1,0 +1,12 @@
+name = "FrontierOverlay"
+version = "0.1.0"
+defaultTargets = ["FrontierOverlay"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[require]]
+name = "FullAudit"
+path = "../../project"
+
+[[lean_lib]]
+name = "FrontierOverlay"
+roots = ["FrontAllPrecision", "FrontBatchOpt", "FrontBitAllPrecision", "FrontBitBlocks", "FrontBitCell", "FrontBitDeadline", "FrontBitDeadlineCost", "FrontBitFinite", "FrontBitFiniteCore", "FrontBitGrid", "FrontBitPay", "FrontBitRateCore", "FrontBitRates", "FrontBitRegular", "FrontBitSpec", "FrontBitTransfer", "FrontBitWitness", "FrontBlind", "FrontBudget", "FrontCellMeasure", "FrontCenterSampling", "FrontCert", "FrontCirculant", "FrontCoarseCount", "FrontCoarsePay", "FrontCoarseZero", "FrontConcreteCore", "FrontConcreteK", "FrontCover", "FrontCritical", "FrontDeadlineCost", "FrontDigitBoard", "FrontDigitCoupling", "FrontDigitLocal", "FrontDigitTrace", "FrontEncoding", "FrontExponentFloor", "FrontFeasible", "FrontFiber", "FrontFineDeadline", "FrontGame", "FrontGameSearch", "FrontGeneral", "FrontGlobalRate", "FrontGoodHistory", "FrontGrid", "FrontGridExecution", "FrontGridProbability", "FrontGridRate", "FrontHistCost", "FrontHistInvariant", "FrontHistLocal", "FrontHistPolicy", "FrontHistRandom", "FrontHistory", "FrontInverse", "FrontInverseMain", "FrontLargePremium", "FrontLocalGame", "FrontLocalSets", "FrontMain", "FrontMainAll", "FrontMainCore", "FrontMass", "FrontPadNative", "FrontPadSize", "FrontPointwise", "FrontPointwiseCore", "FrontPolicyRound", "FrontPositiveBatch", "FrontPowerCurve", "FrontPrivatePath", "FrontProbe", "FrontProbeRandom", "FrontQuadraticOpt", "FrontQuadraticRead", "FrontQueryRate", "FrontRates", "FrontRatesAll", "FrontRoundRandom", "FrontSearchCore", "FrontSearchMass", "FrontSearchTransfer", "FrontSearchWitness", "FrontSingleLayer", "FrontSquareRoot", "FrontStageRandom", "FrontSurvivor", "FrontTerminal", "FrontTransfer", "FrontTrialEnd", "FrontTrialProbability", "FrontTwoBatch", "FrontTwoRate", "FrontUpperBridge", "FrontUpperBroad", "FrontUpperMain", "FrontUpperParameters", "FrontUpperSetup", "FrontWitness", "FrontWord", "FrontWorld", "FrontierOverlayAudit", "FrontierPay", "FrontierPaySearch", "PairMappedQuery", "PairPadGame"]

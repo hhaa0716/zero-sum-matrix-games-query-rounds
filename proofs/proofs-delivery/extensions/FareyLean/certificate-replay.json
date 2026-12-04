@@ -1,0 +1,14 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "jobs": 1,
+  "modules": {
+    "FareyStopping": {
+      "source_sha256": "9c5b5dc8efd9acdf104f9332ed0be4feab6e704f0d36a413716f6ba1a2dbeaa1",
+      "object_sha256": "78fd28c52f774040c1937e8ef5f358115b4efc3390caa73552c7a7675e87b4b1",
+      "output": "'Paper01.FareyStopping.decode_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyStopping.complete_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyStopping.complete_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyStopping.expected_extra' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyStopping.exact_on_tape' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyStopping.two_extra' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  },
+  "kernel": [
+    "checked FareyStopping"
+  ]
+}

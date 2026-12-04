@@ -1,0 +1,109 @@
+Paper01.GapInterMain.upper : ∃ C,
+  0 < C ∧
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      ∀ [inst : NeZero n],
+        ↑(Paper01.GapInterCost.paid n) ≤ C * ↑n * Real.log ↑n ^ (13 / 2) ∧
+          ↑(Paper01.GapInterCost.rounds n) ≤ 2814 * Paper01.DiagonalValueMain.scale n ∧
+            ∀ (D : BinaryReduction.WholeWindow.InputClass),
+              Paper01.DiagAlgorithm.HardAlgorithm (Paper01.GapInterFinite.law n) D
+                BinaryReduction.WholeWindow.Task.value (1 / Real.log ↑n) (Paper01.GapInterCost.rounds n)
+                (Paper01.GapInterCost.paid n)
+Paper01.GapInterMain.lower : ∀ (C : ℝ),
+  0 ≤ C →
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      ∀ [inst : NeZero n] (R : ℕ) {Ω : Type u_1} [inst_1 : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+        [MeasureTheory.IsProbabilityMeasure μ],
+        ∀ q ≤ C * ↑n * Real.log ↑n ^ (13 / 2),
+          BinaryReduction.WholeWindow.HasAlgorithm μ BinaryReduction.WholeWindow.InputClass.binary
+              BinaryReduction.WholeWindow.Task.value (1 / Real.log ↑n) R q →
+            Real.log ↑n / (64 * √(Real.log (Real.log ↑n))) < ↑R
+Paper01.GapTierMain.upper : ∀ (eps : ℝ),
+  0 < eps →
+    ∃ C L,
+      0 < C ∧
+        0 < L ∧
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            ∀ [inst : NeZero n],
+              ∃ R Q,
+                Paper01.TightActualBinary.Available n (1 / Real.log ↑n) R Q ∧
+                  ↑Q ≤ C * ↑n * Real.log ↑n ^ (3 + eps) ∧ ↑R ≤ L * (Real.log ↑n / √(Real.log (Real.log ↑n)))
+Paper01.GapTierTransfer.lower : ∀ (eps C : ℝ),
+  eps ≤ 4 →
+    0 ≤ C →
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (R : ℕ) {Ω : Type u_1} [inst_1 : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+          [MeasureTheory.IsProbabilityMeasure μ],
+          ∀ q ≤ C * ↑n * Real.log ↑n ^ (3 + eps),
+            BinaryReduction.WholeWindow.HasAlgorithm μ BinaryReduction.WholeWindow.InputClass.binary
+                BinaryReduction.WholeWindow.Task.value (1 / Real.log ↑n) R q →
+              Real.log ↑n / (64 * √(Real.log (Real.log ↑n))) < ↑R
+@Paper01.GapEndResult.successAt : ∀ {n : ℕ} [inst : NeZero n] (A : BinaryReduction.FrontTwoBatch.Board n),
+  (∀ (i j : Fin n), Paper01.GapEndImplemented.raw A i j ∈ Set.Icc 0 1) →
+    ∀ {d : ℝ},
+      200000 ≤ Real.log ↑n →
+        1 ≤ Real.log (Real.log ↑n) →
+          1 ≤ d →
+            d ≤ Paper01.GapEndResult.radius n →
+              min (Paper01.Upper.IntervalSolver.gameValue (Paper01.GapEndImplemented.raw A))
+                    (1 - Paper01.Upper.IntervalSolver.gameValue (Paper01.GapEndImplemented.raw A)) ≤
+                  d / Real.log ↑n →
+                ∃ E,
+                  MeasurableSet E ∧
+                    5 / 6 ≤ (Paper01.GapEndLaw.law n d).real E ∧
+                      ∀ u ∈ E,
+                        have out := Paper01.GapEndResult.decoder n u (Paper01.GapEndResult.record A u);
+                        Paper01.Upper.IntervalSolver.fullGap (Paper01.GapEndImplemented.raw A) out.row out.col ≤
+                            1 / Real.log ↑n ∧
+                          |Paper01.Upper.IntervalSolver.midpoint out -
+                                Paper01.Upper.IntervalSolver.gameValue (Paper01.GapEndImplemented.raw A)| ≤
+                            1 / Real.log ↑n / 2
+@Paper01.GapEndResult.resourceAt : ∀ {n : ℕ} [inst : NeZero n] (A : BinaryReduction.FrontTwoBatch.Board n) {d : ℝ}
+  (u : Paper01.GapEndLaw.Tape n d),
+  200000 ≤ Real.log ↑n →
+    1 ≤ Real.log (Real.log ↑n) →
+      1 ≤ d →
+        d ≤ Paper01.GapEndResult.radius n →
+          ↑(List.length (Paper01.GapEndResult.record A u)) ≤ 6002 * d * Real.log ↑n / Real.log (Real.log ↑n) ∧
+            ↑(Paper01.Adaptive.queryCount (Paper01.GapEndResult.record A u)) ≤
+              80000 * ↑n * d * Real.log ↑n ^ 2 * √(Real.log ↑n)
+@Paper01.GapEndLowerMatched.trivial : ∀ {n : ℕ} [inst : NeZero n] {x : ℝ},
+  0 < x →
+    ∀ {Ω : Type u_1} [inst_1 : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ],
+      Paper01.GapEndLowerFinite.EndpointAlgorithm μ n x (1 / x) 0 0
+Paper01.GapEndLowerMatched.matched : ∀ (C : ℝ),
+  0 ≤ C →
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      ∀ [inst : NeZero n],
+        MeasureTheory.IsProbabilityMeasure (Paper01.GapEndLaw.law n 2) ∧
+          Paper01.GapEndLowerFinite.EndpointAlgorithm (Paper01.GapEndLaw.law n 2) n (Real.log ↑n)
+              (1 / (Real.log ↑n - 1)) (Paper01.GapEndModel.rounds n 2 + 1) ↑(Paper01.GapEndModel.budget n 2) ∧
+            ↑(Paper01.GapEndModel.rounds n 2 + 1) ≤ 12004 * Real.log ↑n / Real.log (Real.log ↑n) + 1 ∧
+              ↑(Paper01.GapEndModel.budget n 2) ≤ 160000 * ↑n * Real.log ↑n ^ 2 * √(Real.log ↑n) ∧
+                ∀ (R : ℕ) {Ω : Type u_1} [inst_1 : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                  [MeasureTheory.IsProbabilityMeasure μ],
+                  ∀ q ≤ C * ↑n * Real.log ↑n ^ 3,
+                    Paper01.GapEndLowerFinite.EndpointAlgorithm μ n (Real.log ↑n) (1 / (Real.log ↑n - 1)) R q →
+                      Real.log ↑n / (32 * Real.log (Real.log ↑n)) < ↑R
+Paper01.GapEndLowerMain.quantitative : ∀ᶠ (N : ℕ) in Filter.atTop,
+  ∀ [inst : NeZero N] (R : ℕ) {Ω : Type u_1} [inst_1 : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+    [MeasureTheory.IsProbabilityMeasure μ] (q : ℝ),
+    ↑R ≤ Real.log ↑N / (32 * Real.log (Real.log ↑N)) →
+      Paper01.GapEndLowerFinite.EndpointAlgorithm μ N (Real.log ↑N) (1 / (Real.log ↑N - 1)) R q →
+        ↑N * Real.log ↑N ^ 8 / 6912 ≤ q
+Paper01.GapRationalSparse.uniform : ∀ᶠ (n : ℕ) in Filter.atTop,
+  ∀ (w : ℕ),
+    0 < w →
+      ∀ s ≤ Paper01.GapRationalReadout.precision (w + 1).factorial,
+        ∃ R Q,
+          (∀ [inst : NeZero n], Paper01.GapRationalSparse.Available n w s R Q) ∧
+            ↑R ≤ 8200 * ↑(w + 1).factorial ^ 2 ∧ ↑Q ≤ min (↑n ^ 2) (98400 * ↑n * Real.log ↑n * ↑(w + 1).factorial ^ 4)
+Paper01.GapRationalSparse.growing_exact : ∀ᶠ (n : ℕ) in Filter.atTop,
+  ∀ (w : ℕ),
+    0 < w →
+      4 * ↑(w + 1) ^ 2 ≤ Real.log (Real.log ↑n) →
+        ∃ R Q,
+          (∀ [inst : NeZero n], Paper01.GapRationalSparse.Available n w 0 R Q) ∧
+            ↑R ≤ 8200 * √(Real.log ↑n) ∧ ↑Q ≤ min (↑n ^ 2) (98400 * ↑n * Real.log ↑n ^ 2)
+@Paper01.GapRationalSupport.sparseSide_iff : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : Nonempty I] [inst_3 : Nonempty J] {w : ℕ} [NeZero w] {η : ℝ} {A : I → J → ℝ},
+  Paper01.GapRationalSparseGeometry.SparseSide A w η ↔ Paper01.GapRationalSupport.HasSparseStrategy A w η

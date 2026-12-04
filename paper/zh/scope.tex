@@ -1,0 +1,30 @@
+\subsection*{给定维数和精度时的条目预算}
+记 $\lambda=\log(2n)$。下表以估值误差 $s/2$、满鞍点间隙 $s$ 的联合任务为准。每一行都可取表中条目上界与 $n^2$ 的较小者。
+
+{\small\renewcommand{\arraystretch}{1.24}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xll@{}}
+\toprule
+输入与算法 & 每次运行的条目上界 & 批数上界\\
+\midrule
+一般矩阵，\hyperlink{near-cumulative-log}{定理 B} & $O(ns^{-4}\lambda)$ & $2\lceil1/s\rceil+3$\\
+一般矩阵，固定 $0<\gamma\le1$，\hyperlink{near-cumulative-log}{定理 B} & $O_\gamma(ns^{-2}\lambda)$ & $2\lceil(1+\gamma)/s\rceil+1$\\
+一般矩阵，\hyperlink{fixedbudget}{附录 A} 的基本算法 & $O_s(n^{3/2}\lambda)$ & $O(s^{-1/2})$\\
+一般矩阵，固定 $0<a<1$，\hyperlink{fixedbudget}{附录 A} & $O_a(n^{1+a}s^{-7/2}\log^2(2n/s))$ & $O_a(s^{-1/2})$\\
+稀疏偏差，\hyperlink{sparse-theorem}{定理 S} & $O(nd^2s^{-3/2})$ & $O(s^{-1/2})$\\
+逐项 $s/20$ 近似秩至多 $r$，\hyperlink{j-approx-rank}{附录 J.4} & $O(77^r n)$ & $O(11^r)$\\
+同一承诺，给定 $r\ge1$，\hyperlink{j-grid-rank}{附录 J.6} & $O(nr\log(2/s)/s)$ & $O(1/s)$\\
+同一承诺，二元收益，\hyperlink{j-grid-rank}{附录 J.6} & $O(nr^2)$ & $O(r)$\\
+逐项 $s/20$ 近似秩至多二，\hyperlink{j-approx-rank-two}{附录 J.5} & $57n$ & $5$\\
+\bottomrule
+\end{tabularx}}
+
+定理 B 对每个固定 $s$ 先考察 $n$ 增大时的条目预算，再令 $s\downarrow0$ 确定批数的首项系数 $2$。对一般矩阵，$O_s(n\log(2n))$ 个条目已经足够。预算若收紧到 $O_s(n)$，固定任意 $s<1$，仅估值所需的批数也随 $n$ 无界增长（\hyperlink{near-linear-lower}{附录 A.6 末}）。在这两种费用之间，固定批数的最优费用仍待确定。
+
+当 $s=1/\log n$ 时，\hyperlink{joint-var}{附录 F.5} 的分块模拟在 $O(n\log^3 n)$ 次查询下用 $O(\log n)$ 批完成联合任务。增加查询预算可节省多少批见\hyperlink{log-theorem}{定理 C}，固定这个预算时单独估值能达到的误差见\hyperlink{strict-entropy}{附录 H}。上述模型都允许批间求解子博弈和线性规划，所用计算时间另计。
+
+\textbf{允许任意批数时，置信度怎样影响估值费用？}
+固定 $0<s<1/2$，只估计博弈值到 $s/2$。在已知近似秩上界 $1\le r\le n$、逐项误差至多 $s/20$ 的有理收益类上，要求每个输入的失败概率至多为 $0\le\delta\le1/3$。此时最优的最坏输入期望查询数为
+\[
+ \Theta_s\!\left(n\min\{r,\log(2n),1+\log(1/\delta)\}\right),
+\]
+其中 $\log(1/0)=+\infty$，取 $r=n$ 就得到一般输入的结论。上界在三种规则中择优：固定精度的线性费用标量估值器可以独立重复并取中位数；附录 A.6 和附录 J.6 则各给出一个零错误期望预算。下界把二元基准表的一列悄然替换为其真子集，读到的正类型若太少，同一记录仍与值相差超过 $s$ 的另一张表相容。线性估值器及置信度下界的完整证明见随稿复核材料。该推论比较总费用，固定批数的约束另见\hyperlink{near-linear-lower}{附录 A.6 末}。

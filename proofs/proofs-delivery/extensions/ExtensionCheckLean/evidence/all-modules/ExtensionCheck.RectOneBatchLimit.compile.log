@@ -1,0 +1,2 @@
+'Paper01.ExtensionCheck.RectOneBatchLimit.fixed_class_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.ExtensionCheck.RectOneBatchLimit.value_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]

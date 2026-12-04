@@ -1,0 +1,547 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "compiler_flags": [
+    "-j1",
+    "-DautoImplicit=false",
+    "-DwarningAsError=true"
+  ],
+  "external_commits": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "published_base_audit_sha256": "b79ae9e01b66a988e76228d11a7600e82afdfe82164ca76f5d151b279fa16d37",
+  "used_base_audit_sha256": "b79ae9e01b66a988e76228d11a7600e82afdfe82164ca76f5d151b279fa16d37",
+  "verified_base": {
+    "AdaptiveTranscript": {
+      "source_sha256": "7ef9cedd32d7a43bcdf01849d7648f29e4952f6e0b950c960ddd5f10416474d4",
+      "olean_sha256": "1e161aebd9ad8f615dd315594711080703e19a5e6bd60025ff4d22aac87eb9bd"
+    },
+    "HiddenPathValues": {
+      "source_sha256": "966ffa4fd487f113372457c5e1a7d6e14bd5a71f027328e4ae0e7591b765acbf",
+      "olean_sha256": "1965609b587d39951c3ca7dac217b95c96cd419202e63617055133f1b109748b"
+    },
+    "Endpoint14.Phase": {
+      "source_sha256": "e9379c3a45529ed7b1f8daefeac3415fb76f904b2f73f9d601072b18ab6e0d77",
+      "olean_sha256": "008e1b9108d14314526e7ada9f2472c8f0fd5d27c29356bbe2e504f4cf537690"
+    },
+    "Endpoint14.Calibration": {
+      "source_sha256": "f45f1f270a5e35146df2a5ca66e3e72633b99284bb74c7c398943c9647744f91",
+      "olean_sha256": "8bf04e590d892d1aca9cad1c20b0170f4d1e92d74fa9e53fc8786e9238da1a04"
+    },
+    "Endpoint14.Copies": {
+      "source_sha256": "6f02b742301908e1633ead021d6fe0e689c739a8333e31a9b8a056d95420c300",
+      "olean_sha256": "5242561154a3062b4426e661ab81483f5e0387c35faee3f2477193fba3bc5965"
+    },
+    "Endpoint14.Density": {
+      "source_sha256": "90db90fabf6e11b9dcf01cb3eede782962699a88600e5d5ea208760a12e9d090",
+      "olean_sha256": "037821b85ecefbacbdeaf0917a2858cba12badfa38b90c5ee00b02a9f168fcc7"
+    },
+    "Endpoint14.Examples": {
+      "source_sha256": "7ddc04d5f18f79234b66e0c8299b2af8c2cc41bb1076d3c70d2330e46edbe826",
+      "olean_sha256": "911a815f12514a06138dad52477a5604e9b69683ae8a1fc0a0def6683bd88b4a"
+    },
+    "Endpoint14.Midpoint": {
+      "source_sha256": "d0628cd202984ed662a476525671ceeaeed8f0c59c18ff80f33060e1a7b97807",
+      "olean_sha256": "03990ed69b559478cc87392f5aa587e6e95324c3ba603f6d23549f75420e0906"
+    },
+    "Endpoint14.Amortized": {
+      "source_sha256": "3c6c1a665d74b91f8622af358d91932c3993074657353a28bdd945b0056615d1",
+      "olean_sha256": "2afd7806a20c6e5ea72d29cc9666de38994c25c05aadd03791076b0ddcef2bec"
+    },
+    "Endpoint14.Separation": {
+      "source_sha256": "5d6270234a76d4a6b781d0cdcf0dd80b656ce2e39d09bb8e6ab68f5a21c5b497",
+      "olean_sha256": "88cc468755ff3b52655f6604f90dfc830084308b068b51faa32244ba4037caff"
+    },
+    "Endpoint14.Weights": {
+      "source_sha256": "1aa6842ad78c042200ea1e947e41bf3fe04f2a74fac4aaa9ac3e4c150e09d787",
+      "olean_sha256": "34898c04c6b8c2a496a369e76b6e60f20a6d2bcf1e121a99ff10cfc19953ed4b"
+    },
+    "Endpoint14.Fibers": {
+      "source_sha256": "72ad9ec64c32ffa81181a3d68e904d446ade641d744c9852bbdaf1006e8b4e86",
+      "olean_sha256": "92471e052cec561703f3287398a5923c054809e199523beeebc9653fa27bc9e0"
+    },
+    "Endpoint14.FreshGuess": {
+      "source_sha256": "ba7db91c94696f73ecac9dd5338ed374e61b2cb25d24fafd72a92ee7e7489a0c",
+      "olean_sha256": "a7402051ce8533d47dd73dd86797de015aa37ea334160da6f77df998f03e176f"
+    },
+    "Endpoint14.BatchSample": {
+      "source_sha256": "5ef84d131e56eee620fc5ec3ee2a4a1ad2183a00f970c8f4946415f426219413",
+      "olean_sha256": "9d884563df437594aa27654e67a3ede46824be8142ca169631a05302da8cd205"
+    },
+    "Endpoint14.Projection": {
+      "source_sha256": "05516a7b85eab328cba6ad2617938ae80914a25b7d40bad1edd7c8944c922e5d",
+      "olean_sha256": "0df4f2a5c8286e4a29a5c8b6da89629ac2a3c10c988e8502300e5b2c67150116"
+    },
+    "Endpoint14.ReplayPhase": {
+      "source_sha256": "39597b5f38258b462c61bb2d8385c6ee31680f003113d46ddf3ed24178821a60",
+      "olean_sha256": "d8e872885722613f7eed94b395756fc3579916abfbf9bddc43e28062b8224817"
+    },
+    "Endpoint14.WordFamily": {
+      "source_sha256": "408a01fadbeb3ebeaa8638f0bbef3fe03434bf3def694baaea7d4015c943c6ca",
+      "olean_sha256": "a0e91612918a703ea8c2882ffeaa07c6055f4f43fe13c503a915368e78bcd342"
+    },
+    "Endpoint14.TreeWeights": {
+      "source_sha256": "df5e16d22f2b676954b7e9f65560feb3e6615b803f13bc30b52d7038370357d3",
+      "olean_sha256": "7865988c2a43a01044b72c449cdf0cb57a5010a540572661197ac64c3cdc9f4e"
+    },
+    "Endpoint14.TreeDual": {
+      "source_sha256": "c2e6745e0fada8c639c7067a211620a17adf12433568f063e92f6cca2ec936b2",
+      "olean_sha256": "20a25d655fce07a5813b47c324bf060d51c440e991500b5a6569077c6df30e3c"
+    },
+    "Endpoint14.TreeInstance": {
+      "source_sha256": "35b6ee2ea640aea93c8ef56538ee9af07d5b62a6a661fe3db4c138420ea5ceb3",
+      "olean_sha256": "e7efc97515b755871d2a5dbe53cf2a047a39ecaee060af982db4fe5f9886a47f"
+    },
+    "Endpoint14": {
+      "source_sha256": "e074f6be811df4230349b5906ddbc460cce63bec4eac64d3f07dfe36c22a3c1c",
+      "olean_sha256": "dbc1277dbcd72f53e793f8d16ff18dec534cea60dc467ca6997c8f52586215e4"
+    }
+  },
+  "additions": {
+    "Endpoint14.AddressBridge": {
+      "source_sha256": "c738648dc7502557c8a4977f29e0c80f9cf8e06225ff3503e19b9f93cbc93a74",
+      "olean_sha256": "da44100a9d6424f64bb12a6a35f17c10e039bb8426aee0376ff3b1d8c257f09b",
+      "imports": [
+        "Endpoint14.TreeDual"
+      ],
+      "compile_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kernel_log_sha256": "813065b7331d36502958f0b04d825cb9526da2ec5caad379f7538ce9bd8bc1dd"
+    },
+    "Endpoint14.Coupling": {
+      "source_sha256": "7f1e69dc792874ae7371a7ce05fad82bb6b771b9fd19c476a45289d0cfc76f50",
+      "olean_sha256": "4a1ae0953b34f1285926fd44ad4eded36b6f08eb4ddc0760dee6466fa38ed996",
+      "imports": [
+        "AdaptiveTranscript",
+        "Endpoint14.FreshGuess",
+        "Mathlib.Tactic",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set"
+      ],
+      "compile_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kernel_log_sha256": "e100638c401738fd219ec9efdff526e4b1635ade660e3b270f09b816d657f2d6"
+    },
+    "Endpoint14.ParameterBridge": {
+      "source_sha256": "ff6845bf3cbef8ef84f7550d5fd2bb4db9ae30711b98cfe154093239b3515421",
+      "olean_sha256": "fca55fb116b869fcd8942e4015ffc07e70ed215099117b785f32f4af7309cd14",
+      "imports": [
+        "Endpoint14.TreeWeights",
+        "Mathlib.Analysis.Real.Sqrt",
+        "Mathlib.Data.Nat.Log",
+        "Mathlib.Tactic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics"
+      ],
+      "compile_log_sha256": "f09b2e43156ca3b2ef140b93fd74aa4e7f737ec98471ecf2c5521c3c9bd7ca0b",
+      "kernel_log_sha256": "6688b4e1fe777599ae31e4bf3d8da425b5ec027b9fe945c0ac4f595848f37ae5"
+    }
+  },
+  "kernel_replay": [
+    "Endpoint14.AddressBridge",
+    "Endpoint14.Coupling",
+    "Endpoint14.ParameterBridge"
+  ],
+  "theorems": {
+    "Endpoint14.AddressBridge": {
+      "Endpoint14.TreeWeights.compressColumns.eq_3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.revealed_strong_agrees._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.simultaneous_hit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.AddressBridge.0.Endpoint14.AddressBridge.word_at_time": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.AddressBridge.0.Endpoint14.AddressBridge.letter_at_length": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.AddressBridge.0.Endpoint14.TreeWeights.compressColumns.match_1.eq_3": [
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.strong_sites": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.length_eq_iff_of_agree": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.AddressBridge.0.Endpoint14.AddressBridge.letter_at_length._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.dictionary_hit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.testedLetter._proof_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.AddressBridge.0.Endpoint14.TreeWeights.compressColumns.match_1.eq_2": [
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.placement._proof_1": [
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.simultaneous_hit._proof_1_6": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.length_eq_of_agree._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.length_eq_of_agree": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.simultaneous_hit._proof_1_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.simultaneous_hit._proof_1_3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.at_bucket": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.simultaneous_hit._proof_1_5": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.revealed_strong_agrees": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.boardFor.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.TreeWeights.compressColumns.eq_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.AddressBridge.0.Endpoint14.AddressBridge.atom_at_time": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.before_terminal_agrees": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.testedLetter._proof_2": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.TreeWeights.compressColumns.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.revealed_bucket_agrees": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.simultaneous_hit._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.length_eq_of_agree._proof_1_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.length_eq_of_agree._proof_1_3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.simultaneous_hit._proof_1_4": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.revealed_strong_agrees._proof_1_4": [
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Endpoint14.AddressBridge.0.Endpoint14.TreeWeights.compressColumns.match_1.eq_1": [
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.nonzero_strong_of_either": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.revealed_strong_agrees._simp_1_2": [
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.revealed_strong_agrees._proof_1_5": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.revealed_strong_agrees._proof_1_3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.AddressBridge.letter_before_length": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Endpoint14.Coupling": {
+      "Endpoint14.Coupling.cylinder_batch": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Coupling.average_over_tapes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Coupling.bad_count_of_round_charges": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Coupling.paired_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Coupling.hard_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Coupling.paired_expected_budget_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Coupling.retain_seven_twelfths": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Coupling.bad_iff_first_query": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Coupling.flag.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Coupling.loss_le_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.Coupling.estimate_preserved": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Endpoint14.ParameterBridge": {
+      "Endpoint14.ParameterBridge.value_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.eventual_dictionary_space._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.leaves.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.bucket_hit_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.dyadic_bounds._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.gap_of_sizes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.length_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.growth": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.time_lower._simp_1_4": [
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.time_lower._simp_1_6": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.time_lower._simp_1_2": [
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.time_lower._simp_1_7": [
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.unitCount._proof_1": [
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.eventual_dictionary_space": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.time_lower._simp_1_5": [
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.bucketSize.eq_1": [],
+      "Endpoint14.ParameterBridge.length._proof_1": [
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.bucket_rounding": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.eventual_bucket_hit_rate._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.time_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.resources": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.eventual_dictionary_space._proof_1_4": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.time_lower._simp_1_1": [
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.dyadic_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.leaves_le_y": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.unit_width": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.leaves_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.dictionary_power": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.time_lower._simp_1_3": [
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.eventual_dictionary_space._proof_1_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.eventual_dictionary_space._proof_1_3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.exponent_le_leaves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.bucket_rounding._proof_1_3": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.exponent.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.bucket_rounding._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Endpoint14.ParameterBridge.eventual_bucket_hit_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

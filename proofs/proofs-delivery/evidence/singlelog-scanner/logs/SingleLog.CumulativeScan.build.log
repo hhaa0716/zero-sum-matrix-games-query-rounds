@@ -1,0 +1,4 @@
+'Paper01.SingleLog.CumulativeScan.Local.scan_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.CumulativeScan.Local.stage_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.CumulativeScan.Local.raw_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.CumulativeScan.Local.corrected_paid' depends on axioms: [propext, Classical.choice, Quot.sound]

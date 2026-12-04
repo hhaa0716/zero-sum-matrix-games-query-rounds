@@ -1,0 +1,35 @@
+To represent a strategy chosen after the current round's samples have been observed, we need a guarantee that holds for all candidate strategies simultaneously. Lemma 1 represents the part with bounded density. Lemma 2 bounds the total mass left over by successive truncations.
+
+\noindent\textbf{Lemma 1 (Representing a dominated strategy by sampled columns).}
+Let $p\in\Dlt$, $D\ge1$, and $0<\delta,\xi<1$. Draw
+\[
+ O\!\left(\frac D\delta
+   \left[\frac{\log^2(2n)}{\delta^2}+\log\frac{2}{\delta\xi}\right]\right)
+\]
+column indices independently from $p$, and let $J$ be the set of sampled indices. With probability at least $1-\xi$, the following holds simultaneously for every vector satisfying $0\le u\le Dp$ coordinatewise and having mass $m=\sum_j u_j\le1$. There exists a nonnegative vector $\tilde u$ supported on $J$ with the same mass $m$ such that $\|A(\tilde u-u)\|_\infty\le\delta$. Applying the same result to $A^\top$ gives the corresponding statement for row strategies.
+
+\textit{Proof.}
+Set $\gamma=\delta/8$. Given any $\|z\|_1\le1$, choose a distribution on $0,\pm e_1,\ldots,\pm e_n$ with mean $z$. By Hoeffding's inequality, there exist $k=O(\log(2n)/\gamma^2)$ samples whose mean $\bar z$ satisfies $\|A^\top(\bar z-z)\|_\infty\le\gamma$. There are at most $(2n+1)^k$ such means $\bar z$. As the threshold varies, each $A^\top\bar z$ defines at most $n+1$ strict superlevel sets of column indices. With $N$ independent column samples, the probability of missing any fixed set of $p$-mass at least $\delta/(4D)$ is at most $\exp[-N\delta/(4D)]$. A union bound over the superlevel sets shows that the stated sample size suffices to hit all sets of at least this mass with probability at least $1-\xi$.
+
+This event depends only on the fixed $A,p$ and the sample $J$, and covers all grid directions and thresholds simultaneously. We may now choose any admissible $u$ and $z$ after observing $J$. Write $f=A^\top z$, and take the maximum of $A^\top\bar z$ over $J$ as the threshold. The set $\{j:f_j>\max_{j'\in J}f_{j'}+2\gamma\}$ is contained in the corresponding strict superlevel set, which the sample misses. Hence its $p$-mass is less than $\delta/(4D)$ and its $u$-mass is less than $\delta/4$. Since $|f_j|\le1$, we obtain
+\[
+ z^\top Au\le m\max_{j\in J}z^\top A_{:j}+2\gamma m+\delta/2 .
+\]
+Since this holds for all $\|z\|_1\le1$, convex separation gives $Au\in m\,\mathrm{conv}\{A_{:j}:j\in J\}+\delta[-1,1]^n$. Multiplying the coefficients of the convex combination by $m$ yields $\tilde u$.\hfill$\square$
+
+For the strategy $q$ chosen at the next step, we use Lemma 1 to represent $\min(q,Dp)$ and leave the excess mass on its original coordinates.
+
+\noindent\textbf{Lemma 2 (Total truncated mass over nested feasible sets).}
+Let $K_1\supseteq\cdots\supseteq K_{T+1}$ be nonempty compact convex subsets of $\Dlt$. Write $L=\lceil\log_2 n\rceil+1$ and define
+\[
+       F(z)=\sum_{j=1}^n\sum_{\ell=0}^{L}(z_j-2^{-\ell})_+ .
+\]
+Take a minimizer $p_t$ of $F$ on each $K_t$ as its center, and put $r_t=(p_t+\one/n)/2$. Given $0<\theta\le1$, let $D=2^{8+\lceil\theta\log_2(2n)\rceil}$. The total mass of the new center $p_{t+1}$ in excess of $D r_t$ is $h_t=\sum_j(p_{t+1,j}-D r_{t,j})_+$. Then
+\[
+       \sum_{t=1}^T h_t\le\frac{2(L+1)}{\log_2D-4}\le\frac{8}{\theta}.
+\]
+
+\textit{Proof.} Write $p=p_t,\ q=p_{t+1}$. By the convex optimality condition, there exists $g\in\partial F(p)$ such that $g^\top(z-p)\ge0$ for every $z\in K_t$. Decompose $g$ into subgradients of the individual hinge functions. If $q_j>D r_{t,j}$, then $q_j/2>(D/4)\max(p_j,1/n)$. Thus the interval $(\max(p_j,1/n),q_j/2]$ contains at least $\log_2D-4$ thresholds $2^{-\ell}$. Each corresponding hinge has value and slope zero at $p_j$ and value at least $q_j/2$ at $q_j$. For each remaining hinge, the error above its subgradient lower bound is nonnegative. Since $q\in K_t$, we obtain
+$F(q)-F(p)\ge(\log_2D-4)h_t/2$. Summing over consecutive centers telescopes the potential differences. The bound $0\le F\le L+1$ yields the claim.\hfill$\square$
+
+Appendix A.5.1 applies the lemma to the same sequence of centers with $\theta=a$ and $1/2$. The two resulting sums of tail masses are at most $8/a$ and $16$, respectively.

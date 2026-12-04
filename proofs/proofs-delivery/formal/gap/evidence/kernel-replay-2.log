@@ -1,0 +1,12 @@
+checked GapInterCost
+checked GapRadBoost
+checked GapRadDeviation
+checked GapEntropyPath
+checked GapTierSum
+checked GapThresholdTransfer
+checked GapTierTransfer
+checked GapEndLowerMain
+checked GapEndRead
+checked GapEndBudget
+checked GapEndModel
+checked GapRationalSupport

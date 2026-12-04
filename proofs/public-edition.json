@@ -1,0 +1,20 @@
+{
+  "main": {
+    "original_manifest_sha256": "942e949f063e9ee5abd7b03cf72a85feb987d07936050bc8005070128be8dc04",
+    "public_manifest_sha256": "8c407ecdfabee6786d1a099c539d135cd43be00c09e788163251c7a0f280129e"
+  },
+  "supplement": {
+    "original_manifest_sha256": "b485f80715cb26020604bd762ca870189a61c5c27efa9a62449ad9805130f75f",
+    "public_manifest_sha256": "da8e0b222b75249610adfdf76ae8460bc04ed2670757a8e6a9716d863e2bc7f4"
+  },
+  "singlelog_plan": {
+    "original_sha256": "a1e8babb0e1ae8d3788e4ccb38429767d1c5a0f6275b0bfb520786d116f59aeb",
+    "public_sha256": "145ff3b93d7be92aa097858f03661f3685d8dbce7faa02278943dc3b85ebae45",
+    "changed_keys": [
+      "source_roots.historical",
+      "source_roots.singlelog",
+      "source_roots.bridge"
+    ]
+  },
+  "independent_rank_archive_sha256": "ac1761f55c76bddf0549b5059c06081546cebba553430f60ca73616e8b8ee4e7"
+}

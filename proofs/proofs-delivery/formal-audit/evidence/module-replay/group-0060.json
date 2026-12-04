@@ -1,0 +1,14 @@
+{
+  "TightFlat": "b922f9085163f7d126f55bb617112ae21649dbc9e378ece57668db584a71e959",
+  "TightFullTable": "e2d3749913ec026dd724dfc853a09bd9a23f3c89fa83f4a46e61def93b667890",
+  "TightGeneralParams": "328dd4026fe52325118d841c24f0af39169a5d5a89f21d49fd2814c26c398a09",
+  "TightGeometric": "9308bc85fe3a37c214f90833bc85287bc9ae2842db97587b32a2002b3b060c17",
+  "TightImplemented": "6a08257dc063a48de99bc0b0cb0787781a91a296577f2894d0936dfa71d9a495",
+  "TightLargeBinaryCost": "5332fe34aafd43015b960a955d870ef53f7b3a302fadc52bb0358f07f7e3d419",
+  "TightLineRule": "51899732cba7c37ace560b09a6068e4fd73b0c422ab24d938fcd089266891681",
+  "TightMWBasic": "3c6f892a5c056f0427b30136ffc9f3a90206fa3648fe19dcb841dd7b2f3961a1",
+  "TightMWIdeal": "7e58519d6b814effd3de7794f2ff4e2068e36d3257be8f73b987590cc7289a3e",
+  "TightMWMarkov": "fd5c60fc9136bb31bc5a640e5f6211ecfc88ebfb81756bde4ddae474bb02a433",
+  "TightMWPotential": "763bde10aef7988bd36cf4ad85ada37eb0beb4c6cb406af95e2c368c5a0fbb93",
+  "TightMWReadout": "97a07781aaf4dc1932566e7cc623b24a127b9565beaaddc2142bf9548c2ffdfe"
+}

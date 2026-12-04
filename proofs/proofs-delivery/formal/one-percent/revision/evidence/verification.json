@@ -1,0 +1,83 @@
+{
+  "overall_exit": 0,
+  "finished_utc": "2026-11-26T18:45:17.626612+00:00",
+  "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "upstream_zip_sha256": "730acfc5ea01492060b19802ec4375d2d83091552280ad42766d77adc940ad27",
+  "source_audit": {
+    "handoff_members": 220,
+    "math_source_files_including_drivers": 192,
+    "package_roots": [
+      "01-201批/Lean",
+      "01-201批/Upper",
+      "01-批数差距/Lean",
+      "Lean01-NearLinear-Complete/lean"
+    ],
+    "matching_shared_modules_checked": 114,
+    "git_revisions_checked": 9,
+    "verified": true
+  },
+  "locked_external_git_dependencies": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "lower": {
+    "compiled_including_driver": 49,
+    "kernel_replayed": 48,
+    "axiom_statements": 135,
+    "report_sha256": "8a4241e2ac14018b62885432732c0d481d69c394989a8b340ac6413b97a3aca6"
+  },
+  "upper": {
+    "compiled_including_driver": 12,
+    "kernel_replayed": 11,
+    "axiom_statements": 24,
+    "report_sha256": "2dcee02c1ba0ee2675bf8fbb00e4ba9f13e07ecaf9407b13d12bf1d03420affe"
+  },
+  "bridge": {
+    "compiled_and_kernel_replayed": [
+      "PairWholeWindow"
+    ],
+    "axiom_statements": 2,
+    "source_sha256": "66da62522432c8f4a0be28359c35ae6a134e0ea33aef9f9dd7032e8f7e367b05",
+    "report_sha256": "5b84f637fa72caa7c734e0e91880ce9a309584b8d4dfbb5d384a44abcdc49fc8"
+  },
+  "standard_axioms_only": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "reused": "Pinned Lean runtime and external package caches. The auxiliary lower and upper builds also supplied previously compiled path dependencies whose source and configuration were checked. For the bridge, see its import-object inventory and verification report.",
+  "revision_files_excluding_this_report_sha256": {
+    "bridge/PairWholeWindow.lean": "66da62522432c8f4a0be28359c35ae6a134e0ea33aef9f9dd7032e8f7e367b05",
+    "bridge/README.md": "3b806520d09ddf2d149865ff96a83da56e5c96840ab420846b3cd658a3d9ea0d",
+    "bridge/replay_bridge.py": "f1b8ff3aa9b52f87d121a53c733bc2aa6de319e9ce6a2b282845038dabf72d08",
+    "evidence/bridge/compile.log": "5b84492ff50a7fc21c5eb0c83b24d3a209f9d2d22c17f56d4119b4b0a3cdd4e5",
+    "evidence/bridge/kernel-replay.log": "bdba59d3d9a2daa8689c2787bab3747515c3fcbcd1bc854d3bd9a9dfd725bb31",
+    "evidence/bridge/precursor-inventory.json": "5b86444783ea3d11fc11656a240e7e0be67f235385b02ff27e6818bfcf261e3e",
+    "evidence/bridge/verification.json": "5b84f637fa72caa7c734e0e91880ce9a309584b8d4dfbb5d384a44abcdc49fc8",
+    "evidence/lower/axioms.txt": "c08ef0240b5c54eebdb7aebc8e242e50281e9da7da1c89b130abcee4a4baf653",
+    "evidence/lower/build.log": "690d23f943c62d2ac0d61602af25911275ffde7a17af3b93879aa7205c186f7e",
+    "evidence/lower/cold-start.json": "ba88da669c5b35c71092a03b40338e451ba5b48347edb417ef6459e9da53d796",
+    "evidence/lower/kernel-0.log": "5f6294974e8a56a3429ef84d55486e3f33efb832ac7a018184fbf7cbd34f0a23",
+    "evidence/lower/kernel-1.log": "9596f8fd82bb2351101b50f9172524fbc21390986b9e9bf53610da48b27724f3",
+    "evidence/lower/verification.json": "8a4241e2ac14018b62885432732c0d481d69c394989a8b340ac6413b97a3aca6",
+    "evidence/source-check.json": "d0e1da9f1fc1df0131c8aa0a058df33a12f05770fc6c4e68b2823e0eb36cc0b4",
+    "evidence/upper/axioms.txt": "16b1362c314115d01822b5d5e73585824a7611d517bb960bc43f0738482c491e",
+    "evidence/upper/build.log": "225a6a0e16ad2e79835737f4c853c4c53ea9a37e98ff75e3c481d5efb3d10078",
+    "evidence/upper/kernel-replay.log": "5d36b9345788e83d3dd89be4b1a8d4c708369724d53e98e5725560a9d3bfad29",
+    "evidence/upper/verification.json": "2dcee02c1ba0ee2675bf8fbb00e4ba9f13e07ecaf9407b13d12bf1d03420affe",
+    "evidence/upstream-inventory.json": "0348097641d4e836cddca51ea1b5adec1d5b3bf2d483bddcd72fa36f68796d1f",
+    "lower/replay_lower.py": "b35072559bb3e3f5ab6f4ae940a983f4a09def3612dedb708304e86095797567",
+    "lower/复跑下界.txt": "f3ab4977119f930b069766ac6c138f3b4d7e8dc97cb018c98a4ea8118c436e98",
+    "README.md": "08e7754eedda8b2f5d75813d2219f6f8c069b12f2e7ee1cf72e9dc080c5170af",
+    "upper/README.txt": "a4ea7a661c136784ac0fe6ed6b22d805833ebf7212358b2416008156b0c9a4e0",
+    "upper/replay_upper.py": "cccf3f16aca094988d1859846792201cf73619ff26df1bf79cab27ed60e2d8d1",
+    "verify_sources.py": "c694279b015a139f7cae04488a9cf8b2fd0bcda24ace3196edcb6560ab0c2e2c"
+  }
+}

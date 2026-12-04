@@ -1,0 +1,10 @@
+\textbf{Budget when accuracy varies with dimension.} Fix $a$ and write $\Lambda=\log(2n/s)$. A threshold test with tolerance $e$ takes at most
+$T=O_a(e^{-1/2})$ steps, with $\delta=\Theta_a(e)$ and $D=O(n^a)$. The ratio of the tolerances of successive tests is $5/8$. Across all tests there are at most
+$O_a(s^{-1/2})$ sampling events, so we may take $\log(1/\xi)=O_a(\Lambda)$. In each step, Lemma 1 reads
+$O_a(n^a e^{-3}\Lambda^2)$ full columns, and Lemma A.1 reads a total of
+$O_a(n^a e^{-5/2}\Lambda^2)$ full rows in at most $H$ groups. The two empirical estimates require an additional $O_a(e^{-2}\Lambda)$ full rows or columns.
+These bounds include rounding. Each full row or column contains $n$ entries. Multiplying by the number of steps in each test and summing the resulting geometric series over the tests gives a bound on the query count. Since only previously unread entries are queried, the total number of queries on every run is bounded by
+\[
+ O_a\!\left(\min\{n^2,\;n^{1+a}s^{-7/2}\log^2(2n/s)\}\right).
+\]
+For example, if $0<\beta<2(1-a)/7$ is fixed and $s\ge n^{-\beta}$, the number of entries read is $o(n^2)$.

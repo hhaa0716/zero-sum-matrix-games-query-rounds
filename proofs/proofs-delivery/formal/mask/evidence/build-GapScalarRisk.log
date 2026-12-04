@@ -1,0 +1,2 @@
+'Paper01.GapScalarRisk.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapScalarRisk.high' depends on axioms: [propext, Classical.choice, Quot.sound]

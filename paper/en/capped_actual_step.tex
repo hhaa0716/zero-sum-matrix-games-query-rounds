@@ -1,0 +1,37 @@
+\hypertarget{actual-step}{}\paragraph{The midpoint of a correct interval can induce a hard-to-represent update.}
+Consider the single-threshold test of \hyperlink{capped-threshold}{F.8}, starting from the two full simplices and their uniform entropy centers $p_0,c_0$. Write $x=\log n$, take $1/(8x)<\eta\le1/(4x)$, and let $t=t(n)\to\infty$ with $t\le x/10$. Retain the layer density caps, tail masses, cross rectangle, and second-round sample sizes of F.8. Reduce only the first-layer sample size on both sides to
+\[
+ d=m=\lceil aB/\eta^2\rceil,\qquad B=\sqrt{\eta xt}/64 ,
+\]
+where $a>0$ is any constant fixed in advance. For each sufficiently large $n$ there is a binary input of value $1/2$ such that, for each test threshold $u$ with $|u-1/2|\le4\eta$, the following hold simultaneously at the first step with probability at least $5/8$. Both feasible regions after the actual cuts are nonempty. Both updated centers satisfy $h_i\le b_i$ at every scale. Yet the true payoff of the new row center against the local saddle point's column strategy differs by more than $\eta$ from the payoff of every local row strategy against that same column strategy.
+
+\textit{Proof.}
+In the preceding construction let $k$ be the largest even integer at most $(2^{17}\eta)^{-2}$ and take $D=\lceil64d/k\rceil$. Then $\gamma=1/(8\sqrt k)\ge 2^{14}\eta$ and $D=\Theta_a(B)$. Since $B=\Theta(\sqrt t)$ and $B=O(\sqrt x)$, eventually $k\ge4$, $n\ge\max\{2Dk,Ck\}$, $m\ge Ck$, and $d\le Dk/64$, as the construction requires. Let $S$ denote the first-layer row pool and $M$ its number of distinct rare types. On the preceding event of probability at least $3/4$, $M\le k/8$ and the zero-filled local value is at most $1/2-\gamma$.
+
+We also need a lower bound on $M$. A single uniform row draw hits each rare type with probability at least $1/(2Dk)$. For sufficiently large $n$, $D\le128d/k$, so the probability of seeing any given type is at least $1-\exp(-1/256)\ge1/512$. The indicators of seeing distinct types are pairwise negatively correlated. If their one-draw probabilities are $p_i,p_j$, then $(1-p_i-p_j)^d\le(1-p_i)^d(1-p_j)^d$. Hence $\operatorname{Var}(M)\le\mathbb EM$ and $\mathbb EM\ge k/512$. Chebyshev's inequality gives $\Pr(M<k/1024)\le2048/k\le1/32$. Require both first-layer conclusions from now on.
+
+Let $(r_*,c_*)$ be the zero-filled local saddle point and put $\delta=2b_0b_H=20\eta/64^2<\eta$. Every local row strategy $r$ satisfies $r^{\mathsf T}A c_*\le1/2-\gamma+\delta$. Choose one first-layer slot of each observed rare type and give it mass $1/M$, yielding the row strategy $r_{\rm seen}$. It is allowed by the first layer because $d/M\le1024d/k=O_a(B)\le\exp(t)$. Set $f=M/k$ and let $r_{\rm out}$ be uniform on the physical rows of all unobserved rare types. Each type has the same number of copies and rows of a given type have identical payoffs. The uniform rare-row strategy earns exactly $1/2$ against every column, so
+\[
+ r_{\rm out}^{\mathsf T}Ac_*
+    =\frac{1/2-f r_{\rm seen}^{\mathsf T}Ac_*}{1-f}
+    \ge\frac12+\frac{f(\gamma-\delta)}{1-f}
+    \ge\frac12+6\eta .
+\]
+The last inequality uses $f\ge1/1024$ and $\gamma\ge2^{14}\eta$. Since $f\le1/8$,
+\[
+   D_{\rm KL}(r_{\rm out}\Vert p_0)
+   =\log\frac{n}{(k-M)\lfloor n/(Dk)\rfloor}
+   \le \log(3D).
+\]
+
+For $K=\lceil C_3(1+B)\eta^{-2}\rceil$ second-round column samples, let $\widehat c$ be the empirical distribution and set $E=A(\widehat c-c_*)$. Conditional on the first round and chosen saddle point, the positive and negative exponential moments of each coordinate are at most $\exp(\lambda^2/(8K))$. Apply Markov's inequality to $2\sum_i(p_0)_i\cosh(\lambda E_i)$, then the entropy variational inequality for any $\nu$, and optimize over $\lambda>0$. With conditional probability at least $15/16$ this gives
+\[
+  \sup_{D_{\rm KL}(\nu\Vert p_0)\le\log(3D)}
+       |\langle \nu,E\rangle|
+       \le \sqrt{\frac{\log(3D)+\log 32}{2K}}\le\eta .
+\]
+The last step holds for sufficiently large $n$ since $\log(3D)=o(B)$. On this event, $r_{\rm out}$ earns at least $1/2+5\eta\ge u+\eta$ against the empirical column, making it feasible for the actual row cut. Hence the new row entropy center $p'$ satisfies $D_{\rm KL}(p'\Vert p_0)\le\log(3D)$. Using the same event for $p'$ gives $p'^{\mathsf T}Ac_*\ge u\ge1/2-4\eta$. Subtracting the payoff bound for any local row strategy gives a difference at least $\gamma-\delta-4\eta>\eta$.
+
+The column side remains feasible as well. Since $r_*(S^c)\le b_0$, the conditional probability that the empirical second-round row strategy satisfies $\widehat r(S^c)>1/4$ is at most $4b_0\le1/32$ for sufficiently large $n$. Otherwise, the preceding construction applies to any strategy with mass at most $1/4$ outside $S$. In the full set of columns, for every zero-sum unit direction a fraction at least $3/64-1/128>1/32$ of the physical columns have projection at most $-1/4$. A uniform mixture over these low-payoff columns gives a strategy $c$ of density at most $32$ relative to $c_0$ such that $\widehat r^{\mathsf T}Ac\le1/2-\gamma\le u-\eta$. If the centered vector in the preceding proof is zero, use $c=c_0$. Thus the actual new column center $c'$ satisfies $D_{\rm KL}(c'\Vert c_0)\le\log32$. Eventually $\max\{\log(3D),\log32\}<B/2$. By the entropy charge for violating a truncation bound in F.4, both actual updates satisfy the bounds at every scale. The first- and second-round events hold together with probability at least $3/4-1/32-1/16-1/32=5/8$.\hfill$\square$
+
+The successful contractions in F.6 change the widths in a fixed ratio, and the final-stage tolerance lies in $(1/(8x),1/(5x)]$. Construct the preceding input for this predetermined tolerance. If the procedure with the smaller first layer reaches this stage and its preceding interval of width $8\eta$ contains the true value, its midpoint automatically satisfies $|u-1/2|\le4\eta$. The new stage starts at uniform centers with fresh randomness, so the conclusion holds conditional on any such history. This local obstruction leaves open both the number of hard steps in a single run and the total number of rounds needed for general value estimation.

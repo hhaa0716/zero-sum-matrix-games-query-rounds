@@ -1,0 +1,3 @@
+'Paper01.SingleLog.ScanDecoder.actual_joint_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.ScanDecoder.performance_of_affordable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.ScanDecoder.corrected_performance' depends on axioms: [propext, Classical.choice, Quot.sound]

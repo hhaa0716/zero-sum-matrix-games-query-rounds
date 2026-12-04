@@ -1,0 +1,113 @@
+We now let the accuracy improve with the dimension. Set $x=\ln n$,
+$y=\ln x$, and $s=1/x$. The classical query bound
+$O(ns^{-2}\log(2n))$ becomes $O(nx^3)$. We call this the \emph{strict budget}
+and require its constant to be independent of $n$.
+The target absolute error for value estimation is $1/(2x)$, and the target
+full saddle-point gap for a strategy pair is $1/x$.
+
+\readhead{General square matrices under the strict budget}
+With $O(nx^3)$ queries, the joint task on arbitrary rational square matrices
+takes $O(x)$ rounds. Even value estimation on binary square matrices requires
+at least $(\sqrt2-o(1))x/\sqrt y$ rounds in the worst case.
+\readout{A factor of $\sqrt y$ remains for general binary square matrices. Is there a fixed constant $C$ such that the value of every such matrix can be estimated with $Cnx^3$ queries in $o(x)$ rounds?}
+
+The same lower bound holds even for highly structured dense matrices.
+Start with a common, publicly known checkerboard and encode each signed payoff
+by a $2\times2$ binary block. When each logical column has at most two nonzero
+entries, value estimation takes $\Theta(x/y)$ rounds. Allowing three gives a
+lower bound of $\Omega(x/\sqrt y)$ even when each physical column differs from
+the background in at most three bits and the densities of all rows and columns
+lie in a single known interval of width $2/x$.
+The distinction is how many unknown actions a column can still involve once
+one of its nonzero entries has been found. See \hyperlink{sec:endpoint-close}{Appendix I.14}.
+
+A larger budget gives matching bounds. For $nx^4\le Q\le c_0n^2/x^2$,
+where $c_0>0$ is an absolute constant, value estimation, strategy computation,
+and the joint task each require $\Theta(x/\sqrt{\ln(Q/n)})$ rounds on both
+rational and binary square matrices. In particular, $Q=nx^4$ gives
+$\Theta(x/\sqrt y)$ rounds. Under the strict budget, if only
+$1\le b\le x/(128y)$ rounds are available, the optimal value-estimation
+error is $\Theta(1/b)$, above the target accuracy. See
+\hyperlink{budget-proof}{the budget curve in Appendix F.7},
+\hyperlink{strict-direct}{the few-round error bounds in Appendix H}, and
+\hyperlink{endpoint-general}{the binary lower bound in Appendix I.1}.
+
+\readhead{Which rank promises give matching bounds?}
+Fix $0<c<2$ and specify an integer $1\le r\le x^{2-c}$ in advance. Write
+$r_*=x/\sqrt y$ for the transition point. The \emph{exact-rank promise} is
+$\operatorname{rank}A\le r$. The \emph{hidden approximate-rank promise}
+requires a real matrix $B$ with $\operatorname{rank}B\le r$ and
+$\max_{i,j}|A_{ij}-B_{ij}|\le1/(20x)$. The algorithm queries only $A$.
+For grid payoffs the grid is $\{0,1/h,\ldots,1\}$, where the integer $h$
+is fixed in advance. Binary payoffs correspond to $h=1$.
+
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}Xlll@{}}
+\toprule
+Payoffs and rank promise & Rank bound $r$ & Rounds per task & Bounds\\
+\midrule
+Rational, exact rank & $1\le r\le x^{2-c}$ & $\Theta_c(\min\{r,r_*\})$ & Matching\\
+Fixed grid, hidden approximate rank & $1\le r\le x^{2-c}$ & $\Theta_{c,h}(\min\{r,r_*\})$ & Matching\\
+Rational, hidden approximate rank & $r_*\le r\le x^{2-c}$ & $\Theta_c(r_*)$ & Matching\\
+Rational, hidden approximate rank & $1\le r<r_*$, $r\le x^{2-c}$ & $\Omega(r)$, $O_c(r_*)$ & Partial\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Each joint upper bound uses a sufficiently large fixed budget constant.
+The algorithm stays within budget on every random tape and meets both accuracy
+targets with probability at least $2/3$ on each promised input.
+Each lower bound holds for every fixed $C>0$, even if only the worst-case
+expected number of paid queries is bounded by $Cnx^3$.
+
+\clearpage
+\readhead{Why does the round complexity grow with rank and then level off at order $r_*$?}
+Suppose first that the actual matrix has rank at most $r$. For small rank,
+interpolate a candidate matrix from the rows and columns already read, compute
+a saddle point of that matrix, and query all rows and columns in the supports
+of the two strategies. If the full saddle-point gap on the input is zero,
+the pair is a saddle point of the input matrix. A positive gap exposes a newly
+read entry that differs from its interpolated value. Its row and column extend
+the known invertible submatrix by one row and one column. Verification can
+therefore fail at most $r$ times, giving an $O(r)$ round bound.
+
+A second algorithm gives an $O_c(r_*)$ round bound throughout the rank range.
+It reads a few complete rows and columns drawn from its first-layer sample.
+Each player's strategy may distribute part of its mass over the full action set.
+Once both players fix the distributions of these portions, they can optimize
+their remaining mass on the queried submatrix. The rank bound lets one sample
+estimate the conditional game values uniformly over all candidate distribution
+pairs, so the algorithm can select strategies after observing the sample.
+Taking the better of this bound and the interpolation bound gives the transition
+at $r_*$. For the lower bound, the binary construction divides the hidden chain
+into segments. The strong and weak matrices then differ in value by more than
+$1/x$, while each has at most $r$ distinct rows. If $1<c<2$, the entire rank
+range lies below the transition. See \hyperlink{rank-structure}{the exact-rank
+bounds in Appendices J.1--J.3}.
+
+\readhead{Why do both regimes persist on a fixed grid?}
+Every nonzero minor of order $k$ has absolute value at least $h^{-k}$, since
+multiplying its submatrix by $h$ gives an integer matrix. Entrywise proximity
+to a matrix of rank $r$ also bounds the sum of the squared singular values from
+index $r+1$ onward. The absolute determinant is the product of the singular
+values. For $k$ a suitable constant multiple of $r$, this product falls below
+the lower bound on a nonzero minor in the rank and accuracy ranges considered
+here. Thus the actual rank is $O_{c,h}(r)$, and the exact-rank algorithm applies
+directly to $A$. See \hyperlink{j-grid-rank}{the minor bound for grid payoffs
+in Appendix J.6}.
+
+\readhead{What is known for rational payoffs of small approximate rank?}
+A nonzero minor of a rational payoff matrix can be arbitrarily close to zero.
+Approximating the payoff vectors of the hidden low-rank matrix and of the
+perturbation separately still gives an $O_c(r_*)$ round bound for the joint
+task. This matches the lower bound for $r\ge r_*$. The two bounds also have
+the same order below the transition whenever $r$ and $r_*$ have the same order.
+See \hyperlink{j-hidden-net}{the joint algorithm in Appendix J.2}.
+
+For fixed $r$, a deterministic algorithm takes a constant number of rounds.
+When $r=1$, one column and one row suffice for the joint task. Under the strict budget, even value estimation alone or the strategy task alone requires a second round, as shown in
+\hyperlink{j-rank-one}{Appendix J.4.1}. For $r=2$, five rounds suffice. For
+$r\le y/(2\ln 11)$, successive verification of candidate strategies gives an
+$O(\sqrt x)$ round bound. See \hyperlink{j-approx-rank}{Appendix J.4} and
+\hyperlink{j-approx-rank-two}{J.5}.
+\readout{For general rational payoffs, it remains open whether $O(r)$ rounds suffice to achieve the target accuracy when $r$ grows with $n$ and $r=o(r_*)$.}

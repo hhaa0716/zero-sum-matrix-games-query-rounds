@@ -1,0 +1,177 @@
+MODULE	Controller
+THEOREM	Controller	RankCheck.OriginalBatch.convert_state	propext
+THEOREM	Controller	_private.Controller.0.RankCheck.OriginalBatch.state.match_1.eq_1	
+THEOREM	Controller	RankCheck.OriginalBatch.Controller.mk.inj	
+THEOREM	Controller	RankCheck.OriginalBatch.queryCount_run	propext
+THEOREM	Controller	RankCheck.OriginalBatch.Controller.mk.sizeOf_spec	
+THEOREM	Controller	RankCheck.OriginalBatch.work.eq_1	
+THEOREM	Controller	RankCheck.OriginalBatch.decoder.eq_1	
+THEOREM	Controller	_private.Controller.0.RankCheck.OriginalBatch.replay.match_1.eq_1	
+THEOREM	Controller	RankCheck.OriginalBatch.state.eq_def	
+THEOREM	Controller	RankCheck.OriginalBatch.replay_run	propext
+THEOREM	Controller	_private.Controller.0.RankCheck.OriginalBatch.state.match_1.eq_2	
+THEOREM	Controller	RankCheck.OriginalBatch.replay.eq_def	
+THEOREM	Controller	RankCheck.OriginalBatch.decoder_run	propext
+THEOREM	Controller	RankCheck.OriginalBatch.convert_work	propext
+THEOREM	Controller	RankCheck.OriginalBatch.convertAnswers.eq_1	
+THEOREM	Controller	RankCheck.OriginalBatch.rule.eq_1	
+THEOREM	Controller	RankCheck.OriginalBatch.work.eq_def	
+THEOREM	Controller	RankCheck.OriginalBatch.state.eq_1	
+THEOREM	Controller	_private.Controller.0.RankCheck.OriginalBatch.replay.match_1.eq_2	
+THEOREM	Controller	RankCheck.OriginalBatch.work.eq_2	
+THEOREM	Controller	RankCheck.OriginalBatch.state.eq_2	
+THEOREM	Controller	RankCheck.OriginalBatch.replay.eq_2	
+THEOREM	Controller	RankCheck.OriginalBatch.Controller.mk.injEq	propext
+THEOREM	Controller	RankCheck.OriginalBatch.replay.eq_1	
+MODULE	JointTwoLine
+THEOREM	JointTwoLine	RankCheck.TwoLines.pureAction._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	JointTwoLine	RankCheck.TwoLines.complete	propext,Classical.choice,Quot.sound
+THEOREM	JointTwoLine	RankCheck.TwoLines.pureAction.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	JointTwoLine	RankCheck.TwoLines.mean_action	propext,Classical.choice,Quot.sound
+MODULE	OneBatchRank
+THEOREM	OneBatchRank	RankCheck.OneBatch.base_independent	propext,Classical.choice,Quot.sound
+THEOREM	OneBatchRank	RankCheck.OneBatch.allowed	propext,Classical.choice,Quot.sound
+THEOREM	OneBatchRank	RankCheck.OneBatch.board.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	OneBatchRank	RankCheck.OneBatch.absent	propext,Classical.choice,Quot.sound
+THEOREM	OneBatchRank	RankCheck.OneBatch.heavy	propext,Classical.choice,Quot.sound
+THEOREM	OneBatchRank	RankCheck.OneBatch.strategy_lower	propext,Classical.choice,Quot.sound
+THEOREM	OneBatchRank	RankCheck.OneBatch.cert	propext,Classical.choice,Quot.sound
+THEOREM	OneBatchRank	RankCheck.OneBatch.value	propext,Classical.choice,Quot.sound
+THEOREM	OneBatchRank	RankCheck.OneBatch.lower	propext,Classical.choice,Quot.sound
+THEOREM	OneBatchRank	RankCheck.OneBatch.asReal.eq_1	propext,Classical.choice,Quot.sound
+MODULE	RankCheck.Minimax
+THEOREM	RankCheck.Minimax	RankCheck.Minimax.restricted_saddle	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.Minimax	RankCheck.Minimax.dot_apply	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.Minimax	RankCheck.Minimax.pay_swap	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.Minimax	RankCheck.Minimax.pay.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.Minimax	RankCheck.Minimax.dot._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.Minimax	RankCheck.Minimax.dot.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.Minimax	RankCheck.Minimax.exists_certificate	propext,Classical.choice,Quot.sound
+MODULE	RankCheck.OnePayoff
+THEOREM	RankCheck.OnePayoff	RankCheck.OnePayoff.pure_exact_on_grid	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.OnePayoff	RankCheck.OnePayoff.width_gap_of_rank	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.OnePayoff	RankCheck.OnePayoff.pure_exact_on_grid._proof_1_1	propext,Quot.sound
+MODULE	RankCheck.Pivot
+THEOREM	RankCheck.Pivot	RankCheck.Pivot.witness_grows_minor_reindex	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.Pivot	RankCheck.Pivot.agrees_on_cross	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.Pivot	RankCheck.Pivot.prediction_observable	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.Pivot	RankCheck.Pivot.fresh_witness	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.Pivot	RankCheck.Pivot.prediction_factorization	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.Pivot	RankCheck.Pivot.det_append	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.Pivot	RankCheck.Pivot.prediction.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.Pivot	RankCheck.Pivot.exact_at_rank	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.Pivot	RankCheck.Pivot.rank_prediction_le	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.Pivot	RankCheck.Pivot.rank_grows	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.Pivot	RankCheck.Pivot.witness_grows_minor	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.Pivot	RankCheck.Pivot.empty_start	propext,Classical.choice,Quot.sound
+MODULE	RankCheck.PivotAlgorithm
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.build_correct._proof_1_8	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.cross.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.Plan.batch.inj	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.execute.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	_private.RankCheck.PivotAlgorithm.0.RankCheck.PivotAlgorithm.execute.match_1.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.execute.eq_def	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.execute.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.Solver.mk.inj	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.Plan.batch.injEq	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.Plan.brecOn.eq	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.Solver.mk.sizeOf_spec	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.nextLabels._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.Solver.mk.injEq	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.build_correct	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.Output.mk.sizeOf_spec	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.mask.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.Plan.batch.sizeOf_spec	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.Plan.done.inj	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.Solver.certificate	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	_private.RankCheck.PivotAlgorithm.0.RankCheck.PivotAlgorithm.execute.match_1.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	_private.RankCheck.PivotAlgorithm.0.RankCheck.PivotAlgorithm.build.match_1.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.Plan.done.sizeOf_spec	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.cross_card	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.Plan.done.injEq	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	_private.RankCheck.PivotAlgorithm.0.RankCheck.PivotAlgorithm.build.match_1.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.Solver.rowSize	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.Execution.mk.inj	
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.cross_card._simp_1_2	propext
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.build.eq_def	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.Solver.colSize	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.Output.mk.inj	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.Execution.mk.sizeOf_spec	
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.Execution.mk.injEq	propext
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.Output.mk.injEq	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.build.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotAlgorithm	RankCheck.PivotAlgorithm.build.eq_1	propext,Classical.choice,Quot.sound
+MODULE	RankCheck.PivotEnd
+THEOREM	RankCheck.PivotEnd	RankCheck.PivotAlgorithm.sparseSolver.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotEnd	RankCheck.PivotAlgorithm.joint_all	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotEnd	RankCheck.PivotAlgorithm.queryPlan.eq_1	propext,Classical.choice,Quot.sound
+MODULE	RankCheck.PivotMinimax
+THEOREM	RankCheck.PivotMinimax	RankCheck.PivotAlgorithm.exists_sparse_certificate	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotMinimax	RankCheck.PivotAlgorithm.compress	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotMinimax	RankCheck.PivotAlgorithm.compress_rows	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotMinimax	RankCheck.PivotAlgorithm.sparseSolver._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotMinimax	RankCheck.PivotAlgorithm.sparseSolver._proof_3	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotMinimax	RankCheck.PivotAlgorithm.sparseSolver._proof_1	propext,Classical.choice,Quot.sound
+MODULE	RankCheck.PivotResources
+THEOREM	RankCheck.PivotResources	RankCheck.PivotAlgorithm.build_resources._proof_1_1	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotResources	_private.RankCheck.PivotResources.0.RankCheck.PivotAlgorithm.scan_bound	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotResources	RankCheck.PivotAlgorithm.build_resources	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotResources	RankCheck.PivotAlgorithm.build_resources._proof_1_4	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotResources	RankCheck.PivotAlgorithm.build_resources._proof_1_2	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotResources	RankCheck.PivotAlgorithm.build_resources._proof_1_3	propext,Classical.choice,Quot.sound
+MODULE	RankCheck.PivotScan
+THEOREM	RankCheck.PivotScan	RankCheck.Pivot.disagreements.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotScan	RankCheck.Pivot.disagreements_invariant	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotScan	RankCheck.Pivot.insertCross_reads	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotScan	RankCheck.Pivot.disagreements_invariant._simp_1_2	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotScan	RankCheck.Pivot.disagreement_grows	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotScan	RankCheck.Pivot.prediction.congr_simp	propext,Classical.choice,Quot.sound
+MODULE	RankCheck.PivotStep
+THEOREM	RankCheck.PivotStep	RankCheck.Pivot.supportScan.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotStep	RankCheck.Pivot.supportScan_card	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.PivotStep	RankCheck.Pivot.verify_or_grow	propext,Classical.choice,Quot.sound
+MODULE	RankCheck.RankOne
+THEOREM	RankCheck.RankOne	RankCheck.RankOne.rectangle_identity._proof_1_1	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.RankOne	RankCheck.RankOne.rectangle_identity	propext,Classical.choice,Quot.sound
+THEOREM	RankCheck.RankOne	RankCheck.RankOne.solve_correct	propext,Classical.choice,Quot.sound
+MODULE	TwoLinesOriginal
+THEOREM	TwoLinesOriginal	_private.TwoLinesOriginal.0.RankCheck.TwoLines.known	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.run_certified	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	_private.TwoLinesOriginal.0.RankCheck.TwoLines.consistent._simp_1_3	propext,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.ask.eq_3	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.argmin.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	_private.TwoLinesOriginal.0.RankCheck.TwoLines.ask.match_1.eq_3	
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.col_second	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.decoder._proof_1	propext
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.other.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	_private.TwoLinesOriginal.0.RankCheck.TwoLines.consistent	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.ids.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	_private.TwoLinesOriginal.0.RankCheck.TwoLines.first_mem	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.oracleResult.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.ask.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.argmax._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.ask.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.decoded._simp_1_3	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	_private.TwoLinesOriginal.0.RankCheck.TwoLines.consistent._simp_1_2	propext
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.argmin_le	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.argmax.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.ask.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.le_argmax	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.Output.mk.injEq	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.argmin.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	_private.TwoLinesOriginal.0.RankCheck.TwoLines.old	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.decoded	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.readEntry.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	_private.TwoLinesOriginal.0.RankCheck.TwoLines.first_final	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.row_second	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.count._proof_1_10	propext,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.bestRow.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.count	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.Output.mk.inj	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.demo.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.decoder.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.demo.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.Output.mk.sizeOf_spec	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	_private.TwoLinesOriginal.0.RankCheck.TwoLines.ask.match_1.eq_1	
+THEOREM	TwoLinesOriginal	RankCheck.TwoLines.first_is	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinesOriginal	_private.TwoLinesOriginal.0.RankCheck.TwoLines.ask.match_1.eq_2	

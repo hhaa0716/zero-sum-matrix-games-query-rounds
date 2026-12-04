@@ -1,0 +1,3 @@
+'Paper01.GapScalarMask.mask_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapScalarMask.observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapScalarMask.observation_of' depends on axioms: [propext, Classical.choice, Quot.sound]

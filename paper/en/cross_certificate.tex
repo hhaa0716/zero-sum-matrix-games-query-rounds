@@ -1,0 +1,36 @@
+\par\Needspace{5\baselineskip}
+\hypertarget{cross-scores}{}\noindent\textbf{Two-batch estimation from the submatrix of near-extremal rows and columns.}
+In the critical example above, half the rows attain the maximum row mean and half the columns attain the minimum column mean. When few actions on either side are near these extrema, we can query their payoffs against one another and use uniform strategies to control the remaining actions.
+Let $n$ be the order of the binary matrix, $x=\ln n$, and $e=1/(2x)$. Take the uniform row and column strategies $p_0,q_0$, and write
+$r_i=(Aq_0)_i$, $c_j=(p_0^\top A)_j$, $U=\max_i r_i$, and $L=\min_j c_j$.
+The game value lies in $[L,U]$. The algorithm need not know these means in advance. Fix $c_0,K>0$ and
+$c_0/x\le\gamma\le1$, and let $s=\#\{i:r_i>U-\gamma\}$ and $t=\#\{j:c_j<L+\gamma\}$.
+There is an algorithm that succeeds in the joint task with probability at least $2/3$ on every binary matrix. If
+\[
+ U-L\le 2e+e\gamma/2,\qquad
+ st+(s+t)x/(e\gamma)^2\le K n x^3,
+\]
+then with probability $1-O(n^{-2})$ it stops after two batches, returning both a value estimate of error at most $e$ and a strategy pair with full saddle-point gap at most $2e$. On every path its cost is $O_{c_0,K}(nx^3)$ and it uses $O(x)$ batches. For example, $O(\sqrt n)$ near-extremal actions on each side suffice for the second inequality. The width condition in the first inequality is a separate requirement.
+
+\emph{Tightening the interval using the cross submatrix.}
+Suppose we have bounds $r_i\le u$ and $c_j\ge l$, a nonempty row set $S$ outside which every row score is at most $u-g$, and a nonempty column set $T$ outside which every column score is at least $l+g$. Read just $S\times T$ and compute its value $w$ and optimal strategies $p,q$. With $(z)_+=\max\{z,0\}$ denoting the positive part, the full game has value in the interval
+\[
+ [D,H]=\left[l+\frac{g(w-l)_+}{g+w},\quad
+                 u-\frac{g(u-w)_+}{g+1-w}\right],\qquad
+ H-D\le\frac{u-l}{1+g}.
+\]
+If $w<u$, mix $q$ into $q_0$ with weight $b=g/(g+1-w)$. The payoff is at most
+$(1-b)u+bw$ for rows in $S$ and at most $(1-b)(u-g)+b$ for the remaining rows. Both bounds equal $H$. If $w\ge u$, retain $q_0$.
+Symmetrically, if $w>l$, the row player mixes $p$ into $p_0$ with weight $g/(g+w)$ to guarantee $D$, retaining $p_0$ otherwise. Both mixing coefficients are at least $g/(1+g)$. The width bound follows from $(w-l)_++(u-w)_+\ge u-l$. For value estimation alone, return the midpoint of the interval.
+
+\emph{Finding the submatrix from entry queries.}
+In the first batch, sample $O(x/\gamma^2)$ entire rows and as many entire columns independently and uniformly. This gives estimates $\hat r_i,\hat c_j$ of all scores. Let $S,T$ consist of the rows and columns whose estimates are strictly within $3\gamma/4$ of the observed maximum row score and minimum column score, respectively. By Hoeffding's inequality and a union bound, all score errors are at most $\gamma/16$ except with probability $O(n^{-2})$.
+On this event $S,T$ contain all actions attaining their respective true extrema and have sizes at most $s,t$. The true row scores outside $S$ are at most $U-5\gamma/8$, and the true column scores outside $T$ are at least $L+5\gamma/8$.
+
+In the second batch, query $S\times T$ and refine the score estimate of each candidate row and column using $O(x/h^2)$ fresh samples per candidate, where $h=e\gamma/32$. A union bound conditional on the first-batch transcript shows that every refined estimate has error at most $h$ except with probability $O(n^{-2})$.
+Take $u=\min\{1,\max_{i\in S}\tilde r_i+h\}$ and $l=\max\{0,\min_{j\in T}\tilde c_j-h\}$. On the intersection of the two good events,
+$U\le u\le U+2h$ and $L-2h\le l\le L$, so we may take $g=\gamma/2$.
+The resulting width is at most $(U-L+4h)/(1+\gamma/2)\le 2e$. The first batch costs $O(nx/\gamma^2)$, and the second costs $O(|S||T|+(|S|+|T|)x/h^2)$. Check the hard budget using the actual candidate counts before issuing the batch.
+If the batch would exceed the budget, or if the resulting interval fails the test $0\le H-D\le2e$, switch to the fallback algorithm of
+\hyperlink{tightbudget}{Appendix F.3} with fresh randomness. Its proof takes a full-game gap of at most $2e$ for the empirical strategies as the success event and bounds the failure probability by $1/12+1/24=1/8$.
+On any input, an incorrect early stop requires at least one sampling failure. Combining the bounds gives success probability at least $2/3$ on each input. On inputs satisfying the two stated inequalities, the algorithm stops correctly within two batches except with probability $O(n^{-2})$.\hfill$\square$

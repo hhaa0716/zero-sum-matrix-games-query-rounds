@@ -1,0 +1,44 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "jobs": 1,
+  "modules": {
+    "FareyHardBoard": {
+      "source_sha256": "ece7c664d1e043c816ec40f0a1dcf47e3bab27dbf74fb360452f9b684ccbd4cf",
+      "object_sha256": "eb375aa77f595d7292777129e6620820debb69a94da0e77ca7f7ef504a05013b",
+      "output": "'Paper01.FareyHardBoard.cell_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyHardBoard.binary' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyHardBoard.weak_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyHardBoard.strong_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyHardBoard.promised' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "FareyHardRisk": {
+      "source_sha256": "a76b10a2b6c72994c7ddd1627d4fa617c07c49755591520260f311cdf4945d07",
+      "object_sha256": "c2636e0c1cf2245df67586d532953057e1ca9f81af9e525b54046e989815aab0",
+      "output": "'Paper01.FareyHardRisk.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyHardRisk.value' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "FareyLowerRate": {
+      "source_sha256": "ac2d2aafb3ea8d2edc1dc0da2d9546fad7408bc6fee7a583da277c5282b7c18b",
+      "object_sha256": "c600931ac9ed87aa68de8920b37b1041601cbcd3ffe3e3e2ec36c45daf79b725",
+      "output": "'Paper01.FareyLowerRate.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "FareyHardParameters": {
+      "source_sha256": "212e798193cc8ed170a84a5bea576b9de629b3f755206e7e59f7b696fc07f59e",
+      "object_sha256": "6aec5c04f15e2f28aec326630f40d1b2343028af543c10ccde5dc9a3edc2ac37",
+      "output": "'Paper01.FareyHardParameters.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "FareyHardEndToEnd": {
+      "source_sha256": "837a03fd500dd93f46730edaa31bd12a80fe58be355c859d5a0571102dda7b58",
+      "object_sha256": "ae0058a420e62f392b51163f7c975e3104ee04f2890187436f93fb274946f46b",
+      "output": "'Paper01.FareyHardEndToEnd.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "FareyClassLower": {
+      "source_sha256": "5bc8208e9edc1e6474950e6d0dec5cb89660f9cc9d393af9a21337efe2950a4d",
+      "object_sha256": "136499c2a0848b2580299ba967ac7597e4a2bf8b22a09510388cf23a2868337d",
+      "output": "'Paper01.FareyClassLower.first_observation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyClassLower.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  },
+  "kernel": [
+    "checked FareyHardBoard",
+    "checked FareyHardRisk",
+    "checked FareyLowerRate",
+    "checked FareyHardParameters",
+    "checked FareyHardEndToEnd",
+    "checked FareyClassLower"
+  ]
+}

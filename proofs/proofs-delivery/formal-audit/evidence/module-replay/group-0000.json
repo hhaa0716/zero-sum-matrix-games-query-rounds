@@ -1,0 +1,12 @@
+{
+  "AdaptiveSuccess": "babe6d1eb1c84bb4aec81d85cc44cda0cc749f9b99fb049a06495959d11348f0",
+  "AdaptiveTranscript": "1e161aebd9ad8f615dd315594711080703e19a5e6bd60025ff4d22aac87eb9bd",
+  "BatchListPlan": "b2425010c0b4227a0958573694ea53b2660ae308879b3b9a0fe851ead7e5a36b",
+  "BudgetMatch": "b89d2f2da16a72d40e96589a3e4e94b74dd018296bea47bb4df633145276367b",
+  "CachedCompiler": "b627240dc05fe4d02d55fd9e3d939cd6c4a4f8b1feb638d08fbdb06d795461f6",
+  "CachedRandomizedCompiler": "30e012346336891fe47740043e073c1971f663cb77f227f2ac79cc16b6ea4928",
+  "CausalCompiler": "6ed21af65ffaa153256ed38ed362e306ba4e3740c006eb3e8c78abf242829804",
+  "CausalComposition": "d6287ae6c3a159d4e0dd5767b7750b5f0480cebca21cef48213e10ada48bfb64",
+  "CenterObjectives": "a08b1e749db09b3c605ca5a2e3842459bd704d7fc22390c58ac28cb670101984",
+  "CertLowerMixture": "e463cb1fab70519adf45da0f02b8980da7184d93226d2bbea4671a6e5d869b2b"
+}

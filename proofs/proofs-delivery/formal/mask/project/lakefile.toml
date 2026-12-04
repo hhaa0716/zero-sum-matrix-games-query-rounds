@@ -1,0 +1,12 @@
+name = "MaskEntryOverlay"
+version = "0.1.0"
+defaultTargets = ["MaskEntryOverlay"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[require]]
+name = "GapBudgetOverlay"
+path = "../../gap/project"
+
+[[lean_lib]]
+name = "MaskEntryOverlay"
+roots = ["GapMaskAverage", "GapMaskProbe", "GapMaskCube", "GapMaskOracle", "GapMaskAdaptive", "GapMaskMain", "GapMaskWeighted", "GapMaskWeightCost", "GapMaskExpected", "GapMaskSchedule", "GapMaskRandomBoard", "GapMaskRandomRead", "GapMaskRandomLaw", "GapMaskOccupancy", "GapMaskRandomMain", "GapMaskRandomTier", "GapMaskPoolScale", "GapMaskRandomScheduled", "GapMaskLocalValueBoard", "GapMaskLocalValueCount", "GapMaskLocalValueMain", "GapMaskRandomTwo", "GapMaskGuard", "GapMaskGuardMain", "GapMaskLocalValueGap", "NeedleBoard", "NeedleTwo", "NeedleSharp", "NeedleWing", "NeedleWingMain", "NeedleOptimal", "GapCertGap", "GapCertSampling", "GapCertQueries", "GapCertAccuracy", "GapCertActual", "GapCertMain", "GapCertCount", "GapScalarBoard", "GapScalarSquare", "GapScalarMask", "GapScalarNative", "GapScalarTail", "GapScalarMoment", "GapScalarTailLaw", "GapScalarScale", "CertLowerMixture", "GapScalarTest", "GapScalarRisk", "GapScalarMain"]

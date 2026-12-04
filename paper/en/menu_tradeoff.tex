@@ -1,0 +1,15 @@
+\par\Needspace{5\baselineskip}
+\hypertarget{insert-menu}{}\noindent\textbf{Preprocessing cost as a function of the number of possible insertions.}
+Fix $0<\kappa<1$ and $C>0$, and let $K=\lfloor n^\kappa\rfloor$. As before, for every base matrix and every fixed insertion satisfying the decision promise, the success probability must be at least $2/3$ and the expected number of online queries at most $Cnx^3$.
+For every sufficiently large $n$, suppose that the worst-input expected number of preprocessing queries is at most $c_\kappa K n\sqrt y/x$ for a sufficiently small $c_\kappa>0$. Then there exists a base matrix whose original optimal solutions are public and on which a constant fraction of the insertions each require $\Omega_\kappa(x/\sqrt y)$ online rounds in expectation.
+Conversely, for any base matrix, $O(K n x^3)$ preprocessing queries suffice to reduce the online round count to zero.
+Thus, for any given nonnegative round limit $b(n)=o(x/\sqrt y)$, the worst-input preprocessing query count required to keep the expected number of online rounds at most $b(n)$ on every input has exponent exactly $1+\kappa$ in $n$. The upper and lower bounds differ by a polylogarithmic factor.
+
+\emph{Proof.} Keep the blocks and the common transcript used above, changing the length of each segment to $L=\lfloor (1-\kappa)x/(128y)\rfloor$.
+Then $T=hL=\Theta_\kappa(x/\sqrt y)$, $2KTh a^L+2=o(n)$, $KT=o(n)$, $R'=R-K+1\sim n/(4T)$, and $hT\le x/128$, so the two values still satisfy the original decision promise.
+Let $P$ bound the expected preprocessing cost and set $q=\lfloor R'/48\rfloor$. Choose $c_\kappa$ so that $P\le KR'/20000$. Since $q\ge R'/49$ in all sufficiently large dimensions, the sum of the probabilities of the two preprocessing failure events above satisfies
+\[
+   \frac q{R'}+\frac{P}{Kq}\le\frac1{48}+\frac{49}{20000}<\frac1{24}.
+\]
+Set the preprocessing cutoff to $\lceil48(1+P)\rceil$ and use the same online coupling. The probability of simultaneous success is at least $1/4$. Subtracting the preceding constant bound and the $o(1)$ probability of online divergence, then fixing a base matrix and averaging over insertion indices, still gives a constant probability of requiring at least $T$ online rounds.
+For the converse, during preprocessing run the general value estimator of \hyperlink{tightbudget}{Appendix F.3} once for each insertion on the menu. Query old incidence bits as needed, answer queries to the inserted row directly from the menu, and store the decision for each index. The two possible value regimes are $1/2$ and at least $1/(2-5/x)$. Their separation strictly exceeds $1/x$, so the midpoint of these two endpoints is a valid decision threshold. Each estimate has error at most $1/(2x)$ with probability at least $2/3$. This guarantee holds for every index specified independently of the private random tape. The online algorithm simply reads the stored decision. Taking logarithms of the upper and lower bounds and dividing by $\ln n$ gives the same limit $1+\kappa$.\hfill$\square$

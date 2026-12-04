@@ -1,0 +1,14 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "jobs": 1,
+  "modules": {
+    "FareyTightStage": {
+      "source_sha256": "70b5dd2ef3f123e04f52eeb11535afe4ff02c03d273ad41974c04b010a340645",
+      "object_sha256": "5d286e65ebc4392bfa8e29f4f1314a0e1cc8673e1b1d8f235a702988adfe5535",
+      "output": "'Paper01.FareyTightStage.finite' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyTightStage.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  },
+  "kernel": [
+    "checked FareyTightStage"
+  ]
+}

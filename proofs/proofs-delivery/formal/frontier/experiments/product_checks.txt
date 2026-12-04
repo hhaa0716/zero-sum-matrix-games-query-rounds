@@ -1,0 +1,4 @@
+h=1, L=3, m=2: 32768 worlds; bit-independent simulation; max conditional collision by batch ['1/32', '1/32', '1/16']; value 1/2 vs 5/8
+h=2, L=2, m=2: 16384 worlds; bit-independent simulation; max conditional collision by batch ['1/8', '1/8', '1/16', '1/8']; value 1/2 vs 11/20
+Fully adaptive toy query rule, whole-batch hard cap 4, repeated cells billed: real-vs-sim bad-trace rates [Fraction(169, 1024), Fraction(169, 1024)], upper bound 1/2; simulated final-row exact hit 1/4.
+Fully adaptive toy query rule, whole-batch hard cap 6, repeated cells billed: real-vs-sim bad-trace rates [Fraction(169, 1024), Fraction(113, 512)], upper bound 3/4; simulated final-row exact hit 1/4.

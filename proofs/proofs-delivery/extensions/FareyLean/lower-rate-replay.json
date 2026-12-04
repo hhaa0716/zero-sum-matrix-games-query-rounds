@@ -1,0 +1,14 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "jobs": 1,
+  "modules": {
+    "FareyLowerRate": {
+      "source_sha256": "ac2d2aafb3ea8d2edc1dc0da2d9546fad7408bc6fee7a583da277c5282b7c18b",
+      "object_sha256": "c600931ac9ed87aa68de8920b37b1041601cbcd3ffe3e3e2ec36c45daf79b725",
+      "output": "'Paper01.FareyLowerRate.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  },
+  "kernel": [
+    "checked FareyLowerRate"
+  ]
+}

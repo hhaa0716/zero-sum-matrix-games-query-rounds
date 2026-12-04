@@ -1,0 +1,2 @@
+'Paper01.GapTierPilotScale.pilot_available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapTierPilotScale.raw_schedule_rate' depends on axioms: [propext, Classical.choice, Quot.sound]

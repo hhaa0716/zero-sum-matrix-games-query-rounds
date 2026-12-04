@@ -1,0 +1,41 @@
+\pdfbookmark[3]{A.6.2 A hidden last column forces additional batches}{near-lower-bound}\hypertarget{hidden-last-column}{}
+\subsubsection*{A.6.2\quad A hidden last column forces additional batches}
+Two binary matrices differ in just one entry of their last column. Their values differ by $1/r$, so a valid estimate distinguishes them whenever $rs<1$. The last column also constrains the strategy task. On the weak matrix every valid column strategy must assign positive mass to it. Using a common simulated transcript, we show that under a near-linear budget, $2r-1$ batches cannot reliably distinguish the matrices or assign the required mass to the last column on the weak matrix. Fix $s$ and write $q_s(n)$ for the worst-case expected number of queries. The algorithm and its source of private randomness may depend on the dimension. The required success probability is at least $2/3$ on each input.
+
+\textbf{Proposition (batches necessary under a near-linear budget).}
+Fix $0<s<1/4$ and consider any family of algorithms with a near-linear budget. In every sufficiently large dimension $n$, finding strategies with full gap at most $s$ alone, or estimating the value with error at most $s/2$ alone, requires at least
+\[
+              2\lceil1/s\rceil-2\ \ge\ 2/s-2\qquad\text{batches}.
+\]
+If the strategy task requires only that each player's regret be at most $s$, or if the estimation task allows error $s$, the corresponding lower bound is $2\lceil1/(2s)\rceil-2$ batches. Section 4.2 of the companion paper \pr{14} proves that, for fixed rank $k$ and estimation radius $\varepsilon<1/(2k)$, its hard binary family requires $\Omega_{k,\varepsilon}(n^{1+1/k})$ worst-case expected queries in $2k-1$ batches. Taking $k=\lceil1/s\rceil-1$ and $\varepsilon=s/2$ gives the near-linear lower bound for estimation directly. We recall the construction and its query coupling, then derive the necessary mass on the last column for strategies directly from the full gap on the weak matrix.
+
+\textbf{The hidden last column.}
+Fix an integer $r\ge2$ and choose $r$ distinct rows $i_0,\ldots,i_{r-1}$ uniformly. Independently of the rows, successively choose $T_{a+1}$ uniformly among the subsets of $T_a$ of the prescribed size, giving $T_0=[n]\supset T_1\supset\cdots\supset T_r$ with $t_a=|T_a|=\lceil n^{1-a/r}\rceil$. For sufficiently large $n$, every difference $D_a=T_a\setminus T_{a+1}$ is nonempty, and $T_r$ contains exactly one column. The weak matrix $A^-$ is one precisely on the sets $\{i_a\}\times D_a$. The strong matrix $A^+$ additionally sets to one the entry of row $i_{r-1}$ in column $T_r$. The last column of the weak matrix is zero throughout, so its value is zero. In the strong matrix, the uniform mixture of the marked rows guarantees $1/r$. Choosing a column from the support of each marked row and mixing these columns uniformly caps every row payoff at $1/r$. Thus the strong value is exactly $1/r$.
+
+For estimation with tolerance $\varepsilon$, the two intervals of valid estimates are disjoint whenever $2\varepsilon<1/r$. For strategies it suffices to consider the weak matrix. Any strategies $x,y$ satisfy $\min_j(x^\top A^-)_j=0$ and $\max_i(A^-y)_i=\max_a y(D_a)$. If the full gap is at most $s$, then $y(D_a)\le s$ for each $a$, hence $y(T_r)\ge1-rs$. If each player's regret is at most $s$, the full gap is at most $2s$, and similarly $y(T_r)\ge1-2rs$.
+
+\textbf{Batchwise revelation.}
+Fix the private tape and consider first an algorithm using at most $B$ queries on every transcript. A simulator answers the first $2r-1$ batches in order. It reveals $i_a$ only after the addresses in batch $2a+1$ have been chosen, and provisionally answers as if that row were one throughout $T_a$. If batch $2a+2$ exists, only after its addresses have been chosen does it reveal $T_{a+1}$. From then on it answers as if the row were one precisely on $D_a$. The new labels are used only by the simulator. The algorithm sees the payoffs at the queried addresses. Fully revealed rows receive their true payoffs, and as yet unrevealed rows provisionally receive zero. A repeated address receives its first answer. Up to the first discrepancy, the real and simulated transcripts induce identical query addresses.
+
+\begin{samepage}
+\textbf{Probability of a discrepancy at a single address.}
+Conditional on the prefix revealed by the start of a batch, its addresses are fixed. For an answer in batch $2a+1$ or $2a+2$ to differ from the true matrix, the chosen address must hit both a marked row still unrevealed at the start of the batch and the column set $T_{a+1}$. The hidden row and column labels are independent, so the conditional probability for an address is at most
+\[
+       p_n=\frac{r}{n-r}\,\max_{0\le a<r}\frac{t_{a+1}}{t_a}
+          \le\frac{2r}{n-r} n^{-1/r}.
+\]
+\end{samepage}
+Take a union bound over the new addresses selected on each simulated prefix and then average over the prefixes. The address of the first discrepancy must be among those selected by the simulator in that batch. Thus for either true matrix the probability of deviating from the simulated transcript is at most $Bp_n$. The last batch reveals only the final marked row. When the simulator produces its output, the sole column of $T_r$ is still uniform in $T_{r-1}$. Given the simulated strategy, the probability that it assigns mass at least $c>0$ to this column is at most $1/(c\,t_{r-1})$. Taking the positive constant $c=1-rs$ or $c=1-2rs$ bounds the average success probability on the weak matrix for the respective strategy task by $Bp_n+1/(c\,t_{r-1})$. For estimation choose the strong or weak matrix with equal probability. When their valid intervals are disjoint, the same simulated output can be correct for at most one of them. The average success probability is therefore at most $1/2+Bp_n$.
+
+\textbf{Expected budget and necessary batch count.}
+Take $B=\lceil12q_s(n)\rceil$ and truncate before sending a whole batch that might exceed the cap, as in Appendix A.5.2. For each fixed input $A$, let $E_A$ be the event that the original algorithm succeeds and pays at most $B$. Markov's inequality gives $\Pr_\omega(E_A)\ge7/12$. For each $(A,\omega)$ with $\omega\in E_A$, the truncated rule follows the original transcript and succeeds. Averaging over the independently sampled hard input and private tape gives $q_s(n)=\Omega_{r,s}(n^{1+1/r})$ from the estimation and strategy bounds separately. For full gap $s$ or estimation error $s/2$, take $r=\lceil1/s\rceil-1$, so $rs<1$. For individual regret $s$ or estimation error $s$, take $r=\lceil1/(2s)\rceil-1$, so $2rs<1$. We fix $s$ and the corresponding $r$ before letting the dimension grow. A near-linear budget therefore rules out algorithms using at most $2r-1$ batches.
+
+\textbf{Corollary (entry lower bound for a given batch count).}
+For an integer $R\ge2$, put $r=\lfloor R/2\rfloor+1$. If $rs<1$, any algorithm using at most $R$ batches requires $\Omega_{r,s}(n^{1+1/r})$ worst-case expected queries for full gap $s$ alone or for estimation error $s/2$ alone, since $R\le2r-1$. For example, at $s=1/100$, taking $19$ batches gives $r=10$ and the lower bound $\Omega(n^{11/10})$. For $197$ batches we take $r=99$ and still obtain $\Omega(n^{100/99})$.
+
+Now take $R=\lfloor C/\sqrt{s}\rfloor$ with $C>0$ fixed. Then $r\le(C/2+1)/\sqrt{s}$ and $rs<1$ for each sufficiently small fixed $s$, so
+\[
+        q_s(n)=\Omega_{C,s}\!\left(n^{\,1+\sqrt{s}/(C/2+1)}\right)
+        \qquad (n\to\infty).
+\]
+The excess exponent from this hidden column chain tends to zero with $s$. Appendix A.5 uses a multisegment hidden prefix to give a positive excess exponent depending only on $C$ under the same batch limit.

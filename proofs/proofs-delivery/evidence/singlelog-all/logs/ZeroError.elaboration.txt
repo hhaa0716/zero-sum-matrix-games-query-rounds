@@ -1,0 +1,3 @@
+'Paper01.Upper.ZeroError.verify_always_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.Upper.ZeroError.empirical_accept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.Upper.ZeroError.observed_lines_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]

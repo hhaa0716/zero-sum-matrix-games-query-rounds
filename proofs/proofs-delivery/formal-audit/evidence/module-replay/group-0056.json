@@ -1,0 +1,14 @@
+{
+  "SamplingWeights": "7c61fa2efdd4745e32df403d79d1c94fe518e967cbe8bb7d7b9e52c46d7b040f",
+  "SearchAggregation": "59604994fb307032e533ceeba67bd7419b56bf03b71cdbc0a86973130664fac6",
+  "SearchBound": "227bb57094ba1500a80bedfe89ec1cadd75a0687e5fc0244c104e899dad825e2",
+  "SearchLower": "85419432eb478a7c574ff9b2df812f0af1dfd8cd6be530e20579f7794c82f2e9",
+  "SearchOracle": "5b745d308a123789e96f44740a98db09ec04a95360f4b1b82842d3ba935c0afb",
+  "SearchQueryModel": "5afba5841e6be1125f748648ebac001cafca54ab3498cd08305373415cc23af1",
+  "SearchWitness": "47f7cdf663cd522a84714c304636dcbea3417b400e3faa9851b60e2536b35382",
+  "SectionEight": "e78f2c3e8ce944788fc2593c8329962acb8bcc1002209c978b7bb7797e077abf",
+  "SeededStages": "4453f98c93668f677800aa2e2f8bcee3bacc8d7e65a7b827ab1dd4d0678f9b34",
+  "SparseAlgorithm": "5c3f93dbedb995f1b05c2bf3b43a2fc346449196d924638bef57fa4ea792f10b",
+  "SparseBaseline": "1484e34d3fd9f8c05ff6f6427c814ed0280d68b4f13142b262f8fdb2a37dd213",
+  "SparseCost": "77dd7f8b9e689c4667e6df1156b733da7d9819324cb32bbec82ce35f3541baac"
+}

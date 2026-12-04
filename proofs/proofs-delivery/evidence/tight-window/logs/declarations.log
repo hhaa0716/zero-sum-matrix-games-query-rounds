@@ -1,0 +1,24 @@
+MODULE	ScannerWholeBridge
+THEOREM	ScannerWholeBridge	BinaryReduction.ScannerWholeBridge.family	propext,Classical.choice,Quot.sound
+THEOREM	ScannerWholeBridge	BinaryReduction.ScannerWholeBridge.classical_budget	propext,Classical.choice,Quot.sound
+THEOREM	ScannerWholeBridge	BinaryReduction.ScannerWholeBridge.family._proof_1_1	propext,Quot.sound
+THEOREM	ScannerWholeBridge	_private.ScannerWholeBridge.0.BinaryReduction.ScannerWholeBridge.projected_good	propext,Classical.choice,Quot.sound
+THEOREM	ScannerWholeBridge	_private.ScannerWholeBridge.0.BinaryReduction.ScannerWholeBridge.Witness.mk.injEq	propext,Classical.choice,Quot.sound
+THEOREM	ScannerWholeBridge	_private.ScannerWholeBridge.0.BinaryReduction.ScannerWholeBridge.Witness.mk.sizeOf_spec	propext,Classical.choice,Quot.sound
+THEOREM	ScannerWholeBridge	BinaryReduction.ScannerWholeBridge.window	propext,Classical.choice,Quot.sound
+THEOREM	ScannerWholeBridge	_private.ScannerWholeBridge.0.BinaryReduction.ScannerWholeBridge.Witness.mk.inj	propext,Classical.choice,Quot.sound
+THEOREM	ScannerWholeBridge	_private.ScannerWholeBridge.0.BinaryReduction.ScannerWholeBridge.Witness.inh	propext,Classical.choice,Quot.sound
+THEOREM	ScannerWholeBridge	BinaryReduction.ScannerWholeBridge.at_dimension	propext,Classical.choice,Quot.sound
+THEOREM	ScannerWholeBridge	_private.ScannerWholeBridge.0.BinaryReduction.ScannerWholeBridge.Witness.works	propext,Classical.choice,Quot.sound
+THEOREM	ScannerWholeBridge	_private.ScannerWholeBridge.0.BinaryReduction.ScannerWholeBridge.has_witness	propext,Classical.choice,Quot.sound
+MODULE	TightBudgetModel
+THEOREM	TightBudgetModel	BinaryReduction.ScannerWholeBridge.AtBudget.to_admissible	propext,Classical.choice,Quot.sound
+MODULE	TightWholeWindow
+THEOREM	TightWholeWindow	BinaryReduction.TightWholeWindow.SingleLogBudget._proof_1	propext
+THEOREM	TightWholeWindow	BinaryReduction.TightWholeWindow.upper	propext,Classical.choice,Quot.sound
+THEOREM	TightWholeWindow	BinaryReduction.TightWholeWindow.five_batch_window	propext,Classical.choice,Quot.sound
+THEOREM	TightWholeWindow	BinaryReduction.TightWholeWindow.to_admissible	propext,Classical.choice,Quot.sound
+THEOREM	TightWholeWindow	BinaryReduction.TightWholeWindow.nearlinear	propext,Classical.choice,Quot.sound
+THEOREM	TightWholeWindow	BinaryReduction.TightWholeWindow.optimal_isLeast	propext,Classical.choice,Quot.sound
+THEOREM	TightWholeWindow	BinaryReduction.TightWholeWindow.optimal_coefficient_two	propext,Classical.choice,Quot.sound
+THEOREM	TightWholeWindow	BinaryReduction.TightWholeWindow.one_percent	propext,Classical.choice,Quot.sound

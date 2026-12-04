@@ -1,0 +1,12 @@
+name = "Upper201Audit"
+version = "0.1.0"
+defaultTargets = ["Upper201Audit"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[require]]
+name = "BatchGapAudit"
+path = "../../01-批数差距/Lean"
+
+[[lean_lib]]
+name = "Upper201Audit"
+roots = ["GridDecoderBase", "GridIsolated", "GridMasses", "GridPromiseRule", "GridRigidity", "GridStreamCompiler", "ObservedAdaptive", "ObservedRange", "ObservedRule", "ObservedStop", "Upper201Audit", "VanishingSlack"]

@@ -1,0 +1,5781 @@
+{
+  "toolchain": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "external_commits": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "lake_projects": {
+    "diagonal/project": [
+      "DiagActualDraws",
+      "DiagAlgorithm",
+      "DiagCoarseCost",
+      "DiagCoarseStage",
+      "DiagCompose",
+      "DiagFine",
+      "DiagFiniteUpper",
+      "DiagFrontBridge",
+      "DiagGoodHistory",
+      "DiagGridProb",
+      "DiagParamFacts",
+      "DiagParameter",
+      "DiagParams",
+      "DiagPolicyRound",
+      "DiagProduct",
+      "DiagSpeed",
+      "DiagTotals",
+      "DiagTrialEnd",
+      "DiagTrialProbability",
+      "DiagTwoRate",
+      "DiagWindowDecode",
+      "DiagWindowExecution",
+      "DiagonalBinaryLower",
+      "DiagonalBudgetArithmetic",
+      "DiagonalCoarse",
+      "DiagonalConfidence",
+      "DiagonalDraws",
+      "DiagonalGateParameters",
+      "DiagonalInterpolate",
+      "DiagonalValueMain"
+    ],
+    "frontier/project": [
+      "FrontAllPrecision",
+      "FrontBatchOpt",
+      "FrontBitAllPrecision",
+      "FrontBitBlocks",
+      "FrontBitCell",
+      "FrontBitDeadline",
+      "FrontBitDeadlineCost",
+      "FrontBitFinite",
+      "FrontBitFiniteCore",
+      "FrontBitGrid",
+      "FrontBitPay",
+      "FrontBitRateCore",
+      "FrontBitRates",
+      "FrontBitRegular",
+      "FrontBitSpec",
+      "FrontBitTransfer",
+      "FrontBitWitness",
+      "FrontBlind",
+      "FrontBudget",
+      "FrontCellMeasure",
+      "FrontCenterSampling",
+      "FrontCert",
+      "FrontCirculant",
+      "FrontCoarseCount",
+      "FrontCoarsePay",
+      "FrontCoarseZero",
+      "FrontConcreteCore",
+      "FrontConcreteK",
+      "FrontCover",
+      "FrontCritical",
+      "FrontDeadlineCost",
+      "FrontDigitBoard",
+      "FrontDigitCoupling",
+      "FrontDigitLocal",
+      "FrontDigitTrace",
+      "FrontEncoding",
+      "FrontExponentFloor",
+      "FrontFeasible",
+      "FrontFiber",
+      "FrontFineDeadline",
+      "FrontGame",
+      "FrontGameSearch",
+      "FrontGeneral",
+      "FrontGlobalRate",
+      "FrontGoodHistory",
+      "FrontGrid",
+      "FrontGridExecution",
+      "FrontGridProbability",
+      "FrontGridRate",
+      "FrontHistCost",
+      "FrontHistInvariant",
+      "FrontHistLocal",
+      "FrontHistPolicy",
+      "FrontHistRandom",
+      "FrontHistory",
+      "FrontInverse",
+      "FrontInverseMain",
+      "FrontLargePremium",
+      "FrontLocalGame",
+      "FrontLocalSets",
+      "FrontMain",
+      "FrontMainAll",
+      "FrontMainCore",
+      "FrontMass",
+      "FrontPadNative",
+      "FrontPadSize",
+      "FrontPointwise",
+      "FrontPointwiseCore",
+      "FrontPolicyRound",
+      "FrontPositiveBatch",
+      "FrontPowerCurve",
+      "FrontPrivatePath",
+      "FrontProbe",
+      "FrontProbeRandom",
+      "FrontQuadraticOpt",
+      "FrontQuadraticRead",
+      "FrontQueryRate",
+      "FrontRates",
+      "FrontRatesAll",
+      "FrontRoundRandom",
+      "FrontSearchCore",
+      "FrontSearchMass",
+      "FrontSearchTransfer",
+      "FrontSearchWitness",
+      "FrontSingleLayer",
+      "FrontSquareRoot",
+      "FrontStageRandom",
+      "FrontSurvivor",
+      "FrontTerminal",
+      "FrontTransfer",
+      "FrontTrialEnd",
+      "FrontTrialProbability",
+      "FrontTwoBatch",
+      "FrontTwoRate",
+      "FrontUpperBridge",
+      "FrontUpperBroad",
+      "FrontUpperMain",
+      "FrontUpperParameters",
+      "FrontUpperSetup",
+      "FrontWitness",
+      "FrontWord",
+      "FrontWorld",
+      "FrontierOverlayAudit",
+      "FrontierPay",
+      "FrontierPaySearch",
+      "PairMappedQuery",
+      "PairPadGame"
+    ],
+    "gap/project": [
+      "GapBoundedCramer",
+      "GapCut",
+      "GapCutFit",
+      "GapCutIndex",
+      "GapCutIndexedFit",
+      "GapCutLocal",
+      "GapCutProgress",
+      "GapCutRepresent",
+      "GapEndBudget",
+      "GapEndDual",
+      "GapEndDualPaid",
+      "GapEndDualReport",
+      "GapEndFinitePhase",
+      "GapEndHistoryMeas",
+      "GapEndImplemented",
+      "GapEndLaw",
+      "GapEndLowerBand",
+      "GapEndLowerBlock",
+      "GapEndLowerCost",
+      "GapEndLowerEmulate",
+      "GapEndLowerFinite",
+      "GapEndLowerMain",
+      "GapEndLowerMatched",
+      "GapEndLowerParam",
+      "GapEndLowerTrivial",
+      "GapEndManyBound",
+      "GapEndMargin",
+      "GapEndModel",
+      "GapEndModelCap",
+      "GapEndObservable",
+      "GapEndPaidBridge",
+      "GapEndPaidMany",
+      "GapEndPhase",
+      "GapEndPhaseConfidence",
+      "GapEndPhaseMany",
+      "GapEndPhaseManyCore",
+      "GapEndPhasePotential",
+      "GapEndPhaseRisk",
+      "GapEndPhaseRun",
+      "GapEndPhaseStop",
+      "GapEndPick",
+      "GapEndPotential",
+      "GapEndProposal",
+      "GapEndProtocol",
+      "GapEndPublic",
+      "GapEndRates",
+      "GapEndRead",
+      "GapEndResult",
+      "GapEndResultMeas",
+      "GapEndScore",
+      "GapEndSelect",
+      "GapEndSymmetry",
+      "GapEndTerminal",
+      "GapEndUniform",
+      "GapEndUniformBridge",
+      "GapEndUniformMany",
+      "GapEndUniformPhase",
+      "GapEndWeights",
+      "GapEntropy",
+      "GapEntropyPath",
+      "GapEntropyTail",
+      "GapExecCenter",
+      "GapExecCenterActual",
+      "GapExecCenterCut",
+      "GapExecCenterPath",
+      "GapExecCenterTree",
+      "GapExecDraw",
+      "GapExecLayout",
+      "GapExecMarginal",
+      "GapExecProtocol",
+      "GapExecSolver",
+      "GapExecTree",
+      "GapExtremeMax",
+      "GapGameDenominator",
+      "GapGameLP",
+      "GapInterCost",
+      "GapInterDefs",
+      "GapInterFinite",
+      "GapInterMain",
+      "GapNoise",
+      "GapNoiseCoupled",
+      "GapNoiseEmpirical",
+      "GapNoiseJoint",
+      "GapNoiseMain",
+      "GapNoiseTree",
+      "GapProbeFitLaw",
+      "GapProbeMarginal",
+      "GapProbeRepresent",
+      "GapRadBoost",
+      "GapRadBoth",
+      "GapRadClass",
+      "GapRadConcentration",
+      "GapRadDeviation",
+      "GapRadGhost",
+      "GapRadGhostProduct",
+      "GapRadHinge",
+      "GapRadLayer",
+      "GapRadLayerFit",
+      "GapRadLinear",
+      "GapRadListProduct",
+      "GapRadMax",
+      "GapRadOpponent",
+      "GapRadProduct",
+      "GapRadPush",
+      "GapRadRadius",
+      "GapRadScale",
+      "GapRadShell",
+      "GapRadSign",
+      "GapRadUniform",
+      "GapRationalDirectional",
+      "GapRationalMinor",
+      "GapRationalProtocol",
+      "GapRationalReadout",
+      "GapRationalScale",
+      "GapRationalSparse",
+      "GapRationalSparseGeometry",
+      "GapRationalSupport",
+      "GapRationalSupportBridge",
+      "GapRationalVertex",
+      "GapThresholdCoverTree",
+      "GapThresholdGood",
+      "GapThresholdHistory",
+      "GapThresholdIndex",
+      "GapThresholdLeaf",
+      "GapThresholdNoise",
+      "GapThresholdOne",
+      "GapThresholdPay",
+      "GapThresholdProbability",
+      "GapThresholdTransfer",
+      "GapTierBalance",
+      "GapTierCompose",
+      "GapTierCost",
+      "GapTierFirst",
+      "GapTierFirstUse",
+      "GapTierLevels",
+      "GapTierLog",
+      "GapTierMain",
+      "GapTierMeas",
+      "GapTierMeasured",
+      "GapTierMeasuredCore",
+      "GapTierMeasuredSum",
+      "GapTierNumbers",
+      "GapTierNumerics",
+      "GapTierParams",
+      "GapTierPartition",
+      "GapTierPhysical",
+      "GapTierPilotScale",
+      "GapTierPrecision",
+      "GapTierProbe",
+      "GapTierReliability",
+      "GapTierRisk",
+      "GapTierSum",
+      "GapTierTransfer",
+      "GapTierTrial",
+      "GapTierWidth",
+      "GapTierWindow",
+      "GapTightPilot",
+      "GapTightPilotDefs"
+    ],
+    "lean": [
+      "AdaptiveTranscript",
+      "BudgetMatch",
+      "CachedCompiler",
+      "CausalCompiler",
+      "CausalComposition",
+      "CoinAveraging",
+      "CollisionBound",
+      "CrossAsymptotic",
+      "CrossAverage",
+      "CrossBudget",
+      "CrossCells",
+      "CrossCoins",
+      "CrossCompleteAudit",
+      "CrossCompress",
+      "CrossExplicitCompiler",
+      "CrossGoodCost",
+      "CrossHistory",
+      "CrossHit",
+      "CrossLocal",
+      "CrossLogSize",
+      "CrossMain",
+      "CrossNearLinear",
+      "CrossOptimal",
+      "CrossOracleCompiler",
+      "CrossOriginalModel",
+      "CrossParameters",
+      "CrossPlan",
+      "CrossPlanBase",
+      "CrossPlanCost",
+      "CrossRun",
+      "CrossTrimmed",
+      "CrossTrimmedRun",
+      "EstimatorBound",
+      "EstimatorLower",
+      "GameAlternative",
+      "HardClass",
+      "HiddenPathValues",
+      "IntervalQueryProtocol",
+      "IntervalSolver",
+      "InverseMix",
+      "NearAnswers",
+      "NearAsymptotics",
+      "NearBoardGame",
+      "NearBoards",
+      "NearCeil",
+      "NearExpected",
+      "NearExpectedModel",
+      "NearExpectedRates",
+      "NearMain",
+      "NearModel",
+      "NearOracle",
+      "NearPolylog",
+      "NearPrefix",
+      "NearRates",
+      "NearRisk",
+      "NearRiskCore",
+      "NearRiskTrace",
+      "NearSampling",
+      "NearSamplingAggregate",
+      "NearSamplingColumns",
+      "NearSamplingRows",
+      "NearSimulation",
+      "NearStrong",
+      "NearUnion",
+      "NearWeak",
+      "OriginalQueryUpper",
+      "OriginalStageCost",
+      "OriginalStageProtocol",
+      "OutputMatch",
+      "PathCollision",
+      "PathTranscript",
+      "PathValueBridge",
+      "PromisedFamily",
+      "RandomTransfer",
+      "RealPromise",
+      "Relabel",
+      "RoundBound",
+      "SamplingHit",
+      "SamplingNet",
+      "SearchAggregation",
+      "SearchBound",
+      "SearchLower",
+      "SearchOracle",
+      "SearchQueryModel",
+      "SearchWitness",
+      "SparseAlgorithm",
+      "SparseBaseline",
+      "SparseCost",
+      "SparseCostScale",
+      "SparseDual",
+      "SparseFeasible",
+      "SparseInput",
+      "SparseLocality",
+      "SparseMass",
+      "SparseMatching",
+      "SparseMix",
+      "SparseOuter",
+      "SparsePayoff",
+      "SparseProtocol",
+      "SparseProtocolCost",
+      "SparseRates",
+      "SparseRun",
+      "SparseSchedule",
+      "SparseScheduleCost",
+      "SparseTerminal",
+      "StageBudget",
+      "TerminalCompletion",
+      "ThresholdCounts",
+      "Truncation",
+      "UniformCompletion",
+      "ValueQueryModel",
+      "VirtualRow",
+      "ZeroError",
+      "ZeroErrorSampling"
+    ],
+    "mask/project": [
+      "CertLowerMixture",
+      "GapCertAccuracy",
+      "GapCertActual",
+      "GapCertCount",
+      "GapCertGap",
+      "GapCertMain",
+      "GapCertQueries",
+      "GapCertSampling",
+      "GapMaskAdaptive",
+      "GapMaskAverage",
+      "GapMaskCube",
+      "GapMaskExpected",
+      "GapMaskGuard",
+      "GapMaskGuardMain",
+      "GapMaskLocalValueBoard",
+      "GapMaskLocalValueCount",
+      "GapMaskLocalValueGap",
+      "GapMaskLocalValueMain",
+      "GapMaskMain",
+      "GapMaskOccupancy",
+      "GapMaskOracle",
+      "GapMaskPoolScale",
+      "GapMaskProbe",
+      "GapMaskRandomBoard",
+      "GapMaskRandomLaw",
+      "GapMaskRandomMain",
+      "GapMaskRandomRead",
+      "GapMaskRandomScheduled",
+      "GapMaskRandomTier",
+      "GapMaskRandomTwo",
+      "GapMaskSchedule",
+      "GapMaskWeightCost",
+      "GapMaskWeighted",
+      "GapScalarBoard",
+      "GapScalarMain",
+      "GapScalarMask",
+      "GapScalarMoment",
+      "GapScalarNative",
+      "GapScalarRisk",
+      "GapScalarScale",
+      "GapScalarSquare",
+      "GapScalarTail",
+      "GapScalarTailLaw",
+      "GapScalarTest",
+      "NeedleBoard",
+      "NeedleOptimal",
+      "NeedleSharp",
+      "NeedleTwo",
+      "NeedleWing",
+      "NeedleWingMain"
+    ],
+    "one-percent/01-201批/Lean": [
+      "FullAdaptiveUnion",
+      "GeoRectangle",
+      "GeoShell",
+      "GuardGeometry",
+      "GuardGeometryScale",
+      "NoiseConcentration",
+      "NoiseExploreBase",
+      "NoiseExponential",
+      "NoiseExposure",
+      "NoiseFiber",
+      "NoiseLaplace",
+      "NoiseWorld",
+      "NoisyTerminalCharge",
+      "Pair201Audit",
+      "PairAdaptive",
+      "PairBase",
+      "PairBoardFacts",
+      "PairCouple",
+      "PairDeterministic",
+      "PairEndToEnd",
+      "PairEnvelope",
+      "PairExpected",
+      "PairFinite",
+      "PairFiniteInput",
+      "PairFirst",
+      "PairGeneralDeterministic",
+      "PairHardRisk",
+      "PairHiddenMass",
+      "PairLabelRisk",
+      "PairLabels",
+      "PairMappedQuery",
+      "PairNoiseRisk",
+      "PairPadGame",
+      "PairPadTransfer",
+      "PairPowerExtend",
+      "PairRiskCore",
+      "PairRiskCount",
+      "PairScale",
+      "PairScaleLimit",
+      "PairScaleReady",
+      "PairSharperGeometry",
+      "PairSharperHardRisk",
+      "PairSharperPointwise",
+      "PairSharperScale",
+      "PairSharperTransfer",
+      "PairShell",
+      "PairUniform",
+      "PairUniformBase",
+      "PairVisible"
+    ],
+    "one-percent/01-201批/Upper": [
+      "GridDecoderBase",
+      "GridIsolated",
+      "GridMasses",
+      "GridPromiseRule",
+      "GridRigidity",
+      "GridStreamCompiler",
+      "ObservedAdaptive",
+      "ObservedRange",
+      "ObservedRule",
+      "ObservedStop",
+      "Upper201Audit",
+      "VanishingSlack"
+    ],
+    "one-percent/01-批数差距/Lean": [
+      "BatchGapAudit",
+      "FloorUpper",
+      "GuardCollision",
+      "GuardExpected",
+      "GuardForced",
+      "GuardHardRisk",
+      "GuardNoisePayoffs",
+      "GuardNoiseRisk",
+      "GuardPairPayoffs",
+      "GuardPayoffs",
+      "GuardReplay",
+      "GuardScale",
+      "GuardTraceRisk",
+      "MixtureObstruction",
+      "TunedOriginal",
+      "TunedUpper",
+      "VerifiedWindow"
+    ],
+    "one-percent/Lean01-NearLinear-Complete/lean": [
+      "AdaptiveTranscript",
+      "BudgetMatch",
+      "CachedCompiler",
+      "CausalCompiler",
+      "CausalComposition",
+      "CoinAveraging",
+      "CollisionBound",
+      "CrossAsymptotic",
+      "CrossAverage",
+      "CrossBudget",
+      "CrossCells",
+      "CrossCoins",
+      "CrossCompleteAudit",
+      "CrossCompress",
+      "CrossExplicitCompiler",
+      "CrossGoodCost",
+      "CrossHistory",
+      "CrossHit",
+      "CrossLocal",
+      "CrossLogSize",
+      "CrossMain",
+      "CrossNearLinear",
+      "CrossOptimal",
+      "CrossOracleCompiler",
+      "CrossOriginalModel",
+      "CrossParameters",
+      "CrossPlan",
+      "CrossPlanBase",
+      "CrossPlanCost",
+      "CrossRun",
+      "CrossTrimmed",
+      "CrossTrimmedRun",
+      "EstimatorBound",
+      "EstimatorLower",
+      "GameAlternative",
+      "HardClass",
+      "HiddenPathValues",
+      "IntervalQueryProtocol",
+      "IntervalSolver",
+      "InverseMix",
+      "NearAnswers",
+      "NearAsymptotics",
+      "NearBoardGame",
+      "NearBoards",
+      "NearCeil",
+      "NearExpected",
+      "NearExpectedModel",
+      "NearExpectedRates",
+      "NearMain",
+      "NearModel",
+      "NearOracle",
+      "NearPolylog",
+      "NearPrefix",
+      "NearRates",
+      "NearRisk",
+      "NearRiskCore",
+      "NearRiskTrace",
+      "NearSampling",
+      "NearSamplingAggregate",
+      "NearSamplingColumns",
+      "NearSamplingRows",
+      "NearSimulation",
+      "NearStrong",
+      "NearUnion",
+      "NearWeak",
+      "OriginalQueryUpper",
+      "OriginalStageCost",
+      "OriginalStageProtocol",
+      "OutputMatch",
+      "PathCollision",
+      "PathTranscript",
+      "PathValueBridge",
+      "PromisedFamily",
+      "RandomTransfer",
+      "RealPromise",
+      "Relabel",
+      "RoundBound",
+      "SamplingHit",
+      "SamplingNet",
+      "SearchAggregation",
+      "SearchBound",
+      "SearchLower",
+      "SearchOracle",
+      "SearchQueryModel",
+      "SearchWitness",
+      "SparseAlgorithm",
+      "SparseBaseline",
+      "SparseCost",
+      "SparseCostScale",
+      "SparseDual",
+      "SparseFeasible",
+      "SparseInput",
+      "SparseLocality",
+      "SparseMass",
+      "SparseMatching",
+      "SparseMix",
+      "SparseOuter",
+      "SparsePayoff",
+      "SparseProtocol",
+      "SparseProtocolCost",
+      "SparseRates",
+      "SparseRun",
+      "SparseSchedule",
+      "SparseScheduleCost",
+      "SparseTerminal",
+      "StageBudget",
+      "TerminalCompletion",
+      "ThresholdCounts",
+      "Truncation",
+      "UniformCompletion",
+      "ValueQueryModel",
+      "VirtualRow",
+      "ZeroError",
+      "ZeroErrorSampling"
+    ],
+    "project": [
+      "AdaptiveSuccess",
+      "AdaptiveTranscript",
+      "BatchListPlan",
+      "BudgetMatch",
+      "CachedCompiler",
+      "CachedRandomizedCompiler",
+      "CausalCompiler",
+      "CausalComposition",
+      "CenterObjectives",
+      "CoinAveraging",
+      "CollisionBound",
+      "ColumnSampling",
+      "CommonSubgradient",
+      "CostPadding",
+      "CrossAsymptotic",
+      "CrossAverage",
+      "CrossBudget",
+      "CrossCells",
+      "CrossCoins",
+      "CrossCompleteAudit",
+      "CrossCompress",
+      "CrossExplicitCompiler",
+      "CrossGoodCost",
+      "CrossHistory",
+      "CrossHit",
+      "CrossLocal",
+      "CrossLogSize",
+      "CrossMain",
+      "CrossNearLinear",
+      "CrossOptimal",
+      "CrossOracleCompiler",
+      "CrossOriginalModel",
+      "CrossParameters",
+      "CrossPlan",
+      "CrossPlanBase",
+      "CrossPlanCost",
+      "CrossRun",
+      "CrossTrimmed",
+      "CrossTrimmedRun",
+      "DegreeOne",
+      "DegreeOneAlgorithm",
+      "DegreeOneCompiled",
+      "DegreeOneCounting",
+      "DegreeOneHard",
+      "DegreeOneOptimal",
+      "DegreeOneProtocol",
+      "DegreeOneSaddle",
+      "DegreeOneSelection",
+      "DegreeTwoExecutor",
+      "DegreeZero",
+      "DenseBasicAsymptotic",
+      "DenseBasicCost",
+      "DenseBasicSchedule",
+      "DenseBasicTrace",
+      "DenseCenterParameters",
+      "DenseCenters",
+      "DenseConfidence",
+      "DenseCounts",
+      "DenseDrawRound",
+      "DenseExplicit",
+      "DenseLocalLaw",
+      "DenseLowerAdapters",
+      "DenseLowerMatch",
+      "DenseMain",
+      "DenseMainSeed",
+      "DenseMatching",
+      "DenseOuter",
+      "DensePairCausal",
+      "DensePairStep",
+      "DensePathCost",
+      "DensePotential",
+      "DensePrefix",
+      "DensePrivateCausal",
+      "DenseQueryUpper",
+      "DenseRun",
+      "DenseSampling",
+      "DenseSchedule",
+      "DenseSeedCausal",
+      "DenseSeedSlot",
+      "DenseSeedStage",
+      "DenseStage",
+      "DenseStageAnswer",
+      "DenseStageCausality",
+      "DenseStageLaw",
+      "DenseStateKernel",
+      "DenseTapeTrace",
+      "DenseTransfer",
+      "DenseTrialOutcome",
+      "DenseTrialPaths",
+      "DenseUniformLaw",
+      "DenseUniformPath",
+      "DeterministicGuarantees",
+      "DrawApplications",
+      "DrawCounts",
+      "DyadicCount",
+      "DyadicParameters",
+      "EarlyPublic",
+      "EarlyPublicCausal",
+      "EarlyPublicDecision",
+      "EarlyPublicMeasured",
+      "EarlyPublicPlan",
+      "EarlyPublicProbability",
+      "EarlyPublicRaw",
+      "EarlyPublicRun",
+      "EarlyPublicStage",
+      "EmpiricalStep",
+      "EstimatorBound",
+      "EstimatorLower",
+      "FiniteImageLaw",
+      "FixedDenseBudget",
+      "FullAudit",
+      "GameAlternative",
+      "GroupMarks",
+      "GroupedCausality",
+      "GroupedCoupleStep",
+      "GroupedCutoff",
+      "GroupedDraws",
+      "GroupedEarlyExit",
+      "GroupedEarlyLaw",
+      "GroupedEarlyResources",
+      "GroupedFinalRates",
+      "GroupedKernel",
+      "GroupedMain",
+      "GroupedOuter",
+      "GroupedParameters",
+      "GroupedPathBudget",
+      "GroupedPathQueries",
+      "GroupedPrefix",
+      "GroupedPrivateAtom",
+      "GroupedPrivateMain",
+      "GroupedPrivateTrial",
+      "GroupedQueryUpper",
+      "GroupedReadState",
+      "GroupedRoundQueries",
+      "GroupedRowDraw",
+      "GroupedSafeTrial",
+      "GroupedSeedStage",
+      "GroupedSingleton",
+      "GroupedStageAnswer",
+      "GroupedStageCompiler",
+      "GroupedStageLaw",
+      "GroupedSurveyCode",
+      "GroupedTransition",
+      "GroupedTrial",
+      "GroupedUniformRates",
+      "HardClass",
+      "HiddenPathValues",
+      "HingeOptimality",
+      "HingeRational",
+      "InitialRows",
+      "IntervalQueryProtocol",
+      "IntervalSolver",
+      "InverseMix",
+      "LasVegasActual",
+      "LasVegasEntries",
+      "LasVegasRates",
+      "ManuscriptBudgets",
+      "ManuscriptIdentities",
+      "ManuscriptMixing",
+      "ManuscriptSampleSizes",
+      "MarkCounts",
+      "NearAnswers",
+      "NearAsymptotics",
+      "NearBoardGame",
+      "NearBoards",
+      "NearCeil",
+      "NearExpected",
+      "NearExpectedModel",
+      "NearExpectedRates",
+      "NearMain",
+      "NearModel",
+      "NearOracle",
+      "NearPolylog",
+      "NearPrefix",
+      "NearRates",
+      "NearRisk",
+      "NearRiskCore",
+      "NearRiskTrace",
+      "NearSampling",
+      "NearSamplingAggregate",
+      "NearSamplingColumns",
+      "NearSamplingNested",
+      "NearSamplingRows",
+      "NearSimulation",
+      "NearStrong",
+      "NearUnion",
+      "NearWeak",
+      "NearWeakIdentities",
+      "OriginalQueryUpper",
+      "OriginalStageCost",
+      "OriginalStageProtocol",
+      "OutputMatch",
+      "Paper01WindowAudit",
+      "PathCollision",
+      "PathTranscript",
+      "PathValueBridge",
+      "PrecisionBudget",
+      "ProductBad",
+      "PromisedFamily",
+      "RandomTransfer",
+      "RandomizedCompiler",
+      "RationalCenterDomain",
+      "RationalCenters",
+      "RationalDenseCharge",
+      "RationalFaceTest",
+      "RationalGame",
+      "RationalLP",
+      "RationalRestricted",
+      "RationalTestGame",
+      "RationalTrialThresholds",
+      "RealPromise",
+      "Relabel",
+      "RestrictedSolve",
+      "RoundBound",
+      "RowSampling",
+      "RowSelector",
+      "SamplingHit",
+      "SamplingNet",
+      "SamplingSeparation",
+      "SamplingWeights",
+      "SearchAggregation",
+      "SearchBound",
+      "SearchLower",
+      "SearchOracle",
+      "SearchQueryModel",
+      "SearchWitness",
+      "SectionEight",
+      "SeededStages",
+      "SparseAlgorithm",
+      "SparseBaseline",
+      "SparseCost",
+      "SparseCostScale",
+      "SparseDual",
+      "SparseExample",
+      "SparseFeasible",
+      "SparseInput",
+      "SparseInputUpper",
+      "SparseLocality",
+      "SparseMass",
+      "SparseMatching",
+      "SparseMix",
+      "SparseOuter",
+      "SparsePayoff",
+      "SparsePrivateWitness",
+      "SparseProtocol",
+      "SparseProtocolCost",
+      "SparseRates",
+      "SparseRun",
+      "SparseSchedule",
+      "SparseScheduleCost",
+      "SparseTerminal",
+      "SparseUpper",
+      "StageBudget",
+      "TerminalCompletion",
+      "ThresholdCounts",
+      "TrialPaths",
+      "TrialTree",
+      "Truncation",
+      "UniformBlocks",
+      "UniformCompletion",
+      "UniformTree",
+      "UniformTreePath",
+      "UniformTriple",
+      "UpperAudit",
+      "ValueQueryModel",
+      "VaryingReplay",
+      "VaryingSeed",
+      "VaryingTree",
+      "VirtualRow",
+      "WholeJointLower",
+      "WholeModel",
+      "WholeWindow",
+      "WindowLimit",
+      "WindowLimitAll",
+      "ZeroError",
+      "ZeroErrorSampling",
+      "ZeroPublicCausal",
+      "ZeroPublicFinal",
+      "ZeroPublicMeas",
+      "ZeroPublicProduct",
+      "ZeroPublicRisk",
+      "ZeroPublicSampler",
+      "ZeroPublicScale",
+      "ZeroPublicSchedule",
+      "ZeroPublicSingleton",
+      "ZeroPublicSolver"
+    ],
+    "tight/project": [
+      "TightActualBinary",
+      "TightBatchMachine",
+      "TightBinaryModel",
+      "TightBinaryReader",
+      "TightBlock",
+      "TightBudgetLower",
+      "TightCompression",
+      "TightCross",
+      "TightFamilyCertificate",
+      "TightFamilyLargeRun",
+      "TightFamilySparseRun",
+      "TightFamilyValue",
+      "TightFlat",
+      "TightFullTable",
+      "TightGeneralParams",
+      "TightGeometric",
+      "TightImplemented",
+      "TightLargeBinaryCost",
+      "TightLineRule",
+      "TightMWBasic",
+      "TightMWIdeal",
+      "TightMWMarkov",
+      "TightMWPotential",
+      "TightMWReadout",
+      "TightMWScalar",
+      "TightNativeProbe",
+      "TightOuter",
+      "TightParamBounds",
+      "TightParams",
+      "TightPool",
+      "TightPoolLaw",
+      "TightPoolPair",
+      "TightPrefixCost",
+      "TightPrefixRead",
+      "TightPrefixSearch",
+      "TightProbability",
+      "TightPublicFamily",
+      "TightSmallOracle",
+      "TightSparsePolicy",
+      "TightState",
+      "TightTails",
+      "TightTape",
+      "TightTerminalRead",
+      "TightValueBounds",
+      "TightValueMain",
+      "TightWeights"
+    ]
+  },
+  "additional_source": "one-percent/revision/bridge/PairWholeWindow.lean",
+  "source_modules": {
+    "DiagActualDraws": {
+      "source_sha256": "0b97a8f6089eb5929ac490244840910b82d21c6a4805b8b4c9cdd1dfe30ee1eb",
+      "origins": [
+        "diagonal/project/DiagActualDraws.lean"
+      ]
+    },
+    "DiagAlgorithm": {
+      "source_sha256": "808c73b3c8863126bf5460a3aaf31b83bc6f6c4895dac04be54aeea7be664416",
+      "origins": [
+        "diagonal/project/DiagAlgorithm.lean"
+      ]
+    },
+    "DiagCoarseCost": {
+      "source_sha256": "6e1d8efec605e88243efbbb2df10127300734a3479592dd7e5af406488459ebf",
+      "origins": [
+        "diagonal/project/DiagCoarseCost.lean"
+      ]
+    },
+    "DiagCoarseStage": {
+      "source_sha256": "6aa81c7102f82e4927e34fa25dc514e014be6f15769224d19308189edf133aa9",
+      "origins": [
+        "diagonal/project/DiagCoarseStage.lean"
+      ]
+    },
+    "DiagCompose": {
+      "source_sha256": "618b61b3694ba4ca53ae96c5925196261bd6880dd8aba099b417a31aac6ee3e5",
+      "origins": [
+        "diagonal/project/DiagCompose.lean"
+      ]
+    },
+    "DiagFine": {
+      "source_sha256": "8a86a327f98ad8ff86f9dd0b6c1f9cc6e59ebda3c471a0cac8d9c28de7bdd52a",
+      "origins": [
+        "diagonal/project/DiagFine.lean"
+      ]
+    },
+    "DiagFiniteUpper": {
+      "source_sha256": "c0a0bb0c6d611ce5ee851638e4605d6a374461e1c7fdec9a8fc118ea5152d8b3",
+      "origins": [
+        "diagonal/project/DiagFiniteUpper.lean"
+      ]
+    },
+    "DiagFrontBridge": {
+      "source_sha256": "0eddf2c9bcc34fd574b6fd2a885f906c23bb1fe626f6b735b41c280f36232f90",
+      "origins": [
+        "diagonal/project/DiagFrontBridge.lean"
+      ]
+    },
+    "DiagGoodHistory": {
+      "source_sha256": "3e1095d57e994ae02049a3ae2e700b8021d9364f72db13da8421a0d447464fb8",
+      "origins": [
+        "diagonal/project/DiagGoodHistory.lean"
+      ]
+    },
+    "DiagGridProb": {
+      "source_sha256": "036ab8cdcbb8b2227bfe456fa73ed05888749ae37506716bc1322d9e30622a7f",
+      "origins": [
+        "diagonal/project/DiagGridProb.lean"
+      ]
+    },
+    "DiagonalBinaryLower": {
+      "source_sha256": "40de8abbd9c1250fa1bf7f95409f9390252716242bbd1496fd38cd00a82a4128",
+      "origins": [
+        "diagonal/project/DiagonalBinaryLower.lean"
+      ]
+    },
+    "DiagonalBudgetArithmetic": {
+      "source_sha256": "35867443e46b0a73a5fc2c2ed4b806f597f80f5336decce042b4f828c2d81a7d",
+      "origins": [
+        "diagonal/project/DiagonalBudgetArithmetic.lean"
+      ]
+    },
+    "DiagonalCoarse": {
+      "source_sha256": "45ed39d4b9799246c5aff888fbecfeac7c20fffe46ca3b313ec7ed8061ca0aa9",
+      "origins": [
+        "diagonal/project/DiagonalCoarse.lean"
+      ]
+    },
+    "DiagonalConfidence": {
+      "source_sha256": "590553412251600e7f186f7fc2b5139d4df5536407d554d2b6161dc9bf48b7e4",
+      "origins": [
+        "diagonal/project/DiagonalConfidence.lean"
+      ]
+    },
+    "DiagonalDraws": {
+      "source_sha256": "5330105233a7b2667335fc44b95805d318089cf6885574471cbc00123423874a",
+      "origins": [
+        "diagonal/project/DiagonalDraws.lean"
+      ]
+    },
+    "DiagonalGateParameters": {
+      "source_sha256": "4971d4515ec34bba2ea80b7942895414a0f48899b8d8c3df2d445a1688a99061",
+      "origins": [
+        "diagonal/project/DiagonalGateParameters.lean"
+      ]
+    },
+    "DiagonalInterpolate": {
+      "source_sha256": "79fd1f3ba5a56a0fe8341df3da0392d9ee9c4ac33ed20920f2cb3de18c2f100c",
+      "origins": [
+        "diagonal/project/DiagonalInterpolate.lean"
+      ]
+    },
+    "DiagonalValueMain": {
+      "source_sha256": "9448fbb7180bfb05343a11e88f70775f82d1be0a3f25a777412fe203da42b128",
+      "origins": [
+        "diagonal/project/DiagonalValueMain.lean"
+      ]
+    },
+    "DiagParameter": {
+      "source_sha256": "d9995e7356e017d6ca389bdab8a274dab7c26cedbdb036e6e54b616a9811e14f",
+      "origins": [
+        "diagonal/project/DiagParameter.lean"
+      ]
+    },
+    "DiagParamFacts": {
+      "source_sha256": "137ab513a18f0a21b299cb50ccdc2f01418229342eaf32b4b0c6f2bcaa8077ad",
+      "origins": [
+        "diagonal/project/DiagParamFacts.lean"
+      ]
+    },
+    "DiagParams": {
+      "source_sha256": "aba7524d0a0c609c59fc02ff877be107fdaec67157f57e4d393cdc8a4905a7c6",
+      "origins": [
+        "diagonal/project/DiagParams.lean"
+      ]
+    },
+    "DiagPolicyRound": {
+      "source_sha256": "777ac62c6d77b565caa755b23d0efa596c7ed43b512b441d3c252dd14906ef37",
+      "origins": [
+        "diagonal/project/DiagPolicyRound.lean"
+      ]
+    },
+    "DiagProduct": {
+      "source_sha256": "7c9d0d34de147898a02e12855d1ac59699763e874b7d0adfc480600d786d0d9b",
+      "origins": [
+        "diagonal/project/DiagProduct.lean"
+      ]
+    },
+    "DiagSpeed": {
+      "source_sha256": "dcfc233cc927943f216d72f235f1ee38ea39ecff1b09d281868d1c0f2f75f621",
+      "origins": [
+        "diagonal/project/DiagSpeed.lean"
+      ]
+    },
+    "DiagTotals": {
+      "source_sha256": "c0c02ee57fcef517713757a75320c020d90f0c97e5cb70ad6373c02b795c3b7b",
+      "origins": [
+        "diagonal/project/DiagTotals.lean"
+      ]
+    },
+    "DiagTrialEnd": {
+      "source_sha256": "97caed5170be311c513112e5ab8f41c032721389f79fd507d181ca0a4b376168",
+      "origins": [
+        "diagonal/project/DiagTrialEnd.lean"
+      ]
+    },
+    "DiagTrialProbability": {
+      "source_sha256": "ce9dd0a829b89c596003f311bd0a4478379835b97a0095143f1ea9b3dafe8edd",
+      "origins": [
+        "diagonal/project/DiagTrialProbability.lean"
+      ]
+    },
+    "DiagTwoRate": {
+      "source_sha256": "d78f475c9320aa27e315636e741565b00c1ec7922d45d5b04db25d864bf2d432",
+      "origins": [
+        "diagonal/project/DiagTwoRate.lean"
+      ]
+    },
+    "DiagWindowDecode": {
+      "source_sha256": "31b4ba13aa37fb22a7d18529c0180f94901d9a70ab1cd073b238530a0900cf59",
+      "origins": [
+        "diagonal/project/DiagWindowDecode.lean"
+      ]
+    },
+    "DiagWindowExecution": {
+      "source_sha256": "8b0106fd23982d03cbc8734734c4ff9a68ac63d048c0cf03afd52ac79d9b9d39",
+      "origins": [
+        "diagonal/project/DiagWindowExecution.lean"
+      ]
+    },
+    "FrontAllPrecision": {
+      "source_sha256": "c37d42cb22ca178175e1f7c90e00e9bfb8967dd480531e22c6560f29c607f4b8",
+      "origins": [
+        "frontier/project/FrontAllPrecision.lean"
+      ]
+    },
+    "FrontBatchOpt": {
+      "source_sha256": "03f13ab99a022644937656c1b42da1b7f33d028b9feb64e8e7af7120a0b6928c",
+      "origins": [
+        "frontier/project/FrontBatchOpt.lean"
+      ]
+    },
+    "FrontBitAllPrecision": {
+      "source_sha256": "275eb36dee558d1de5181b94f3ea3d5c8d8c1fb174b19c6bfb6e8d8e99b7b178",
+      "origins": [
+        "frontier/project/FrontBitAllPrecision.lean"
+      ]
+    },
+    "FrontBitBlocks": {
+      "source_sha256": "80c5240aa426bbd13a2b02009c14a374a3aed7f8194bb5174a53780b4a2cb3f2",
+      "origins": [
+        "frontier/project/FrontBitBlocks.lean"
+      ]
+    },
+    "FrontBitCell": {
+      "source_sha256": "ce0e8ee80b2da1f60f07c3a7e5e35fd145f68c087767ba6c74ab99ce9be3ec0a",
+      "origins": [
+        "frontier/project/FrontBitCell.lean"
+      ]
+    },
+    "FrontBitDeadline": {
+      "source_sha256": "d827be32be77c37dfe339ba30341ef3f2f98496982f03352d0f2758e331eab98",
+      "origins": [
+        "frontier/project/FrontBitDeadline.lean"
+      ]
+    },
+    "FrontBitDeadlineCost": {
+      "source_sha256": "ec292a4fa8cdfaf36acb588475ac12e62a0f58a0dcad34f9f105e777115d77a3",
+      "origins": [
+        "frontier/project/FrontBitDeadlineCost.lean"
+      ]
+    },
+    "FrontBitFinite": {
+      "source_sha256": "505e5b2ff0515cf0ecc443685f12defbd732dea534dec0ff931653d93fdc517a",
+      "origins": [
+        "frontier/project/FrontBitFinite.lean"
+      ]
+    },
+    "FrontBitFiniteCore": {
+      "source_sha256": "6a61c39c82ef0e406275145921acaa3722abd2e5960c2cb8f46ec28f96e79873",
+      "origins": [
+        "frontier/project/FrontBitFiniteCore.lean"
+      ]
+    },
+    "FrontBitGrid": {
+      "source_sha256": "8f52777fc82d8482523ed8f6a6b47954d7a1ec51afede43e694af665969871eb",
+      "origins": [
+        "frontier/project/FrontBitGrid.lean"
+      ]
+    },
+    "FrontBitPay": {
+      "source_sha256": "086ebf02c75edcbea8c3f6abbd6f7a886f26b567840014e63c38c5df91dcf3da",
+      "origins": [
+        "frontier/project/FrontBitPay.lean"
+      ]
+    },
+    "FrontBitRateCore": {
+      "source_sha256": "2378b671cbdb549cdb4b803ba5e107db6c2c745d6c593cbd5738c0537d188416",
+      "origins": [
+        "frontier/project/FrontBitRateCore.lean"
+      ]
+    },
+    "FrontBitRates": {
+      "source_sha256": "912d409bef1efa4502e1925ab1a078b2d2c31cccbc2cb2707013c64344e221cc",
+      "origins": [
+        "frontier/project/FrontBitRates.lean"
+      ]
+    },
+    "FrontBitRegular": {
+      "source_sha256": "209e080dd191eaa7291064c3a159f4218a480229a16ad744af070dc4385fb4af",
+      "origins": [
+        "frontier/project/FrontBitRegular.lean"
+      ]
+    },
+    "FrontBitSpec": {
+      "source_sha256": "bebc201e7230a7f11bc00fd4e7c969a53d09c16ea8b43956e800c455fe832581",
+      "origins": [
+        "frontier/project/FrontBitSpec.lean"
+      ]
+    },
+    "FrontBitTransfer": {
+      "source_sha256": "94b9f6ebbe4b938e8dd96ac4329ac232677d4452a489c3ef2dd3be94573acd98",
+      "origins": [
+        "frontier/project/FrontBitTransfer.lean"
+      ]
+    },
+    "FrontBitWitness": {
+      "source_sha256": "4c77a2ff8bd4240ea556f9b06201cad552560cd641d85adec909070d7622a14f",
+      "origins": [
+        "frontier/project/FrontBitWitness.lean"
+      ]
+    },
+    "FrontBlind": {
+      "source_sha256": "7a3a7847c7602d194cde24c2e4bfa4a4162c8b20b5b5aa289a4cd74476bc43fa",
+      "origins": [
+        "frontier/project/FrontBlind.lean"
+      ]
+    },
+    "FrontBudget": {
+      "source_sha256": "00686ce2f496886c55f4712da260795f172553954e44d7f09e7f58ce544a8e18",
+      "origins": [
+        "frontier/project/FrontBudget.lean"
+      ]
+    },
+    "FrontCellMeasure": {
+      "source_sha256": "4e072245d4bc91f7a3c6ce9ef3bb0e61b51e7ac1728da4a7431b9fe0069f5cc3",
+      "origins": [
+        "frontier/project/FrontCellMeasure.lean"
+      ]
+    },
+    "FrontCenterSampling": {
+      "source_sha256": "d1b742073144a9714fca49a3e38bbcc6f5919c9e8ce603c75eebdea5b3cef8dc",
+      "origins": [
+        "frontier/project/FrontCenterSampling.lean"
+      ]
+    },
+    "FrontCert": {
+      "source_sha256": "1b2d3040ef63a764141c125d509d7cdb9124bb3973e0e06b63c6425fbfb4a619",
+      "origins": [
+        "frontier/project/FrontCert.lean"
+      ]
+    },
+    "FrontCirculant": {
+      "source_sha256": "d3030c60cfc2a29999e4f486207503cd200ebf9049bd33d3bf821680256edc60",
+      "origins": [
+        "frontier/project/FrontCirculant.lean"
+      ]
+    },
+    "FrontCoarseCount": {
+      "source_sha256": "be05034116fb08555d769369829ab7fe7b628ce0c254116ae8e6cad065587148",
+      "origins": [
+        "frontier/project/FrontCoarseCount.lean"
+      ]
+    },
+    "FrontCoarsePay": {
+      "source_sha256": "ef25c3f34d2426143877fe3d39b7947f5b9bb12cd2b6e3703cfafe16ac5f0544",
+      "origins": [
+        "frontier/project/FrontCoarsePay.lean"
+      ]
+    },
+    "FrontCoarseZero": {
+      "source_sha256": "895ebeaa274e6e99ec03bf9475a9ab6abe35ec1db8bcaf3a8eff7896bf5db2fb",
+      "origins": [
+        "frontier/project/FrontCoarseZero.lean"
+      ]
+    },
+    "FrontConcreteCore": {
+      "source_sha256": "4d7d788d8266a9064fe2012ef15f7d87eb31bb6626768c2a6c8e01ea03f73968",
+      "origins": [
+        "frontier/project/FrontConcreteCore.lean"
+      ]
+    },
+    "FrontConcreteK": {
+      "source_sha256": "8c3c75b5a1f74a62d69055ea61939b7796aabad846de99bb0a06ca7c8b9b8658",
+      "origins": [
+        "frontier/project/FrontConcreteK.lean"
+      ]
+    },
+    "FrontCover": {
+      "source_sha256": "0d8bcacc034b6f0efb6b73ec11cd701dafd75b61a4c9963191d1fbdc762d42f0",
+      "origins": [
+        "frontier/project/FrontCover.lean"
+      ]
+    },
+    "FrontCritical": {
+      "source_sha256": "3a578cf3e2fe794dd02c2365c47a24755759c080641f2c5295f6aa2bceef4f52",
+      "origins": [
+        "frontier/project/FrontCritical.lean"
+      ]
+    },
+    "FrontDeadlineCost": {
+      "source_sha256": "b9fbfadf869659e85450c595e97cefa73e1b41841cd3fd16652ee658601f4221",
+      "origins": [
+        "frontier/project/FrontDeadlineCost.lean"
+      ]
+    },
+    "FrontDigitBoard": {
+      "source_sha256": "c4f7c2e05d8064ac1c136f42b17ab0254ac3802c45af424e02178de8c2b6b846",
+      "origins": [
+        "frontier/project/FrontDigitBoard.lean"
+      ]
+    },
+    "FrontDigitCoupling": {
+      "source_sha256": "fa05ba54ec7a181f432473adfbf8668881cfa867a9853e8a7269d821c3f169fc",
+      "origins": [
+        "frontier/project/FrontDigitCoupling.lean"
+      ]
+    },
+    "FrontDigitLocal": {
+      "source_sha256": "07138cd836aaf676b3f81bf03a3a291d25a94b946973309597d782cb630f776d",
+      "origins": [
+        "frontier/project/FrontDigitLocal.lean"
+      ]
+    },
+    "FrontDigitTrace": {
+      "source_sha256": "b161f5d74fc23bb27023f9b4de3faa036d92285044e56c2d3b8f243e6bb48066",
+      "origins": [
+        "frontier/project/FrontDigitTrace.lean"
+      ]
+    },
+    "FrontEncoding": {
+      "source_sha256": "4e567620fb814a30165d4be5e8f917728cb3c2f4ef362eb70ad7b9a8d287a1c9",
+      "origins": [
+        "frontier/project/FrontEncoding.lean"
+      ]
+    },
+    "FrontExponentFloor": {
+      "source_sha256": "603522f3a07b3bc792d9bb59f21b4e02ff81e1f63ac2ff38eac4572c389659ac",
+      "origins": [
+        "frontier/project/FrontExponentFloor.lean"
+      ]
+    },
+    "FrontFeasible": {
+      "source_sha256": "05e07efde86ff9e588efeeb6d45cde2a34fd8537f1adce6438d970e7acb1b21f",
+      "origins": [
+        "frontier/project/FrontFeasible.lean"
+      ]
+    },
+    "FrontFiber": {
+      "source_sha256": "960d008d3eb3414cd7f5b0f864e91e41d2160fd338b0ce410c4558a5e114429f",
+      "origins": [
+        "frontier/project/FrontFiber.lean"
+      ]
+    },
+    "FrontFineDeadline": {
+      "source_sha256": "896f7eddbcc834b93026f0a6944ee702137c45502380d8c5d769b4c8cb06e710",
+      "origins": [
+        "frontier/project/FrontFineDeadline.lean"
+      ]
+    },
+    "FrontGame": {
+      "source_sha256": "88c300ebe6c0149abbc56ef9fd0fa871ca2f48872f0f99892be5773d8784c6c2",
+      "origins": [
+        "frontier/project/FrontGame.lean"
+      ]
+    },
+    "FrontGameSearch": {
+      "source_sha256": "a42d682f449c566879c04b85f82e2441fe9818e6b5d2897da16742e6bf9d5ac3",
+      "origins": [
+        "frontier/project/FrontGameSearch.lean"
+      ]
+    },
+    "FrontGeneral": {
+      "source_sha256": "62fe956042f5f7bf97861c33fcca270bb3901016909922bf2768f8e28896dcd5",
+      "origins": [
+        "frontier/project/FrontGeneral.lean"
+      ]
+    },
+    "FrontGlobalRate": {
+      "source_sha256": "8e0dcf8665fffb1d96cebc785ca98d44b31c786b727daec5f927c5224e76e833",
+      "origins": [
+        "frontier/project/FrontGlobalRate.lean"
+      ]
+    },
+    "FrontGoodHistory": {
+      "source_sha256": "6bb319d81a9c868857d4173abf7de0843dabdabb7327f12f6ba384897f39988e",
+      "origins": [
+        "frontier/project/FrontGoodHistory.lean"
+      ]
+    },
+    "FrontGrid": {
+      "source_sha256": "3b911401b30bc9aae619cbf6fc290b63964006e010ec5244e10763159129b0b7",
+      "origins": [
+        "frontier/project/FrontGrid.lean"
+      ]
+    },
+    "FrontGridExecution": {
+      "source_sha256": "9fd834dbccedde92c8d8c7cfc904cd6371d0a8cb1861faaf52070b020e9c2164",
+      "origins": [
+        "frontier/project/FrontGridExecution.lean"
+      ]
+    },
+    "FrontGridProbability": {
+      "source_sha256": "24b115930a427a91b5ebcba99cb6d78906c35f8501788f0a8964bf016d0d95c4",
+      "origins": [
+        "frontier/project/FrontGridProbability.lean"
+      ]
+    },
+    "FrontGridRate": {
+      "source_sha256": "9bd21d5f63b5ce711c8b171923957a6be4d9591202c5d85b2e53689912dc1e46",
+      "origins": [
+        "frontier/project/FrontGridRate.lean"
+      ]
+    },
+    "FrontHistCost": {
+      "source_sha256": "8fbeaf43cb5042afeb20385396acad2724f5c02582d1d9645c5a410c0e6bd23b",
+      "origins": [
+        "frontier/project/FrontHistCost.lean"
+      ]
+    },
+    "FrontHistInvariant": {
+      "source_sha256": "71d8a06aee96c8467be233ca34488242f17c3259914df10a6f40530312bbfb82",
+      "origins": [
+        "frontier/project/FrontHistInvariant.lean"
+      ]
+    },
+    "FrontHistLocal": {
+      "source_sha256": "720d91af51070a4b23e8a524683de9ed23a7e9d133fa4b7574c4d7a329e5f0ff",
+      "origins": [
+        "frontier/project/FrontHistLocal.lean"
+      ]
+    },
+    "FrontHistory": {
+      "source_sha256": "2a74f15ccbf80878469f2a6a1c31a01463dfdba275b37eafa1e1430c7835da6c",
+      "origins": [
+        "frontier/project/FrontHistory.lean"
+      ]
+    },
+    "FrontHistPolicy": {
+      "source_sha256": "d787b274ab5b5f1639dbcb4b6760c573cfba7be3403661eada865f7e78e6f0d0",
+      "origins": [
+        "frontier/project/FrontHistPolicy.lean"
+      ]
+    },
+    "FrontHistRandom": {
+      "source_sha256": "34b65174641a25e3fc7a0c2f5e5f998844acc0870af9fb6f7c9f663b49b0f5d6",
+      "origins": [
+        "frontier/project/FrontHistRandom.lean"
+      ]
+    },
+    "FrontierOverlayAudit": {
+      "source_sha256": "82de944d33f253aab9fec4422b9e990f9468ea1eaa813a727711fee9708b6f4c",
+      "origins": [
+        "frontier/project/FrontierOverlayAudit.lean"
+      ]
+    },
+    "FrontierPay": {
+      "source_sha256": "0e5eeb048df43ba796a88af104a2978855ae50ce9c4d8cb8755e1b126f5e3b80",
+      "origins": [
+        "frontier/project/FrontierPay.lean"
+      ]
+    },
+    "FrontierPaySearch": {
+      "source_sha256": "8d03e140e22a5faa29ef2a2f27e765ee35e3901f42fcb4efc474272ba93b7fa0",
+      "origins": [
+        "frontier/project/FrontierPaySearch.lean"
+      ]
+    },
+    "FrontInverse": {
+      "source_sha256": "18836e108a29a9fdd783fc0f9c79bebca76e0aa4a2fbd36ff308a64c90049bc0",
+      "origins": [
+        "frontier/project/FrontInverse.lean"
+      ]
+    },
+    "FrontInverseMain": {
+      "source_sha256": "4132585fd93750bbac473071b976fa18cbcf58fdf2bad1027675884fa7b7cee8",
+      "origins": [
+        "frontier/project/FrontInverseMain.lean"
+      ]
+    },
+    "FrontLargePremium": {
+      "source_sha256": "043a1439c31b94998b9bee4dbd82ceacf02f7ca786c87f6790cdaadc316b0db2",
+      "origins": [
+        "frontier/project/FrontLargePremium.lean"
+      ]
+    },
+    "FrontLocalGame": {
+      "source_sha256": "705cd544ab749f7198b06c30af9b05b0d5b30d8dc7d14170b23cd93ec1289f20",
+      "origins": [
+        "frontier/project/FrontLocalGame.lean"
+      ]
+    },
+    "FrontLocalSets": {
+      "source_sha256": "325cd5dbd7bb348a9dbbf2d9f95f2e4ede6bff9f196d335c5072afe8aed2dc93",
+      "origins": [
+        "frontier/project/FrontLocalSets.lean"
+      ]
+    },
+    "FrontMain": {
+      "source_sha256": "98f9bf766bfd63d6a90f75d20af187fd9e3c0c8bfbf6dd931050286772dad4aa",
+      "origins": [
+        "frontier/project/FrontMain.lean"
+      ]
+    },
+    "FrontMainAll": {
+      "source_sha256": "13d533932382d5016e705407354c3b98ef930f9494de602fe12e6d221c6390c1",
+      "origins": [
+        "frontier/project/FrontMainAll.lean"
+      ]
+    },
+    "FrontMainCore": {
+      "source_sha256": "0be95021dfb544ae957b05cea763f4b92c541f2332b71578bd2c06d96c63c681",
+      "origins": [
+        "frontier/project/FrontMainCore.lean"
+      ]
+    },
+    "FrontMass": {
+      "source_sha256": "83145d677e8bf991ead78e6ee9b88b313c302d5a2b01d2cd36339b249166fe48",
+      "origins": [
+        "frontier/project/FrontMass.lean"
+      ]
+    },
+    "FrontPadNative": {
+      "source_sha256": "d905328f4b66acf378332eaed9f4cc2a23942132b38bdbf505234ad62fb769ef",
+      "origins": [
+        "frontier/project/FrontPadNative.lean"
+      ]
+    },
+    "FrontPadSize": {
+      "source_sha256": "5acd1c1d9500c14e9b7d4de5cd9bb1454a6298e405b98de52e6c9ec27974053f",
+      "origins": [
+        "frontier/project/FrontPadSize.lean"
+      ]
+    },
+    "FrontPointwise": {
+      "source_sha256": "104967db2e68b1bfe567c30223d20f0bc37e3e1b4f32e586dbd586da84e8a98a",
+      "origins": [
+        "frontier/project/FrontPointwise.lean"
+      ]
+    },
+    "FrontPointwiseCore": {
+      "source_sha256": "fea1fe6907687e61c48fc6d6039c18dd0dd854b36a64821964703527a236d227",
+      "origins": [
+        "frontier/project/FrontPointwiseCore.lean"
+      ]
+    },
+    "FrontPolicyRound": {
+      "source_sha256": "437849694bc93d4ff74ea568d0dc8dae35874a742aa9fa83523a3788773b3599",
+      "origins": [
+        "frontier/project/FrontPolicyRound.lean"
+      ]
+    },
+    "FrontPositiveBatch": {
+      "source_sha256": "4213697e38fe944b9089d3303d96a2e219a4e187b63fc0cb3e3fbef686eebd65",
+      "origins": [
+        "frontier/project/FrontPositiveBatch.lean"
+      ]
+    },
+    "FrontPowerCurve": {
+      "source_sha256": "cbd7ae1e14af3fc45ccff937e9b86a0252bd7387574520646d23d97d2db16da8",
+      "origins": [
+        "frontier/project/FrontPowerCurve.lean"
+      ]
+    },
+    "FrontPrivatePath": {
+      "source_sha256": "3925732ca5b91cf54d4cbd1a7b46414fa5c7f3dc1f6709d99fc1241ce2eed03e",
+      "origins": [
+        "frontier/project/FrontPrivatePath.lean"
+      ]
+    },
+    "FrontProbe": {
+      "source_sha256": "cd587e1119f80c0a6ec34c07e2eded84555617b956704cac0e3171d79bca1f0a",
+      "origins": [
+        "frontier/project/FrontProbe.lean"
+      ]
+    },
+    "FrontProbeRandom": {
+      "source_sha256": "2d374e27ba4e1f1f41a5d27ecca4a1da38604d7bbfc83b8754fb84a77e5342ea",
+      "origins": [
+        "frontier/project/FrontProbeRandom.lean"
+      ]
+    },
+    "FrontQuadraticOpt": {
+      "source_sha256": "6c8c25dc8da6725047d631086b7b228f55fdc23034c00fdf761bdccf06190435",
+      "origins": [
+        "frontier/project/FrontQuadraticOpt.lean"
+      ]
+    },
+    "FrontQuadraticRead": {
+      "source_sha256": "8ccd55e2a673662cd236d790738b4d5fb3dd656ff43a855e708e62499e141108",
+      "origins": [
+        "frontier/project/FrontQuadraticRead.lean"
+      ]
+    },
+    "FrontQueryRate": {
+      "source_sha256": "1f11f536f64e2c2e00098aa27ce721219a8a2d5d427f581ff5cd12747db4e0f5",
+      "origins": [
+        "frontier/project/FrontQueryRate.lean"
+      ]
+    },
+    "FrontRates": {
+      "source_sha256": "30060906cbb2429dcb8cf0a40b814397e2a47768b6f852d82124e62c58febdae",
+      "origins": [
+        "frontier/project/FrontRates.lean"
+      ]
+    },
+    "FrontRatesAll": {
+      "source_sha256": "5898504eb35293027f728cd4ef215320c7e3463cff8d207676fb5e4ec33aa49d",
+      "origins": [
+        "frontier/project/FrontRatesAll.lean"
+      ]
+    },
+    "FrontRoundRandom": {
+      "source_sha256": "4c74529057b0d19cc55efd1b017a410f403d0d093382d8cc3d1405f0f31b4a4d",
+      "origins": [
+        "frontier/project/FrontRoundRandom.lean"
+      ]
+    },
+    "FrontSearchCore": {
+      "source_sha256": "30afa32e0d5f413946b32d731e376060c3e3c1a3d9101c854aafec0859a98ba9",
+      "origins": [
+        "frontier/project/FrontSearchCore.lean"
+      ]
+    },
+    "FrontSearchMass": {
+      "source_sha256": "17352a8ae82773e457148b4aa5f2a8db18d456aa706a93952a802a5ec33ebf7c",
+      "origins": [
+        "frontier/project/FrontSearchMass.lean"
+      ]
+    },
+    "FrontSearchTransfer": {
+      "source_sha256": "f117b2e17b825062bd8af472114d6dead270b37ac7ec5a5dcefa926376c74c91",
+      "origins": [
+        "frontier/project/FrontSearchTransfer.lean"
+      ]
+    },
+    "FrontSearchWitness": {
+      "source_sha256": "3d6acdf4328e46c70e04773991280a1d866dc0c70aa63a0b21bfdbd26598dc89",
+      "origins": [
+        "frontier/project/FrontSearchWitness.lean"
+      ]
+    },
+    "FrontSingleLayer": {
+      "source_sha256": "66658d12811ac7546ef14975469ecf4a01e9f935f886da9d74893cc43b13ec91",
+      "origins": [
+        "frontier/project/FrontSingleLayer.lean"
+      ]
+    },
+    "FrontSquareRoot": {
+      "source_sha256": "972e7beb8d03dd2a6ebec12e968c3241af16858803a61b775e0f02f9ae7f644b",
+      "origins": [
+        "frontier/project/FrontSquareRoot.lean"
+      ]
+    },
+    "FrontStageRandom": {
+      "source_sha256": "2d8326a13db085a43f1473a8b35191cc369cb650fb2cfc448f97220228585aa0",
+      "origins": [
+        "frontier/project/FrontStageRandom.lean"
+      ]
+    },
+    "FrontSurvivor": {
+      "source_sha256": "1948ad9725e34fa4de2e0e883aa5f261f492f192deae2cf2ddfc2d5b0e124f26",
+      "origins": [
+        "frontier/project/FrontSurvivor.lean"
+      ]
+    },
+    "FrontTerminal": {
+      "source_sha256": "c5d13d1ea1403f70c5baf1291c942275b00a19e73bf88717d3613a5a5055ee03",
+      "origins": [
+        "frontier/project/FrontTerminal.lean"
+      ]
+    },
+    "FrontTransfer": {
+      "source_sha256": "c97374b389f3710a57bdc476be8d4fc8699b349c5af96040043c6b2aab3cafba",
+      "origins": [
+        "frontier/project/FrontTransfer.lean"
+      ]
+    },
+    "FrontTrialEnd": {
+      "source_sha256": "408991732e032b0ca446221d52bcbfa6fd38d30f41ce2191270498bf1b8bc1a2",
+      "origins": [
+        "frontier/project/FrontTrialEnd.lean"
+      ]
+    },
+    "FrontTrialProbability": {
+      "source_sha256": "8a31e38187d1f13956b44b7fe94c2b6dcf9c63a1d1d7368400394f2e38d3ef5c",
+      "origins": [
+        "frontier/project/FrontTrialProbability.lean"
+      ]
+    },
+    "FrontTwoBatch": {
+      "source_sha256": "42248bbcd12225b84158330cd556c8c324f1ef2b11db0ee2a2320b35d554576c",
+      "origins": [
+        "frontier/project/FrontTwoBatch.lean"
+      ]
+    },
+    "FrontTwoRate": {
+      "source_sha256": "fcfe3a9d2505c60d8b7d25c2c60847b2d8c705acebbbace0e18a900e32dd76ff",
+      "origins": [
+        "frontier/project/FrontTwoRate.lean"
+      ]
+    },
+    "FrontUpperBridge": {
+      "source_sha256": "3e80dc4a5f04ac9b3eb211d21fd3fa8663a7f6a619949e1f740f9d904bc92749",
+      "origins": [
+        "frontier/project/FrontUpperBridge.lean"
+      ]
+    },
+    "FrontUpperBroad": {
+      "source_sha256": "b4e222f90a6c253d588bab66949f08b6604c606772c7802344e0a7a6ac5a0b0b",
+      "origins": [
+        "frontier/project/FrontUpperBroad.lean"
+      ]
+    },
+    "FrontUpperMain": {
+      "source_sha256": "c72a5bddaaecd79865bf5e2b501aa14499e39e810b9e5e57843d0f374b7ce061",
+      "origins": [
+        "frontier/project/FrontUpperMain.lean"
+      ]
+    },
+    "FrontUpperParameters": {
+      "source_sha256": "a1009d8363c7ea03e7016ccdfd18dcaf5cdb237040cdebec77f6ff2b0ca0017a",
+      "origins": [
+        "frontier/project/FrontUpperParameters.lean"
+      ]
+    },
+    "FrontUpperSetup": {
+      "source_sha256": "93d1b72c8fd158e90f8a36877e1aabdb1865352708704057a64dbf5b02806172",
+      "origins": [
+        "frontier/project/FrontUpperSetup.lean"
+      ]
+    },
+    "FrontWitness": {
+      "source_sha256": "be0c53f6c4a86503eec5de815afd0e389d1e5ca4113b1037bb1bf72c2ed9c591",
+      "origins": [
+        "frontier/project/FrontWitness.lean"
+      ]
+    },
+    "FrontWord": {
+      "source_sha256": "93128ecfeafef89c658b1727b4b9c58212bbd61cb3421a3a8ed80d1e1e3eecaa",
+      "origins": [
+        "frontier/project/FrontWord.lean"
+      ]
+    },
+    "FrontWorld": {
+      "source_sha256": "be2f5a092ed57babfcbeb2912f3b3623aa63a46b9b98a83a51983e02c8a5ccbc",
+      "origins": [
+        "frontier/project/FrontWorld.lean"
+      ]
+    },
+    "PairMappedQuery": {
+      "source_sha256": "abac84667973bd9f4dfc68ab160393fc909c06bc84348cc651bea855a58d2007",
+      "origins": [
+        "frontier/project/PairMappedQuery.lean",
+        "one-percent/01-201批/Lean/PairMappedQuery.lean"
+      ]
+    },
+    "PairPadGame": {
+      "source_sha256": "9a446cb95963513491e5061cac5a91844e1086c2ccb93db72d0f424f214d5261",
+      "origins": [
+        "frontier/project/PairPadGame.lean",
+        "one-percent/01-201批/Lean/PairPadGame.lean"
+      ]
+    },
+    "GapBoundedCramer": {
+      "source_sha256": "11a9c622dfa52c2d208e4d3cf096db0f313108b9f6166f4cd381bc40e8d32d8c",
+      "origins": [
+        "gap/project/GapBoundedCramer.lean"
+      ]
+    },
+    "GapCut": {
+      "source_sha256": "b5588569601a1b94cd630607583b37f5ecc94bc2ac8bcbc0762c4bd8a692c218",
+      "origins": [
+        "gap/project/GapCut.lean"
+      ]
+    },
+    "GapCutFit": {
+      "source_sha256": "ea93a07642ba9d8ce769b235046fde400feaaf711bf4a8c5708b08eda8a6e31f",
+      "origins": [
+        "gap/project/GapCutFit.lean"
+      ]
+    },
+    "GapCutIndex": {
+      "source_sha256": "b0c04589d660cc68b65a7de9635e1fb353ecd90cd955921a0c216c5d11da3b9e",
+      "origins": [
+        "gap/project/GapCutIndex.lean"
+      ]
+    },
+    "GapCutIndexedFit": {
+      "source_sha256": "3ba9539ad7a90b85e1f640a9ae642b318c91412360127b8c185027105016b289",
+      "origins": [
+        "gap/project/GapCutIndexedFit.lean"
+      ]
+    },
+    "GapCutLocal": {
+      "source_sha256": "7f90626e79028f65dbc2e64fc22f8f6d37f0de72c82276a5fc440aa8a4814563",
+      "origins": [
+        "gap/project/GapCutLocal.lean"
+      ]
+    },
+    "GapCutProgress": {
+      "source_sha256": "809a3b3fca1dbb56f0aab7d2c5f4197a821a0fc43c958df0a0463e1bbd2af05a",
+      "origins": [
+        "gap/project/GapCutProgress.lean"
+      ]
+    },
+    "GapCutRepresent": {
+      "source_sha256": "f87bb3edf8e4c93eba90355dee4171208ddb215dc33093a076eaa8e4dacf47ea",
+      "origins": [
+        "gap/project/GapCutRepresent.lean"
+      ]
+    },
+    "GapEndBudget": {
+      "source_sha256": "ebc378a8499fd8d88c40bc8eaa2a017d2d17e457ec9466e7c8630004ef7106fc",
+      "origins": [
+        "gap/project/GapEndBudget.lean"
+      ]
+    },
+    "GapEndDual": {
+      "source_sha256": "eb111337d9c41ae9f1d6539a4adb2ac90743f3c9e76ff54f09498dc9feac67e7",
+      "origins": [
+        "gap/project/GapEndDual.lean"
+      ]
+    },
+    "GapEndDualPaid": {
+      "source_sha256": "a7a339b67e6cc4cb75322e55ac0760dc1977be66cf46201348d1ec5416c3a8bd",
+      "origins": [
+        "gap/project/GapEndDualPaid.lean"
+      ]
+    },
+    "GapEndDualReport": {
+      "source_sha256": "f718ec5b47b2d6cebb59318cee1bc015d599bb55bc06a2d4518d335233e35486",
+      "origins": [
+        "gap/project/GapEndDualReport.lean"
+      ]
+    },
+    "GapEndFinitePhase": {
+      "source_sha256": "2670fd7dcb1ff4b79bce38d725b5526ba0786dec26d7a29d7d69d2567719c977",
+      "origins": [
+        "gap/project/GapEndFinitePhase.lean"
+      ]
+    },
+    "GapEndHistoryMeas": {
+      "source_sha256": "2cd627cb40cba86882b8fdd06238b6571e883c102538bae3b68fe9c4f8a4d6ea",
+      "origins": [
+        "gap/project/GapEndHistoryMeas.lean"
+      ]
+    },
+    "GapEndImplemented": {
+      "source_sha256": "1e9b782b21a15c3ec83788bad704576ac9bc53e549204156c0fc494f83141d52",
+      "origins": [
+        "gap/project/GapEndImplemented.lean"
+      ]
+    },
+    "GapEndLaw": {
+      "source_sha256": "e746279dab59a982c2eec8cc47f7e22a815850ed64eadb0090238c5fa60814a2",
+      "origins": [
+        "gap/project/GapEndLaw.lean"
+      ]
+    },
+    "GapEndLowerBand": {
+      "source_sha256": "9ad90c1acdb2f879d3486038f86f641402aeef8532ce8f54ab64e09a79a8019b",
+      "origins": [
+        "gap/project/GapEndLowerBand.lean"
+      ]
+    },
+    "GapEndLowerBlock": {
+      "source_sha256": "c3c4346db92398c85c41fde591bcceba25672d261e1492c8f8c7ed024e347553",
+      "origins": [
+        "gap/project/GapEndLowerBlock.lean"
+      ]
+    },
+    "GapEndLowerCost": {
+      "source_sha256": "0f15bb7f8d7471ad12a0b120b7376ca4aaa62f1cda52cc66eaba5601e6012280",
+      "origins": [
+        "gap/project/GapEndLowerCost.lean"
+      ]
+    },
+    "GapEndLowerEmulate": {
+      "source_sha256": "55048e5db3c7f1e21f14df92fdfe04814f967cbad8edee781c40cd0019922147",
+      "origins": [
+        "gap/project/GapEndLowerEmulate.lean"
+      ]
+    },
+    "GapEndLowerFinite": {
+      "source_sha256": "8e903266cc839662544e0a54f5738ebe74b0aa78aba2521f5260297c1981c972",
+      "origins": [
+        "gap/project/GapEndLowerFinite.lean"
+      ]
+    },
+    "GapEndLowerMain": {
+      "source_sha256": "4b9d5f191b94b64934a5a7cb4d6b331b6d7248af24190d5115682859608acf37",
+      "origins": [
+        "gap/project/GapEndLowerMain.lean"
+      ]
+    },
+    "GapEndLowerMatched": {
+      "source_sha256": "5243d3a2fdc754a67d63a1479ee38b9c497c5dabbf9934801de7143fa156d06c",
+      "origins": [
+        "gap/project/GapEndLowerMatched.lean"
+      ]
+    },
+    "GapEndLowerParam": {
+      "source_sha256": "4394781b1b2dca8a13db62133fedf18bfd3bdd134dd0046be12503cafaf1dc6f",
+      "origins": [
+        "gap/project/GapEndLowerParam.lean"
+      ]
+    },
+    "GapEndLowerTrivial": {
+      "source_sha256": "803898b15be58aac527d62b253cbd1dde53bbf7128bc8d4f761458551d01c2f7",
+      "origins": [
+        "gap/project/GapEndLowerTrivial.lean"
+      ]
+    },
+    "GapEndManyBound": {
+      "source_sha256": "13359ca8e8112be5c5d2a7046d769333296f624a9b5e4b65770705403c76c469",
+      "origins": [
+        "gap/project/GapEndManyBound.lean"
+      ]
+    },
+    "GapEndMargin": {
+      "source_sha256": "6b49390b249942763b854dc9e741316bf8d240b5550d667ebf047fcd1b18f449",
+      "origins": [
+        "gap/project/GapEndMargin.lean"
+      ]
+    },
+    "GapEndModel": {
+      "source_sha256": "4532f506ba00d59243c62170aba5f737911a05d9c4a0ec4da97865f7d0796c9a",
+      "origins": [
+        "gap/project/GapEndModel.lean"
+      ]
+    },
+    "GapEndModelCap": {
+      "source_sha256": "3eacb6a6fd6fbc997c148d0fa528fdd483a34dd63e0e4ed12ea71fbfc1796d93",
+      "origins": [
+        "gap/project/GapEndModelCap.lean"
+      ]
+    },
+    "GapEndObservable": {
+      "source_sha256": "5e396a19689fffc9fd2a87b019dbe327f4f86caf889d032f05ba80bd2dac5f86",
+      "origins": [
+        "gap/project/GapEndObservable.lean"
+      ]
+    },
+    "GapEndPaidBridge": {
+      "source_sha256": "0dc2347ea86c05e7df5601ff36223580b3928fabda31c937b605f3ab621f9bc6",
+      "origins": [
+        "gap/project/GapEndPaidBridge.lean"
+      ]
+    },
+    "GapEndPaidMany": {
+      "source_sha256": "543c845fa42ba0af1823f58a44347b32de0ff1212159fe2301bdc319f572872d",
+      "origins": [
+        "gap/project/GapEndPaidMany.lean"
+      ]
+    },
+    "GapEndPhase": {
+      "source_sha256": "4a5fede03574521634d9ec37ffecc00dcdca1f5cf4cc57e68bb1a961edfbb77f",
+      "origins": [
+        "gap/project/GapEndPhase.lean"
+      ]
+    },
+    "GapEndPhaseConfidence": {
+      "source_sha256": "31612e56d2c905e433c1aa767fbeb3990f84e3881761d2ef96d86ca3585dc7f5",
+      "origins": [
+        "gap/project/GapEndPhaseConfidence.lean"
+      ]
+    },
+    "GapEndPhaseMany": {
+      "source_sha256": "1f60228b40dedb1da1c8e9ba042b426bbdd3fcbc15ebbbea9dc180502030040d",
+      "origins": [
+        "gap/project/GapEndPhaseMany.lean"
+      ]
+    },
+    "GapEndPhaseManyCore": {
+      "source_sha256": "4aa990c61a3cfe87e058afe6145934242e1c9fde9865d2c5fd922bc19f5dfdc0",
+      "origins": [
+        "gap/project/GapEndPhaseManyCore.lean"
+      ]
+    },
+    "GapEndPhasePotential": {
+      "source_sha256": "32c10376b5775089f30e35e33969435dfd5d6c9db1203e79fb5fa051e964be1e",
+      "origins": [
+        "gap/project/GapEndPhasePotential.lean"
+      ]
+    },
+    "GapEndPhaseRisk": {
+      "source_sha256": "d1d1cfca85dc2699c26c4aad7d34afa5b8b50d3f830aedf726f4953a0474e0ca",
+      "origins": [
+        "gap/project/GapEndPhaseRisk.lean"
+      ]
+    },
+    "GapEndPhaseRun": {
+      "source_sha256": "38df068f4ed1f19389c74ebf6d024f843a57a601238e17044b133c7b451923c9",
+      "origins": [
+        "gap/project/GapEndPhaseRun.lean"
+      ]
+    },
+    "GapEndPhaseStop": {
+      "source_sha256": "80d5a56e32b46e009a57c42a08ce598df446e0b564d5d9714c4de494ea9194e2",
+      "origins": [
+        "gap/project/GapEndPhaseStop.lean"
+      ]
+    },
+    "GapEndPick": {
+      "source_sha256": "ce831a8439deba890272d8249b9ab5c514242d1374a65a5c2050ad6260197526",
+      "origins": [
+        "gap/project/GapEndPick.lean"
+      ]
+    },
+    "GapEndPotential": {
+      "source_sha256": "e52500635c1ebd5ffff905bab44f8df6e5a83ad53141c084158ada0ce8af734c",
+      "origins": [
+        "gap/project/GapEndPotential.lean"
+      ]
+    },
+    "GapEndProposal": {
+      "source_sha256": "b9663d56637c9eb21096ad7f6f7a1d99dc45319161f72de612fef344cd22dcf1",
+      "origins": [
+        "gap/project/GapEndProposal.lean"
+      ]
+    },
+    "GapEndProtocol": {
+      "source_sha256": "18074dabbb5667df1b73d6912b2984a9115427ca0e837a157550a7ae7ab185f6",
+      "origins": [
+        "gap/project/GapEndProtocol.lean"
+      ]
+    },
+    "GapEndPublic": {
+      "source_sha256": "fb282032bcbaf837bb0a257a4eecf9722b4c1047f0d09fe31e3a60f3e4261192",
+      "origins": [
+        "gap/project/GapEndPublic.lean"
+      ]
+    },
+    "GapEndRates": {
+      "source_sha256": "c1afd820081efeb1a1bbead670d608919988b3b9fe1a09e986874d6dd18e65e0",
+      "origins": [
+        "gap/project/GapEndRates.lean"
+      ]
+    },
+    "GapEndRead": {
+      "source_sha256": "3797e3c6e04359e098c32edf73ba17394bc96f5002670d55207d2826188e080f",
+      "origins": [
+        "gap/project/GapEndRead.lean"
+      ]
+    },
+    "GapEndResult": {
+      "source_sha256": "74d10e43208958008ecb6e8c168200ef657b71e5d429601b2b9152a7e352072a",
+      "origins": [
+        "gap/project/GapEndResult.lean"
+      ]
+    },
+    "GapEndResultMeas": {
+      "source_sha256": "56e0ec3bb449a70ab2f0322b710d5fc6b6d8ac44dfc28f73231b7193896e22bf",
+      "origins": [
+        "gap/project/GapEndResultMeas.lean"
+      ]
+    },
+    "GapEndScore": {
+      "source_sha256": "ca7357f373742ce3de851fbdffeb751622a2cbdff42b6517931399642aa3586c",
+      "origins": [
+        "gap/project/GapEndScore.lean"
+      ]
+    },
+    "GapEndSelect": {
+      "source_sha256": "b6534f11a2bcc2574793c83da42365c83a03896cc833c174b7aef38f6a1c91cf",
+      "origins": [
+        "gap/project/GapEndSelect.lean"
+      ]
+    },
+    "GapEndSymmetry": {
+      "source_sha256": "d0e7b3ffa0de3d8610e87e184a878b34f9fd7722c73ebc6dc98cb190804484d8",
+      "origins": [
+        "gap/project/GapEndSymmetry.lean"
+      ]
+    },
+    "GapEndTerminal": {
+      "source_sha256": "b9ea38ffc31e288ccf993c88803948759783805deb6250fa3b7f7e4009e24ad8",
+      "origins": [
+        "gap/project/GapEndTerminal.lean"
+      ]
+    },
+    "GapEndUniform": {
+      "source_sha256": "fd7888289140886b1f2547595854b7b253fbc745167387fc6bf06c5804154e5b",
+      "origins": [
+        "gap/project/GapEndUniform.lean"
+      ]
+    },
+    "GapEndUniformBridge": {
+      "source_sha256": "78be9588874f929a23bde572ce1e71f6310e9a74330fe58b24c3aec4af140c00",
+      "origins": [
+        "gap/project/GapEndUniformBridge.lean"
+      ]
+    },
+    "GapEndUniformMany": {
+      "source_sha256": "4ab546b46e552c2c6841a8543b7b528667a5d44f79b62854115e6449c4065654",
+      "origins": [
+        "gap/project/GapEndUniformMany.lean"
+      ]
+    },
+    "GapEndUniformPhase": {
+      "source_sha256": "87f0693721948000cd2bc3b611bc83d1a63178ff78bc7a285fc1b21d794ab0bb",
+      "origins": [
+        "gap/project/GapEndUniformPhase.lean"
+      ]
+    },
+    "GapEndWeights": {
+      "source_sha256": "4548f4b68111780334c579bf208c121918b0e0e1f4f2c69ab9f5068a3c056d7e",
+      "origins": [
+        "gap/project/GapEndWeights.lean"
+      ]
+    },
+    "GapEntropy": {
+      "source_sha256": "fef11149551505945ba06bf01f5ed915842807e44271af57ca38b652d2e6576c",
+      "origins": [
+        "gap/project/GapEntropy.lean"
+      ]
+    },
+    "GapEntropyPath": {
+      "source_sha256": "5481537da70271db7ff59c2a3ddaf6aadf8d9fbe60721bd9f0d7294819f19bf1",
+      "origins": [
+        "gap/project/GapEntropyPath.lean"
+      ]
+    },
+    "GapEntropyTail": {
+      "source_sha256": "e2a29a6893fbe9677c6bfdb2237b07df61f65c6b45fee3bba21a328865dc0d8e",
+      "origins": [
+        "gap/project/GapEntropyTail.lean"
+      ]
+    },
+    "GapExecCenter": {
+      "source_sha256": "84eba324a2c629ff1d591bfb5422c7a5fe56a65ae8e97488353d449bd7a1f3b1",
+      "origins": [
+        "gap/project/GapExecCenter.lean"
+      ]
+    },
+    "GapExecCenterActual": {
+      "source_sha256": "d4fd6d756cd0b78d8b63346c2d3dbf278652c5ed2531ff87193970cc47665844",
+      "origins": [
+        "gap/project/GapExecCenterActual.lean"
+      ]
+    },
+    "GapExecCenterCut": {
+      "source_sha256": "e02204d5796ee7614c9db919fc61b99d2d7b439b0cb2565c4ce18430d95dddca",
+      "origins": [
+        "gap/project/GapExecCenterCut.lean"
+      ]
+    },
+    "GapExecCenterPath": {
+      "source_sha256": "66dc046ea894b6737f4fd93687ab20cf581da2e893ec1f09432fa7d94ad08acd",
+      "origins": [
+        "gap/project/GapExecCenterPath.lean"
+      ]
+    },
+    "GapExecCenterTree": {
+      "source_sha256": "df18dfb07c04783722d08f53a5bc537c95d7bda66d2de59c7811f9988bcd023b",
+      "origins": [
+        "gap/project/GapExecCenterTree.lean"
+      ]
+    },
+    "GapExecDraw": {
+      "source_sha256": "e2c0e7d22b29c1d3d53258e1da404c5ad97627c32eaed47a844017fa2bb68575",
+      "origins": [
+        "gap/project/GapExecDraw.lean"
+      ]
+    },
+    "GapExecLayout": {
+      "source_sha256": "ebae5d422c59c56538162fc4546c8b174ea131a8029dc2b608248ab0fb622b7e",
+      "origins": [
+        "gap/project/GapExecLayout.lean"
+      ]
+    },
+    "GapExecMarginal": {
+      "source_sha256": "796a1166b452ff7b2391d1421f68c091f64b063c63e13aaca12ba81e260bb7f4",
+      "origins": [
+        "gap/project/GapExecMarginal.lean"
+      ]
+    },
+    "GapExecProtocol": {
+      "source_sha256": "246cc14d0af80ca98b74e2d3522c34249f6415c295486129343ba2ba22df3404",
+      "origins": [
+        "gap/project/GapExecProtocol.lean"
+      ]
+    },
+    "GapExecSolver": {
+      "source_sha256": "6fd0aec4e71e2b5b774a500746e9a59a56344a7bb8a62a7acf42cc0261c874d8",
+      "origins": [
+        "gap/project/GapExecSolver.lean"
+      ]
+    },
+    "GapExecTree": {
+      "source_sha256": "e79e1782a177c6cc310d76c22f08c87c96fc26f6635963bb94226441c59b6abd",
+      "origins": [
+        "gap/project/GapExecTree.lean"
+      ]
+    },
+    "GapExtremeMax": {
+      "source_sha256": "0ee8817412f17a8e7653f9647ac0038672bd0d7bb6f2565538f4eca810778b0d",
+      "origins": [
+        "gap/project/GapExtremeMax.lean"
+      ]
+    },
+    "GapGameDenominator": {
+      "source_sha256": "03b800ef645f4b5a4ceed8307b5e85b474fb01bcc07bc9412d14be191706a5ba",
+      "origins": [
+        "gap/project/GapGameDenominator.lean"
+      ]
+    },
+    "GapGameLP": {
+      "source_sha256": "5214ad5aee20518af6dbfc4e2da2c27acf2bf6783ddf67c3c10c44b792444836",
+      "origins": [
+        "gap/project/GapGameLP.lean"
+      ]
+    },
+    "GapInterCost": {
+      "source_sha256": "dfdb3e5b65584735f117ea10a2ed9781d461197ac35965eb094581cadee01445",
+      "origins": [
+        "gap/project/GapInterCost.lean"
+      ]
+    },
+    "GapInterDefs": {
+      "source_sha256": "b4a85826484d2242e1609d3e59823dbbaa162a882869b1d48e9581926ebd7de7",
+      "origins": [
+        "gap/project/GapInterDefs.lean"
+      ]
+    },
+    "GapInterFinite": {
+      "source_sha256": "685cea772ac159da959c6c6db1fc0a18004dfec7ba9478a63b8236f78ee6dab9",
+      "origins": [
+        "gap/project/GapInterFinite.lean"
+      ]
+    },
+    "GapInterMain": {
+      "source_sha256": "f2b62779431a01fd3d0d4bf78322cc5a27f33fe8fc1dd986761756b7ba3b03b4",
+      "origins": [
+        "gap/project/GapInterMain.lean"
+      ]
+    },
+    "GapNoise": {
+      "source_sha256": "6b51ed5bd70af53c200b03e52a7d79d2384ee46b5cd0367e24d612bbb19acbd0",
+      "origins": [
+        "gap/project/GapNoise.lean"
+      ]
+    },
+    "GapNoiseCoupled": {
+      "source_sha256": "2ed65020375f555262b3cb66cb049647a083ec04530d282956e3e5e006f31575",
+      "origins": [
+        "gap/project/GapNoiseCoupled.lean"
+      ]
+    },
+    "GapNoiseEmpirical": {
+      "source_sha256": "48abff6e87b540101f7a5f3dcabd6fd95b88f699be2ba58b843822ad7737907d",
+      "origins": [
+        "gap/project/GapNoiseEmpirical.lean"
+      ]
+    },
+    "GapNoiseJoint": {
+      "source_sha256": "5022b3a35bb571ff3af1d0b4175fd558370608b743de32a5939989898790ead4",
+      "origins": [
+        "gap/project/GapNoiseJoint.lean"
+      ]
+    },
+    "GapNoiseMain": {
+      "source_sha256": "a8c9968eeea33e56a51030cf1f597cbdaa144c01443fa4986d9b91f3c9522bdc",
+      "origins": [
+        "gap/project/GapNoiseMain.lean"
+      ]
+    },
+    "GapNoiseTree": {
+      "source_sha256": "ce389cfcb490535ffedb3d5a28dd1c717763fc39c0198b16d708b52fe541d50d",
+      "origins": [
+        "gap/project/GapNoiseTree.lean"
+      ]
+    },
+    "GapProbeFitLaw": {
+      "source_sha256": "332da7c2099605a81ad68d73f06395d6025c97812e4404ee2b5fee214eda4f55",
+      "origins": [
+        "gap/project/GapProbeFitLaw.lean"
+      ]
+    },
+    "GapProbeMarginal": {
+      "source_sha256": "eb0087ac69ff361728b7aec484207a19381e06f332796130e4445257728eede0",
+      "origins": [
+        "gap/project/GapProbeMarginal.lean"
+      ]
+    },
+    "GapProbeRepresent": {
+      "source_sha256": "b39fda750b0948746051c060d3d363c881aee4c1312350843a29a9fb02ffac3a",
+      "origins": [
+        "gap/project/GapProbeRepresent.lean"
+      ]
+    },
+    "GapRadBoost": {
+      "source_sha256": "74214964fd2cc9a7a91256ef86a94c9577cfcd488d1a32a2772793b31c342e36",
+      "origins": [
+        "gap/project/GapRadBoost.lean"
+      ]
+    },
+    "GapRadBoth": {
+      "source_sha256": "705a391f5f7af037058d215f66fb5ec04b4e131005581c1a20468b7a54f0b959",
+      "origins": [
+        "gap/project/GapRadBoth.lean"
+      ]
+    },
+    "GapRadClass": {
+      "source_sha256": "148ba2c8830212f811a518cb80b639760f0ee02d0fa2f01efd6176188bd8da49",
+      "origins": [
+        "gap/project/GapRadClass.lean"
+      ]
+    },
+    "GapRadConcentration": {
+      "source_sha256": "71b9e206e4fa786c354340b7067f56c7f0125bffbc44b21d089594a1c4d83c3a",
+      "origins": [
+        "gap/project/GapRadConcentration.lean"
+      ]
+    },
+    "GapRadDeviation": {
+      "source_sha256": "0de4d6089bdd31dee25842a923adde4c2a93e64eaca73aef319cc31b6d52eac7",
+      "origins": [
+        "gap/project/GapRadDeviation.lean"
+      ]
+    },
+    "GapRadGhost": {
+      "source_sha256": "93924a050ebf89c656bc48b1a82086400c3eef7b946b7f9feb3596cb96ba92be",
+      "origins": [
+        "gap/project/GapRadGhost.lean"
+      ]
+    },
+    "GapRadGhostProduct": {
+      "source_sha256": "e8cf7334f3d8779fcaaf496923ae29e753ff96a034df2c2818040bce2a3b756f",
+      "origins": [
+        "gap/project/GapRadGhostProduct.lean"
+      ]
+    },
+    "GapRadHinge": {
+      "source_sha256": "a238d9ad6bbae4d0b5a81ce235de963598558e0cefb3d0429e4ff2e8f17e9198",
+      "origins": [
+        "gap/project/GapRadHinge.lean"
+      ]
+    },
+    "GapRadLayer": {
+      "source_sha256": "05366dbc85a86846bbc0b910bf2b69c78cca82bd51cc3255324b04a9790e47d9",
+      "origins": [
+        "gap/project/GapRadLayer.lean"
+      ]
+    },
+    "GapRadLayerFit": {
+      "source_sha256": "d7ff24acfa64b579683c5f851a46e76854018aaa5091db3cf85f13879b7a3f58",
+      "origins": [
+        "gap/project/GapRadLayerFit.lean"
+      ]
+    },
+    "GapRadLinear": {
+      "source_sha256": "b69704559d55d2bc51b100453b8cb7b7ec55cc0b244f7a95bed96ae948aaef27",
+      "origins": [
+        "gap/project/GapRadLinear.lean"
+      ]
+    },
+    "GapRadListProduct": {
+      "source_sha256": "d13921fcc28aedf373d8b4c83a6925e67eeea124cb758b21e34ebd15561c12fc",
+      "origins": [
+        "gap/project/GapRadListProduct.lean"
+      ]
+    },
+    "GapRadMax": {
+      "source_sha256": "a1ced800a3510ecbf4c9c6fa6078585da851821a82b83bb641417e2a275a3009",
+      "origins": [
+        "gap/project/GapRadMax.lean"
+      ]
+    },
+    "GapRadOpponent": {
+      "source_sha256": "d256258b2c6c22931ca73c7d1abef02745ee6e9f83eefe26980a821a09a13690",
+      "origins": [
+        "gap/project/GapRadOpponent.lean"
+      ]
+    },
+    "GapRadProduct": {
+      "source_sha256": "b1b568a0a02b30caab1aa44acc92446c405b6eb647a37e1dbea71db6049e3852",
+      "origins": [
+        "gap/project/GapRadProduct.lean"
+      ]
+    },
+    "GapRadPush": {
+      "source_sha256": "25d1736d0fb2aad59935f3c2374b40837c91fba3b3d48668d3c64d8febc2e892",
+      "origins": [
+        "gap/project/GapRadPush.lean"
+      ]
+    },
+    "GapRadRadius": {
+      "source_sha256": "2f6d8cc1b68dd7f66b9484a608663687bb881f831ca369e073baf5833fcd8515",
+      "origins": [
+        "gap/project/GapRadRadius.lean"
+      ]
+    },
+    "GapRadScale": {
+      "source_sha256": "58678c927057d57e1858819a3d46015783851703c9ed9a6d01686243b3dc42b4",
+      "origins": [
+        "gap/project/GapRadScale.lean"
+      ]
+    },
+    "GapRadShell": {
+      "source_sha256": "55b2e048ccfdeac1081754801280707b4e1ba9f85b0bb5dc1ae7b79a9e0ca4c8",
+      "origins": [
+        "gap/project/GapRadShell.lean"
+      ]
+    },
+    "GapRadSign": {
+      "source_sha256": "0607f1fc657f2b667212d09e0d0747268b60dd128103406aba17b1df280f5ed9",
+      "origins": [
+        "gap/project/GapRadSign.lean"
+      ]
+    },
+    "GapRadUniform": {
+      "source_sha256": "cad32756208597c39d8cc4f2e3413c915be2562eca549bbb23e542d417eb5c31",
+      "origins": [
+        "gap/project/GapRadUniform.lean"
+      ]
+    },
+    "GapRationalDirectional": {
+      "source_sha256": "3e5fc0f278297660b26be030d976e1cfcb16ee0ff9aa272e07b23a93beb4f7b3",
+      "origins": [
+        "gap/project/GapRationalDirectional.lean"
+      ]
+    },
+    "GapRationalMinor": {
+      "source_sha256": "1e886d7497c0ac68baf23da5798e905b32a42a50556cc0a909e623a17df306b5",
+      "origins": [
+        "gap/project/GapRationalMinor.lean"
+      ]
+    },
+    "GapRationalProtocol": {
+      "source_sha256": "d993df5904f5bbde5d8bef562e43fae635152a227e6891377a980f9cfe1af2b5",
+      "origins": [
+        "gap/project/GapRationalProtocol.lean"
+      ]
+    },
+    "GapRationalReadout": {
+      "source_sha256": "1e18b4dd8ca6bf87c323659b89027e05da8a5bb593e9fde9abcff0c3f3440713",
+      "origins": [
+        "gap/project/GapRationalReadout.lean"
+      ]
+    },
+    "GapRationalScale": {
+      "source_sha256": "8207a8511f9af763f9f1d329d0016c0449ec27f26debd727a6aec10e059afa35",
+      "origins": [
+        "gap/project/GapRationalScale.lean"
+      ]
+    },
+    "GapRationalSparse": {
+      "source_sha256": "5b8987365e7210d8cc125c9efed14d8d4fa4ac5e1260f0671865b309ebc725f4",
+      "origins": [
+        "gap/project/GapRationalSparse.lean"
+      ]
+    },
+    "GapRationalSparseGeometry": {
+      "source_sha256": "13ca9325de63cea4641ab1c4dd1f446f45e660045280d6ac46d44ae73bb28a48",
+      "origins": [
+        "gap/project/GapRationalSparseGeometry.lean"
+      ]
+    },
+    "GapRationalSupport": {
+      "source_sha256": "631694d96d7b37a264cfc8d637aa58e91ae548e218b6b70d35dd19b0fbd7148c",
+      "origins": [
+        "gap/project/GapRationalSupport.lean"
+      ]
+    },
+    "GapRationalSupportBridge": {
+      "source_sha256": "8a930c45124be941e700c6710734eefa42200c59d97c95053834dd45c9944b3b",
+      "origins": [
+        "gap/project/GapRationalSupportBridge.lean"
+      ]
+    },
+    "GapRationalVertex": {
+      "source_sha256": "e44eccc57358a4c7422a31a0cb2345bb6a2847449e298c8e5119358d5fca7b43",
+      "origins": [
+        "gap/project/GapRationalVertex.lean"
+      ]
+    },
+    "GapThresholdCoverTree": {
+      "source_sha256": "7f19d6aecd7f788178c8e1e69f987f5af1410ea3ee527c6b2437892db1fdd810",
+      "origins": [
+        "gap/project/GapThresholdCoverTree.lean"
+      ]
+    },
+    "GapThresholdGood": {
+      "source_sha256": "97c732b600264e20c7f66a8eb42a304c0479b2c500caba5ea32e960b15f0038e",
+      "origins": [
+        "gap/project/GapThresholdGood.lean"
+      ]
+    },
+    "GapThresholdHistory": {
+      "source_sha256": "a80855c3198de9d84cc5dea024ea4e3c192bb7cd9902305a5181a4ee1fd343e2",
+      "origins": [
+        "gap/project/GapThresholdHistory.lean"
+      ]
+    },
+    "GapThresholdIndex": {
+      "source_sha256": "01a854b71842204b7b308556bb713cf464e96f54ffe2d595e897e1b472410e15",
+      "origins": [
+        "gap/project/GapThresholdIndex.lean"
+      ]
+    },
+    "GapThresholdLeaf": {
+      "source_sha256": "daf22262aed79e452f5f7683a58e01bfcd8cb07b98a543bdd63875b4d28cbcfc",
+      "origins": [
+        "gap/project/GapThresholdLeaf.lean"
+      ]
+    },
+    "GapThresholdNoise": {
+      "source_sha256": "9cda802e63208bb172e687b2f77ae68f5cde27802b15d400044dc007ca5d3eef",
+      "origins": [
+        "gap/project/GapThresholdNoise.lean"
+      ]
+    },
+    "GapThresholdOne": {
+      "source_sha256": "014c22a24b16b356de08ed7da4c5d38cc8ee402ee889f0c3aba1801bd0a677f3",
+      "origins": [
+        "gap/project/GapThresholdOne.lean"
+      ]
+    },
+    "GapThresholdPay": {
+      "source_sha256": "f377083b1379971e03c4e87dc87642a3a8da432d565c312bbe16a851380a7b77",
+      "origins": [
+        "gap/project/GapThresholdPay.lean"
+      ]
+    },
+    "GapThresholdProbability": {
+      "source_sha256": "71053e991fb269597b8f401224f7453835b4dfd8cfaa6e8782a7b9631ca53232",
+      "origins": [
+        "gap/project/GapThresholdProbability.lean"
+      ]
+    },
+    "GapThresholdTransfer": {
+      "source_sha256": "fb5923c95fa63a2236eb575fc5948f36d0b1e40df8ab9961991fa4b1482f7433",
+      "origins": [
+        "gap/project/GapThresholdTransfer.lean"
+      ]
+    },
+    "GapTierBalance": {
+      "source_sha256": "34d2b1eea00978eb2c654bd2b47372e712faf592684550c632e4429aa5ee60ee",
+      "origins": [
+        "gap/project/GapTierBalance.lean"
+      ]
+    },
+    "GapTierCompose": {
+      "source_sha256": "08eb734d63140bf565cd4dab763c3f39381c1cf249726cee8357925e67047ad4",
+      "origins": [
+        "gap/project/GapTierCompose.lean"
+      ]
+    },
+    "GapTierCost": {
+      "source_sha256": "e336023a63b31b34db1af5b058fc501a12729b9aa28445dc3351820001be73d6",
+      "origins": [
+        "gap/project/GapTierCost.lean"
+      ]
+    },
+    "GapTierFirst": {
+      "source_sha256": "35218d0bf5ebaae14a45e10b7776bd9348da220ac81277a1f3d7c849eb7640d1",
+      "origins": [
+        "gap/project/GapTierFirst.lean"
+      ]
+    },
+    "GapTierFirstUse": {
+      "source_sha256": "24d7985674f1a681f0b37f40959cb5adc7a76c3d5e9de5ad6d2cd4eb5e842836",
+      "origins": [
+        "gap/project/GapTierFirstUse.lean"
+      ]
+    },
+    "GapTierLevels": {
+      "source_sha256": "b33e7ddf038855e0d53f1b68e2a089b9eb39f6b0f80a7085bcf9e61c388d428f",
+      "origins": [
+        "gap/project/GapTierLevels.lean"
+      ]
+    },
+    "GapTierLog": {
+      "source_sha256": "622c227d702dfae7e96358854f7e25074c669a5f95aae128597c4090e7c55e52",
+      "origins": [
+        "gap/project/GapTierLog.lean"
+      ]
+    },
+    "GapTierMain": {
+      "source_sha256": "832570da6536715450e807770cb38c40686749aa133f03548740049e7508f3f1",
+      "origins": [
+        "gap/project/GapTierMain.lean"
+      ]
+    },
+    "GapTierMeas": {
+      "source_sha256": "24d01684c20a426374a88dfd58821afb016f5fece18474c06b8b4aa68e3840bb",
+      "origins": [
+        "gap/project/GapTierMeas.lean"
+      ]
+    },
+    "GapTierMeasured": {
+      "source_sha256": "22a65d952789581f48aa8275220e5a39b435c3c3cc6a196c2f8de3875c6a7686",
+      "origins": [
+        "gap/project/GapTierMeasured.lean"
+      ]
+    },
+    "GapTierMeasuredCore": {
+      "source_sha256": "d8137c7627fbbbc758a3bb19845c57520a46c085d885f40ddef2bc4b656c0def",
+      "origins": [
+        "gap/project/GapTierMeasuredCore.lean"
+      ]
+    },
+    "GapTierMeasuredSum": {
+      "source_sha256": "d4d2add2bad6d022b279746b8e25fee86e1d22a930f65d0bb68ba98a97656db4",
+      "origins": [
+        "gap/project/GapTierMeasuredSum.lean"
+      ]
+    },
+    "GapTierNumbers": {
+      "source_sha256": "2992369e8eb0aac13931a005d21959ee4b0a53f5a52528d4338011f1aa4f4c25",
+      "origins": [
+        "gap/project/GapTierNumbers.lean"
+      ]
+    },
+    "GapTierNumerics": {
+      "source_sha256": "854ea42edd7ce4270b627c182487ce20ebaee780c14abaf486e544c875375412",
+      "origins": [
+        "gap/project/GapTierNumerics.lean"
+      ]
+    },
+    "GapTierParams": {
+      "source_sha256": "354e6aa0c910b06327f896ee044c80996de232ee4947c9a695bf976bd0457320",
+      "origins": [
+        "gap/project/GapTierParams.lean"
+      ]
+    },
+    "GapTierPartition": {
+      "source_sha256": "64118bdf02cd0e67dbc9c7fee60bdf762a147db8ffd712034a59f05e9e512890",
+      "origins": [
+        "gap/project/GapTierPartition.lean"
+      ]
+    },
+    "GapTierPhysical": {
+      "source_sha256": "f1764a8bd028ee4e47f534b812bfe3d13e1a9b1877fe94503b4389586c32d6fa",
+      "origins": [
+        "gap/project/GapTierPhysical.lean"
+      ]
+    },
+    "GapTierPilotScale": {
+      "source_sha256": "b4419f9d67c6d786facc11ec3003223828338b1081185315504376f4a395a995",
+      "origins": [
+        "gap/project/GapTierPilotScale.lean"
+      ]
+    },
+    "GapTierPrecision": {
+      "source_sha256": "14d8e1c541e40427f3e63706f43691b08c0aa30713f109df609e44381a444e99",
+      "origins": [
+        "gap/project/GapTierPrecision.lean"
+      ]
+    },
+    "GapTierProbe": {
+      "source_sha256": "889545437770bd8918dce2fc36085b2eefe351d21483d9bdcd7f24893480676b",
+      "origins": [
+        "gap/project/GapTierProbe.lean"
+      ]
+    },
+    "GapTierReliability": {
+      "source_sha256": "3b72babd7ad7a00b8f8430442164bb6109a586f262bb3f71ae336236efaf7484",
+      "origins": [
+        "gap/project/GapTierReliability.lean"
+      ]
+    },
+    "GapTierRisk": {
+      "source_sha256": "70cdc627c6eb175420887a83154ca1224c1968e207f385c9d3e32f0665ac063e",
+      "origins": [
+        "gap/project/GapTierRisk.lean"
+      ]
+    },
+    "GapTierSum": {
+      "source_sha256": "70c32d020ce528417032cddbdad50a778b6da2b89cf444f4c5709bcfe1ea1766",
+      "origins": [
+        "gap/project/GapTierSum.lean"
+      ]
+    },
+    "GapTierTransfer": {
+      "source_sha256": "27db29852e36eda4d5abfaac87fb53ffedc964be668e1d0d6be73f08ac494904",
+      "origins": [
+        "gap/project/GapTierTransfer.lean"
+      ]
+    },
+    "GapTierTrial": {
+      "source_sha256": "fff8666602da4408b516983fdf15d6bc87b98dcf05ba117750a6f290752f54bc",
+      "origins": [
+        "gap/project/GapTierTrial.lean"
+      ]
+    },
+    "GapTierWidth": {
+      "source_sha256": "193879d60e1fa193e1398517302f72dd4def557ff4336176c08f5d545c220640",
+      "origins": [
+        "gap/project/GapTierWidth.lean"
+      ]
+    },
+    "GapTierWindow": {
+      "source_sha256": "fd63f752dfd42bb400179c19aa9480f92839dcd0bcb7480dc70c22df37a648c5",
+      "origins": [
+        "gap/project/GapTierWindow.lean"
+      ]
+    },
+    "GapTightPilot": {
+      "source_sha256": "6a350d7596ddf623204c1b0b84ab7eab65b95f6c12cd22cabc50c12af6d2983e",
+      "origins": [
+        "gap/project/GapTightPilot.lean"
+      ]
+    },
+    "GapTightPilotDefs": {
+      "source_sha256": "b47686aa2d081e7b06934676e071bb03c7b0bd9efb4ba24bc1063c6f2a751e66",
+      "origins": [
+        "gap/project/GapTightPilotDefs.lean"
+      ]
+    },
+    "AdaptiveTranscript": {
+      "source_sha256": "7ef9cedd32d7a43bcdf01849d7648f29e4952f6e0b950c960ddd5f10416474d4",
+      "origins": [
+        "lean/AdaptiveTranscript.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/AdaptiveTranscript.lean",
+        "project/AdaptiveTranscript.lean"
+      ]
+    },
+    "BudgetMatch": {
+      "source_sha256": "9d9b45414db7e52f27f798836173b63766d288dc30409f109539df8ae6750604",
+      "origins": [
+        "lean/BudgetMatch.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/BudgetMatch.lean",
+        "project/BudgetMatch.lean"
+      ]
+    },
+    "CachedCompiler": {
+      "source_sha256": "427747c6bc2800ce640be45d14d43bfbbed23cfb5bc8f03014052a40366c157e",
+      "origins": [
+        "lean/CachedCompiler.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CachedCompiler.lean",
+        "project/CachedCompiler.lean"
+      ]
+    },
+    "CausalCompiler": {
+      "source_sha256": "105a02bf8a5a53b9926b35dfc680271ceba58b843321c9b34c5b7302d3990509",
+      "origins": [
+        "lean/CausalCompiler.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CausalCompiler.lean",
+        "project/CausalCompiler.lean"
+      ]
+    },
+    "CausalComposition": {
+      "source_sha256": "bbdb4252e1208156afe1f0b1cd44c717b187d59930fbe079ac07802a568cb7fd",
+      "origins": [
+        "lean/CausalComposition.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CausalComposition.lean",
+        "project/CausalComposition.lean"
+      ]
+    },
+    "CoinAveraging": {
+      "source_sha256": "164975890fd5fd2d29ff160a1ed59b12f700d51d27ddaab5426ef7bd3949c975",
+      "origins": [
+        "lean/CoinAveraging.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CoinAveraging.lean",
+        "project/CoinAveraging.lean"
+      ]
+    },
+    "CollisionBound": {
+      "source_sha256": "3dec2084979e46a4ea107aeb72688e063f836eb18efffd99780fc8c111c316a9",
+      "origins": [
+        "lean/CollisionBound.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CollisionBound.lean",
+        "project/CollisionBound.lean"
+      ]
+    },
+    "CrossAsymptotic": {
+      "source_sha256": "f4b778e7531ef8cb8b90ffa32eb1cb16e5b79cf9dcb6f0f817af59e7b2e4b05d",
+      "origins": [
+        "lean/CrossAsymptotic.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossAsymptotic.lean",
+        "project/CrossAsymptotic.lean"
+      ]
+    },
+    "CrossAverage": {
+      "source_sha256": "139dfd275a2faa36379041251740ac880dca7e873813e26fc0ace8408e7127f6",
+      "origins": [
+        "lean/CrossAverage.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossAverage.lean",
+        "project/CrossAverage.lean"
+      ]
+    },
+    "CrossBudget": {
+      "source_sha256": "903928444a1ae373890fa325cd9084a6593e78d3d9dc100c52eb2ee58c139863",
+      "origins": [
+        "lean/CrossBudget.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossBudget.lean",
+        "project/CrossBudget.lean"
+      ]
+    },
+    "CrossCells": {
+      "source_sha256": "376f0ef538927b5a1f39195db122d2cb080e1b478aec30267a881303eb460c78",
+      "origins": [
+        "lean/CrossCells.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossCells.lean",
+        "project/CrossCells.lean"
+      ]
+    },
+    "CrossCoins": {
+      "source_sha256": "a79cd76343229839f28222704fe990228ba5ab14dd5b8e471e1408dffbb02f11",
+      "origins": [
+        "lean/CrossCoins.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossCoins.lean",
+        "project/CrossCoins.lean"
+      ]
+    },
+    "CrossCompleteAudit": {
+      "source_sha256": "e516e443748b1c3f62b53abb600c0b7cb0ccbefa0184edb4b10dff3d808c33f4",
+      "origins": [
+        "lean/CrossCompleteAudit.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossCompleteAudit.lean",
+        "project/CrossCompleteAudit.lean"
+      ]
+    },
+    "CrossCompress": {
+      "source_sha256": "fcae7a9f75c8d4aea38ca6a5480919ad0e05d177f80c50660e04ae41741f2e37",
+      "origins": [
+        "lean/CrossCompress.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossCompress.lean",
+        "project/CrossCompress.lean"
+      ]
+    },
+    "CrossExplicitCompiler": {
+      "source_sha256": "ea9462580f560ce407195fa8e5eaf69810f1babb129362d55f95c7e000e6508a",
+      "origins": [
+        "lean/CrossExplicitCompiler.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossExplicitCompiler.lean",
+        "project/CrossExplicitCompiler.lean"
+      ]
+    },
+    "CrossGoodCost": {
+      "source_sha256": "72299ab70b49dba4e013d61ca70a27265e802659e4adc4a8ff25f13d28026290",
+      "origins": [
+        "lean/CrossGoodCost.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossGoodCost.lean",
+        "project/CrossGoodCost.lean"
+      ]
+    },
+    "CrossHistory": {
+      "source_sha256": "e6abbb61973f957c1342fa024b8ef7a44ea28ebc289cfd34790d074a512d53e2",
+      "origins": [
+        "lean/CrossHistory.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossHistory.lean",
+        "project/CrossHistory.lean"
+      ]
+    },
+    "CrossHit": {
+      "source_sha256": "efa714a744d980a39623236ccad6fb3d62a65a23efc443253784c25922511e80",
+      "origins": [
+        "lean/CrossHit.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossHit.lean",
+        "project/CrossHit.lean"
+      ]
+    },
+    "CrossLocal": {
+      "source_sha256": "f6eeeb9b0b85a65b0621b3f00ac894727625229297f3b23d1cb26e117ac434ec",
+      "origins": [
+        "lean/CrossLocal.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossLocal.lean",
+        "project/CrossLocal.lean"
+      ]
+    },
+    "CrossLogSize": {
+      "source_sha256": "d344e308fe1751adacbda8f32d5a3a67c9fdcd65b96bb0026b2861011a444102",
+      "origins": [
+        "lean/CrossLogSize.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossLogSize.lean",
+        "project/CrossLogSize.lean"
+      ]
+    },
+    "CrossMain": {
+      "source_sha256": "4859102b038f458766ae8715dce8255936fc118ac0c74140239b2198f29e6350",
+      "origins": [
+        "lean/CrossMain.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossMain.lean",
+        "project/CrossMain.lean"
+      ]
+    },
+    "CrossNearLinear": {
+      "source_sha256": "69aaaab046e44b647c641afb0c0b339157b465966be72b77d24327a82a9ab872",
+      "origins": [
+        "lean/CrossNearLinear.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossNearLinear.lean",
+        "project/CrossNearLinear.lean"
+      ]
+    },
+    "CrossOptimal": {
+      "source_sha256": "954508641d59031b21ad056a68007255ec8ad50eba729fb209da5798cecdb8d3",
+      "origins": [
+        "lean/CrossOptimal.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossOptimal.lean",
+        "project/CrossOptimal.lean"
+      ]
+    },
+    "CrossOracleCompiler": {
+      "source_sha256": "920c13784ec188b37c58d746f99cbfb65e805d771fa333eea33450cbcdf8a5d3",
+      "origins": [
+        "lean/CrossOracleCompiler.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossOracleCompiler.lean",
+        "project/CrossOracleCompiler.lean"
+      ]
+    },
+    "CrossOriginalModel": {
+      "source_sha256": "6e0f0fb350d9038de36c2b4007aab8cde0609cf7f79d560b1c91495ddffe54ec",
+      "origins": [
+        "lean/CrossOriginalModel.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossOriginalModel.lean",
+        "project/CrossOriginalModel.lean"
+      ]
+    },
+    "CrossParameters": {
+      "source_sha256": "62bd5af162fe36ae79cb430c1d139d34a909abe2bbaf449a5db3d7676cb28c94",
+      "origins": [
+        "lean/CrossParameters.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossParameters.lean",
+        "project/CrossParameters.lean"
+      ]
+    },
+    "CrossPlan": {
+      "source_sha256": "cc5f748edf6851ceca3a735d5025e01161a9c2a2493696f64e1db586884f9280",
+      "origins": [
+        "lean/CrossPlan.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossPlan.lean",
+        "project/CrossPlan.lean"
+      ]
+    },
+    "CrossPlanBase": {
+      "source_sha256": "754556264fb022cb1e3b596ab24071187af3d9813b0f66b28460a165c34d3131",
+      "origins": [
+        "lean/CrossPlanBase.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossPlanBase.lean",
+        "project/CrossPlanBase.lean"
+      ]
+    },
+    "CrossPlanCost": {
+      "source_sha256": "7b9eb2e1765b669adc8217a77fd8c6aa30dc1a14b83424b7773b288d48b2b8e3",
+      "origins": [
+        "lean/CrossPlanCost.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossPlanCost.lean",
+        "project/CrossPlanCost.lean"
+      ]
+    },
+    "CrossRun": {
+      "source_sha256": "08700adb6138a57bd6865fa9c09a92095496e03644203a547e39ed4fed2e53f0",
+      "origins": [
+        "lean/CrossRun.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossRun.lean",
+        "project/CrossRun.lean"
+      ]
+    },
+    "CrossTrimmed": {
+      "source_sha256": "17cf0861971eb4318914d35c8778ac0f74f4099ca97ac48bbfd80ad0396c598a",
+      "origins": [
+        "lean/CrossTrimmed.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossTrimmed.lean",
+        "project/CrossTrimmed.lean"
+      ]
+    },
+    "CrossTrimmedRun": {
+      "source_sha256": "ad118341e74c11b9ab9851444f7ca16d300f6d29b39fcb46d950628531a8bb08",
+      "origins": [
+        "lean/CrossTrimmedRun.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/CrossTrimmedRun.lean",
+        "project/CrossTrimmedRun.lean"
+      ]
+    },
+    "EstimatorBound": {
+      "source_sha256": "b8f097f5d73389393e1625a2afc6779c057e1b5e85381458438c41e38d35ef1f",
+      "origins": [
+        "lean/EstimatorBound.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/EstimatorBound.lean",
+        "project/EstimatorBound.lean"
+      ]
+    },
+    "EstimatorLower": {
+      "source_sha256": "9a1ec617c2c716c29ebff293df3364f3eb17719d4eecf1028a47102e0b6fa80b",
+      "origins": [
+        "lean/EstimatorLower.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/EstimatorLower.lean",
+        "project/EstimatorLower.lean"
+      ]
+    },
+    "GameAlternative": {
+      "source_sha256": "33c5859a545a804bd9ad70bebca4ecee2945f3cc3355705526d66209761898d6",
+      "origins": [
+        "lean/GameAlternative.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/GameAlternative.lean",
+        "project/GameAlternative.lean"
+      ]
+    },
+    "HardClass": {
+      "source_sha256": "00fe5748464c5ce7c7dcb68db38e4cf3788505d1d438bed7c7eecee385856624",
+      "origins": [
+        "lean/HardClass.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/HardClass.lean",
+        "project/HardClass.lean"
+      ]
+    },
+    "HiddenPathValues": {
+      "source_sha256": "966ffa4fd487f113372457c5e1a7d6e14bd5a71f027328e4ae0e7591b765acbf",
+      "origins": [
+        "lean/HiddenPathValues.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/HiddenPathValues.lean",
+        "project/HiddenPathValues.lean"
+      ]
+    },
+    "IntervalQueryProtocol": {
+      "source_sha256": "6b62359c900cdcbd02b79b6ba08e30dbe8e9615c3042a5cf9453e5f1bbe9a6d1",
+      "origins": [
+        "lean/IntervalQueryProtocol.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/IntervalQueryProtocol.lean",
+        "project/IntervalQueryProtocol.lean"
+      ]
+    },
+    "IntervalSolver": {
+      "source_sha256": "509e62f7a558bedec1eb52ac5c1e78566333eb7bb0317a8d2a3a0682f7786b3c",
+      "origins": [
+        "lean/IntervalSolver.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/IntervalSolver.lean",
+        "project/IntervalSolver.lean"
+      ]
+    },
+    "InverseMix": {
+      "source_sha256": "c88fe7a9ed1822c3af14487d9082b65341dc7e3b3b24729c14914955a2876619",
+      "origins": [
+        "lean/InverseMix.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/InverseMix.lean",
+        "project/InverseMix.lean"
+      ]
+    },
+    "NearAnswers": {
+      "source_sha256": "b79a7b41ee6ad448a679dcd28d155e8424baa6e6065c5f66aab27b78a1bc53a3",
+      "origins": [
+        "lean/NearAnswers.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearAnswers.lean",
+        "project/NearAnswers.lean"
+      ]
+    },
+    "NearAsymptotics": {
+      "source_sha256": "49ba40f77ed87c450ea3623ebea40f904e7c48cb56eb82e9fc4b7fd645856e8e",
+      "origins": [
+        "lean/NearAsymptotics.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearAsymptotics.lean",
+        "project/NearAsymptotics.lean"
+      ]
+    },
+    "NearBoardGame": {
+      "source_sha256": "f76ddc7d1b261ffaaf80f117b93cca9ce7a74e5ccf00efe517fc5ca2f4cc5e91",
+      "origins": [
+        "lean/NearBoardGame.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearBoardGame.lean",
+        "project/NearBoardGame.lean"
+      ]
+    },
+    "NearBoards": {
+      "source_sha256": "fd2ab59837295400d920c0383545a93326763694e33a296ed979267cbf70978c",
+      "origins": [
+        "lean/NearBoards.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearBoards.lean",
+        "project/NearBoards.lean"
+      ]
+    },
+    "NearCeil": {
+      "source_sha256": "113fd03c53ea4fdccb1d94c83b0fe9854194092cb064c5db55971538185ebdc4",
+      "origins": [
+        "lean/NearCeil.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearCeil.lean",
+        "project/NearCeil.lean"
+      ]
+    },
+    "NearExpected": {
+      "source_sha256": "7f6f494ef8c3117d352cd38b56cac1fc4971edbda33b4f690e96fb24f3f12688",
+      "origins": [
+        "lean/NearExpected.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearExpected.lean",
+        "project/NearExpected.lean"
+      ]
+    },
+    "NearExpectedModel": {
+      "source_sha256": "79776334b0e00a62cd3b75bc701d13e3dfe3bc82494f301b08da22084a26563f",
+      "origins": [
+        "lean/NearExpectedModel.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearExpectedModel.lean",
+        "project/NearExpectedModel.lean"
+      ]
+    },
+    "NearExpectedRates": {
+      "source_sha256": "b10ff155978a0ac4358dee715835c7aab3c32032d440f3ced9228d7db7792d2f",
+      "origins": [
+        "lean/NearExpectedRates.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearExpectedRates.lean",
+        "project/NearExpectedRates.lean"
+      ]
+    },
+    "NearMain": {
+      "source_sha256": "3c1fd2b34019677d8d17b63dfbcfc8266121430f8a361c9ef09a652c5cb7bfaa",
+      "origins": [
+        "lean/NearMain.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearMain.lean",
+        "project/NearMain.lean"
+      ]
+    },
+    "NearModel": {
+      "source_sha256": "39f7560c35b18145ad79dd96f913e3ae664b11da0763dd484f42f9b1ecee1ed6",
+      "origins": [
+        "lean/NearModel.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearModel.lean",
+        "project/NearModel.lean"
+      ]
+    },
+    "NearOracle": {
+      "source_sha256": "6e8db8ed3c0802553655386031f41ced3bbb76a26a35c7f7948a8300a1808ba2",
+      "origins": [
+        "lean/NearOracle.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearOracle.lean",
+        "project/NearOracle.lean"
+      ]
+    },
+    "NearPolylog": {
+      "source_sha256": "a07dac8608ebef2e7ad22250d9b93391c668f8d0d7b86b89e01ffaf9e9dd515f",
+      "origins": [
+        "lean/NearPolylog.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearPolylog.lean",
+        "project/NearPolylog.lean"
+      ]
+    },
+    "NearPrefix": {
+      "source_sha256": "0bf65bc1cf7f04b201086e790acd8f89ecaad8ad782faa4d1cad2bfd40bdf2b2",
+      "origins": [
+        "lean/NearPrefix.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearPrefix.lean",
+        "project/NearPrefix.lean"
+      ]
+    },
+    "NearRates": {
+      "source_sha256": "a335d78e31c0f32f4697d89fa2f5f58033aefd6709322dbfb63f235da3aa26ac",
+      "origins": [
+        "lean/NearRates.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearRates.lean",
+        "project/NearRates.lean"
+      ]
+    },
+    "NearRisk": {
+      "source_sha256": "435da7e2f09f07e7cb931240f95c74b93e72a0733587158e283114c60de4c8ab",
+      "origins": [
+        "lean/NearRisk.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearRisk.lean",
+        "project/NearRisk.lean"
+      ]
+    },
+    "NearRiskCore": {
+      "source_sha256": "3a58b2e1bf245830dc38ad7d97619ea7a87687f24e558b57adb8cf7ce890ea25",
+      "origins": [
+        "lean/NearRiskCore.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearRiskCore.lean",
+        "project/NearRiskCore.lean"
+      ]
+    },
+    "NearRiskTrace": {
+      "source_sha256": "e18c99feb18832e82b316977b55e47309fa579c767eb67f6374f047b1c3851b7",
+      "origins": [
+        "lean/NearRiskTrace.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearRiskTrace.lean",
+        "project/NearRiskTrace.lean"
+      ]
+    },
+    "NearSampling": {
+      "source_sha256": "37eb6180e678a9e28852831281b5ac77dfb2b8b9294a0bada3546b86f58603ef",
+      "origins": [
+        "lean/NearSampling.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearSampling.lean",
+        "project/NearSampling.lean"
+      ]
+    },
+    "NearSamplingAggregate": {
+      "source_sha256": "b870104dbe652af6ee8d892745cee24a77c69dab1d6dd463148058b8bf035e63",
+      "origins": [
+        "lean/NearSamplingAggregate.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearSamplingAggregate.lean",
+        "project/NearSamplingAggregate.lean"
+      ]
+    },
+    "NearSamplingColumns": {
+      "source_sha256": "c71671cd48145f0de549ac706ecea14e1ca678b9650257f4daef279187b8b846",
+      "origins": [
+        "lean/NearSamplingColumns.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearSamplingColumns.lean",
+        "project/NearSamplingColumns.lean"
+      ]
+    },
+    "NearSamplingRows": {
+      "source_sha256": "4ef9f171062d171af2cc15290eb7df83a334629922b2fb995e509ed89f4f9477",
+      "origins": [
+        "lean/NearSamplingRows.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearSamplingRows.lean",
+        "project/NearSamplingRows.lean"
+      ]
+    },
+    "NearSimulation": {
+      "source_sha256": "2e4730e35a11490b8ceca730e075ae6d5ff847c9397d7f0ab913e4c2f9b6a31d",
+      "origins": [
+        "lean/NearSimulation.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearSimulation.lean",
+        "project/NearSimulation.lean"
+      ]
+    },
+    "NearStrong": {
+      "source_sha256": "efc1fce9196bc83a5bb572dc5f749f433f62873c5f523e4bd13520ecbdac4a3e",
+      "origins": [
+        "lean/NearStrong.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearStrong.lean",
+        "project/NearStrong.lean"
+      ]
+    },
+    "NearUnion": {
+      "source_sha256": "fd0f459c71aacd40823e631551f6736774058d81da22d12014608e3390ecfd40",
+      "origins": [
+        "lean/NearUnion.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearUnion.lean",
+        "project/NearUnion.lean"
+      ]
+    },
+    "NearWeak": {
+      "source_sha256": "85313c2b3c6aeb1408a2cd69dbbc53a81b8d11d2efe3f54d4e5944bfa5081ac5",
+      "origins": [
+        "lean/NearWeak.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/NearWeak.lean",
+        "project/NearWeak.lean"
+      ]
+    },
+    "OriginalQueryUpper": {
+      "source_sha256": "4c7b2edc1759dd6ecd65e32b578bdaaf667d0bc89509907f622c67717adf1972",
+      "origins": [
+        "lean/OriginalQueryUpper.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/OriginalQueryUpper.lean",
+        "project/OriginalQueryUpper.lean"
+      ]
+    },
+    "OriginalStageCost": {
+      "source_sha256": "ec972a7c9d1c0218003c1aec89cd6378b5abf7512ad6228836225bf043d352e8",
+      "origins": [
+        "lean/OriginalStageCost.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/OriginalStageCost.lean",
+        "project/OriginalStageCost.lean"
+      ]
+    },
+    "OriginalStageProtocol": {
+      "source_sha256": "06584b2a70f2f082fe369b9250494f521e863188d291866534f6ae1f0428747d",
+      "origins": [
+        "lean/OriginalStageProtocol.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/OriginalStageProtocol.lean",
+        "project/OriginalStageProtocol.lean"
+      ]
+    },
+    "OutputMatch": {
+      "source_sha256": "a9b2c799afc3f725fd223a6155ce829a709dd325974117db68fbe24ad4822d04",
+      "origins": [
+        "lean/OutputMatch.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/OutputMatch.lean",
+        "project/OutputMatch.lean"
+      ]
+    },
+    "PathCollision": {
+      "source_sha256": "80832c82484c0418667b3ba83a29a3530e1b5275e9c4e34029f66712afeb4fcb",
+      "origins": [
+        "lean/PathCollision.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/PathCollision.lean",
+        "project/PathCollision.lean"
+      ]
+    },
+    "PathTranscript": {
+      "source_sha256": "3d46eba68d6e85f8e147e2f120fc354fad220a67ac0ddc461b3d0b24c048c6c6",
+      "origins": [
+        "lean/PathTranscript.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/PathTranscript.lean",
+        "project/PathTranscript.lean"
+      ]
+    },
+    "PathValueBridge": {
+      "source_sha256": "d198bc16f60efe714335c622ace97e87713d7dd969cd5c9d4f8ffce3190467d4",
+      "origins": [
+        "lean/PathValueBridge.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/PathValueBridge.lean",
+        "project/PathValueBridge.lean"
+      ]
+    },
+    "PromisedFamily": {
+      "source_sha256": "bba4e3c1fc792ac6a435749c54d77237151111c1e2de8b8f339aa1eec425aac4",
+      "origins": [
+        "lean/PromisedFamily.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/PromisedFamily.lean",
+        "project/PromisedFamily.lean"
+      ]
+    },
+    "RandomTransfer": {
+      "source_sha256": "c34ed9fe69f2e0abe632f73b6e7a6d5f2be66978212b320e54edca0dbc79ac78",
+      "origins": [
+        "lean/RandomTransfer.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/RandomTransfer.lean",
+        "project/RandomTransfer.lean"
+      ]
+    },
+    "RealPromise": {
+      "source_sha256": "38df27aadf72830c0ad51b44652d3adb15eb7ab42a165b0cd16eee1c7e83f894",
+      "origins": [
+        "lean/RealPromise.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/RealPromise.lean",
+        "project/RealPromise.lean"
+      ]
+    },
+    "Relabel": {
+      "source_sha256": "1a93bd948b35c4b0d9de92015e23939e7333eda9623d0ea7d516d2644a4c8c80",
+      "origins": [
+        "lean/Relabel.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/Relabel.lean",
+        "project/Relabel.lean"
+      ]
+    },
+    "RoundBound": {
+      "source_sha256": "2afa364977195d5fb3ee1c6f5ecc3b5f2c6d8bcf3255548e9718a8ddb77d3f6c",
+      "origins": [
+        "lean/RoundBound.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/RoundBound.lean",
+        "project/RoundBound.lean"
+      ]
+    },
+    "SamplingHit": {
+      "source_sha256": "c54fb1c434a298fd024c9e784a74752fb10ebdf4de2bd50f1071b59363ffb1a3",
+      "origins": [
+        "lean/SamplingHit.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SamplingHit.lean",
+        "project/SamplingHit.lean"
+      ]
+    },
+    "SamplingNet": {
+      "source_sha256": "356e0eef0c5b580fca2d494c11606f9232fed515544bd9da7cdc5c26a07512ae",
+      "origins": [
+        "lean/SamplingNet.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SamplingNet.lean",
+        "project/SamplingNet.lean"
+      ]
+    },
+    "SearchAggregation": {
+      "source_sha256": "6e44f39d5d89693a56f401b810fb27f949cfc20cbc8d2156f0c2d67d0560f776",
+      "origins": [
+        "lean/SearchAggregation.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SearchAggregation.lean",
+        "project/SearchAggregation.lean"
+      ]
+    },
+    "SearchBound": {
+      "source_sha256": "a60534684f61aeb150cc4705a46b39ea4af64969b3180accb456e078fd267428",
+      "origins": [
+        "lean/SearchBound.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SearchBound.lean",
+        "project/SearchBound.lean"
+      ]
+    },
+    "SearchLower": {
+      "source_sha256": "1f829a89b37e057fdf1ae8c72b0021201c0b873021289b2e838d8627917835e6",
+      "origins": [
+        "lean/SearchLower.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SearchLower.lean",
+        "project/SearchLower.lean"
+      ]
+    },
+    "SearchOracle": {
+      "source_sha256": "b26f9c5e33eb625ac4d8520a60b189ecaa5ba15e3dd6deea64dd831986a10a17",
+      "origins": [
+        "lean/SearchOracle.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SearchOracle.lean",
+        "project/SearchOracle.lean"
+      ]
+    },
+    "SearchQueryModel": {
+      "source_sha256": "4151729c84d9ad838c33bb8b522863227ed22cb5ee30b1fc142b1b7c57fc825b",
+      "origins": [
+        "lean/SearchQueryModel.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SearchQueryModel.lean",
+        "project/SearchQueryModel.lean"
+      ]
+    },
+    "SearchWitness": {
+      "source_sha256": "0d955275828ba466813f77d56f86fa02079102eb1b0f51a7c19db2b03233fbb0",
+      "origins": [
+        "lean/SearchWitness.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SearchWitness.lean",
+        "project/SearchWitness.lean"
+      ]
+    },
+    "SparseAlgorithm": {
+      "source_sha256": "a6dca1f233873055033a5ab9763ab333fa1053b4d7dc4886fa9c82279753eece",
+      "origins": [
+        "lean/SparseAlgorithm.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SparseAlgorithm.lean",
+        "project/SparseAlgorithm.lean"
+      ]
+    },
+    "SparseBaseline": {
+      "source_sha256": "9c7fb70cddb2cdf5e7e3e89ad9ff88b88e481d88f76bf6e944c9882bb71ae340",
+      "origins": [
+        "lean/SparseBaseline.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SparseBaseline.lean",
+        "project/SparseBaseline.lean"
+      ]
+    },
+    "SparseCost": {
+      "source_sha256": "33aad3b6763c74434516e1e26fd5ef4f53f9d08444827b37bca9542c199ab103",
+      "origins": [
+        "lean/SparseCost.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SparseCost.lean",
+        "project/SparseCost.lean"
+      ]
+    },
+    "SparseCostScale": {
+      "source_sha256": "e621ebbca0857b98f65e2373b7cf6ed7efb71b5a2bffc5abd4275095b6ab125f",
+      "origins": [
+        "lean/SparseCostScale.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SparseCostScale.lean",
+        "project/SparseCostScale.lean"
+      ]
+    },
+    "SparseDual": {
+      "source_sha256": "c54a65d1848f5ab828f5753279e427cc101c1d418a14848a27aff40db7569917",
+      "origins": [
+        "lean/SparseDual.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SparseDual.lean",
+        "project/SparseDual.lean"
+      ]
+    },
+    "SparseFeasible": {
+      "source_sha256": "ed39e4cbc7ab60d764422b4821bc92abe964a02078fcba49b683cb0d82e560cd",
+      "origins": [
+        "lean/SparseFeasible.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SparseFeasible.lean",
+        "project/SparseFeasible.lean"
+      ]
+    },
+    "SparseInput": {
+      "source_sha256": "b807da2d8adf6490800e7f83b84b9cd5600bac55ea535586127326bf804ce867",
+      "origins": [
+        "lean/SparseInput.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SparseInput.lean",
+        "project/SparseInput.lean"
+      ]
+    },
+    "SparseLocality": {
+      "source_sha256": "01889ecf81da3c8a8026a42670e3643de97b05fdf54202c75425592d9371c0d7",
+      "origins": [
+        "lean/SparseLocality.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SparseLocality.lean",
+        "project/SparseLocality.lean"
+      ]
+    },
+    "SparseMass": {
+      "source_sha256": "8337b9d5b0c736c736bd32d07d77e4ba6bebff801464864642d676ac4a77ed5c",
+      "origins": [
+        "lean/SparseMass.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SparseMass.lean",
+        "project/SparseMass.lean"
+      ]
+    },
+    "SparseMatching": {
+      "source_sha256": "936d863c14f43c43d1ec4a85565fb2b3f0ca4c99681979445d9e94c22c021c7f",
+      "origins": [
+        "lean/SparseMatching.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SparseMatching.lean",
+        "project/SparseMatching.lean"
+      ]
+    },
+    "SparseMix": {
+      "source_sha256": "b067df5cce523a195f0dbf22b7b9c37c401e94f08153f13d1c6e34012997a698",
+      "origins": [
+        "lean/SparseMix.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SparseMix.lean",
+        "project/SparseMix.lean"
+      ]
+    },
+    "SparseOuter": {
+      "source_sha256": "229b323b24176901dd176f6243705752ffadde0c09aea39d155628ee354b3fdf",
+      "origins": [
+        "lean/SparseOuter.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SparseOuter.lean",
+        "project/SparseOuter.lean"
+      ]
+    },
+    "SparsePayoff": {
+      "source_sha256": "0944b86fc01da3f14cc7fb8c53eb4389ff70a18033a4646247afaee26c41da4b",
+      "origins": [
+        "lean/SparsePayoff.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SparsePayoff.lean",
+        "project/SparsePayoff.lean"
+      ]
+    },
+    "SparseProtocol": {
+      "source_sha256": "f120a50acfca67ffbac1d212d01fcf4e2ed7afefc9c95258e67fd4baf92ea3fe",
+      "origins": [
+        "lean/SparseProtocol.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SparseProtocol.lean",
+        "project/SparseProtocol.lean"
+      ]
+    },
+    "SparseProtocolCost": {
+      "source_sha256": "1de6b957235bc2918fd65059c6d61e7115d0377a8126d6a81588e18e49309b97",
+      "origins": [
+        "lean/SparseProtocolCost.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SparseProtocolCost.lean",
+        "project/SparseProtocolCost.lean"
+      ]
+    },
+    "SparseRates": {
+      "source_sha256": "9a8e4b7f53a4c5bafc288a6f6c9f853cc7855ce130625ca713f279bed30ade16",
+      "origins": [
+        "lean/SparseRates.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SparseRates.lean",
+        "project/SparseRates.lean"
+      ]
+    },
+    "SparseRun": {
+      "source_sha256": "f59570d0b3f816f4785384bb44df802ef8397bf7dc1e79a5d182fea6e3793af3",
+      "origins": [
+        "lean/SparseRun.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SparseRun.lean",
+        "project/SparseRun.lean"
+      ]
+    },
+    "SparseSchedule": {
+      "source_sha256": "c99708e1751d1392bdb4d8f75ab66b9cb28f2e987b74c3cb2b69238a06284d72",
+      "origins": [
+        "lean/SparseSchedule.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SparseSchedule.lean",
+        "project/SparseSchedule.lean"
+      ]
+    },
+    "SparseScheduleCost": {
+      "source_sha256": "8b83368a5973222e8360a935c8b874d07f32566f4852376e8f4c1f0f673b30e5",
+      "origins": [
+        "lean/SparseScheduleCost.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SparseScheduleCost.lean",
+        "project/SparseScheduleCost.lean"
+      ]
+    },
+    "SparseTerminal": {
+      "source_sha256": "a9e48a27c46c84f076b2ea66b6e1cdaacfeb13b4c90e00694fe1e2feedc5cd5d",
+      "origins": [
+        "lean/SparseTerminal.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/SparseTerminal.lean",
+        "project/SparseTerminal.lean"
+      ]
+    },
+    "StageBudget": {
+      "source_sha256": "618dfae8b06cdd9a52ff6cc27f87bd2326eee3c96a6440f8d04914496647feea",
+      "origins": [
+        "lean/StageBudget.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/StageBudget.lean",
+        "project/StageBudget.lean"
+      ]
+    },
+    "TerminalCompletion": {
+      "source_sha256": "1bc03b37634e8650e976089b3f06b7637a30d4ebc38155ad812395e07a8de562",
+      "origins": [
+        "lean/TerminalCompletion.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/TerminalCompletion.lean",
+        "project/TerminalCompletion.lean"
+      ]
+    },
+    "ThresholdCounts": {
+      "source_sha256": "6abc43d2acdae9981e6527269f5fe15f3181cb39111db76c8cacf5a1362fb86f",
+      "origins": [
+        "lean/ThresholdCounts.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/ThresholdCounts.lean",
+        "project/ThresholdCounts.lean"
+      ]
+    },
+    "Truncation": {
+      "source_sha256": "5151717fb1bf0ad96f95a43260e1955d5282ad70f6c190170597b689a872886a",
+      "origins": [
+        "lean/Truncation.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/Truncation.lean",
+        "project/Truncation.lean"
+      ]
+    },
+    "UniformCompletion": {
+      "source_sha256": "c5fcd284bc0fd46fc1eba06bca1bd7270bd40ae7ec9016c95490e2e032e7f62f",
+      "origins": [
+        "lean/UniformCompletion.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/UniformCompletion.lean",
+        "project/UniformCompletion.lean"
+      ]
+    },
+    "ValueQueryModel": {
+      "source_sha256": "364cddb4e9e10e66ae5b182594768a22754ca969f23a11c277adc824207056d6",
+      "origins": [
+        "lean/ValueQueryModel.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/ValueQueryModel.lean",
+        "project/ValueQueryModel.lean"
+      ]
+    },
+    "VirtualRow": {
+      "source_sha256": "d022c2334d3813a102069885b9846815b0dace457764cac8444c2043707420d5",
+      "origins": [
+        "lean/VirtualRow.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/VirtualRow.lean",
+        "project/VirtualRow.lean"
+      ]
+    },
+    "ZeroError": {
+      "source_sha256": "037af98a0abf9b54ea26ff7fc4a8c0a49aff27856e9bf7a3e8938ad3d4f2bf9f",
+      "origins": [
+        "lean/ZeroError.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/ZeroError.lean",
+        "project/ZeroError.lean"
+      ]
+    },
+    "ZeroErrorSampling": {
+      "source_sha256": "59daa5c88586c5ba32a89732ccbb937c024bb628a9cc1ff913b330d1dc78a154",
+      "origins": [
+        "lean/ZeroErrorSampling.lean",
+        "one-percent/Lean01-NearLinear-Complete/lean/ZeroErrorSampling.lean",
+        "project/ZeroErrorSampling.lean"
+      ]
+    },
+    "CertLowerMixture": {
+      "source_sha256": "bb982e78bc031dbfb2d4ceed57eb6334ea20b7e3659cbf7421302945ad8c7764",
+      "origins": [
+        "mask/project/CertLowerMixture.lean"
+      ]
+    },
+    "GapCertAccuracy": {
+      "source_sha256": "1e0906bad0d87f78aac4d29e6a1b7cfbdd8a3bf2c5a2ca298d0f746df3d08123",
+      "origins": [
+        "mask/project/GapCertAccuracy.lean"
+      ]
+    },
+    "GapCertActual": {
+      "source_sha256": "507fb2e05bb9cc876d3588031b04822aac2c6b803eb829420fb7130daed7ecdf",
+      "origins": [
+        "mask/project/GapCertActual.lean"
+      ]
+    },
+    "GapCertCount": {
+      "source_sha256": "26b06fe48aa844f0b1beefebf5a48280cff92896e1046c4f5ac03609d263f6e7",
+      "origins": [
+        "mask/project/GapCertCount.lean"
+      ]
+    },
+    "GapCertGap": {
+      "source_sha256": "ecaf1fa63c75141459c30d8346378818e6c55eef12ac9e0439f1927736341be3",
+      "origins": [
+        "mask/project/GapCertGap.lean"
+      ]
+    },
+    "GapCertMain": {
+      "source_sha256": "0065f475a7cdf83e13a8625f881d088ddb8a76df3472c6810d055bf22d3cc814",
+      "origins": [
+        "mask/project/GapCertMain.lean"
+      ]
+    },
+    "GapCertQueries": {
+      "source_sha256": "4f274f7833599ecea0f36e9d0868b6f43ff0a0d2f150113a7dbee0d3beb23bd5",
+      "origins": [
+        "mask/project/GapCertQueries.lean"
+      ]
+    },
+    "GapCertSampling": {
+      "source_sha256": "426236a344fac8122a8619089c0fca6198b539e72c83b3f41fc56c86b7f780e6",
+      "origins": [
+        "mask/project/GapCertSampling.lean"
+      ]
+    },
+    "GapMaskAdaptive": {
+      "source_sha256": "6d9a921a1d649861bde2efdb7e026160bc0563a83fdfdfd507dcf3bce800187d",
+      "origins": [
+        "mask/project/GapMaskAdaptive.lean"
+      ]
+    },
+    "GapMaskAverage": {
+      "source_sha256": "7d01b5f28501d23f767cb9c432ec04599ee3937d553b4fc240ce4aa5d8b87036",
+      "origins": [
+        "mask/project/GapMaskAverage.lean"
+      ]
+    },
+    "GapMaskCube": {
+      "source_sha256": "f47c0ba816f232b3ef5718415e07a45778c09b3d36249110355a1fdcee8f0cf3",
+      "origins": [
+        "mask/project/GapMaskCube.lean"
+      ]
+    },
+    "GapMaskExpected": {
+      "source_sha256": "f01bc774a6011da7d24b6c0012f17ab5c47d789b071c2a1c49110ead48c355d5",
+      "origins": [
+        "mask/project/GapMaskExpected.lean"
+      ]
+    },
+    "GapMaskGuard": {
+      "source_sha256": "a227d553acbe57d60970b7ee6ee6e7bf5e49e5ff3406c390e7132f02512d09e0",
+      "origins": [
+        "mask/project/GapMaskGuard.lean"
+      ]
+    },
+    "GapMaskGuardMain": {
+      "source_sha256": "0ca89a1ab0f1a5de6b45ee68a706ea51d4955d0924b042db4d40e4708734d52f",
+      "origins": [
+        "mask/project/GapMaskGuardMain.lean"
+      ]
+    },
+    "GapMaskLocalValueBoard": {
+      "source_sha256": "05ff0fa52d82041771ce99a4ab445934e5482a7517a074a0f4e57906fa7317f6",
+      "origins": [
+        "mask/project/GapMaskLocalValueBoard.lean"
+      ]
+    },
+    "GapMaskLocalValueCount": {
+      "source_sha256": "c1bc75a786a7fb501a6744a7f2f36c69db80051b3cd2da4aa1403d344f44841f",
+      "origins": [
+        "mask/project/GapMaskLocalValueCount.lean"
+      ]
+    },
+    "GapMaskLocalValueGap": {
+      "source_sha256": "830dac5d965a57ba3c9fa59458f7eef7e878d89f4ff7fd70d66c24fbb033cd72",
+      "origins": [
+        "mask/project/GapMaskLocalValueGap.lean"
+      ]
+    },
+    "GapMaskLocalValueMain": {
+      "source_sha256": "937790b8330ca8b27fe7efa75ce27bdac0750b04c0aadbbe680b0a7d9a595bb0",
+      "origins": [
+        "mask/project/GapMaskLocalValueMain.lean"
+      ]
+    },
+    "GapMaskMain": {
+      "source_sha256": "a09567eeb0712d2a2eb5cb37b23171bc6b749ee0d6223cb2c95c547677d0ad74",
+      "origins": [
+        "mask/project/GapMaskMain.lean"
+      ]
+    },
+    "GapMaskOccupancy": {
+      "source_sha256": "e42d4e64fa830e056fbb6c256efb06ad34dacf4983aa8b5a900d81b63d338f55",
+      "origins": [
+        "mask/project/GapMaskOccupancy.lean"
+      ]
+    },
+    "GapMaskOracle": {
+      "source_sha256": "418ac4d2dfbe4b3cbe861757bcaf6f31a22fcd4f1fd1e9c04c4d315cf666ceaa",
+      "origins": [
+        "mask/project/GapMaskOracle.lean"
+      ]
+    },
+    "GapMaskPoolScale": {
+      "source_sha256": "e1128770ca0896b4b3815ae979ef6bb63c14d232a644d06017b1637510e75065",
+      "origins": [
+        "mask/project/GapMaskPoolScale.lean"
+      ]
+    },
+    "GapMaskProbe": {
+      "source_sha256": "9b9c3126797f80a4841515bb1794b0803f96a5be86a557ff90b12dcd13b97418",
+      "origins": [
+        "mask/project/GapMaskProbe.lean"
+      ]
+    },
+    "GapMaskRandomBoard": {
+      "source_sha256": "34a1b840ef56f16dd7b5a4b4231b50330984a18344c291614ea1ba4c0a975513",
+      "origins": [
+        "mask/project/GapMaskRandomBoard.lean"
+      ]
+    },
+    "GapMaskRandomLaw": {
+      "source_sha256": "089f62af4f2dc26141552b908cdfc0ea47b173fc8d1fb91810b929790648a0c6",
+      "origins": [
+        "mask/project/GapMaskRandomLaw.lean"
+      ]
+    },
+    "GapMaskRandomMain": {
+      "source_sha256": "af32c081f658840cb7ae81ff421709375a8092fac428a44c1a834a3aff56ff1f",
+      "origins": [
+        "mask/project/GapMaskRandomMain.lean"
+      ]
+    },
+    "GapMaskRandomRead": {
+      "source_sha256": "965babb753a6cce7f64c2ad9fa65c9bd66bb1e264d07dd71383d36c77407b4e7",
+      "origins": [
+        "mask/project/GapMaskRandomRead.lean"
+      ]
+    },
+    "GapMaskRandomScheduled": {
+      "source_sha256": "fdeecad50d4c60a52bc6401479a418381c2bf128481728a037f2af804fbafea5",
+      "origins": [
+        "mask/project/GapMaskRandomScheduled.lean"
+      ]
+    },
+    "GapMaskRandomTier": {
+      "source_sha256": "6b71069b80b1c4d4d4e97366aa849277037e8a082f07f453e4171ba9a6a08351",
+      "origins": [
+        "mask/project/GapMaskRandomTier.lean"
+      ]
+    },
+    "GapMaskRandomTwo": {
+      "source_sha256": "618804bb83e94ea90c9fafcc694d0b271dcd642fbfd6b0e42ddeae049e3a92ac",
+      "origins": [
+        "mask/project/GapMaskRandomTwo.lean"
+      ]
+    },
+    "GapMaskSchedule": {
+      "source_sha256": "c5fe2d6bcd59eb0498e0ed56976a25417b370d71d8b0b40b42c572eb5f503451",
+      "origins": [
+        "mask/project/GapMaskSchedule.lean"
+      ]
+    },
+    "GapMaskWeightCost": {
+      "source_sha256": "c9eddb8da80d13cfb811f130ca52fcb9fb296949e853cfe9998c3c3ed865c90a",
+      "origins": [
+        "mask/project/GapMaskWeightCost.lean"
+      ]
+    },
+    "GapMaskWeighted": {
+      "source_sha256": "c6f4f0b7e4186471c99e3d9f4011c35c8462b4c5be5c6832068b69412af27988",
+      "origins": [
+        "mask/project/GapMaskWeighted.lean"
+      ]
+    },
+    "GapScalarBoard": {
+      "source_sha256": "c3b9112f4ab3802fb20ec9b372422b1ede7f16229ced4c3336ff16fae3a7c821",
+      "origins": [
+        "mask/project/GapScalarBoard.lean"
+      ]
+    },
+    "GapScalarMain": {
+      "source_sha256": "11686243e0efedeb4e3dc6ae6578defe749702f0a59e351032a24ae932837fc6",
+      "origins": [
+        "mask/project/GapScalarMain.lean"
+      ]
+    },
+    "GapScalarMask": {
+      "source_sha256": "e857ca38f49e86f87ccfc5ab796015933e3a0b0e006bde1cdab5faeabecea9c2",
+      "origins": [
+        "mask/project/GapScalarMask.lean"
+      ]
+    },
+    "GapScalarMoment": {
+      "source_sha256": "cf9864d7c4fb375d3abb3257739fdfb23427f1d88f49e1827b4f0ba5ece28dc3",
+      "origins": [
+        "mask/project/GapScalarMoment.lean"
+      ]
+    },
+    "GapScalarNative": {
+      "source_sha256": "59f6b386cbf4b64853b68fe102709260b330894a39efd036be45ee942c1b7b72",
+      "origins": [
+        "mask/project/GapScalarNative.lean"
+      ]
+    },
+    "GapScalarRisk": {
+      "source_sha256": "f3b029a8e9a990980136a985bb3f0ab1cb6a3431ebb53a01ae2ab9d6999e6e51",
+      "origins": [
+        "mask/project/GapScalarRisk.lean"
+      ]
+    },
+    "GapScalarScale": {
+      "source_sha256": "c89a96d3a28e3b3a87f48ca93fb4615611d4c71874f7051e6595fd316b92c7d7",
+      "origins": [
+        "mask/project/GapScalarScale.lean"
+      ]
+    },
+    "GapScalarSquare": {
+      "source_sha256": "c5772728d9a3380eebda1cc87b787fd1f9f4663064a8ca22b20c148a8b9ea03d",
+      "origins": [
+        "mask/project/GapScalarSquare.lean"
+      ]
+    },
+    "GapScalarTail": {
+      "source_sha256": "09617148f3a99d33f1430b518b7b760423678d7829b3769e003fcf1ea19fb89e",
+      "origins": [
+        "mask/project/GapScalarTail.lean"
+      ]
+    },
+    "GapScalarTailLaw": {
+      "source_sha256": "e55461f3b69ad8db9f639a2fb0dbfbd64954e158b08a2fb6badaef5e6d29397a",
+      "origins": [
+        "mask/project/GapScalarTailLaw.lean"
+      ]
+    },
+    "GapScalarTest": {
+      "source_sha256": "2ae1e43dacfd5e6441ab41b5a9e9f425ac5f738a7e9d1a1f768fff88f2b62dc2",
+      "origins": [
+        "mask/project/GapScalarTest.lean"
+      ]
+    },
+    "NeedleBoard": {
+      "source_sha256": "571de688c844b69bb7576ed37014ed72c7261e32556c11d97fa4adfb6a1f66d8",
+      "origins": [
+        "mask/project/NeedleBoard.lean"
+      ]
+    },
+    "NeedleOptimal": {
+      "source_sha256": "7d3bd5700d26c45f76c2985cf4237bc6cfb173aae4bae924936b51b1d0cb49ec",
+      "origins": [
+        "mask/project/NeedleOptimal.lean"
+      ]
+    },
+    "NeedleSharp": {
+      "source_sha256": "ab29fb53358e702b8b3a64e88d4f35a8ba65813df855632c1429390048661674",
+      "origins": [
+        "mask/project/NeedleSharp.lean"
+      ]
+    },
+    "NeedleTwo": {
+      "source_sha256": "a0ea96c3025a8f39911220e4e3b63fa85a59c729ab702d3cdaaeca691c95c373",
+      "origins": [
+        "mask/project/NeedleTwo.lean"
+      ]
+    },
+    "NeedleWing": {
+      "source_sha256": "38457343ee5b9b50c472a0f96eb6c57e955f77cc5a30a5c77e068c1ab3909c3e",
+      "origins": [
+        "mask/project/NeedleWing.lean"
+      ]
+    },
+    "NeedleWingMain": {
+      "source_sha256": "708fd3f57f50bd2c980dcd40174f36bd1573a3355dd7436d44535865c203173a",
+      "origins": [
+        "mask/project/NeedleWingMain.lean"
+      ]
+    },
+    "FullAdaptiveUnion": {
+      "source_sha256": "4ead607086e241400a444d002b840b7f2a3fb0fbc45c398b0c310bd60b971bdd",
+      "origins": [
+        "one-percent/01-201批/Lean/FullAdaptiveUnion.lean"
+      ]
+    },
+    "GeoRectangle": {
+      "source_sha256": "4806f5dffbc4caf41fe2e0bab61656a6e021576abb766b28af7cfd0a074cc165",
+      "origins": [
+        "one-percent/01-201批/Lean/GeoRectangle.lean"
+      ]
+    },
+    "GeoShell": {
+      "source_sha256": "71c5ad2ccfab2c481e0fe75c42998d2827c15a5db7e56aaff56b96d0345ccad7",
+      "origins": [
+        "one-percent/01-201批/Lean/GeoShell.lean"
+      ]
+    },
+    "GuardGeometry": {
+      "source_sha256": "69bcf66f7d4174d4d004f802b417f252c95ebacdca670a1b6bf1c120322fb810",
+      "origins": [
+        "one-percent/01-201批/Lean/GuardGeometry.lean"
+      ]
+    },
+    "GuardGeometryScale": {
+      "source_sha256": "041ea8e2fe4935fe9c263e048b608dea8324d9299415aa9b4bf1f8282658967d",
+      "origins": [
+        "one-percent/01-201批/Lean/GuardGeometryScale.lean"
+      ]
+    },
+    "NoiseConcentration": {
+      "source_sha256": "847a1e95c497b1b3a5e95eabbb54bbae509c903907f8b7348985010b5e0afaeb",
+      "origins": [
+        "one-percent/01-201批/Lean/NoiseConcentration.lean"
+      ]
+    },
+    "NoiseExploreBase": {
+      "source_sha256": "621e34a75cef0ea76b3c7fcb903c0855d30bdd1c9047017ea15fb66b83b37586",
+      "origins": [
+        "one-percent/01-201批/Lean/NoiseExploreBase.lean"
+      ]
+    },
+    "NoiseExponential": {
+      "source_sha256": "7f63d53108a2e960e8fa8311663cd8f039d6c5fe7641cb05262c24bad8489b26",
+      "origins": [
+        "one-percent/01-201批/Lean/NoiseExponential.lean"
+      ]
+    },
+    "NoiseExposure": {
+      "source_sha256": "180fef952ed522a3d8f3d5b63f8158d543c02b15e8834680886cb7056e670e42",
+      "origins": [
+        "one-percent/01-201批/Lean/NoiseExposure.lean"
+      ]
+    },
+    "NoiseFiber": {
+      "source_sha256": "36ea2fce7e4054f1a44fd76a05df6ef9e44bbb49ec404c125d4d9c5f9bfe4960",
+      "origins": [
+        "one-percent/01-201批/Lean/NoiseFiber.lean"
+      ]
+    },
+    "NoiseLaplace": {
+      "source_sha256": "c7391cf360b9d4af7d34c3d76efc5a44840c85bcb75a8b33f223e20e855132dc",
+      "origins": [
+        "one-percent/01-201批/Lean/NoiseLaplace.lean"
+      ]
+    },
+    "NoiseWorld": {
+      "source_sha256": "3b4f427128a44a6745ea8e2a44e19711e516ff6d239560336ab4df4ef63ca9f3",
+      "origins": [
+        "one-percent/01-201批/Lean/NoiseWorld.lean"
+      ]
+    },
+    "NoisyTerminalCharge": {
+      "source_sha256": "a2ce8b92bd561b6c22633fc956aeed5d2c6512c3ae4204883ece22b564f1ee56",
+      "origins": [
+        "one-percent/01-201批/Lean/NoisyTerminalCharge.lean"
+      ]
+    },
+    "Pair201Audit": {
+      "source_sha256": "6871c8648c4fd42e7e92dca0e5a78d3a009c94a2da19f9c80af3e41b528b8e8b",
+      "origins": [
+        "one-percent/01-201批/Lean/Pair201Audit.lean"
+      ]
+    },
+    "PairAdaptive": {
+      "source_sha256": "3db2a1018bca81e8edf6e598aebb0bde291b393640060497d9d19a6c46cb78fd",
+      "origins": [
+        "one-percent/01-201批/Lean/PairAdaptive.lean"
+      ]
+    },
+    "PairBase": {
+      "source_sha256": "0377f58657224255929964204b6ec0fcd94dde7819dae6a4e68d3f8a8902d3dd",
+      "origins": [
+        "one-percent/01-201批/Lean/PairBase.lean"
+      ]
+    },
+    "PairBoardFacts": {
+      "source_sha256": "10f5b692df5f6cbc8bc8b651b6dbca6b378c27d5157de8aefe44de09bf7aae56",
+      "origins": [
+        "one-percent/01-201批/Lean/PairBoardFacts.lean"
+      ]
+    },
+    "PairCouple": {
+      "source_sha256": "89d89a927dc2769c86571f9ae20335a7aa89d70997a321c20a8693350ecd9b6b",
+      "origins": [
+        "one-percent/01-201批/Lean/PairCouple.lean"
+      ]
+    },
+    "PairDeterministic": {
+      "source_sha256": "4dbb6993e6a6bc74444efefc78bf5428578b902cea12f4e9c8a584a64a5cceed",
+      "origins": [
+        "one-percent/01-201批/Lean/PairDeterministic.lean"
+      ]
+    },
+    "PairEndToEnd": {
+      "source_sha256": "958ac4b1bd2cccd112f77b49f2825204446db1187a6dbab5cc715c7be738f406",
+      "origins": [
+        "one-percent/01-201批/Lean/PairEndToEnd.lean"
+      ]
+    },
+    "PairEnvelope": {
+      "source_sha256": "33b0c9b1beb84728e5e0205c3c0eae4ec3f0d1f0b4a31aba17629218f2fa1b7a",
+      "origins": [
+        "one-percent/01-201批/Lean/PairEnvelope.lean"
+      ]
+    },
+    "PairExpected": {
+      "source_sha256": "bcdcc3cb92a6d9eba12c200b6010e421e3113f419bcc7f20c8b5f5017f39f340",
+      "origins": [
+        "one-percent/01-201批/Lean/PairExpected.lean"
+      ]
+    },
+    "PairFinite": {
+      "source_sha256": "0fc0a792dda30736602eb42c383325357b1fa5166cfb76cbd33275e7696a8199",
+      "origins": [
+        "one-percent/01-201批/Lean/PairFinite.lean"
+      ]
+    },
+    "PairFiniteInput": {
+      "source_sha256": "d7440de27e8a21502e629654fff04c2370bc3b59cc6c23011c93587857868079",
+      "origins": [
+        "one-percent/01-201批/Lean/PairFiniteInput.lean"
+      ]
+    },
+    "PairFirst": {
+      "source_sha256": "8b1543da87b4b01ca8448894ed28f376a4dde72d045dd62ce2f9a444ee5557e7",
+      "origins": [
+        "one-percent/01-201批/Lean/PairFirst.lean"
+      ]
+    },
+    "PairGeneralDeterministic": {
+      "source_sha256": "7a9c7d5cadabec5ad6d70effe636f5a3eb89fe84b1264a07066b99ff1934d7e1",
+      "origins": [
+        "one-percent/01-201批/Lean/PairGeneralDeterministic.lean"
+      ]
+    },
+    "PairHardRisk": {
+      "source_sha256": "b76df3c97539a0f47699104218ad90059a7ff6769f85194076bf3745f6ebc323",
+      "origins": [
+        "one-percent/01-201批/Lean/PairHardRisk.lean"
+      ]
+    },
+    "PairHiddenMass": {
+      "source_sha256": "ccd54051a3696d9857ad87d63f3f027585d5773bc4c1e544045de8d212202761",
+      "origins": [
+        "one-percent/01-201批/Lean/PairHiddenMass.lean"
+      ]
+    },
+    "PairLabelRisk": {
+      "source_sha256": "c5746e7491d0bd180499d81829a8a7060e7ca00602459697dd695c0b7d5f466b",
+      "origins": [
+        "one-percent/01-201批/Lean/PairLabelRisk.lean"
+      ]
+    },
+    "PairLabels": {
+      "source_sha256": "c0480a9d37946e691141db591d3feb38355c578cf32e4181f7ac7693978d17c9",
+      "origins": [
+        "one-percent/01-201批/Lean/PairLabels.lean"
+      ]
+    },
+    "PairNoiseRisk": {
+      "source_sha256": "90b86f50cd49f1735296934bd7aab921f1f6c0023c951c51264cd6945f819b16",
+      "origins": [
+        "one-percent/01-201批/Lean/PairNoiseRisk.lean"
+      ]
+    },
+    "PairPadTransfer": {
+      "source_sha256": "951f97b2a6f50111393b67ba16205cb733754e34e205f9f3a59de19fa05995da",
+      "origins": [
+        "one-percent/01-201批/Lean/PairPadTransfer.lean"
+      ]
+    },
+    "PairPowerExtend": {
+      "source_sha256": "080ca3241f05808ade1055c5ea07dc7be132bd23a1245a14de40bc5c852a9cb4",
+      "origins": [
+        "one-percent/01-201批/Lean/PairPowerExtend.lean"
+      ]
+    },
+    "PairRiskCore": {
+      "source_sha256": "ba9505fa56cb934c95a648f2f897b4df45881fdb4c1f679ec8cf91751f0c2532",
+      "origins": [
+        "one-percent/01-201批/Lean/PairRiskCore.lean"
+      ]
+    },
+    "PairRiskCount": {
+      "source_sha256": "ecba94ac023e1da884b41f49f00b618763ee7c8bf4562a52c8d46dedac604416",
+      "origins": [
+        "one-percent/01-201批/Lean/PairRiskCount.lean"
+      ]
+    },
+    "PairScale": {
+      "source_sha256": "2220b1040aa54cd42ce9e7fc696076ab14c388ee36522a035bffd19e3d22c8d2",
+      "origins": [
+        "one-percent/01-201批/Lean/PairScale.lean"
+      ]
+    },
+    "PairScaleLimit": {
+      "source_sha256": "b1d4805f4dba8d62e245952db5852cefd417e4d506b037bcaf51d4b2ae6109ec",
+      "origins": [
+        "one-percent/01-201批/Lean/PairScaleLimit.lean"
+      ]
+    },
+    "PairScaleReady": {
+      "source_sha256": "4ae47b865a2597d6cead70cb502b27b8ae5e35e4b30be96e94cac957886c9ba2",
+      "origins": [
+        "one-percent/01-201批/Lean/PairScaleReady.lean"
+      ]
+    },
+    "PairSharperGeometry": {
+      "source_sha256": "f230da6e8eb680e93e3f5abc0882af3aa58a28bef7061d24999df10696759033",
+      "origins": [
+        "one-percent/01-201批/Lean/PairSharperGeometry.lean"
+      ]
+    },
+    "PairSharperHardRisk": {
+      "source_sha256": "c6e230b0f4c5ee3f864dbfcc887192f55f0d3c641244e26d12c36539886c92e7",
+      "origins": [
+        "one-percent/01-201批/Lean/PairSharperHardRisk.lean"
+      ]
+    },
+    "PairSharperPointwise": {
+      "source_sha256": "6de6bf610adb4084a66ff175fed792d51d25ea24654c8a8ffc11974f0a64e4ed",
+      "origins": [
+        "one-percent/01-201批/Lean/PairSharperPointwise.lean"
+      ]
+    },
+    "PairSharperScale": {
+      "source_sha256": "3e39bd22fc9f5a0198a378614ecb73ac6e45c58fb6cfb35961e677086d900d2d",
+      "origins": [
+        "one-percent/01-201批/Lean/PairSharperScale.lean"
+      ]
+    },
+    "PairSharperTransfer": {
+      "source_sha256": "30e41de550f8b4269fb7586b8543fd7423bcb25630df13f344965a3416a4161b",
+      "origins": [
+        "one-percent/01-201批/Lean/PairSharperTransfer.lean"
+      ]
+    },
+    "PairShell": {
+      "source_sha256": "276537ee6e8d67a71603ee387ae29f19cb7dfdfe4f4b5e8c54dc3a2b26e57475",
+      "origins": [
+        "one-percent/01-201批/Lean/PairShell.lean"
+      ]
+    },
+    "PairUniform": {
+      "source_sha256": "a0268a5843f284830bc0e5e637916fd0175043a351f2ab3930be22267c047e27",
+      "origins": [
+        "one-percent/01-201批/Lean/PairUniform.lean"
+      ]
+    },
+    "PairUniformBase": {
+      "source_sha256": "fd72e0ec104dc5dc8515a7c534bb2c0f7fce4169b9595591f644ab89368452ac",
+      "origins": [
+        "one-percent/01-201批/Lean/PairUniformBase.lean"
+      ]
+    },
+    "PairVisible": {
+      "source_sha256": "2148b15f60330b3d2eacae1207ca4796850a39a91aba8a07e9065c20d27109d5",
+      "origins": [
+        "one-percent/01-201批/Lean/PairVisible.lean"
+      ]
+    },
+    "GridDecoderBase": {
+      "source_sha256": "c3f414a258933afce39968a66822cec41292963b1b60a4bafb4f009726e05099",
+      "origins": [
+        "one-percent/01-201批/Upper/GridDecoderBase.lean"
+      ]
+    },
+    "GridIsolated": {
+      "source_sha256": "ba501fbddf4f5bfea667de8207ec70f9230cb8166c3e74ed6193b12a6e8c8edb",
+      "origins": [
+        "one-percent/01-201批/Upper/GridIsolated.lean"
+      ]
+    },
+    "GridMasses": {
+      "source_sha256": "d34355716501d4538a7d7b884a6b360f2aefc9bf1147f2528e06c7fc8ef07ef5",
+      "origins": [
+        "one-percent/01-201批/Upper/GridMasses.lean"
+      ]
+    },
+    "GridPromiseRule": {
+      "source_sha256": "e91fd41b4de6f6b282401c9fb4e740087eebb96c41352c171515c4d64f6063ed",
+      "origins": [
+        "one-percent/01-201批/Upper/GridPromiseRule.lean"
+      ]
+    },
+    "GridRigidity": {
+      "source_sha256": "b8761259e4a0e39e6fb04591efb552ba835bd1d6f2347fc065637605776ddcd0",
+      "origins": [
+        "one-percent/01-201批/Upper/GridRigidity.lean"
+      ]
+    },
+    "GridStreamCompiler": {
+      "source_sha256": "a858df068f9c89206246c87c0b09689289155dfb37def7cfbe8e399b609d9c69",
+      "origins": [
+        "one-percent/01-201批/Upper/GridStreamCompiler.lean"
+      ]
+    },
+    "ObservedAdaptive": {
+      "source_sha256": "83d206ccf6b658f9c909de196b46cfe5b6752cf3bb8aeeda139ee5bea69f6023",
+      "origins": [
+        "one-percent/01-201批/Upper/ObservedAdaptive.lean"
+      ]
+    },
+    "ObservedRange": {
+      "source_sha256": "e6483b3c83aef7aab4e375f33a684756fed0df1efbaa991d841e01c0ecc85cfc",
+      "origins": [
+        "one-percent/01-201批/Upper/ObservedRange.lean"
+      ]
+    },
+    "ObservedRule": {
+      "source_sha256": "c4bf30667c3c8b08d1d12393356f0b8584d42a0c730e952297dfea78c412d973",
+      "origins": [
+        "one-percent/01-201批/Upper/ObservedRule.lean"
+      ]
+    },
+    "ObservedStop": {
+      "source_sha256": "35cf16d0d777cf6e513bc3038b5ac606443a53e980a9ffaeec48911deb3a9680",
+      "origins": [
+        "one-percent/01-201批/Upper/ObservedStop.lean"
+      ]
+    },
+    "Upper201Audit": {
+      "source_sha256": "a1abf01d29c2679ed2b7e2dfdd20b5d6ef84f8dc36ca8116c59f34385ed89f6e",
+      "origins": [
+        "one-percent/01-201批/Upper/Upper201Audit.lean"
+      ]
+    },
+    "VanishingSlack": {
+      "source_sha256": "e808b49f0a2a24a75495ad9183551c55f1134d2a30b2797c26cfe0ff6bce70fa",
+      "origins": [
+        "one-percent/01-201批/Upper/VanishingSlack.lean"
+      ]
+    },
+    "BatchGapAudit": {
+      "source_sha256": "3c0d4d2f88f9c5f0a2ef3feea868eafd1f1e74c7e205175176b89cceb284a62a",
+      "origins": [
+        "one-percent/01-批数差距/Lean/BatchGapAudit.lean"
+      ]
+    },
+    "FloorUpper": {
+      "source_sha256": "e68879f99c3e1f28cfbd35d1f9057e4c3960d24189313f05c692f01e00a89ff7",
+      "origins": [
+        "one-percent/01-批数差距/Lean/FloorUpper.lean"
+      ]
+    },
+    "GuardCollision": {
+      "source_sha256": "990586424ffbe8d750d4f4c16a363cc3e5c39e401f07016ece184c07b0cafbcd",
+      "origins": [
+        "one-percent/01-批数差距/Lean/GuardCollision.lean"
+      ]
+    },
+    "GuardExpected": {
+      "source_sha256": "238a6a74b0a439deac96e6a354575466e1b0b2fdf0f5b9b7ed1e8472612969ab",
+      "origins": [
+        "one-percent/01-批数差距/Lean/GuardExpected.lean"
+      ]
+    },
+    "GuardForced": {
+      "source_sha256": "d9afb8e951e60541b963a460f5fb6e35759b1f76f81b3cca28b78f2891158bf4",
+      "origins": [
+        "one-percent/01-批数差距/Lean/GuardForced.lean"
+      ]
+    },
+    "GuardHardRisk": {
+      "source_sha256": "2b4a75bf84ab41a028d3d288dd131c76986958a531f5edffb5380a0faedaa2a0",
+      "origins": [
+        "one-percent/01-批数差距/Lean/GuardHardRisk.lean"
+      ]
+    },
+    "GuardNoisePayoffs": {
+      "source_sha256": "386a5a0a896c2f6b55a3a3e38eecccef9cb8738c8dee3a656f50eea2adc2c988",
+      "origins": [
+        "one-percent/01-批数差距/Lean/GuardNoisePayoffs.lean"
+      ]
+    },
+    "GuardNoiseRisk": {
+      "source_sha256": "3e4027ce01afb5779ed023289ae1a7b6f6580555a024a3655bba77c0ee8c5a15",
+      "origins": [
+        "one-percent/01-批数差距/Lean/GuardNoiseRisk.lean"
+      ]
+    },
+    "GuardPairPayoffs": {
+      "source_sha256": "bb2657252a64e824350b226dc2bc759b9e24cbe7f311f1adc4c6613e7d992876",
+      "origins": [
+        "one-percent/01-批数差距/Lean/GuardPairPayoffs.lean"
+      ]
+    },
+    "GuardPayoffs": {
+      "source_sha256": "f97ce4f41bcff635ce53fbbcbf1d01abf8ea6f63ea3c65beaf96379c8e17e2f8",
+      "origins": [
+        "one-percent/01-批数差距/Lean/GuardPayoffs.lean"
+      ]
+    },
+    "GuardReplay": {
+      "source_sha256": "eac1771b5d7b46f90f688952b6c9a3fedf6d9afbaf6a02f3e605f935366033cf",
+      "origins": [
+        "one-percent/01-批数差距/Lean/GuardReplay.lean"
+      ]
+    },
+    "GuardScale": {
+      "source_sha256": "029a61fb01f41a045abb9bede7b8b297956f9e95d564f83fca97010e1b9c6641",
+      "origins": [
+        "one-percent/01-批数差距/Lean/GuardScale.lean"
+      ]
+    },
+    "GuardTraceRisk": {
+      "source_sha256": "926375a3255fe7ad84270f6a7d04eb04618a944751cb143e21c25cc800540ec3",
+      "origins": [
+        "one-percent/01-批数差距/Lean/GuardTraceRisk.lean"
+      ]
+    },
+    "MixtureObstruction": {
+      "source_sha256": "e2c484b1669c09c3732c865d767014fe3249efb58d89129feaa0c2d150bb3fa9",
+      "origins": [
+        "one-percent/01-批数差距/Lean/MixtureObstruction.lean"
+      ]
+    },
+    "TunedOriginal": {
+      "source_sha256": "9f77e38a7c4ab74a385891645cca82e8a2747e9e304d431904ba74d4efbff9f2",
+      "origins": [
+        "one-percent/01-批数差距/Lean/TunedOriginal.lean"
+      ]
+    },
+    "TunedUpper": {
+      "source_sha256": "811b7bedf4c0935812c4208aea7f9dc6dfe9dad50df600b7a2f4cf098e016e21",
+      "origins": [
+        "one-percent/01-批数差距/Lean/TunedUpper.lean"
+      ]
+    },
+    "VerifiedWindow": {
+      "source_sha256": "124e8cae96bb050389787ea2ae189a8d9bf15665fe43332a3d576a3301b7ce7e",
+      "origins": [
+        "one-percent/01-批数差距/Lean/VerifiedWindow.lean"
+      ]
+    },
+    "AdaptiveSuccess": {
+      "source_sha256": "3c17024afc71fa7e1cf15babbb38820cc6d6c0c9eb24bc7c4715ce7a52179289",
+      "origins": [
+        "project/AdaptiveSuccess.lean"
+      ]
+    },
+    "BatchListPlan": {
+      "source_sha256": "a7232892208de453ebeaf17e1bd17c031ffc4b3461d29e516497918fe0c78f61",
+      "origins": [
+        "project/BatchListPlan.lean"
+      ]
+    },
+    "CachedRandomizedCompiler": {
+      "source_sha256": "63a106cf1f92751bbbeed51b08b55c34b0a78a84fe420c4ca9f0fae3e763f530",
+      "origins": [
+        "project/CachedRandomizedCompiler.lean"
+      ]
+    },
+    "CenterObjectives": {
+      "source_sha256": "65a22fde4b9c775386cd500012e3fcc6aac57556b81dee644b934410e337252e",
+      "origins": [
+        "project/CenterObjectives.lean"
+      ]
+    },
+    "ColumnSampling": {
+      "source_sha256": "0ea385e50688b365a166e364b2dbdd04ce3abf6306defeec0e36c6e6c7f57476",
+      "origins": [
+        "project/ColumnSampling.lean"
+      ]
+    },
+    "CommonSubgradient": {
+      "source_sha256": "d634e0a2e26941a96564b3fb619e369f38c892394206c488c3fd96427ca17a72",
+      "origins": [
+        "project/CommonSubgradient.lean"
+      ]
+    },
+    "CostPadding": {
+      "source_sha256": "f7604d3021df2fc66429b3746bf593e655b1c6f9791176c646a9f15f5d61b960",
+      "origins": [
+        "project/CostPadding.lean"
+      ]
+    },
+    "DegreeOne": {
+      "source_sha256": "d9199dc0ad59f01f0fd81acbb31fd07fc1f5849fc950194018284f989c9464c4",
+      "origins": [
+        "project/DegreeOne.lean"
+      ]
+    },
+    "DegreeOneAlgorithm": {
+      "source_sha256": "1bd30527a45afe9120da1cc6cc8abd897b0f1a7e9a5c77b23c4b914a676d00b9",
+      "origins": [
+        "project/DegreeOneAlgorithm.lean"
+      ]
+    },
+    "DegreeOneCompiled": {
+      "source_sha256": "f4abb3fca55d66934955aaaeb14d58d3038b86373ed463a8e3641b97845643ab",
+      "origins": [
+        "project/DegreeOneCompiled.lean"
+      ]
+    },
+    "DegreeOneCounting": {
+      "source_sha256": "80e69a2a0bc540b0d1d7a8bc87e21bee9f88fd08b6f58a36813c9438bf9324f5",
+      "origins": [
+        "project/DegreeOneCounting.lean"
+      ]
+    },
+    "DegreeOneHard": {
+      "source_sha256": "66287c9d6ca3e5a595e1fe8b3e8f7c75d673bc0d00c6bc03e35aa35489465088",
+      "origins": [
+        "project/DegreeOneHard.lean"
+      ]
+    },
+    "DegreeOneOptimal": {
+      "source_sha256": "eafd7e88da9ec1770bbe083a6afb4b6688ce790dd3c5a41d8df6c93a1b2e6f82",
+      "origins": [
+        "project/DegreeOneOptimal.lean"
+      ]
+    },
+    "DegreeOneProtocol": {
+      "source_sha256": "10719475ee545900d395a8b8a7a788b2954c8018ca18f22830632e7add63a3c7",
+      "origins": [
+        "project/DegreeOneProtocol.lean"
+      ]
+    },
+    "DegreeOneSaddle": {
+      "source_sha256": "9d38ccb42247c6ea7cfe7e40b9861ce466e45debb0726364825376f7744615df",
+      "origins": [
+        "project/DegreeOneSaddle.lean"
+      ]
+    },
+    "DegreeOneSelection": {
+      "source_sha256": "e731d4c3c4df5559ad40d27bacdce429deea47b53bbe130d37df69367be4fb80",
+      "origins": [
+        "project/DegreeOneSelection.lean"
+      ]
+    },
+    "DegreeTwoExecutor": {
+      "source_sha256": "c04e338c5a7dd90f272689940192cafaff17c0adf5385ef2da67952fbcee8674",
+      "origins": [
+        "project/DegreeTwoExecutor.lean"
+      ]
+    },
+    "DegreeZero": {
+      "source_sha256": "ece996a6b33cc51c25a411d96fef8bcc011b6f7a540480d8ad5e4e9d21e77208",
+      "origins": [
+        "project/DegreeZero.lean"
+      ]
+    },
+    "DenseBasicAsymptotic": {
+      "source_sha256": "4bf8aad6e83c30f14ff43adea5e112c38df257f67149c3d2369397860e16a3e5",
+      "origins": [
+        "project/DenseBasicAsymptotic.lean"
+      ]
+    },
+    "DenseBasicCost": {
+      "source_sha256": "3a8a64fda1f3c23a5ae6172a5f3cfde1ed1622d13ade1a36a03a7b102d29fea4",
+      "origins": [
+        "project/DenseBasicCost.lean"
+      ]
+    },
+    "DenseBasicSchedule": {
+      "source_sha256": "ed613e263a15e9669364b72906f8a3d1910db6f66fde5c28837c02c73cea3418",
+      "origins": [
+        "project/DenseBasicSchedule.lean"
+      ]
+    },
+    "DenseBasicTrace": {
+      "source_sha256": "1c16415bb79e1f473b7fbf6af479028b3827664f0d1d233843096b4896e61eef",
+      "origins": [
+        "project/DenseBasicTrace.lean"
+      ]
+    },
+    "DenseCenterParameters": {
+      "source_sha256": "1865d9ad147ca7e742f33aefdd048f14312028d8b6dfc8e1bf66460a9abe360f",
+      "origins": [
+        "project/DenseCenterParameters.lean"
+      ]
+    },
+    "DenseCenters": {
+      "source_sha256": "8c21aa8d056df68079a4dc497f0aac94f8988fe502a6475d19e236abaee34ea0",
+      "origins": [
+        "project/DenseCenters.lean"
+      ]
+    },
+    "DenseConfidence": {
+      "source_sha256": "3f229db9178f955bb0148648b031f94c1c9bf26b9bf83963afef13146d790edc",
+      "origins": [
+        "project/DenseConfidence.lean"
+      ]
+    },
+    "DenseCounts": {
+      "source_sha256": "200fa448183897aa5162faa65ad2c588554910163576188346277bd37e65b8a0",
+      "origins": [
+        "project/DenseCounts.lean"
+      ]
+    },
+    "DenseDrawRound": {
+      "source_sha256": "3eded23797cbbdb6972724e571a036072104018acf64e9819ea92be1765191a4",
+      "origins": [
+        "project/DenseDrawRound.lean"
+      ]
+    },
+    "DenseExplicit": {
+      "source_sha256": "69993da939f67634a9764a0656161def5dbc182891c0c08105dea1d3d1f63ad4",
+      "origins": [
+        "project/DenseExplicit.lean"
+      ]
+    },
+    "DenseLocalLaw": {
+      "source_sha256": "32e2e57eab7075aa4843b09d2ca77b5ce7c3bcddad993502c61d67de07f1eb2a",
+      "origins": [
+        "project/DenseLocalLaw.lean"
+      ]
+    },
+    "DenseLowerAdapters": {
+      "source_sha256": "0caca4346af2d2045bda822d50c8bc3c4fd2aba06938cab0dee74162bf9a3c21",
+      "origins": [
+        "project/DenseLowerAdapters.lean"
+      ]
+    },
+    "DenseLowerMatch": {
+      "source_sha256": "0d16f74997dcb855e2d491185da1093a44e566d2bc3a805710682f979953f197",
+      "origins": [
+        "project/DenseLowerMatch.lean"
+      ]
+    },
+    "DenseMain": {
+      "source_sha256": "50a5466182e6eade000642892784a1169b29186220abeaef591b557d709d63e4",
+      "origins": [
+        "project/DenseMain.lean"
+      ]
+    },
+    "DenseMainSeed": {
+      "source_sha256": "44d7ecfb1423957aa1f61ae356b02efbc376899af35a170d9ba674a28ee624e2",
+      "origins": [
+        "project/DenseMainSeed.lean"
+      ]
+    },
+    "DenseMatching": {
+      "source_sha256": "b9d3c7c49670262bad8ccf57b4730428343a7a265f9fe1fd59c0ed02eff5f9c5",
+      "origins": [
+        "project/DenseMatching.lean"
+      ]
+    },
+    "DenseOuter": {
+      "source_sha256": "37c1277b060be047aaac48a52ac49cd96869fd1287a6f655bd0edf07bfe48a7e",
+      "origins": [
+        "project/DenseOuter.lean"
+      ]
+    },
+    "DensePairCausal": {
+      "source_sha256": "0dfc1d85bc1fa0ef397878a8ffd296273af0d3a8fe70dd27b4fe83c574539fea",
+      "origins": [
+        "project/DensePairCausal.lean"
+      ]
+    },
+    "DensePairStep": {
+      "source_sha256": "3e61e4705b16b2062b6f3d6849536a157ea40d2aefcde21295c51e05b0384c97",
+      "origins": [
+        "project/DensePairStep.lean"
+      ]
+    },
+    "DensePathCost": {
+      "source_sha256": "977499df665d932d329d2c9f789f71b382a4abddd4320b866dc7f3db8fd85b0c",
+      "origins": [
+        "project/DensePathCost.lean"
+      ]
+    },
+    "DensePotential": {
+      "source_sha256": "980ae919df54f62847fa20bd56827e15706569395688dfa7ee1d4a5f17cfda3e",
+      "origins": [
+        "project/DensePotential.lean"
+      ]
+    },
+    "DensePrefix": {
+      "source_sha256": "259a50de10f47b7c3edf0bf6e6c692bcbcc56343dff7425e4d2a8965f30c1179",
+      "origins": [
+        "project/DensePrefix.lean"
+      ]
+    },
+    "DensePrivateCausal": {
+      "source_sha256": "933805399efa1170e71dc5777bbdeec628077599ace4719dc4d0d0d77bc20d7f",
+      "origins": [
+        "project/DensePrivateCausal.lean"
+      ]
+    },
+    "DenseQueryUpper": {
+      "source_sha256": "84f457f957d8283ab92a6553d382797a0cabd20583c803b6cb9e81f90297467d",
+      "origins": [
+        "project/DenseQueryUpper.lean"
+      ]
+    },
+    "DenseRun": {
+      "source_sha256": "344672655a8327a35205a10f720bc15b6eee570104f7604871496d1f33287697",
+      "origins": [
+        "project/DenseRun.lean"
+      ]
+    },
+    "DenseSampling": {
+      "source_sha256": "873bee987f3738bafd2c1ee656c43c8f4e71850803f3a0f4132e0dc19c669d91",
+      "origins": [
+        "project/DenseSampling.lean"
+      ]
+    },
+    "DenseSchedule": {
+      "source_sha256": "ea46eec1d19d1cdb4a27461198ee57a2bbec1cfc66c5588efd30d9784b1ec45d",
+      "origins": [
+        "project/DenseSchedule.lean"
+      ]
+    },
+    "DenseSeedCausal": {
+      "source_sha256": "c64a3043f29717bfea2502d69cb03cdc1b9ce7e3e7b4698b31fd5b617e8b42c1",
+      "origins": [
+        "project/DenseSeedCausal.lean"
+      ]
+    },
+    "DenseSeedSlot": {
+      "source_sha256": "d6d0e39fb7514256b4ad63f58894dbff84b359bdd87e73037f13380c2e6f74a0",
+      "origins": [
+        "project/DenseSeedSlot.lean"
+      ]
+    },
+    "DenseSeedStage": {
+      "source_sha256": "43227f584e5ef49c32c8f7f9b9022c9b118de09cdac6a87dba7aead2b2bdfcf7",
+      "origins": [
+        "project/DenseSeedStage.lean"
+      ]
+    },
+    "DenseStage": {
+      "source_sha256": "5279ee9031608ed32e87ca98e778ebb9b877619e5e62e3e8132b1a2626d8fe94",
+      "origins": [
+        "project/DenseStage.lean"
+      ]
+    },
+    "DenseStageAnswer": {
+      "source_sha256": "2c8179c665e7d3d71280ad8b4decf13e1431a0b21eacc0a6bd81192a5050c9f8",
+      "origins": [
+        "project/DenseStageAnswer.lean"
+      ]
+    },
+    "DenseStageCausality": {
+      "source_sha256": "d1d693649d586272c5fc7c148b54e2bd9a384d4e45ad3967ca349df12c852513",
+      "origins": [
+        "project/DenseStageCausality.lean"
+      ]
+    },
+    "DenseStageLaw": {
+      "source_sha256": "3b5190ebfdd82000ff6212e24c8ef762817c553b075a46bc2ea38211c3346f61",
+      "origins": [
+        "project/DenseStageLaw.lean"
+      ]
+    },
+    "DenseStateKernel": {
+      "source_sha256": "dc0d48818bb894a1efe9d956cd7af0c42b2ba891287356a2ca0cd59dd4696d61",
+      "origins": [
+        "project/DenseStateKernel.lean"
+      ]
+    },
+    "DenseTapeTrace": {
+      "source_sha256": "d5fd441d910d8d2281b74e00aa96a0ec57d4509080c2d5aca226643c6506018a",
+      "origins": [
+        "project/DenseTapeTrace.lean"
+      ]
+    },
+    "DenseTransfer": {
+      "source_sha256": "6700b6f6093f5405c21370c1c30fabe664215655a015cb9ad434c911baacec5e",
+      "origins": [
+        "project/DenseTransfer.lean"
+      ]
+    },
+    "DenseTrialOutcome": {
+      "source_sha256": "63f8c322aee37a9849d3437542178a19f9bfa21b93fa9dcf029f28fded2f8da8",
+      "origins": [
+        "project/DenseTrialOutcome.lean"
+      ]
+    },
+    "DenseTrialPaths": {
+      "source_sha256": "7426b5f3acfeddb1a9e7486c82b4c03e63231238481ac73dbfa5ff17f3d87a7b",
+      "origins": [
+        "project/DenseTrialPaths.lean"
+      ]
+    },
+    "DenseUniformLaw": {
+      "source_sha256": "4dc9b15c4235d2062e8915d52babaebd4641ea3c7774d9ec1ee5198a636f4d36",
+      "origins": [
+        "project/DenseUniformLaw.lean"
+      ]
+    },
+    "DenseUniformPath": {
+      "source_sha256": "856cddec49a101dd0be621840eaa08fcfcde41b75835079250ba81c6e1eb8422",
+      "origins": [
+        "project/DenseUniformPath.lean"
+      ]
+    },
+    "DeterministicGuarantees": {
+      "source_sha256": "155b53ddbb7c2020e719ed9a38e8e5ed1497a3b4cfcece82906c160709b6eafa",
+      "origins": [
+        "project/DeterministicGuarantees.lean"
+      ]
+    },
+    "DrawApplications": {
+      "source_sha256": "bfdcf41a6dd6e895869f8f653b4381aa5a7a9f36dbfb514cde5031159924fef2",
+      "origins": [
+        "project/DrawApplications.lean"
+      ]
+    },
+    "DrawCounts": {
+      "source_sha256": "ad73e769a4108cb11d3def24070a996bc8c2f0ef8b1d5ee192b885a05d7d2fb1",
+      "origins": [
+        "project/DrawCounts.lean"
+      ]
+    },
+    "DyadicCount": {
+      "source_sha256": "264394165ca5fafde0b3e51a80157ad933803fa735485c5fec15d6837e4609a1",
+      "origins": [
+        "project/DyadicCount.lean"
+      ]
+    },
+    "DyadicParameters": {
+      "source_sha256": "454e4d12a3a2c57236b21431b8e6b09b3b930dc7d539b70894dbad1464a4b18b",
+      "origins": [
+        "project/DyadicParameters.lean"
+      ]
+    },
+    "EarlyPublic": {
+      "source_sha256": "c28f881fa06d7e543f55272605e3a6d50b986a86ecc84aaf7016dab12e898f1f",
+      "origins": [
+        "project/EarlyPublic.lean"
+      ]
+    },
+    "EarlyPublicCausal": {
+      "source_sha256": "db62c16852f7969135eeb529e0049e785f609a8d45da6e4ef25c4cb34a673236",
+      "origins": [
+        "project/EarlyPublicCausal.lean"
+      ]
+    },
+    "EarlyPublicDecision": {
+      "source_sha256": "71de54dbefb8f0f496eedd53f537ed9fe3f9ca0e59c034b6841267c1ca193bd1",
+      "origins": [
+        "project/EarlyPublicDecision.lean"
+      ]
+    },
+    "EarlyPublicMeasured": {
+      "source_sha256": "5b4d85174702346ecf1c93051c2887478dd4779b5e6bfd1514b6e48f5643a9ab",
+      "origins": [
+        "project/EarlyPublicMeasured.lean"
+      ]
+    },
+    "EarlyPublicPlan": {
+      "source_sha256": "e465c3fd5e49d3504b4760fdc435559f374352d9e4e412ba1ddcbaf5c0d0683f",
+      "origins": [
+        "project/EarlyPublicPlan.lean"
+      ]
+    },
+    "EarlyPublicProbability": {
+      "source_sha256": "a794749aae31a014395a411844fa506ead3925a56017c39e9fde6222f1d2fb36",
+      "origins": [
+        "project/EarlyPublicProbability.lean"
+      ]
+    },
+    "EarlyPublicRaw": {
+      "source_sha256": "182f652792c584a970e7b241bdd38802fa278087c2c8875527d1976ec8cbdc78",
+      "origins": [
+        "project/EarlyPublicRaw.lean"
+      ]
+    },
+    "EarlyPublicRun": {
+      "source_sha256": "f9e3a1642de5fb4ae6b5b00dcf9537b47a20996e86a035e0ec78e0409b4f4d36",
+      "origins": [
+        "project/EarlyPublicRun.lean"
+      ]
+    },
+    "EarlyPublicStage": {
+      "source_sha256": "a5fb5772cc6e295f45ebe6f344b34bfa6a9874ccacdfab21892bf672bc61a2ee",
+      "origins": [
+        "project/EarlyPublicStage.lean"
+      ]
+    },
+    "EmpiricalStep": {
+      "source_sha256": "79860d889421ee2d4bea10364b6e24d06d9d173d13f1e1e1bcf7675079771b0d",
+      "origins": [
+        "project/EmpiricalStep.lean"
+      ]
+    },
+    "FiniteImageLaw": {
+      "source_sha256": "959d8003c22c901f87ced04f6698bd015939a8b8c27160a8e50497e7a9f40fe7",
+      "origins": [
+        "project/FiniteImageLaw.lean"
+      ]
+    },
+    "FixedDenseBudget": {
+      "source_sha256": "b6c32dbe6bbb4dc6a73036cebb717671d7c21188f82cde7721fe67780337b229",
+      "origins": [
+        "project/FixedDenseBudget.lean"
+      ]
+    },
+    "FullAudit": {
+      "source_sha256": "6daa6aedb97b2a9629c828782a00e40ce5dea12c1514683df066e10d3609c3f7",
+      "origins": [
+        "project/FullAudit.lean"
+      ]
+    },
+    "GroupedCausality": {
+      "source_sha256": "3570b0c5b51cb69cdba6bf95293392ceca74f28885b4e2472fc2eb1349e0d74a",
+      "origins": [
+        "project/GroupedCausality.lean"
+      ]
+    },
+    "GroupedCoupleStep": {
+      "source_sha256": "dc913a0cc508877d0129d42862d14e0d0cca71c2d4a84359276d7237ccccf830",
+      "origins": [
+        "project/GroupedCoupleStep.lean"
+      ]
+    },
+    "GroupedCutoff": {
+      "source_sha256": "a70c286ab0cee85abd6401c02bd9cb6dd81e954ecd7de93c70be9d7fbc82f3aa",
+      "origins": [
+        "project/GroupedCutoff.lean"
+      ]
+    },
+    "GroupedDraws": {
+      "source_sha256": "423632f399c8b441f50f45a0c9fd4d8d200b757549270e721a77035a7c2b7ebd",
+      "origins": [
+        "project/GroupedDraws.lean"
+      ]
+    },
+    "GroupedEarlyExit": {
+      "source_sha256": "dd1044214bd999de8ece087bab6d37c9dac02e14364833862c4c9b90d5622137",
+      "origins": [
+        "project/GroupedEarlyExit.lean"
+      ]
+    },
+    "GroupedEarlyLaw": {
+      "source_sha256": "fb933d6f8632b585979da27030e2e4d7e912ce478f2f3e485de0251bcb26a375",
+      "origins": [
+        "project/GroupedEarlyLaw.lean"
+      ]
+    },
+    "GroupedEarlyResources": {
+      "source_sha256": "1a75da4aed636aef2c919ce33a97ae61cb79bec7ae92e8bf70b0b07faed267b8",
+      "origins": [
+        "project/GroupedEarlyResources.lean"
+      ]
+    },
+    "GroupedFinalRates": {
+      "source_sha256": "01b04b4feb6c993858c55eab3296779610ee04efbfa798927d3b10cca99f1d12",
+      "origins": [
+        "project/GroupedFinalRates.lean"
+      ]
+    },
+    "GroupedKernel": {
+      "source_sha256": "66f0b59778b44d2641a36303a56ee18638de3561457b92079359811ce404e8c9",
+      "origins": [
+        "project/GroupedKernel.lean"
+      ]
+    },
+    "GroupedMain": {
+      "source_sha256": "c0f95e717a195f21f8ed06b52522c717882697c5ca4a86751d74eff799205ebe",
+      "origins": [
+        "project/GroupedMain.lean"
+      ]
+    },
+    "GroupedOuter": {
+      "source_sha256": "11fb359d4b138a9d5bb2271dfcd77c75edbeec998febdd35cdeb160068615046",
+      "origins": [
+        "project/GroupedOuter.lean"
+      ]
+    },
+    "GroupedParameters": {
+      "source_sha256": "8556f7b9bded3bda768e96b2051bc338fa04b0be13edaeb609a069897cb7be3b",
+      "origins": [
+        "project/GroupedParameters.lean"
+      ]
+    },
+    "GroupedPathBudget": {
+      "source_sha256": "6573914f7ab09615c52f2b2b7b6538aec3bab0d36899ddfe08fe84acf7ed79e9",
+      "origins": [
+        "project/GroupedPathBudget.lean"
+      ]
+    },
+    "GroupedPathQueries": {
+      "source_sha256": "70a6344da1c210a0a0e281b1c6170c99593618109e925b9f8406d93774202cd4",
+      "origins": [
+        "project/GroupedPathQueries.lean"
+      ]
+    },
+    "GroupedPrefix": {
+      "source_sha256": "72aca2c8515c5498252a4ea8865774bebe71ac83bd1735bf69a7a8cad41a7bc4",
+      "origins": [
+        "project/GroupedPrefix.lean"
+      ]
+    },
+    "GroupedPrivateAtom": {
+      "source_sha256": "e4044b9fb2e0d4a84855e41d445b43096a0982cf9a2f2c2dd116c0a8be902748",
+      "origins": [
+        "project/GroupedPrivateAtom.lean"
+      ]
+    },
+    "GroupedPrivateMain": {
+      "source_sha256": "c59a9b01c159de94a2bed7230d35538ab26ef0dec8721a00ccf4d786d8ddda13",
+      "origins": [
+        "project/GroupedPrivateMain.lean"
+      ]
+    },
+    "GroupedPrivateTrial": {
+      "source_sha256": "425e480c1ea22182638d7418aefb231b93d069b1e5928d25c418294cb33ff83e",
+      "origins": [
+        "project/GroupedPrivateTrial.lean"
+      ]
+    },
+    "GroupedQueryUpper": {
+      "source_sha256": "4954f9db3d2d2b09290108bfa19d4bf8a7c6e39c2e44603659a51d4f60c8cdc6",
+      "origins": [
+        "project/GroupedQueryUpper.lean"
+      ]
+    },
+    "GroupedReadState": {
+      "source_sha256": "8999002987f984f2e16c34ce6b73ebc1e0b7ee39acc6951a532bf6e84e8585f0",
+      "origins": [
+        "project/GroupedReadState.lean"
+      ]
+    },
+    "GroupedRoundQueries": {
+      "source_sha256": "6ed22d669b8236e5ad2a9afd590aa6099efb5638e1c673d6cd705ced998e8073",
+      "origins": [
+        "project/GroupedRoundQueries.lean"
+      ]
+    },
+    "GroupedRowDraw": {
+      "source_sha256": "f19361ea699b51310305821fc5ba15ae9c75ee91375548e3cb343e9226706550",
+      "origins": [
+        "project/GroupedRowDraw.lean"
+      ]
+    },
+    "GroupedSafeTrial": {
+      "source_sha256": "99f2626859cd2ba3167ad908018adaeb35b75e9453de3588dd7bfd03234084e9",
+      "origins": [
+        "project/GroupedSafeTrial.lean"
+      ]
+    },
+    "GroupedSeedStage": {
+      "source_sha256": "db154aa9cfbcdee8c37ad0883b4aa2b68a1737cb73bc40c5c424a11555df74ea",
+      "origins": [
+        "project/GroupedSeedStage.lean"
+      ]
+    },
+    "GroupedSingleton": {
+      "source_sha256": "8fa277e75bf37ad03bf9cd71690cabb2bc45a506ef713a2b53bec06cb23d4f3b",
+      "origins": [
+        "project/GroupedSingleton.lean"
+      ]
+    },
+    "GroupedStageAnswer": {
+      "source_sha256": "70b0d176127d6b36fcf19b980f2570b58ed3171aa497467773171c7d717dfd40",
+      "origins": [
+        "project/GroupedStageAnswer.lean"
+      ]
+    },
+    "GroupedStageCompiler": {
+      "source_sha256": "64c6ca6b27556c4ac064f4ac9fb7f36fcea2b4b4cf8c268ee0709f6ddd3b1173",
+      "origins": [
+        "project/GroupedStageCompiler.lean"
+      ]
+    },
+    "GroupedStageLaw": {
+      "source_sha256": "0097f4e3cf1dd9ec66abef519316af961222700d61d2a83c799c2592132b7960",
+      "origins": [
+        "project/GroupedStageLaw.lean"
+      ]
+    },
+    "GroupedSurveyCode": {
+      "source_sha256": "2a1e6fc48ab871de1d0b6746a0152c175617dcddd5fe43c0aede0c69efadce50",
+      "origins": [
+        "project/GroupedSurveyCode.lean"
+      ]
+    },
+    "GroupedTransition": {
+      "source_sha256": "fd4c9712d683eb92a6d1f1d0f935b64f7298578ea0e1c9e0bcfbedee5ee093c3",
+      "origins": [
+        "project/GroupedTransition.lean"
+      ]
+    },
+    "GroupedTrial": {
+      "source_sha256": "b61ba84aa45699a56436ac0f98128707a06cc2f15a3dd8ce0681e06d31f99f68",
+      "origins": [
+        "project/GroupedTrial.lean"
+      ]
+    },
+    "GroupedUniformRates": {
+      "source_sha256": "c5c538869a33d9f6056952cbb7ef4d4484c7941cc4687618700f2c07752dd796",
+      "origins": [
+        "project/GroupedUniformRates.lean"
+      ]
+    },
+    "GroupMarks": {
+      "source_sha256": "ffdb690016bf3f2d44e1a0b5d7cf656991bb692882a4b717f56a081ccc48f4eb",
+      "origins": [
+        "project/GroupMarks.lean"
+      ]
+    },
+    "HingeOptimality": {
+      "source_sha256": "2931187ad063b2ff463b766aca3cd846212367cf783907f9e7bebeb3e63bbff1",
+      "origins": [
+        "project/HingeOptimality.lean"
+      ]
+    },
+    "HingeRational": {
+      "source_sha256": "3424800cde177221fe67ff5d9fe27494df1817a48084ecc060e4f461c1855316",
+      "origins": [
+        "project/HingeRational.lean"
+      ]
+    },
+    "InitialRows": {
+      "source_sha256": "0e727ea066c14deaab2981c1db258154f7a2d87295dfa54d0cf86362b15ad01e",
+      "origins": [
+        "project/InitialRows.lean"
+      ]
+    },
+    "LasVegasActual": {
+      "source_sha256": "31bc5f9d4b64017bce8aa5eae85711c84c5eceb22f39bb6142c5bf001294ed59",
+      "origins": [
+        "project/LasVegasActual.lean"
+      ]
+    },
+    "LasVegasEntries": {
+      "source_sha256": "68c9aa189419603062858dd33612904bc2eded6adb11a2e0ee69799c29962095",
+      "origins": [
+        "project/LasVegasEntries.lean"
+      ]
+    },
+    "LasVegasRates": {
+      "source_sha256": "f606a0871a537c6c3fd41cc719df285d20589f0155a3f4e31a2fb0a7fa9e05cd",
+      "origins": [
+        "project/LasVegasRates.lean"
+      ]
+    },
+    "ManuscriptBudgets": {
+      "source_sha256": "06cf691b835554c49bfdcb93d9cbc07064f4b98bd72fd2760c5e072bccd4a36a",
+      "origins": [
+        "project/ManuscriptBudgets.lean"
+      ]
+    },
+    "ManuscriptIdentities": {
+      "source_sha256": "e3d707dbca41a024e7bad27d7e0817c0d759830b7148d17384239bb3f4911482",
+      "origins": [
+        "project/ManuscriptIdentities.lean"
+      ]
+    },
+    "ManuscriptMixing": {
+      "source_sha256": "1300ba6718d20b849979c28a75142e583fde69e371d25bf08c758572f0dabf10",
+      "origins": [
+        "project/ManuscriptMixing.lean"
+      ]
+    },
+    "ManuscriptSampleSizes": {
+      "source_sha256": "16d7204917ec3e4c9e89cf1c019a3f70c733f19324c12fe62a8a1268da7d1723",
+      "origins": [
+        "project/ManuscriptSampleSizes.lean"
+      ]
+    },
+    "MarkCounts": {
+      "source_sha256": "b6bc1332b17a292ddff203b5c8aef1fc4aa10154db5da97600c9c4e478616ee1",
+      "origins": [
+        "project/MarkCounts.lean"
+      ]
+    },
+    "NearSamplingNested": {
+      "source_sha256": "901ff914d05169e996f0bb3572131c6f383ccfddd63343121caf375ff46e8b6a",
+      "origins": [
+        "project/NearSamplingNested.lean"
+      ]
+    },
+    "NearWeakIdentities": {
+      "source_sha256": "fb0b7fedb0b6bc6ba3c1b37bc1f2d0ec78bf6c96b65a9340e166a7dec011879c",
+      "origins": [
+        "project/NearWeakIdentities.lean"
+      ]
+    },
+    "Paper01WindowAudit": {
+      "source_sha256": "a2fbefe437fbd50491346cb8ec3cc97340ec36c3e5ca147e1a58b9bcd133b11f",
+      "origins": [
+        "project/Paper01WindowAudit.lean"
+      ]
+    },
+    "PrecisionBudget": {
+      "source_sha256": "f9c4cdde66dcc0e9e24e50bd9306e7abd8785cc411a9c3ac14f73f82d96e3c9b",
+      "origins": [
+        "project/PrecisionBudget.lean"
+      ]
+    },
+    "ProductBad": {
+      "source_sha256": "9c95f486613bcf09ce595085cab58c55c0d6085e9f4dec700f3d0909d965f8a0",
+      "origins": [
+        "project/ProductBad.lean"
+      ]
+    },
+    "RandomizedCompiler": {
+      "source_sha256": "d19d5509babd3e6b9fc8c8dbabcdd9d1236931616f8e66170e626e13437cfe32",
+      "origins": [
+        "project/RandomizedCompiler.lean"
+      ]
+    },
+    "RationalCenterDomain": {
+      "source_sha256": "c687f0dd1607b8c5f4333f223a8171784ec5323d45f135d8e9755ebe4b0a77fd",
+      "origins": [
+        "project/RationalCenterDomain.lean"
+      ]
+    },
+    "RationalCenters": {
+      "source_sha256": "70900ad8dbf61e92809945970a5083a79c87a7c812951fff1c132dd7f6efc67b",
+      "origins": [
+        "project/RationalCenters.lean"
+      ]
+    },
+    "RationalDenseCharge": {
+      "source_sha256": "a0cc0acb3f8d6f781960001f4c0c56f6dc6c6213b529acbff6cc24d2fedb951c",
+      "origins": [
+        "project/RationalDenseCharge.lean"
+      ]
+    },
+    "RationalFaceTest": {
+      "source_sha256": "5abb330ae8402c52fec8cec2cc210fa4dc1bc59e049e8b4b69af9c967ab32289",
+      "origins": [
+        "project/RationalFaceTest.lean"
+      ]
+    },
+    "RationalGame": {
+      "source_sha256": "d2ce9db89459cae20897734c59650533e9eed181c8bc41209ba50443f6a13231",
+      "origins": [
+        "project/RationalGame.lean"
+      ]
+    },
+    "RationalLP": {
+      "source_sha256": "e9ff1fee06e50598a9fe1bae928b0325d46969b7e40c3ef4288b93645941367e",
+      "origins": [
+        "project/RationalLP.lean"
+      ]
+    },
+    "RationalRestricted": {
+      "source_sha256": "59f38fbaf2e00f04c9b77c990933e10ac7dbc6cc17c5be2e90e7c8026e57469b",
+      "origins": [
+        "project/RationalRestricted.lean"
+      ]
+    },
+    "RationalTestGame": {
+      "source_sha256": "b27a95a2ad8f6afff2a6b57f6bdc08d2fbc39e6d0f1b7bba309114d68079f7de",
+      "origins": [
+        "project/RationalTestGame.lean"
+      ]
+    },
+    "RationalTrialThresholds": {
+      "source_sha256": "979be28dbfa11077350de8130cac577d2993351090c00c227a1c036262fc4712",
+      "origins": [
+        "project/RationalTrialThresholds.lean"
+      ]
+    },
+    "RestrictedSolve": {
+      "source_sha256": "9da4a6594b588505783349dbc0ba7319f11c4884fdf03c2dfd9f00f66a152a5b",
+      "origins": [
+        "project/RestrictedSolve.lean"
+      ]
+    },
+    "RowSampling": {
+      "source_sha256": "a7149d34f768d932835cb30c040796a12ba71c4dfe44bc01c514ed3d293e84d3",
+      "origins": [
+        "project/RowSampling.lean"
+      ]
+    },
+    "RowSelector": {
+      "source_sha256": "3a197b61405105414e2495a4e6a1bad0c4106fa385bb3216b114107b6cbeb78b",
+      "origins": [
+        "project/RowSelector.lean"
+      ]
+    },
+    "SamplingSeparation": {
+      "source_sha256": "c5f45d07f87f80753a141bdc19bb4a38dd92d3ec602a1615ebb2fe7d5628a1b3",
+      "origins": [
+        "project/SamplingSeparation.lean"
+      ]
+    },
+    "SamplingWeights": {
+      "source_sha256": "75aa3e41e962b75c8dcd0c25ce64f7c4796eb2c98004d6591f4765457f2cf094",
+      "origins": [
+        "project/SamplingWeights.lean"
+      ]
+    },
+    "SectionEight": {
+      "source_sha256": "37f7541b0adece1115d7c3d8a45c34b6e974d730a467615e5137d7d13fffbeb6",
+      "origins": [
+        "project/SectionEight.lean"
+      ]
+    },
+    "SeededStages": {
+      "source_sha256": "f6149462a508d0cba99ae5035cb6277e13b699faf3396cde80086336dc518831",
+      "origins": [
+        "project/SeededStages.lean"
+      ]
+    },
+    "SparseExample": {
+      "source_sha256": "8d7dfa1a46d7de5c826e44374ff569c795cabdecc170cab4116e94e524234fc1",
+      "origins": [
+        "project/SparseExample.lean"
+      ]
+    },
+    "SparseInputUpper": {
+      "source_sha256": "7a791b35c85756d297d30d7f4988f152d95ad80b5a72acd7fc15708d10a3cc07",
+      "origins": [
+        "project/SparseInputUpper.lean"
+      ]
+    },
+    "SparsePrivateWitness": {
+      "source_sha256": "b6fc25051a036667bca10945bd509e6f5235cece8489738b7670a9044b2e992f",
+      "origins": [
+        "project/SparsePrivateWitness.lean"
+      ]
+    },
+    "SparseUpper": {
+      "source_sha256": "eef7e8ef2eb5be0fd5e1ddc1aeba4d2d14314cd752863f215f3be7cca9d22b35",
+      "origins": [
+        "project/SparseUpper.lean"
+      ]
+    },
+    "TrialPaths": {
+      "source_sha256": "ca65171bf99db7bba0c624e63a617ce93fa235a9b61764d3a88d84f4fa35e50d",
+      "origins": [
+        "project/TrialPaths.lean"
+      ]
+    },
+    "TrialTree": {
+      "source_sha256": "32c3cf46981a7b9cccdcc34e3835b90d18450b192efa798ecf31e1b31c93e7a6",
+      "origins": [
+        "project/TrialTree.lean"
+      ]
+    },
+    "UniformBlocks": {
+      "source_sha256": "1e1d14f950b79f3a8ddadb4b8e0e52e83ad59cf9e80ad1be319e9dde04a1ce8f",
+      "origins": [
+        "project/UniformBlocks.lean"
+      ]
+    },
+    "UniformTree": {
+      "source_sha256": "64ad105b4adb35f7c4392c0a473843dc3f1486fcb9b39ce60bea6b1192ffb60f",
+      "origins": [
+        "project/UniformTree.lean"
+      ]
+    },
+    "UniformTreePath": {
+      "source_sha256": "76f71b966ee124e75ada94c0c2596b96eabab2b1af8fa07664e202d1353d7e53",
+      "origins": [
+        "project/UniformTreePath.lean"
+      ]
+    },
+    "UniformTriple": {
+      "source_sha256": "ef8dc26c60e3b50fe1a7231d04551796d04a33aeabcbf91045752806ce544149",
+      "origins": [
+        "project/UniformTriple.lean"
+      ]
+    },
+    "UpperAudit": {
+      "source_sha256": "946905c4191e264ca469a6c44f3d62d77260cbf857faff4837ab88d78911365e",
+      "origins": [
+        "project/UpperAudit.lean"
+      ]
+    },
+    "VaryingReplay": {
+      "source_sha256": "332343eae777ef5cd3a8ef17c64fa34f4d507a6cf0a8d439de9e93f1e03a9b2d",
+      "origins": [
+        "project/VaryingReplay.lean"
+      ]
+    },
+    "VaryingSeed": {
+      "source_sha256": "78332c644a91fc2e8962ca5cb1e30fc79f491f2bdef74c0bb7a1250c953bfa7f",
+      "origins": [
+        "project/VaryingSeed.lean"
+      ]
+    },
+    "VaryingTree": {
+      "source_sha256": "3117291754825eb6f5017999f78f55a5cc417b45057465789eec37153703821d",
+      "origins": [
+        "project/VaryingTree.lean"
+      ]
+    },
+    "WholeJointLower": {
+      "source_sha256": "7201870d4a1f038eae3c895974e637b4f8e79c190641cbcee504c734c178505a",
+      "origins": [
+        "project/WholeJointLower.lean"
+      ]
+    },
+    "WholeModel": {
+      "source_sha256": "6a67d2d419db917cd49f931e717be429f7c2c035223097d84f028397662df08b",
+      "origins": [
+        "project/WholeModel.lean"
+      ]
+    },
+    "WholeWindow": {
+      "source_sha256": "7691e67b8e86efbaf675665b4ba1506dc08c6304d63f785403e8d9ecb289ee26",
+      "origins": [
+        "project/WholeWindow.lean"
+      ]
+    },
+    "WindowLimit": {
+      "source_sha256": "0a74639f1356913486ef237c91a8115e0b1bf41feea21c03c2317879e689870c",
+      "origins": [
+        "project/WindowLimit.lean"
+      ]
+    },
+    "WindowLimitAll": {
+      "source_sha256": "fb37fd6b1f68d9494b249cd5829373bd6ef9887dd652f09fe4fe4366157fdd9a",
+      "origins": [
+        "project/WindowLimitAll.lean"
+      ]
+    },
+    "ZeroPublicCausal": {
+      "source_sha256": "c7464033e8a8fa05d5fc18cb3a28021b3afd8d5430291d7f9f605f5923fa0028",
+      "origins": [
+        "project/ZeroPublicCausal.lean"
+      ]
+    },
+    "ZeroPublicFinal": {
+      "source_sha256": "50cfe7d71ac09016142327d10687bb78b34849f6ecc2286324a207d507e67044",
+      "origins": [
+        "project/ZeroPublicFinal.lean"
+      ]
+    },
+    "ZeroPublicMeas": {
+      "source_sha256": "315fc855d9ab72968ddfd3ecb8860942cc138c385cd293f74706c46680eeca9f",
+      "origins": [
+        "project/ZeroPublicMeas.lean"
+      ]
+    },
+    "ZeroPublicProduct": {
+      "source_sha256": "bcf1f58a3dd30ca052a02f61230a30ac2c1279a07494227554c297074308141f",
+      "origins": [
+        "project/ZeroPublicProduct.lean"
+      ]
+    },
+    "ZeroPublicRisk": {
+      "source_sha256": "ad13a5ecaea83037fa238b6dc113662461afe81fd03fc5a988df6e6367724760",
+      "origins": [
+        "project/ZeroPublicRisk.lean"
+      ]
+    },
+    "ZeroPublicSampler": {
+      "source_sha256": "f323e854cf7c5b0e8cac08c4c54083bb2629a8804fb45fbbd08d8e65ddbc3c1e",
+      "origins": [
+        "project/ZeroPublicSampler.lean"
+      ]
+    },
+    "ZeroPublicScale": {
+      "source_sha256": "38946d201ca498874f7d38b1d16d0cef49e205276259336a986737dd7783e549",
+      "origins": [
+        "project/ZeroPublicScale.lean"
+      ]
+    },
+    "ZeroPublicSchedule": {
+      "source_sha256": "4d347f28bd9839aad2c7bffbccd3c7515a16b7e0a190d9b6aeb3f27d78f20523",
+      "origins": [
+        "project/ZeroPublicSchedule.lean"
+      ]
+    },
+    "ZeroPublicSingleton": {
+      "source_sha256": "f9d017c804591763e161121acb81b0f49f8aba325ae2fbe5d04b4d53e08e42b1",
+      "origins": [
+        "project/ZeroPublicSingleton.lean"
+      ]
+    },
+    "ZeroPublicSolver": {
+      "source_sha256": "edf35519e030970240b6b42a7c6ec6146b9366fed238c5390f2df11296c6a781",
+      "origins": [
+        "project/ZeroPublicSolver.lean"
+      ]
+    },
+    "TightActualBinary": {
+      "source_sha256": "acc6c7806e42bae4e1cf366ce70ca7fb5f29205abe4dac2e88c8a3b14a4176e7",
+      "origins": [
+        "tight/project/TightActualBinary.lean"
+      ]
+    },
+    "TightBatchMachine": {
+      "source_sha256": "571b3999d9c55441962df13517c93f5af78e58f49d91a413f7f928c5eac27d13",
+      "origins": [
+        "tight/project/TightBatchMachine.lean"
+      ]
+    },
+    "TightBinaryModel": {
+      "source_sha256": "1b177ff9670e3afb1f0e2be71cbfb1bb7bca7dd90a5b32b5efd89cb546d2fdf8",
+      "origins": [
+        "tight/project/TightBinaryModel.lean"
+      ]
+    },
+    "TightBinaryReader": {
+      "source_sha256": "dfd376a67549add61275e7baa123a173b5631462f42069abc34c2ebe19faaebf",
+      "origins": [
+        "tight/project/TightBinaryReader.lean"
+      ]
+    },
+    "TightBlock": {
+      "source_sha256": "30bcd08b721df630f58c23fb10499adfed8f0e7c268b36b7d032afd81393c8e2",
+      "origins": [
+        "tight/project/TightBlock.lean"
+      ]
+    },
+    "TightBudgetLower": {
+      "source_sha256": "f6a0c75b90db270709a228420b4cf3a5154d3415b4af1e74b13072bb44da719a",
+      "origins": [
+        "tight/project/TightBudgetLower.lean"
+      ]
+    },
+    "TightCompression": {
+      "source_sha256": "33a407a2751e03de8ceef86d6fc55e1c7237ff3e899f84c52e32f2aace17c449",
+      "origins": [
+        "tight/project/TightCompression.lean"
+      ]
+    },
+    "TightCross": {
+      "source_sha256": "937da844bddbaec3a124d03a602007330f8b6d26f7819db26c51dd235216ec52",
+      "origins": [
+        "tight/project/TightCross.lean"
+      ]
+    },
+    "TightFamilyCertificate": {
+      "source_sha256": "1df4316d30c90ec9c76e7554a7e3430836bc82b95e4164b2c11b92863cebb9bd",
+      "origins": [
+        "tight/project/TightFamilyCertificate.lean"
+      ]
+    },
+    "TightFamilyLargeRun": {
+      "source_sha256": "aca73af60a55e644ea7c9b4b8d1ad0570f79fc37df01a38d23fdda13791c39db",
+      "origins": [
+        "tight/project/TightFamilyLargeRun.lean"
+      ]
+    },
+    "TightFamilySparseRun": {
+      "source_sha256": "1f22ba4c6541c4bd4192daf942e5102cd719d957176d0c9dd4f1b163fc1a18c4",
+      "origins": [
+        "tight/project/TightFamilySparseRun.lean"
+      ]
+    },
+    "TightFamilyValue": {
+      "source_sha256": "d4b997f3835eb5543260933623b15030340d2c2a16f1366f0e12dca1fd566bba",
+      "origins": [
+        "tight/project/TightFamilyValue.lean"
+      ]
+    },
+    "TightFlat": {
+      "source_sha256": "d37a3388493e7a0bc2066a18b0261060c125d4830080df8aacdf65669cee321e",
+      "origins": [
+        "tight/project/TightFlat.lean"
+      ]
+    },
+    "TightFullTable": {
+      "source_sha256": "e55fbcd17f39092ad6ad66dc6c09dce4dcf20093b3b43a0279731b64ccf1be47",
+      "origins": [
+        "tight/project/TightFullTable.lean"
+      ]
+    },
+    "TightGeneralParams": {
+      "source_sha256": "aaefdcf6871ddf86ef7bf6f808db9de0c8d386139c0b4e44858052fe1f62ecf2",
+      "origins": [
+        "tight/project/TightGeneralParams.lean"
+      ]
+    },
+    "TightGeometric": {
+      "source_sha256": "46192ab1ddb60f634394553548901a742b3cd260a9c434d8768c447af00d1b99",
+      "origins": [
+        "tight/project/TightGeometric.lean"
+      ]
+    },
+    "TightImplemented": {
+      "source_sha256": "7717b5b606557ddd6d10d3d50db427b184fb5c0892e9692b27bb682b0b05641b",
+      "origins": [
+        "tight/project/TightImplemented.lean"
+      ]
+    },
+    "TightLargeBinaryCost": {
+      "source_sha256": "16c420a612cc961cd12c1bff13e59e577bbae06e8597fe0360bfefc0625cdc42",
+      "origins": [
+        "tight/project/TightLargeBinaryCost.lean"
+      ]
+    },
+    "TightLineRule": {
+      "source_sha256": "24803143e2fd0f81f4e94ac63c1bfed2011ddda9efbd4cefdd72d309dbc26bef",
+      "origins": [
+        "tight/project/TightLineRule.lean"
+      ]
+    },
+    "TightMWBasic": {
+      "source_sha256": "2fe9ff0b16f3885e87e851c9a8df9f66cb2bcd3147733563289efc6e4f556edf",
+      "origins": [
+        "tight/project/TightMWBasic.lean"
+      ]
+    },
+    "TightMWIdeal": {
+      "source_sha256": "ae4cd28aff3bd2054c92c56c3624b82a311bcb9706d90be61e998772cad9e36f",
+      "origins": [
+        "tight/project/TightMWIdeal.lean"
+      ]
+    },
+    "TightMWMarkov": {
+      "source_sha256": "6d349b2f40d30a7f4b4737210cb7f346185b6df4775d73500c6867fccb6dba3a",
+      "origins": [
+        "tight/project/TightMWMarkov.lean"
+      ]
+    },
+    "TightMWPotential": {
+      "source_sha256": "2f72e5796237652900111cbf6860572efbab2aff58df781b5531491363a29c39",
+      "origins": [
+        "tight/project/TightMWPotential.lean"
+      ]
+    },
+    "TightMWReadout": {
+      "source_sha256": "574941c701fb4ae6d2a91653b2fabc8ef8c44750d4ac7613b56c52f3a49e2506",
+      "origins": [
+        "tight/project/TightMWReadout.lean"
+      ]
+    },
+    "TightMWScalar": {
+      "source_sha256": "509006da832a320b08f80360557e7d3114848f775229fcad849dee323a01bc53",
+      "origins": [
+        "tight/project/TightMWScalar.lean"
+      ]
+    },
+    "TightNativeProbe": {
+      "source_sha256": "b8d95a69c9f49cfac7359ca18c78b574d037c300acce41bed8d2addec18e47ce",
+      "origins": [
+        "tight/project/TightNativeProbe.lean"
+      ]
+    },
+    "TightOuter": {
+      "source_sha256": "c85a7857b30a8bae01b35bc7771d0e01f595730e5862531df2a64c873f25d777",
+      "origins": [
+        "tight/project/TightOuter.lean"
+      ]
+    },
+    "TightParamBounds": {
+      "source_sha256": "ba759ffc78805f43412a9766f722661e1b5c16dbd9fe8381b275ae131f356567",
+      "origins": [
+        "tight/project/TightParamBounds.lean"
+      ]
+    },
+    "TightParams": {
+      "source_sha256": "28d6b17101a9eb210f9cd3da34831ce6c67617dd5f1d3ba0fe32db29cabff6af",
+      "origins": [
+        "tight/project/TightParams.lean"
+      ]
+    },
+    "TightPool": {
+      "source_sha256": "ec2a9793f65d335a3f907e834ae379c60d29218d5a506c6432b932a669184414",
+      "origins": [
+        "tight/project/TightPool.lean"
+      ]
+    },
+    "TightPoolLaw": {
+      "source_sha256": "47f036ea3b838b694ed869b2eb146802055a9cc0b2ae44e908ef82307e273c9c",
+      "origins": [
+        "tight/project/TightPoolLaw.lean"
+      ]
+    },
+    "TightPoolPair": {
+      "source_sha256": "7d73e1d212f9bc6276883c0e386b00f4e7ee22ea54b0adbd1746a5513c939b65",
+      "origins": [
+        "tight/project/TightPoolPair.lean"
+      ]
+    },
+    "TightPrefixCost": {
+      "source_sha256": "7d85724ec4fb5d625efe600f24f19311b1e6a16be20849535d942ae5b55cbce2",
+      "origins": [
+        "tight/project/TightPrefixCost.lean"
+      ]
+    },
+    "TightPrefixRead": {
+      "source_sha256": "ede79df5b4680d7f884aa912426517d6198605db516ed907523b20a8f449f2d0",
+      "origins": [
+        "tight/project/TightPrefixRead.lean"
+      ]
+    },
+    "TightPrefixSearch": {
+      "source_sha256": "59a59525c23cf9d2e6bd39d7c695a1559dadefce58d6599823852cfb1994bb6e",
+      "origins": [
+        "tight/project/TightPrefixSearch.lean"
+      ]
+    },
+    "TightProbability": {
+      "source_sha256": "20e24e92b3161b4ba4f8bfe7da10354f773b6dd899e078702ad1d1f6c2aeb2db",
+      "origins": [
+        "tight/project/TightProbability.lean"
+      ]
+    },
+    "TightPublicFamily": {
+      "source_sha256": "6c7e87e399fe7704f102096b6eae452537730d93e2cb4f1fcfea1ca6d980ef6a",
+      "origins": [
+        "tight/project/TightPublicFamily.lean"
+      ]
+    },
+    "TightSmallOracle": {
+      "source_sha256": "e58b97a6b94e518a75a5add9ec510d89c93f81bc30e215da7ecccb5d1cefbd4b",
+      "origins": [
+        "tight/project/TightSmallOracle.lean"
+      ]
+    },
+    "TightSparsePolicy": {
+      "source_sha256": "2ef42e6004c6de304e2c70422db85cc256643834914e1b37a527b703d8698f3e",
+      "origins": [
+        "tight/project/TightSparsePolicy.lean"
+      ]
+    },
+    "TightState": {
+      "source_sha256": "67782e71ac2a351f0cc4442fb7aa5fdf2cffc502804e7e535ad60c7eddf2b1d4",
+      "origins": [
+        "tight/project/TightState.lean"
+      ]
+    },
+    "TightTails": {
+      "source_sha256": "3af9ee8d5fda25c7ce10d9abc28200153bc06d629fbb06fd403e010b18cad0d9",
+      "origins": [
+        "tight/project/TightTails.lean"
+      ]
+    },
+    "TightTape": {
+      "source_sha256": "aad2ba7581f114f83ad7fd20fbe796109aa77b62a7115f7ee754b219f5211444",
+      "origins": [
+        "tight/project/TightTape.lean"
+      ]
+    },
+    "TightTerminalRead": {
+      "source_sha256": "cbbc2aa422c89b42e693983147c3ab017b6d05930ec1158ce602da2359fe9ce6",
+      "origins": [
+        "tight/project/TightTerminalRead.lean"
+      ]
+    },
+    "TightValueBounds": {
+      "source_sha256": "f3041ca505c0b995064345f5891c3d63a1ce86a0269d70d44edecae8c3c4abc7",
+      "origins": [
+        "tight/project/TightValueBounds.lean"
+      ]
+    },
+    "TightValueMain": {
+      "source_sha256": "cd29d6d8e316eab8baf736023e223b57342d8228332265ac19296af7cee2420c",
+      "origins": [
+        "tight/project/TightValueMain.lean"
+      ]
+    },
+    "TightWeights": {
+      "source_sha256": "e2244d14a4a30e11a348fa16855b758afb1fbfc57f6358dce235f5e53ee30369",
+      "origins": [
+        "tight/project/TightWeights.lean"
+      ]
+    },
+    "PairWholeWindow": {
+      "source_sha256": "66da62522432c8f4a0be28359c35ae6a134e0ea33aef9f9dd7032e8f7e367b05",
+      "origins": [
+        "one-percent/revision/bridge/PairWholeWindow.lean"
+      ]
+    }
+  },
+  "local_module_count": 754,
+  "jobs": 8,
+  "strict_warnings": true
+}

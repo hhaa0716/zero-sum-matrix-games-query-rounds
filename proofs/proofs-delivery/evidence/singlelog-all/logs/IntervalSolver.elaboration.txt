@@ -1,0 +1,1 @@
+'Paper01.Upper.IntervalSolver.stopped_solver' depends on axioms: [propext, Classical.choice, Quot.sound]

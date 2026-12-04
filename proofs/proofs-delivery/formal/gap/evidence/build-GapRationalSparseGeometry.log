@@ -1,0 +1,2 @@
+'Paper01.GapRationalSparseGeometry.row_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapRationalSparseGeometry.column_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]

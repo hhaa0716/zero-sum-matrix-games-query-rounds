@@ -1,0 +1,122 @@
+{
+  "comparison": "64 shared compiler objects match the independently rebuilt bounded-error protocol byte for byte",
+  "shared_object_count": 64,
+  "additional_source_count": 8,
+  "bounded_evidence_sha256": "bd4ba950fa4a61aac50eeea200b049fc1ab47a6eed0cd2014bd181c7044cd87d",
+  "reported_principal_axioms": {
+    "Paper01.SingleLog.GuardedMain.protocol": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Paper01.SingleLog.ZeroBranchPublic.full_branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Paper01.SingleLog.ZeroBranchPublic.of_protocol": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Paper01.SingleLog.ZeroBranchPublic.joint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Paper01.SingleLog.ZeroBranchPublic.tradeoff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Paper01.SingleLog.ZeroBranchPublic.window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Paper01.SingleLog.ZeroBranchPublic.classical_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Paper01.SingleLog.ZeroBranchPublic.classical_all_margins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "observed_object_sha256": {
+    "SingleLog.ExactBranch": "4cbbe547b8365db355f286e63e274beb3a92299c1a25f3ab131cc774397fecbf",
+    "CrossExplicitCompiler": "ffb1149259077dbcc059fcab0e87be6d678aba75d83abb39ba602c381066e3c0",
+    "CrossOracleCompiler": "24b28d887f0087aaba5a7cf0318035dc1f17959faa92cefc04fb0e3954739c73",
+    "CachedCompiler": "b627240dc05fe4d02d55fd9e3d939cd6c4a4f8b1feb638d08fbdb06d795461f6",
+    "CausalCompiler": "6ed21af65ffaa153256ed38ed362e306ba4e3740c006eb3e8c78abf242829804",
+    "AdaptiveTranscript": "1e161aebd9ad8f615dd315594711080703e19a5e6bd60025ff4d22aac87eb9bd",
+    "ZeroError": "8c26c6e48694c83c3ba61cc690f000e7e54e10ae2e086cf3a46f90f7eb11c5f1",
+    "GameAlternative": "f8911eba99153524b9f5dacbc2f807932ddeac3ff705a42c78134be66df040d4",
+    "IntervalSolver": "59b55bbb959f5aaea355800e5c6a7364133a5beeba5cfcbe5761fc38244058b1",
+    "StageBudget": "1209d9dcba0f95f3b501094e31d7d06622d39d483325212ea9c169e4eb385600",
+    "SingleLog.Parameters": "2b439d82a2978604e03d2b06ebedec6540b398257fcad06a58cd79528deec15e",
+    "SingleLog.PrivateTape": "f37dc96bc58a2527126358dd6e711703f067e74d94860b078234556499b30621",
+    "SingleLog.RectangleRun": "393280e6857402d0faa571d7bbe2f6fbb529382b7689158c3836f63a350d64b8",
+    "SingleLog.Protocol": "aa30ef689249f2abc11a3a3bc0191db43b3d2724cfe3d2d384598c54b55ffc18",
+    "SingleLog.Area": "3b27900e8e29e882a62d973eea2e9979bbfe00f7d03ea5a95a87f800094121cb",
+    "SingleLog.ScannerProtocol": "641c4ac6a6e8a02c7283980169d4d430079a433e71a46d4d44a1079d1abaa2d2",
+    "SingleLog.ScannerOverflow": "e808fbc5f35b86530430f055ab03c7e51f5ef9a570642a9561da30432c331603",
+    "SingleLog.ScannerRawTape": "1e91afc74ebcf13bb831caa5bd105d4b7a0fd6c4cb6551df3ba188c7dcd0b11a",
+    "SingleLog.ScannerCrossTest": "fd9896ddcbd8368145680e25aaf9840c99f38869ab46bea98d7ed11721d1f062",
+    "SingleLog.ScannerSpecialists": "45b09c53e2708d15c9f9d7ec8ffab3bdeffe0454ff5a98ac593777a46a45586c",
+    "SingleLog.CumulativeScan": "0b16c40aaae36ae4c783945c7207ac664de35666ed5eb63d5b762ff1bc22b133",
+    "SingleLog.RectangleMean": "745e5b494ee4f57b707a0c7e1db79216a496bbe54a01a0c6f89f9bc6f952c494",
+    "SingleLog.RoundedTrajectory": "5b068a5d8b4c03f50105c37e3f4e8519ca66e8369944ccd56f17fd186b66b85b",
+    "SingleLog.FloorPairUpdate": "354418c5844fa6f07d794d85c54a909c92154bf2a588b3b62cb3429dd2dda666",
+    "SingleLog.BallotUpdate": "bc3e956a06eebf1638431fa427ef4866c09bb249d141ed07116cd5e1612c5955",
+    "SingleLog.FloorExpectation": "04559c6c92dfb5058fdbc50644723082eacfac8ecb662df40f361d9e6ea99cac",
+    "SingleLog.PermutationSampler": "778e408708854252db1c91000ed13102ac4e1c6bea9801a7a48df9475f1951e9",
+    "SingleLog.PermTicketLaw": "c7b06be151be56c635854ce1f2abfdcdb53290e7b04bfe9a59a672a249d38d7a",
+    "SingleLog.GroupedTickets": "d4cf7cae48e70fe2fbaef4e082bd90fa160d96579a6894869db2b67c6af06cfa",
+    "SingleLog.DriftBridgeReview": "6f26266a8109dcb34723d2e6071c9aead290543ab56997ec64c88f25576beb86",
+    "SingleLog.RawWeightBounds": "defab8490ffb5d1bb81621ced5b888737e287f328ec51515441e83688e1afe9b",
+    "SingleLog.BlockStage": "4b4ac7ad5f7ad6c6c5c10459cc1756033741922bbe5f0e1e2c852b96222a2d86",
+    "SingleLog.AdaptiveBallotBlocks": "fd50842c7431b1829c23b677c232c551fb82e6a2bd7c77a3e1e66634efdd2dbc",
+    "SingleLog.BlockStopped": "4f288d681283dcf29038b841a3ca8646b577964b009376078ab728fe793be55a",
+    "SingleLog.IndexedTape": "9d3e65554b91f5bd08f72d0e5835b3a2db7492ccd238b84afde468dbd2258b96",
+    "SingleLog.BlockScale": "7cb3b9d9f50429d3d6b16683b77aa350a98de95fd2ccf89527bf680d07fed439",
+    "SingleLog.ScannerJointMoment": "653b048ab80dad7176bd9e295626dc19803a2c35e35fc3d7409a7d7d39f48055",
+    "SingleLog.ScannerSampleMoment": "27711fcdd1d8461b60eb1380141c5ab2d0dc6924b7a3eb136f1dd5cd3a2bfc14",
+    "SingleLog.ScannerSampleCounting": "2f4ba40d3f352c5b34f91919ac8446e2901a4095818f78a95ce920ca963fe22b",
+    "SingleLog.ScannerSeedSets": "aad508e8a5055b63cabccc8c4e67c135963f0f13e7b325e99aaac93354abcc17",
+    "SingleLog.ScannerDeletion": "ee5a1fab43ccfb5b4563aa9ed90f8bcde8403da38237e84b79b9903fa06f31a2",
+    "SingleLog.BallotDeletion": "70fb914c60c568468cdd398a0906a684c4eee265de30a71b977dc7a9e836549c",
+    "SingleLog.ScanDeletion": "ab729ae2f7f5d5322d748ea0e419f64e87bd0169ffbbf40acc785ef8de8b45df",
+    "SingleLog.ScanWitness": "814e78b6286987a31b8c37a372832492d4d7c150f293689ea5e4d5fc06d8d48a",
+    "SingleLog.ScanCounting": "85c13aeae0b60f04d14783197663e0d30aefbfe624dc06ee63be530d014159d3",
+    "SingleLog.PairCover": "3990bb66962fd21029b450ec92966b4a7428cc32aca477c1f538926fb9be5d3f",
+    "SingleLog.HeldPairSum": "f30e2b9318619fbb180b66dbc3429fd528d00b9f4b99b6b9b0fd565a891bf5d4",
+    "SingleLog.HeldSlots": "0849235d53cb541cf9997f753795a13a2a4a8b0348e6c2d5cb3dbcb2e52d8797",
+    "SingleLog.ScannerQuietBounds": "01e88b7b3f36c691a3c08e9e68da836f6b6ce52b6cfd65f52b488ebb372b55e1",
+    "SingleLog.ScannerPrefixAccum": "d3f73ed7d967f09747fad792f3dbb68f562018fbcf1b1ee67ba4903f0556f1da",
+    "SingleLog.ScannerMicroGain": "26b2691362954be29217dc28ef1e61b8a98c9a97e2a81d07bb482a362b82515f",
+    "SingleLog.StagePayoffSum": "9cfac93fd4c24b914f0baae86211589496fa8657d2d8583cdd25f99dfdd44b26",
+    "SingleLog.CumulativeBounds": "7ed0bd185f750cb804a3ae60b448dc9c8214321780a123af1a791ef4c11a4407",
+    "SingleLog.FirstHit": "6f1461057e2ccdc10ed0c2ce0aa05349474ea0bee6ef5e33dcc774e565436461",
+    "SingleLog.SpecialistPrefix": "a28bcc2e1be9762f26459be4fc16678c6b16b5d5321e8c3fe305ed2556ede4e7",
+    "SingleLog.PrefixLogWeight": "825f11846c84ab40cbc8b695eaa6e39ac91a65ab7052225fc9b42d02182d554e",
+    "SingleLog.ScanDecoder": "658166c0871c32cd79f0078b947ceb76d52968dc6c99a059c859e288a6cac769",
+    "SingleLog.CumulativeOutput": "c281f5e0a0bb96d3866118fa4e5d907b57a99e66b4b8d7dd29ee3fa8b4c726fb",
+    "SingleLog.ScanCostMeasure": "69ef1a5d808710ade6133ad8d114c60082255844e9f06994559ef2b252d4a07b",
+    "SingleLog.MeasureProtocol": "853388a92b9ca867c5fe580247de32beb834ed835ed63bb23f462603f6ff7831",
+    "SingleLog.SpecialistRates": "8139dbb1649b3949b06336c47b41fa82ce7cf2a6f84a2c2971d5e9d0862f1dd4",
+    "SingleLog.RawDecoder": "efab186426db626c36a0c9c56256481e1271a75db7dbc14fa84649e3808bebcb",
+    "SingleLog.RawAffordable": "7f398a79db67f7b31fc6976e9394769e94c03c94558439969e3f5aa5b6129708",
+    "SingleLog.RawMean": "8e6ada6e7e22eb5231e0a8dbc2f76fe3c7780d27dade1808ecea973df722f9b5",
+    "SingleLog.ZeroBranchPublic": "69608789ad433a0b936abb6766ae6078697cdeb48eb241bc973bf1adf0bc3d67",
+    "SingleLog.ZeroModel": "62533dbc7d2e7b4afcbc55c33be4933a53acaa3f9d78d8446620244e40e2ab75",
+    "SingleLog.GuardedMain": "14f1c17577e7f8217fc81bd2ab87593d2431c2d29ce9927277811eb1e55cb1a0",
+    "SingleLog.GuardedReplay": "c4ca36db183a0c2c2a5d658c10ea8642d7ba4ab58c1433336f4a16498e9b07b8",
+    "SingleLog.GuardedScanner": "2e4714a3e522e5f0d50b136bef6782693161150eb251ed92f29d848eae74b5ac",
+    "SingleLog.GuardBallot": "26a7ba21ece42de00b5ba51705fadf351ffe4d32c3634498e2b9bb159ff2c9d7",
+    "SingleLog.FallbackPair": "65e8dcda619923c16f3990fa0d00c2221ab379f240bbd08e86a082fb31e4f33d",
+    "SingleLog.CorrectedZeroOutput": "c3ee4a62bd353b9665bb5dd2ae3f6251f62c3a417e54a4bc2115ab3c231c89af"
+  }
+}

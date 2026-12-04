@@ -1,0 +1,2 @@
+'Paper01.DiagCompose.run_join' depends on axioms: [propext, Quot.sound]
+'Paper01.DiagCompose.decode_run' depends on axioms: [propext, Quot.sound]

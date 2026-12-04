@@ -1,0 +1,1 @@
+'Paper01.SingleLog.HeldSlots.hit_mean' depends on axioms: [propext, Classical.choice, Quot.sound]

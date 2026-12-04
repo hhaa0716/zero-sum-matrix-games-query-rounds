@@ -1,0 +1,3 @@
+'Paper01.ExtensionCheck.RectValueOriginal.one_batch_value_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

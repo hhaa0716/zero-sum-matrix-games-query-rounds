@@ -1,0 +1,4 @@
+MODULE	TwoLinePaid
+THEOREM	TwoLinePaid	RankCheck.OneBatch.value_paid_lower	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinePaid	RankCheck.OneBatch.strategy_paid_lower	propext,Classical.choice,Quot.sound
+THEOREM	TwoLinePaid	RankCheck.OneBatch.paidCount.eq_1	propext,Classical.choice,Quot.sound

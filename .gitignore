@@ -1,0 +1,4 @@
+/paper/en/build/
+/paper/zh/build/
+__pycache__/
+.lake/

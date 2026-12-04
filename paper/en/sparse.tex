@@ -1,0 +1,17 @@
+For general matrices, the optimal number of rounds under a near-linear query budget grows as $\Theta(1/s)$. If only a few entries in each row and column deviate from row and column baselines, the round bound drops to the square-root scale. Specifically, suppose
+\[
+             A_{ij}=b_i+c_j+E_{ij},\qquad 0\le A_{ij}\le1,
+\]
+where each row and column of $E$ has at most $d$ nonzero entries. Their positions form the edges of a bipartite graph of maximum degree at most $d$. The algorithm knows the degree bound. Both the baselines and the positions of the deviations are unknown.
+
+\noindent\hypertarget{sparse-theorem}{}\textbf{Theorem S (sparse deviations).}\quad Given an integer degree bound $d\ge1$ and a rational accuracy parameter $0<s<1$, a deterministic algorithm using only entry queries to $A$ returns, in $O(s^{-1/2})$ rounds, a strategy pair with full saddle-point gap at most $s$ and a value estimate with absolute error at most $s/2$. On every run it reads at most
+\[
+                  O\!\left(\min\{n^2,\,nd^2s^{-3/2}\}\right)
+\]
+entries. Both implied constants are absolute. From the same query transcript, the algorithm produces the strategy pair and an interval containing the game value. Reporting the midpoint of this interval meets the value guarantee at the same time.
+
+For fixed $d$ and $s$, the entry budget is linear in $n$. When $n\ge4d+1$, the first round recovers a normalized set of row and column baselines by taking majority values. Smaller matrices can be read in full and solved directly. Thereafter, if a row earns excess payoff from a deviation on which the column strategy places substantial probability, the algorithm can find and read the row, thereby enforcing its constraint in every subsequent round. A row can contribute excess payoff in this way at most once. Each round also checks only previously unprocessed columns. \hyperlink{sparse-alg}{Section B.1} shows that the corresponding probability masses sum to at most $1$. Together these two counts bound the contribution of the recorded deviations to the weighted average by $O(T^{-2})$.
+
+\textbf{From degree one to degree two.} If $d=1$, the deviation edges form a matching. Once such an edge is read, neither endpoint can be incident to another deviation. Consequently, for fixed $0<s<1/4$, two rounds and $O_s(n)$ queries suffice to estimate the value and find strategies simultaneously. Performing either task alone in one round requires $\Omega_s(n^2)$ expected queries on the worst input. When $d=0$, reading one row and one column in a single round gives an exact solution. See \hyperlink{sparse-matching}{Appendix B.3}.
+
+With degree bound $2$, the deviation edges can form alternating paths. Changing a payoff at the end of a path can change the game value, while the row and column labels leading to the endpoint are revealed one round at a time. \hyperlink{sparse-path}{Proposition B.1} applies both to estimating the value alone to error $s$ and to finding strategies alone with regret at most $s$ for each player. If for every fixed $s$ the expected number of queries on the worst input is $o(n^2)$, the round count grows at least as $\Omega(s^{-1/2})$ as $s\downarrow0$. Thus for every fixed degree bound $d\ge2$, Theorem S attains this lower bound in order.

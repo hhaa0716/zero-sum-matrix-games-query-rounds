@@ -1,0 +1,1 @@
+'Paper01.GapMaskProbe.strips_agree' depends on axioms: [propext, Classical.choice, Quot.sound]

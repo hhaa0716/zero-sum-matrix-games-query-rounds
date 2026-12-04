@@ -1,0 +1,11 @@
+checked GapNoiseEmpirical
+checked GapRadMax
+checked GapCutLocal
+checked GapExecCenterActual
+checked GapTierProbe
+checked GapThresholdNoise
+checked GapRadScale
+checked GapEndProposal
+checked GapEndPhase
+checked GapEndPaidMany
+checked GapRationalScale

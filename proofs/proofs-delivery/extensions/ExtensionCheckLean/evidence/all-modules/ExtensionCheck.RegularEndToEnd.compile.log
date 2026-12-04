@@ -1,0 +1,1 @@
+'Paper01.Graph.RegularEndToEnd.fixed_degree_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

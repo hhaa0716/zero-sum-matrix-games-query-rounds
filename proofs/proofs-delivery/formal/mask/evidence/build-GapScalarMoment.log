@@ -1,0 +1,5 @@
+'Paper01.GapScalarMoment.like_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapScalarMoment.like_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapScalarMoment.like_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapScalarMoment.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapScalarMoment.projection' depends on axioms: [propext, Classical.choice, Quot.sound]

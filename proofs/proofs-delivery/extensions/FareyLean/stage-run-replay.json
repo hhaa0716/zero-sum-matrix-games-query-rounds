@@ -1,0 +1,14 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "jobs": 1,
+  "modules": {
+    "FareyStageRun": {
+      "source_sha256": "30abb155cc186e11b62e5f475062e0be03f0b8502a5a2c53286a2b4160b0369e",
+      "object_sha256": "6af4bd78b459328353844ce6002ff4c92a21c7350891100549983f72f6b04fa4",
+      "output": "'Paper01.FareyStageRun.split_run' depends on axioms: [propext, Quot.sound]\n'Paper01.FareyStageRun.observed_stopping_time' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyStageRun.stopped_replay' depends on axioms: [propext, Quot.sound]\n'Paper01.FareyStageRun.budget' depends on axioms: [propext, Quot.sound]\n'Paper01.FareyStageRun.first_sound' depends on axioms: [propext, Quot.sound]\n'Paper01.FareyStageRun.first_none_iff' depends on axioms: [propext, Quot.sound]\n'Paper01.FareyStageRun.reached_ofFn' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyStageRun.stageCharge_zero_after_cert' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  },
+  "kernel": [
+    "checked FareyStageRun"
+  ]
+}

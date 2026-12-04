@@ -1,0 +1,68 @@
+\pdfbookmark[2]{F.6 Interval contraction in stages and the cost of first-level sampling}{s4-variable-budget}
+\hypertarget{variable-budget}{}\subsection*{F.6\quad Interval contraction in stages and the cost of first-level sampling}
+Again write $x=\log n$, $y=\log x$, and $s=1/x$. After its coarse estimate, \hyperlink{diagonal-upper}{Appendix F.1} tests several grid points simultaneously. Here each stage tests a single midpoint with tolerance proportional to the current interval width. The strategy certificate thus shortens the interval and determines the sampling accuracy for the next test.
+
+\noindent\textbf{A joint algorithm in stages.}
+There are absolute constants $C$ and $n_0$ such that, for every $n\ge n_0$ and $4\le t\le x/10$, there is a randomized query rule depending only on $n,t$ with the following guarantee. On every rational matrix with entries in $[0,1]$, the rule simultaneously attains value error at most $s/2$ and full saddle-point gap at most $s$ with probability at least $2/3$. On every execution path, the number of rounds and the number of queried entries are at most
+\[
+ C\frac{x}{\sqrt t},
+ \qquad C n x^3\left(1+\frac{\exp(2t)(y+t)}{\sqrt t}\right),
+\]
+respectively. In particular, fix any $\delta>0$ and take $t=(\delta/2)\log y$. For all sufficiently large $n$, $O_\delta(x/\sqrt{\log y})=o(x)$ rounds suffice with $O_\delta(n x^3 y^{1+\delta}/\sqrt{\log y})$ queries. The dimension threshold may depend on $\delta$.
+
+\textbf{Strategy certificates at each contraction.}
+Run the blockwise coarse estimator of \hyperlink{joint-var}{Appendix F.5} once at tolerance $W_0=\sqrt t/x$. It computes a lower bound guaranteed by the empirical row strategy and an upper bound guaranteed by the empirical column strategy. It uses $O(nx/W_0^2)$ queries in $O(1/W_0)$ rounds and produces an interval of width at most $W_0$ with probability at least $5/6$. Both endpoints are computable from the full rows and columns already queried. If the width exceeds $W_0$, return a predetermined output. Otherwise extend the interval symmetrically about its midpoint to width $W_0$. The two strategies still certify the respective endpoints.
+
+Let $[L,U]$ be the current interval, of width $W>s$. Run the single-threshold test at its midpoint with tolerance $e=W/8$. A row certificate gives the new lower bound $(L+U)/2-e$, and a column certificate gives the new upper bound $(L+U)/2+e$. Keep the opposite endpoint and its strategy. Either answer reduces the width to $5W/8$. As soon as the width is at most $s$, output the two endpoint strategies and the midpoint. If a test returns no certificate within its allotted steps, halt with the predetermined output. There are $O(1+\log t)$ stages, and every test that is run has
+\[
+        1/(8x)< e\le\sqrt t/(8x).
+\]
+
+\textbf{Level sample sizes at the current tolerance.}
+Start at scale $t_0=t$ and set $t_{i+1}=\min(2t_i,x/10)$ until $t_H=x/10$. For all sufficiently large $n$, $H=O(y)$. The constants below are independent of $t,e$. Set
+\[
+ B=\sqrt{e\,x\,t}/64,\qquad b_i=B/t_i,\qquad
+ T=\lceil C_1x/B\rceil.
+\]
+In each step, use sample sizes $d_i$ at level $i$ of the first round and $k$ in the second round, where
+\[
+ d_i=\left\lceil C_2\,\exp(2t_i)e^{-2}(i+1)^4(y+t)\right\rceil,\quad
+ k=\left\lceil C_3(1+B)e^{-2}\right\rceil .
+\]
+Here $e^{-2}=1/e^2$ is the inverse square of the tolerance. As in \hyperlink{multiscale-estimation}{Appendix F.4}, each player's old center minimizes the negative entropy $\sum_jp_j\log(np_j)$ over that player's current feasible set. In each step, independently sample $d_i$ level-$i$ actions from each player's old center. Query the full rows and columns at the first level and the rectangle formed by crossing the row and column samples from all levels. A local strategy assigns mass at most $b_i$ outside the union of the first $i+1$ levels, for every $i$. Compute a saddle point of the local game with unqueried entries set to zero. Independently draw $k$ actions from each player's saddle-point strategy, query their full rows and columns, and update the feasible sets as in F.5. Each step uses two rounds. Against local strategies, the total error from setting entries to zero in the two saddle-point inequalities is at most $4b_0b_H=40e/64^2$.
+
+Fix the input, the history at the start of the step, and the opponent's sampled action labels in its first round. By the symmetrization, contraction, and bounded-differences estimates of F.4, the uniform deviation of the level-$i$ class of positive-part functions is at most
+\[
+ \frac{C}{\sqrt{d_i}}\left(1+\sqrt{\log(2d_0)}
+ +\sum_{j=1}^H b_{j-1}\sqrt{\log(2d_j)}
+ + b_H\sqrt{\log(2n)}+\sqrt{\log(1/\xi)}\right)
+\]
+except with probability at most $\xi=x^{-6}$. Since $e^{-1}<8x$, we have $\log(2d_j)=O(y+t_j)$. Also $B/t\le1$ and $B=O(t^{3/4})$, so the sum is $O(B\sqrt y/t+B/\sqrt t)=O(\sqrt{y+t})$. The first logarithmic term is $\sqrt{\log(2d_0)}=O(\sqrt{y+t})$, and the tail term is $b_H\sqrt{\log(2n)}=O(B/\sqrt x)=O(\sqrt t)$ since $t\le x/10$. These estimates hold uniformly over the parameter range. Take the positive-part threshold to be the maximum on the current sample and apply convex separation. Every nonnegative vector of mass at most $1$ dominated coordinatewise by $\exp(t_i)$ times the old center has a representative of the same mass on the level-$i$ sample, with payoff error at most $C\exp(t_i)\sqrt{(y+t)/d_i}$ against every local opponent. Since $\sum_{i\ge0}(i+1)^{-2}<\infty$, an absolute constant $C_2$ large enough makes the sum of these errors over all levels at most $e/16$. The event is uniform and thus covers the new center chosen after this step's answers arrive.
+
+For either player's new and old centers $q,p$, write $h_i=\sum_j(q_j-\exp(t_i)p_j)_+$. If $h_i\le b_i$ at every level, represent successive differences of the truncated center on their respective levels and keep the final residual tail. This gives a local representative satisfying every mass constraint with error at most $e/16$. If $h_i>b_i$ for some $i$, then $t_i\ge4$ gives
+\[
+      D_{\rm KL}(q\Vert p)\ge(t_i-1)h_i>B/2 .
+\]
+Over the nested feasible sets, the relative entropies between successive centers sum to at most $2x$ across both players. Thus in at most $4x/B$ steps of a stage does either player violate a mass bound.
+
+For the second-round empirical payoffs, use the entropy estimate of F.4 to control errors across steps. Conditional on the entire transcript at the start of the stage, subsequent draws use fresh independent randomness. Once a player produces a certificate, the centers can be frozen and the remaining errors set to zero. For each player, with conditional probability at least $1-x^{-3}$, the average absolute error evaluated at the successive new centers over $T$ steps is at most
+\[
+       \sqrt{\frac{x+T\log2+3\log x}{2kT}}\;\le\;e/8 .
+\]
+The last inequality uses $x/T\le B/C_1$ and a sufficiently large $C_3$. Choose $C_1$ so that all mass bounds hold in at least $3T/4$ steps. Suppose both feasible sets remain nonempty throughout. In each of these steps, the new row center earns at least $w+e$ against the empirical column strategy, while the empirical row strategy earns at most $w-e$ against the new column center, where $w$ is the midpoint for this stage. Replace the new centers by their local representatives and compare each payoff with the local saddle-point value. The two representation errors and the error from setting entries to zero total at most $2(e/16)+4b_0b_H<e$, so the sum of the two absolute empirical errors in this step is at least $e$. Summing over at least $3T/4$ steps contradicts the upper bound $eT/4$ on the two players' combined cumulative error. When one feasible set becomes empty, a convex combination of the empirical payoff vectors already queried yields a valid one-sided strategy certificate. The argument also holds for a midpoint outside $[0,1]$. The conditional guarantee at each stage allows the midpoint to depend on earlier answers. The product of the stage, step, and level counts is $O(x^2)$. Summing the $x^{-6}$ failure probabilities over players, steps, and levels in all stages, and the $x^{-3}$ probabilities over players and stages, gives a failure probability below $1/6$ for the refinement procedure for all sufficiently large $n$.
+
+\textbf{Pathwise cost and success under adaptive queries.}
+The stage tolerances decrease geometrically by a factor of $5/8$, with the final tolerance in $(1/(8x),1/(5x)]$. Thus for every fixed $a>0$, $\sum_{\rm stages}e^{-a}=O_a(x^a)$. Since $T=O(\sqrt{x/(et)})$, summing over the stages gives
+\[
+\begin{aligned}
+\sum T & = O(x/\sqrt t),\\
+\sum n T k & = O\!\left(n\sum\big(xe^{-2}+\sqrt{x/t}\,e^{-5/2}\big)\right)
+            = O(nx^3),\\
+\sum n T d_0 & = O\!\left(n\exp(2t)(y+t)\sqrt{x/t}\sum e^{-5/2}\right)
+              = O\!\left(nx^3\exp(2t)(y+t)/\sqrt t\right).
+\end{aligned}
+\]
+For each player the total sample size across levels is $O(n^{1/5}x^3y^5)$, so for all sufficiently large dimensions the cross rectangle in each step costs fewer than $n$ queries. Including the coarse estimate gives the stated bounds. All limits can be set in advance and hold even on unsuccessful paths. For a fixed input, the samples, intervals, and transcripts at every level are determined by finitely many action labels and a fixed rule for selecting optimization solutions. The conditional failure probabilities can therefore be summed successively.\hfill$\square$
+
+\textbf{Arbitrary fixed budget coefficient.}
+Fix $p>3$ and take $t=\lambda y$ with $\lambda=\min\{1,(p-3)/4\}>0$. Since $\exp(2t)=x^{2\lambda}$, $(y+t)/\sqrt t=O_p(\sqrt y)$, and $3+2\lambda<p$, the pathwise cost is $O_p(nx^{3+2\lambda}\sqrt y)=o(nx^p)$. Thus for every given $C>0$, the cost is at most $Cnx^p$ once $n\ge N(p,C)$, while the constant in the round bound $O(x/\sqrt t)=O_p(x/\sqrt y)$ depends only on $p$. This gives the upper bound for the joint task in \hyperlink{log-theorem}{Theorem C(ii)}. The lower bound is proved in \hyperlink{budget-proof}{Appendix F.7}. Both the joint guarantee in F.5 and the full budget tradeoff in F.7 have original-model Lean proofs. The formal upper bound for F.7 uses finitely many pilot scales and independent validation. Its lower bound tracks the mass on hidden actions directly. The argument above gives the interval-contraction proof.

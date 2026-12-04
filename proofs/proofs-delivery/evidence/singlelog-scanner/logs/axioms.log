@@ -1,0 +1,993 @@
+MODULE	AdaptiveTranscript
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.run_length	propext
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.queryCount_succ	propext
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.queryCount.eq_def	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.follows.eq_1	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.follows.eq_def	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.queryCount.eq_1	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.run_eq_on_simulated_queries._proof_1_1	propext,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.Experiment.success_count_le._proof_1_2	propext,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.Experiment.success_count_le._proof_1_3	propext,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.follows.eq_2	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.run.eq_2	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.capped_run_eq_when_affordable._proof_1_1	propext,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.capped_run_eq_when_affordable	propext,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.run_eq_on_simulated_queries._proof_1_5	propext,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.follows_run	propext
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.capped.eq_1	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.Experiment.mk.injEq	propext,Classical.choice,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.sum_fin_batch_lengths	propext,Classical.choice,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.Experiment.success_count_le._proof_1_4	propext,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.run.eq_def	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.sum_range_batch_lengths	propext,Classical.choice,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.Experiment.mk.inj	propext,Classical.choice,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.queryCount.eq_2	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.Experiment.success_count_le._proof_1_5	propext,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.bit_runs_eq_unless_hit	propext,Classical.choice,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.Experiment.success_count_le	propext,Classical.choice,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.run_eq_on_simulated_queries	propext,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.run.eq_1	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.Experiment.success_count_le._proof_1_6	propext,Quot.sound
+THEOREM	AdaptiveTranscript	_private.AdaptiveTranscript.0.Paper01.Adaptive.run.match_1.eq_1	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.Experiment.success_count_le._proof_1_1	propext,Quot.sound
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.not_correct_for_both	propext,Classical.choice,Quot.sound
+THEOREM	AdaptiveTranscript	_private.AdaptiveTranscript.0.Paper01.Adaptive.run.match_1.eq_2	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.Experiment.mk.sizeOf_spec	propext,Classical.choice,Quot.sound
+THEOREM	AdaptiveTranscript	_private.AdaptiveTranscript.0.Paper01.Adaptive.queryCount.match_1.eq_1	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.Experiment.estimate_eq_of_not_bad	propext,Classical.choice,Quot.sound
+THEOREM	AdaptiveTranscript	_private.AdaptiveTranscript.0.Paper01.Adaptive.queryCount.match_1.eq_2	
+THEOREM	AdaptiveTranscript	Paper01.Adaptive.capped_budget	propext
+MODULE	CachedCompiler
+THEOREM	CachedCompiler	Paper01.Upper.CachedCompiler.seen.eq_def	propext,Classical.choice,Quot.sound
+THEOREM	CachedCompiler	Paper01.Upper.CachedCompiler.mem_seen._proof_1_7	propext,Quot.sound
+THEOREM	CachedCompiler	Paper01.Upper.CachedCompiler.cached_seen._simp_1_6	propext,Classical.choice,Quot.sound
+THEOREM	CachedCompiler	Paper01.Upper.CachedCompiler.cached_batch_le	propext,Classical.choice,Quot.sound
+THEOREM	CachedCompiler	Paper01.Upper.CachedCompiler.compile	propext,Classical.choice,Quot.sound
+THEOREM	CachedCompiler	Paper01.Upper.CachedCompiler.mem_seen._simp_1_5	propext,Classical.choice,Quot.sound
+THEOREM	CachedCompiler	Paper01.Upper.CachedCompiler.cached_causal._proof_1_2	propext,Quot.sound
+THEOREM	CachedCompiler	Paper01.Upper.CachedCompiler.cached_count	propext,Classical.choice,Quot.sound
+THEOREM	CachedCompiler	Paper01.Upper.CachedCompiler.mem_seen._simp_1_4	propext,Classical.choice,Quot.sound
+THEOREM	CachedCompiler	Paper01.Upper.CachedCompiler.mem_seen._proof_1_6	propext,Quot.sound
+THEOREM	CachedCompiler	_private.CachedCompiler.0.Paper01.Upper.CachedCompiler.seen.match_1.eq_1	
+THEOREM	CachedCompiler	Paper01.Upper.CachedCompiler.cached_causal	propext,Classical.choice,Quot.sound
+THEOREM	CachedCompiler	_private.CachedCompiler.0.Paper01.Upper.CachedCompiler.seen.match_1.eq_2	
+THEOREM	CachedCompiler	Paper01.Upper.CachedCompiler.cached_seen._simp_1_5	propext,Classical.choice,Quot.sound
+THEOREM	CachedCompiler	Paper01.Upper.CachedCompiler.seen.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	CachedCompiler	Paper01.Upper.CachedCompiler.agree_iff	propext,Classical.choice,Quot.sound
+THEOREM	CachedCompiler	Paper01.Upper.CachedCompiler.cached_agree._simp_1_1	propext,Classical.choice,Quot.sound
+THEOREM	CachedCompiler	Paper01.Upper.CachedCompiler.cached_causal._simp_1_3	propext,Classical.choice,Quot.sound
+THEOREM	CachedCompiler	Paper01.Upper.CachedCompiler.seen.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	CachedCompiler	Paper01.Upper.CachedCompiler.mem_seen	propext,Classical.choice,Quot.sound
+THEOREM	CachedCompiler	Paper01.Upper.CachedCompiler.cached_causal._proof_1_1	propext,Quot.sound
+THEOREM	CachedCompiler	Paper01.Upper.CachedCompiler.cached.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	CachedCompiler	Paper01.Upper.CachedCompiler.cached_seen	propext,Classical.choice,Quot.sound
+THEOREM	CachedCompiler	Paper01.Upper.CachedCompiler.cached_agree	propext,Classical.choice,Quot.sound
+MODULE	CausalCompiler
+THEOREM	CausalCompiler	Paper01.Upper.CausalCompiler.compiled_rounds._proof_1_2	propext,Quot.sound
+THEOREM	CausalCompiler	Paper01.Upper.CausalCompiler.compiled_rounds	propext,Classical.choice,Quot.sound
+THEOREM	CausalCompiler	Paper01.Upper.CausalCompiler.agreement_of_same_record	propext,Classical.choice,Quot.sound
+THEOREM	CausalCompiler	Paper01.Upper.CausalCompiler.rounds.eq_1	
+THEOREM	CausalCompiler	Paper01.Upper.CausalCompiler.queryRule.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	CausalCompiler	_private.CausalCompiler.0.Paper01.Upper.CausalCompiler.rounds.match_1.eq_2	
+THEOREM	CausalCompiler	_private.CausalCompiler.0.Paper01.Upper.CausalCompiler.rounds.match_1.eq_1	
+THEOREM	CausalCompiler	Paper01.Upper.CausalCompiler.agreement_of_same_record._proof_1_1	propext,Quot.sound
+THEOREM	CausalCompiler	Paper01.Upper.CausalCompiler.Causal.final	
+THEOREM	CausalCompiler	Paper01.Upper.CausalCompiler.rounds.eq_2	
+THEOREM	CausalCompiler	Paper01.Upper.CausalCompiler.Causal.next	
+THEOREM	CausalCompiler	Paper01.Upper.CausalCompiler.compiled_output	propext,Classical.choice,Quot.sound
+THEOREM	CausalCompiler	Paper01.Upper.CausalCompiler.readOutput.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	CausalCompiler	Paper01.Upper.CausalCompiler.compiled_cost	propext,Classical.choice,Quot.sound
+THEOREM	CausalCompiler	Paper01.Upper.CausalCompiler.compiled_rounds._proof_1_1	propext,Quot.sound
+THEOREM	CausalCompiler	Paper01.Upper.CausalCompiler.rounds.eq_def	
+MODULE	CrossExplicitCompiler
+THEOREM	CrossExplicitCompiler	_private.CrossExplicitCompiler.0.BinaryReduction.CrossExplicitCompiler.overlay_answers	propext,Quot.sound
+THEOREM	CrossExplicitCompiler	BinaryReduction.CrossExplicitCompiler.complete.eq_1	
+THEOREM	CrossExplicitCompiler	BinaryReduction.CrossExplicitCompiler.complete.eq_def	
+THEOREM	CrossExplicitCompiler	BinaryReduction.CrossExplicitCompiler.complete.eq_2	
+THEOREM	CrossExplicitCompiler	BinaryReduction.CrossExplicitCompiler.overlay.eq_2	
+THEOREM	CrossExplicitCompiler	_private.CrossExplicitCompiler.0.BinaryReduction.CrossExplicitCompiler.raw_trace._proof_1_2	propext,Quot.sound
+THEOREM	CrossExplicitCompiler	_private.CrossExplicitCompiler.0.BinaryReduction.CrossExplicitCompiler.raw_trace	propext,Classical.choice,Quot.sound
+THEOREM	CrossExplicitCompiler	BinaryReduction.CrossExplicitCompiler.rule.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	CrossExplicitCompiler	BinaryReduction.CrossExplicitCompiler.complete.congr_simp	Quot.sound
+THEOREM	CrossExplicitCompiler	_private.CrossExplicitCompiler.0.BinaryReduction.CrossExplicitCompiler.raw_trace._proof_1_1	propext,Quot.sound
+THEOREM	CrossExplicitCompiler	BinaryReduction.CrossExplicitCompiler.overlay.eq_1	
+THEOREM	CrossExplicitCompiler	_private.CrossExplicitCompiler.0.BinaryReduction.CrossExplicitCompiler.complete_seen	propext,Classical.choice,Quot.sound
+THEOREM	CrossExplicitCompiler	BinaryReduction.CrossExplicitCompiler.explicit_run	propext,Classical.choice,Quot.sound
+THEOREM	CrossExplicitCompiler	BinaryReduction.CrossExplicitCompiler.overlay.congr_simp	Quot.sound
+THEOREM	CrossExplicitCompiler	_private.CrossExplicitCompiler.0.BinaryReduction.CrossExplicitCompiler.complete.match_1.eq_1	
+THEOREM	CrossExplicitCompiler	_private.CrossExplicitCompiler.0.BinaryReduction.CrossExplicitCompiler.complete_agree	propext,Classical.choice,Quot.sound
+THEOREM	CrossExplicitCompiler	_private.CrossExplicitCompiler.0.BinaryReduction.CrossExplicitCompiler.complete.match_1.eq_2	
+THEOREM	CrossExplicitCompiler	_private.CrossExplicitCompiler.0.BinaryReduction.CrossExplicitCompiler.overlay.match_1.eq_1	
+THEOREM	CrossExplicitCompiler	_private.CrossExplicitCompiler.0.BinaryReduction.CrossExplicitCompiler.overlay.match_1.eq_2	
+THEOREM	CrossExplicitCompiler	BinaryReduction.CrossExplicitCompiler.overlay.eq_def	
+MODULE	CrossOracleCompiler
+THEOREM	CrossOracleCompiler	BinaryReduction.CrossOracleCompiler.compile	propext,Classical.choice,Quot.sound
+THEOREM	CrossOracleCompiler	BinaryReduction.CrossOracleCompiler.seen_plan._simp_1_3	propext,Classical.choice,Quot.sound
+THEOREM	CrossOracleCompiler	BinaryReduction.CrossOracleCompiler.seen_plan._simp_1_4	propext,Classical.choice,Quot.sound
+THEOREM	CrossOracleCompiler	BinaryReduction.CrossOracleCompiler.seen_plan._simp_1_5	propext,Classical.choice,Quot.sound
+THEOREM	CrossOracleCompiler	BinaryReduction.CrossOracleCompiler.seen_plan	propext,Classical.choice,Quot.sound
+THEOREM	CrossOracleCompiler	BinaryReduction.CrossOracleCompiler.seen_plan._simp_1_1	propext,Classical.choice,Quot.sound
+THEOREM	CrossOracleCompiler	BinaryReduction.CrossOracleCompiler.plan.eq_1	propext,Classical.choice,Quot.sound
+MODULE	GameAlternative
+THEOREM	GameAlternative	Paper01.GameAlternative.dot.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	GameAlternative	Paper01.GameAlternative.pay.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	GameAlternative	Paper01.GameAlternative.dot_apply	propext,Classical.choice,Quot.sound
+THEOREM	GameAlternative	Paper01.GameAlternative.pay_swap	propext,Classical.choice,Quot.sound
+THEOREM	GameAlternative	Paper01.GameAlternative.restricted_saddle	propext,Classical.choice,Quot.sound
+THEOREM	GameAlternative	Paper01.GameAlternative.dot._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	GameAlternative	Paper01.GameAlternative.row_of_infeasible	propext,Classical.choice,Quot.sound
+MODULE	IntervalSolver
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.State.mk.injEq	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.midpoint._proof_1	propext
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.stopped_solver	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.State.mk.sizeOf_spec	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.update_sound	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.run_sound	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.update.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.State.mk.inj	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.mean_mono	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.output_guarantee	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.sound_initial	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.mean_const	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.midpoint.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	_private.IntervalSolver.0.Paper01.Upper.IntervalSolver.good.match_1.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.mean_const._simp_1_2	propext,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.width.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.run.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	_private.IntervalSolver.0.Paper01.Upper.IntervalSolver.good.match_1.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.mean_swap	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.run.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.least_stop	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.update_width	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.error._proof_1	propext
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.error.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.run.eq_def	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.mean.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.update.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.weak_duality	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	_private.IntervalSolver.0.Paper01.Upper.IntervalSolver.run.match_1.eq_2	
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.bounds_value	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.run_width	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	_private.IntervalSolver.0.Paper01.Upper.IntervalSolver.run.match_1.eq_1	
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.initial.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	IntervalSolver	Paper01.Upper.IntervalSolver.run_correct	propext,Classical.choice,Quot.sound
+MODULE	SingleLog
+MODULE	SingleLog.AdaptiveBallotBlocks
+THEOREM	SingleLog.AdaptiveBallotBlocks	_private.SingleLog.AdaptiveBallotBlocks.0.Paper01.SingleLog.AdaptiveBallotBlocks.price.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.AdaptiveBallotBlocks	_private.SingleLog.AdaptiveBallotBlocks.0.Paper01.SingleLog.AdaptiveBallotBlocks.mono	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.AdaptiveBallotBlocks	_private.SingleLog.AdaptiveBallotBlocks.0.Paper01.SingleLog.AdaptiveBallotBlocks.block_bound._proof_1_2	propext,Quot.sound
+THEOREM	SingleLog.AdaptiveBallotBlocks	_private.SingleLog.AdaptiveBallotBlocks.0.Paper01.SingleLog.AdaptiveBallotBlocks.block_bound._proof_1_3	propext,Quot.sound
+THEOREM	SingleLog.AdaptiveBallotBlocks	_private.SingleLog.AdaptiveBallotBlocks.0.Paper01.SingleLog.AdaptiveBallotBlocks.block_bound	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.AdaptiveBallotBlocks	Paper01.SingleLog.AdaptiveBallotBlocks.probability	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.AdaptiveBallotBlocks	_private.SingleLog.AdaptiveBallotBlocks.0.Paper01.SingleLog.AdaptiveBallotBlocks.uniform_mul	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.AdaptiveBallotBlocks	_private.SingleLog.AdaptiveBallotBlocks.0.Paper01.SingleLog.AdaptiveBallotBlocks.total_nonneg	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.AdaptiveBallotBlocks	Paper01.SingleLog.AdaptiveBallotBlocks.probability._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.AdaptiveBallotBlocks	_private.SingleLog.AdaptiveBallotBlocks.0.Paper01.SingleLog.AdaptiveBallotBlocks.block_bound._proof_1_4	propext,Quot.sound
+MODULE	SingleLog.Area
+THEOREM	SingleLog.Area	_private.SingleLog.Area.0.Paper01.SingleLog.Area.mean_mono	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Area	Paper01.SingleLog.Area.mass_within_budget	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Area	Paper01.SingleLog.Area.joint_accounting	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Area	Paper01.SingleLog.Area.expected_last_area	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Area	Paper01.SingleLog.Area.mean.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Area	Paper01.SingleLog.Area.expected_corrected_cost	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Area	Paper01.SingleLog.Area.violation_moment_bound	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Area	_private.SingleLog.Area.0.Paper01.SingleLog.Area.mean_const	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Area	_private.SingleLog.Area.0.Paper01.SingleLog.Area.mean_scale	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Area	Paper01.SingleLog.Area.initial_sample_square	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Area	_private.SingleLog.Area.0.Paper01.SingleLog.Area.mean_const._simp_1_2	propext,Quot.sound
+THEOREM	SingleLog.Area	_private.SingleLog.Area.0.Paper01.SingleLog.Area.mean_add	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.BallotDeletion
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.BallotDeletion.updated_agree	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.BallotPhase.Frame.mk.sizeOf_spec	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.BallotPhase.picks_active	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.RoundedTrajectory.step.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.BallotPhase.replay_valid	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotDeletion	_private.SingleLog.BallotDeletion.0.Paper01.SingleLog.PrivateTape.replay.match_1.eq_1	
+THEOREM	SingleLog.BallotDeletion	_private.SingleLog.BallotDeletion.0.Paper01.SingleLog.BallotPhase.other_stages	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.BallotPhase.physical_phase_replay._simp_1_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.RoundedTrajectory.step.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.BallotPhase.phase_replay	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.BallotPhase.Frame.cols_ne	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.BallotPhase.replay_valid._proof_1_4	propext,Quot.sound
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.BallotPhase.phase_replay._proof_1_2	propext,Quot.sound
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.BallotPhase.Frame.specialists._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.PrivateTape.replay.eq_def	
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.BallotPhase.Frame.mk.injEq	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotDeletion	_private.SingleLog.BallotDeletion.0.Paper01.SingleLog.BallotPhase.valid_later	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.BallotPhase.phase_replay._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.BallotDeletion	_private.SingleLog.BallotDeletion.0.Paper01.SingleLog.BallotPhase.other_stages._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.BallotPhase.Frame.unit_pay	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.BallotDeletion.choose_after_deletion	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotDeletion	_private.SingleLog.BallotDeletion.0.Paper01.SingleLog.PrivateTape.replay.match_1.eq_2	
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.BallotPhase.Frame.mk.inj	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.BallotDeletion.step_after_deletion	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.BallotPhase.choose_mem	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.PrivateTape.replay.eq_1	
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.BallotPhase.Frame.specialists._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.BallotPhase.Frame.specialists._proof_3	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.RoundedTrajectory.choose.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.PrivateTape.replay.eq_2	
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.BallotPhase.Frame.rows_ne	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotDeletion	Paper01.SingleLog.BallotPhase.physical_phase_replay	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.BallotUpdate
+THEOREM	SingleLog.BallotUpdate	Paper01.SingleLog.BallotUpdate.pair_drift	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotUpdate	_private.SingleLog.BallotUpdate.0.Paper01.SingleLog.BallotUpdate.one_side._simp_1_1	propext,Quot.sound
+THEOREM	SingleLog.BallotUpdate	_private.SingleLog.BallotUpdate.0.Paper01.SingleLog.BallotUpdate.uniform_add	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotUpdate	_private.SingleLog.BallotUpdate.0.Paper01.SingleLog.BallotUpdate.uniform_affine._simp_1_1	propext,Quot.sound
+THEOREM	SingleLog.BallotUpdate	_private.SingleLog.BallotUpdate.0.Paper01.SingleLog.BallotUpdate.uniform_prod_swap	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotUpdate	_private.SingleLog.BallotUpdate.0.Paper01.SingleLog.BallotUpdate.one_side	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotUpdate	_private.SingleLog.BallotUpdate.0.Paper01.SingleLog.BallotUpdate.uniform_affine	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotUpdate	_private.SingleLog.BallotUpdate.0.Paper01.SingleLog.BallotUpdate.uniform_le_const	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BallotUpdate	_private.SingleLog.BallotUpdate.0.Paper01.SingleLog.BallotUpdate.one_side._simp_1_2	propext,Quot.sound
+MODULE	SingleLog.BlockScale
+THEOREM	SingleLog.BlockScale	Paper01.SingleLog.BlockScale.probability	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.BlockStage
+THEOREM	SingleLog.BlockStage	Paper01.SingleLog.BlockStage.streamNat.eq_1	Classical.choice
+THEOREM	SingleLog.BlockStage	Paper01.SingleLog.BlockStage.occurs_iff_at	propext
+THEOREM	SingleLog.BlockStage	Paper01.SingleLog.BlockStage.occurs.eq_2	propext
+THEOREM	SingleLog.BlockStage	Paper01.SingleLog.BlockStage.streamNat.congr_simp	Classical.choice
+THEOREM	SingleLog.BlockStage	Paper01.SingleLog.BlockStage.stepAt.eq_def	
+THEOREM	SingleLog.BlockStage	_private.SingleLog.BlockStage.0.Paper01.SingleLog.BlockStage.occurs.match_1.eq_2	
+THEOREM	SingleLog.BlockStage	Paper01.SingleLog.BlockStage.streamNat_fin	propext,Classical.choice
+THEOREM	SingleLog.BlockStage	Paper01.SingleLog.BlockStage.occurs.eq_def	propext
+THEOREM	SingleLog.BlockStage	Paper01.SingleLog.BlockStage.stepNat.eq_1	
+THEOREM	SingleLog.BlockStage	Paper01.SingleLog.BlockStage.occurs_iff	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BlockStage	Paper01.SingleLog.BlockStage.stepAt_shift	propext
+THEOREM	SingleLog.BlockStage	Paper01.SingleLog.BlockStage.occurs._proof_1	propext
+THEOREM	SingleLog.BlockStage	Paper01.SingleLog.BlockStage.occurs.eq_1	propext
+THEOREM	SingleLog.BlockStage	Paper01.SingleLog.BlockStage.streamNat._proof_1	
+THEOREM	SingleLog.BlockStage	_private.SingleLog.BlockStage.0.Paper01.SingleLog.BlockStage.occurs.match_1.eq_1	
+THEOREM	SingleLog.BlockStage	_private.SingleLog.BlockStage.0.Paper01.SingleLog.BlockStage.stepAt.match_1.eq_1	
+THEOREM	SingleLog.BlockStage	Paper01.SingleLog.BlockStage.stepAt.eq_1	
+THEOREM	SingleLog.BlockStage	_private.SingleLog.BlockStage.0.Paper01.SingleLog.BlockStage.stepAt.match_1.eq_2	
+THEOREM	SingleLog.BlockStage	Paper01.SingleLog.BlockStage.stepAt.eq_2	
+MODULE	SingleLog.BlockStopped
+THEOREM	SingleLog.BlockStopped	Paper01.SingleLog.BlockStopped.micro_congr._proof_1_5	propext,Quot.sound
+THEOREM	SingleLog.BlockStopped	Paper01.SingleLog.BlockStopped.terminal_valid	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BlockStopped	_private.SingleLog.BlockStopped.0.Paper01.SingleLog.BlockStopped.hit_succ._proof_1_2	propext,Quot.sound
+THEOREM	SingleLog.BlockStopped	Paper01.SingleLog.BlockStopped.stream._proof_1	
+THEOREM	SingleLog.BlockStopped	Paper01.SingleLog.BlockStopped.expected	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BlockStopped	Paper01.SingleLog.BlockStopped.hit._proof_1	propext
+THEOREM	SingleLog.BlockStopped	Paper01.SingleLog.BlockStopped.micro.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BlockStopped	Paper01.SingleLog.RoundedTrajectory.step.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BlockStopped	_private.SingleLog.BlockStopped.0.Paper01.SingleLog.BlockStopped.stoppedAux.match_1.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BlockStopped	_private.SingleLog.BlockStopped.0.Paper01.SingleLog.BlockStopped.micro.match_1.eq_1	
+THEOREM	SingleLog.BlockStopped	Paper01.SingleLog.BlockStopped.micro.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BlockStopped	_private.SingleLog.BlockStopped.0.Paper01.SingleLog.BlockStopped.stoppedAux.eq_def	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BlockStopped	_private.SingleLog.BlockStopped.0.Paper01.SingleLog.BlockStopped.stoppedAux.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BlockStopped	_private.SingleLog.BlockStopped.0.Paper01.SingleLog.BlockStopped.micro.match_1.eq_2	
+THEOREM	SingleLog.BlockStopped	_private.SingleLog.BlockStopped.0.Paper01.SingleLog.BlockStopped.stream_tail	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BlockStopped	_private.SingleLog.BlockStopped.0.Paper01.SingleLog.BlockStopped.micro_tail	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BlockStopped	Paper01.SingleLog.BlockStopped.hit_le._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.BlockStopped	Paper01.SingleLog.BlockStopped.micro.eq_def	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BlockStopped	_private.SingleLog.BlockStopped.0.Paper01.SingleLog.BlockStopped.stoppedAux.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BlockStopped	Paper01.SingleLog.BlockStopped.quiet_eq	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BlockStopped	Paper01.SingleLog.BlockStopped.hit_le	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BlockStopped	_private.SingleLog.BlockStopped.0.Paper01.SingleLog.BlockStopped.stoppedAux._proof_1	propext
+THEOREM	SingleLog.BlockStopped	_private.SingleLog.BlockStopped.0.Paper01.SingleLog.BlockStopped.mean_mono	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BlockStopped	_private.SingleLog.BlockStopped.0.Paper01.SingleLog.BlockStopped.hit_succ	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BlockStopped	_private.SingleLog.BlockStopped.0.Paper01.SingleLog.BlockStopped.stoppedAux.match_1.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BlockStopped	Paper01.SingleLog.BlockStopped.micro.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BlockStopped	Paper01.SingleLog.BlockStopped.expected._proof_1_5	propext,Quot.sound
+THEOREM	SingleLog.BlockStopped	_private.SingleLog.BlockStopped.0.Paper01.SingleLog.BlockStopped.hit_succ._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.BlockStopped	Paper01.SingleLog.BlockStopped.micro_congr._proof_1_4	propext,Quot.sound
+THEOREM	SingleLog.BlockStopped	Paper01.SingleLog.BlockStopped.stopped.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BlockStopped	Paper01.SingleLog.BlockStopped.stream.eq_1	Classical.choice
+THEOREM	SingleLog.BlockStopped	_private.SingleLog.BlockStopped.0.Paper01.SingleLog.BlockStopped.micro_tail._proof_1_5	propext,Quot.sound
+THEOREM	SingleLog.BlockStopped	_private.SingleLog.BlockStopped.0.Paper01.SingleLog.BlockStopped.stoppedAux.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BlockStopped	Paper01.SingleLog.BlockStopped.expected._proof_1_6	propext,Quot.sound
+THEOREM	SingleLog.BlockStopped	_private.SingleLog.BlockStopped.0.Paper01.SingleLog.BlockStopped.stream_tail._proof_1_3	propext,Quot.sound
+THEOREM	SingleLog.BlockStopped	_private.SingleLog.BlockStopped.0.Paper01.SingleLog.BlockStopped.stream_tail._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.BlockStopped	Paper01.SingleLog.BlockStopped.micro_congr	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.BlockStopped	_private.SingleLog.BlockStopped.0.Paper01.SingleLog.BlockStopped.mean_mul	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.CumulativeBounds
+THEOREM	SingleLog.CumulativeBounds	Paper01.SingleLog.CumulativeBounds.greatestBase.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeBounds	Paper01.SingleLog.CumulativeBounds.leastBase._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeBounds	Paper01.SingleLog.CumulativeBounds.leastBase.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeBounds	Paper01.SingleLog.CumulativeBounds.omitted.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeBounds	_private.SingleLog.CumulativeBounds.0.Paper01.SingleLog.CumulativeBounds.mean_bounds	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeBounds	Paper01.SingleLog.CumulativeBounds.cumulative_deviations	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeBounds	_private.SingleLog.CumulativeBounds.0.Paper01.SingleLog.CumulativeBounds.first_hit_on_scan	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.CumulativeOutput
+THEOREM	SingleLog.CumulativeOutput	Paper01.SingleLog.CumulativeBounds.base.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	_private.SingleLog.CumulativeOutput.0.Paper01.SingleLog.CumulativeOutput.hiStage._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	Paper01.SingleLog.CumulativeOutput.observe.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	_private.SingleLog.CumulativeOutput.0.Paper01.SingleLog.CumulativeOutput.row_score	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	Paper01.SingleLog.CumulativeOutput.report._proof_2	propext,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	Paper01.SingleLog.CumulativeOutput.report._proof_3	propext
+THEOREM	SingleLog.CumulativeOutput	Paper01.SingleLog.CumulativeOutput.TraceData.mk.injEq	propext
+THEOREM	SingleLog.CumulativeOutput	Paper01.SingleLog.CumulativeOutput.trimMix._proof_2	propext,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	Paper01.SingleLog.CumulativeBounds.colDelta.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	Paper01.SingleLog.CumulativeOutput.observe_causal._proof_1_4	propext,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	Paper01.SingleLog.CumulativeOutput.observe_causal._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	_private.SingleLog.CumulativeOutput.0.Paper01.SingleLog.CumulativeOutput.common.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	_private.SingleLog.CumulativeOutput.0.Paper01.SingleLog.CumulativeOutput.loStage.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	Paper01.SingleLog.CumulativeOutput.TraceData.mk.inj	
+THEOREM	SingleLog.CumulativeOutput	Paper01.SingleLog.CumulativeOutput.midpoint_report	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	Paper01.SingleLog.CumulativeOutput.trimMix._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	Paper01.SingleLog.CumulativeOutput.observe_causal	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	Paper01.SingleLog.CumulativeOutput.observe_value_eq	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	_private.SingleLog.CumulativeOutput.0.Paper01.SingleLog.CumulativeOutput.col_score	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	Paper01.SingleLog.CumulativeOutput.joint_output	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	Paper01.SingleLog.CumulativeBounds.rowDelta.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	_private.SingleLog.CumulativeOutput.0.Paper01.SingleLog.CumulativeOutput.score_erase	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	_private.SingleLog.CumulativeOutput.0.Paper01.SingleLog.CumulativeOutput.sum_erase_base	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	Paper01.SingleLog.CumulativeOutput.observe_causal._proof_1_2	propext,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	Paper01.SingleLog.CumulativeOutput.trimMix.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	_private.SingleLog.CumulativeOutput.0.Paper01.SingleLog.CumulativeOutput.security_sums	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	_private.SingleLog.CumulativeOutput.0.Paper01.SingleLog.CumulativeOutput.stageMix._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	_private.SingleLog.CumulativeOutput.0.Paper01.SingleLog.CumulativeOutput.loStage._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	_private.SingleLog.CumulativeOutput.0.Paper01.SingleLog.CumulativeOutput.rowPay.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	Paper01.SingleLog.CumulativeOutput.mean_trimMix	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	_private.SingleLog.CumulativeOutput.0.Paper01.SingleLog.CumulativeOutput.stageMix.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	_private.SingleLog.CumulativeOutput.0.Paper01.SingleLog.CumulativeOutput.hiStage_val	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	Paper01.SingleLog.CumulativeOutput.report._proof_1	propext,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	_private.SingleLog.CumulativeOutput.0.Paper01.SingleLog.CumulativeOutput.colPay.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	Paper01.SingleLog.CumulativeOutput.observe_causal._simp_1_3	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	Paper01.SingleLog.CumulativeOutput.report.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	_private.SingleLog.CumulativeOutput.0.Paper01.SingleLog.CumulativeOutput.mean_stageMix	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	Paper01.SingleLog.CumulativeOutput.joint_output._simp_1_6	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	_private.SingleLog.CumulativeOutput.0.Paper01.SingleLog.CumulativeOutput.loStage_val	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	_private.SingleLog.CumulativeOutput.0.Paper01.SingleLog.CumulativeOutput.common.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	_private.SingleLog.CumulativeOutput.0.Paper01.SingleLog.CumulativeOutput.hiStage.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	_private.SingleLog.CumulativeOutput.0.Paper01.SingleLog.CumulativeOutput.loStage._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeOutput	Paper01.SingleLog.CumulativeOutput.TraceData.mk.sizeOf_spec	
+MODULE	SingleLog.CumulativeScan
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Local.row_retained._proof_1_7	propext,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Local.stage_time	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Local.raw_bill	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.colGain.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Local.col_retained._simp_1_3	propext
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Local.excluded	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.State.mk.sizeOf_spec	propext,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.strictViol_disjoint	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeScan	_private.SingleLog.CumulativeScan.0.Paper01.SingleLog.CumulativeScan.Local.mask_col	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Local.scan_exact	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Local.row_retained._simp_1_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Local.row_retained._proof_1_6	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Local.col_retained._proof_1_8	propext,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Local.row_retained._proof_1_8	propext,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Local.col_retained._proof_1_6	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.addGain.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeScan	_private.SingleLog.CumulativeScan.0.Paper01.SingleLog.CumulativeScan.Local.mask_row	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Local.mk.sizeOf_spec	propext,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.support_card	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Local.algorithm.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.rowGain.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Moves.mk.sizeOf_spec	
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Local.row_retained	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Local.col_retained._simp_1_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeScan	_private.SingleLog.CumulativeScan.0.Paper01.SingleLog.CumulativeScan.Local.retained_mono	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Local.col_retained	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Local.mk.injEq	propext,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.baseline.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Moves.mk.inj	
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Local.corrected_paid	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.State.mk.inj	propext,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Local.row_retained._simp_1_3	propext
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Local.mk.inj	propext,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Moves.mk.injEq	propext
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Local.quiet_score	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Local.col_retained._proof_1_7	propext,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.State.mk.injEq	propext,Quot.sound
+THEOREM	SingleLog.CumulativeScan	Paper01.SingleLog.CumulativeScan.Local.stage_score	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.DriftBridgeReview
+THEOREM	SingleLog.DriftBridgeReview	_private.SingleLog.DriftBridgeReview.0.Paper01.SingleLog.DriftBridgeReview.mean_mul_right	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.DriftBridgeReview	Paper01.SingleLog.DriftBridgeReview.crosses.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.DriftBridgeReview	Paper01.SingleLog.DriftBridgeReview.frequency.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.DriftBridgeReview	Paper01.SingleLog.DriftBridgeReview.finite_maximal	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.DriftBridgeReview	Paper01.SingleLog.DriftBridgeReview.paper_probability._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.DriftBridgeReview	Paper01.SingleLog.DriftBridgeReview.finite_maximal._proof_1_5	propext,Quot.sound
+THEOREM	SingleLog.DriftBridgeReview	_private.SingleLog.DriftBridgeReview.0.Paper01.SingleLog.DriftBridgeReview.mean_mono	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.DriftBridgeReview	Paper01.SingleLog.DriftBridgeReview.crosses.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.DriftBridgeReview	Paper01.SingleLog.DriftBridgeReview.finite_maximal._proof_1_6	propext,Quot.sound
+THEOREM	SingleLog.DriftBridgeReview	Paper01.SingleLog.DriftBridgeReview.power_le_two	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.DriftBridgeReview	_private.SingleLog.DriftBridgeReview.0.Paper01.SingleLog.DriftBridgeReview.mean_mul_left	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.DriftBridgeReview	Paper01.SingleLog.DriftBridgeReview.paper_probability	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.DriftBridgeReview	_private.SingleLog.DriftBridgeReview.0.Paper01.SingleLog.DriftBridgeReview.crosses.match_1.eq_2	
+THEOREM	SingleLog.DriftBridgeReview	Paper01.SingleLog.DriftBridgeReview.crosses.eq_def	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.DriftBridgeReview	_private.SingleLog.DriftBridgeReview.0.Paper01.SingleLog.DriftBridgeReview.crosses.match_1.eq_1	
+MODULE	SingleLog.ExactBranch
+THEOREM	SingleLog.ExactBranch	Paper01.SingleLog.ExactBranch.single_log_full_branch._proof_1_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ExactBranch	Paper01.SingleLog.ExactBranch.classical_joint	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ExactBranch	Paper01.SingleLog.ExactBranch.fullAnswer._proof_1	propext
+THEOREM	SingleLog.ExactBranch	BinaryReduction.CrossExplicitCompiler.read.congr_simp	Quot.sound
+THEOREM	SingleLog.ExactBranch	_private.SingleLog.ExactBranch.0.Paper01.SingleLog.ExactBranch.causal	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ExactBranch	Paper01.SingleLog.ExactBranch.jointGood._proof_1	propext
+THEOREM	SingleLog.ExactBranch	Paper01.SingleLog.ExactBranch.actual_full_batch	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ExactBranch	Paper01.SingleLog.ExactBranch.fullCells.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ExactBranch	Paper01.SingleLog.ExactBranch.fullAsk.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ExactBranch	_private.SingleLog.ExactBranch.0.Paper01.SingleLog.ExactBranch.full_joint_paid	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ExactBranch	Paper01.SingleLog.ExactBranch.fullAnswer.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ExactBranch	Paper01.SingleLog.ExactBranch.single_log_full_branch	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ExactBranch	Paper01.SingleLog.ExactBranch.window_joint	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.FirstHit
+THEOREM	SingleLog.FirstHit	Paper01.SingleLog.FirstHit.cumulative_bound._proof_1_4	propext,Quot.sound
+THEOREM	SingleLog.FirstHit	Paper01.SingleLog.FirstHit.cumulative_bound._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.FirstHit	Paper01.SingleLog.FirstHit.cumulative_bound._proof_1_5	propext,Quot.sound
+THEOREM	SingleLog.FirstHit	Paper01.SingleLog.FirstHit.cumulative_bound._proof_1_8	propext,Quot.sound
+THEOREM	SingleLog.FirstHit	Paper01.SingleLog.FirstHit.cumulative_bound._proof_1_6	propext,Quot.sound
+THEOREM	SingleLog.FirstHit	Paper01.SingleLog.FirstHit.cumulative_bound._proof_1_9	propext,Quot.sound
+THEOREM	SingleLog.FirstHit	Paper01.SingleLog.FirstHit.cumulative_bound._proof_1_10	propext,Quot.sound
+THEOREM	SingleLog.FirstHit	Paper01.SingleLog.FirstHit.cumulative_bound	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.FirstHit	Paper01.SingleLog.FirstHit.cumulative_bound._proof_1_2	propext,Quot.sound
+THEOREM	SingleLog.FirstHit	Paper01.SingleLog.FirstHit.score.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.FirstHit	Paper01.SingleLog.FirstHit.cumulative_bound._proof_1_7	propext,Quot.sound
+MODULE	SingleLog.FloorExpectation
+THEOREM	SingleLog.FloorExpectation	Paper01.SingleLog.FloorExpectation.truncate_mean._simp_1_1	propext,Quot.sound
+THEOREM	SingleLog.FloorExpectation	Paper01.SingleLog.FloorExpectation.ballot_counts	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.FloorExpectation	Paper01.SingleLog.FloorExpectation.truncate_mean	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.FloorExpectation	Paper01.SingleLog.FloorExpectation.floor_pick_payoff	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.FloorExpectation	Paper01.SingleLog.FloorExpectation.floor_pick_payoff._simp_1_1	propext,Quot.sound
+MODULE	SingleLog.FloorPairUpdate
+THEOREM	SingleLog.FloorPairUpdate	Paper01.SingleLog.FloorPairUpdate.floor_pair_drift	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.FloorPairUpdate	Paper01.SingleLog.PermutationSampler.floorProfile.congr_simp	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.GroupedTickets
+THEOREM	SingleLog.GroupedTickets	Paper01.SingleLog.GroupedTickets.floorCount.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.GroupedTickets	Paper01.SingleLog.GroupedTickets.split._proof_8	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.GroupedTickets	Paper01.SingleLog.GroupedTickets.split._proof_7	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.GroupedTickets	Paper01.SingleLog.GroupedTickets.floor_cap	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.GroupedTickets	Paper01.SingleLog.GroupedTickets.floor_mean	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.GroupedTickets	Paper01.SingleLog.GroupedTickets.grouped_finset_mean	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.GroupedTickets	Paper01.SingleLog.GroupedTickets.split._proof_5	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.GroupedTickets	Paper01.SingleLog.GroupedTickets.mem_offered._simp_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.GroupedTickets	Paper01.SingleLog.GroupedTickets.split._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.GroupedTickets	Paper01.SingleLog.GroupedTickets.offered_nonempty	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.GroupedTickets	Paper01.SingleLog.GroupedTickets.split._proof_4	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.GroupedTickets	Paper01.SingleLog.GroupedTickets.offered.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.GroupedTickets	Paper01.SingleLog.GroupedTickets.offered_card	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.GroupedTickets	Paper01.SingleLog.GroupedTickets.split._proof_2	
+THEOREM	SingleLog.GroupedTickets	Paper01.SingleLog.GroupedTickets.split._proof_3	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.GroupedTickets	Paper01.SingleLog.GroupedTickets.mem_floor_offered_after	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.GroupedTickets	Paper01.SingleLog.GroupedTickets.offered_mono	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.GroupedTickets	Paper01.SingleLog.GroupedTickets.mem_offered	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.GroupedTickets	Paper01.SingleLog.GroupedTickets.split._proof_6	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.GroupedTickets	Paper01.SingleLog.GroupedTickets.grouped_sum	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.GroupedTickets	Paper01.SingleLog.GroupedTickets.grouped_mean	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.GroupedTickets	Paper01.SingleLog.GroupedTickets.floor_offered_nonempty	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.HeldPairSum
+THEOREM	SingleLog.HeldPairSum	Paper01.SingleLog.HeldPairSum.rest_nonempty	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.HeldPairSum	_private.SingleLog.HeldPairSum.0.Paper01.SingleLog.HeldPairSum.commute_uniform	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.HeldPairSum	Paper01.SingleLog.HeldPairSum.off_diagonal_average	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.HeldPairSum	Paper01.SingleLog.HeldPairSum.rest_nonempty._proof_1_1	propext,Quot.sound
+MODULE	SingleLog.HeldSlots
+THEOREM	SingleLog.HeldSlots	_private.SingleLog.HeldSlots.0.Paper01.SingleLog.HeldSlots.restEnum._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.HeldSlots	_private.SingleLog.HeldSlots.0.Paper01.SingleLog.HeldSlots.restEnum._proof_1	propext,Quot.sound
+THEOREM	SingleLog.HeldSlots	_private.SingleLog.HeldSlots.0.Paper01.SingleLog.HeldSlots.pair_mean	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.HeldSlots	Paper01.SingleLog.HeldSlots.hit_mean._simp_1_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.HeldSlots	Paper01.SingleLog.HeldSlots.split_rest	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.HeldSlots	Paper01.SingleLog.HeldSlots.splitSample._proof_6	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.HeldSlots	Paper01.SingleLog.HeldSlots.splitSample.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.HeldSlots	Paper01.SingleLog.HeldSlots.split_pair	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.HeldSlots	Paper01.SingleLog.HeldSlots.hit_mean	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.HeldSlots	_private.SingleLog.HeldSlots.0.Paper01.SingleLog.HeldSlots.pair_mean._simp_1_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.HeldSlots	Paper01.SingleLog.HeldSlots.splitSample._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.HeldSlots	Paper01.SingleLog.HeldSlots.splitSample._proof_3	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.HeldSlots	Paper01.SingleLog.HeldSlots.splitSample._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.HeldSlots	Paper01.SingleLog.HeldSlots.splitSample._proof_4	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.HeldSlots	Paper01.SingleLog.HeldSlots.splitSample._proof_5	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.IndexedTape
+THEOREM	SingleLog.IndexedTape	Paper01.SingleLog.IndexedTape.uniform_succ	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.IndexedTape	Paper01.SingleLog.IndexedTape.uniform_blocks	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.IndexedTape	Paper01.SingleLog.IndexedTape.indexed._proof_1	
+THEOREM	SingleLog.IndexedTape	Paper01.SingleLog.IndexedTape.uniform_probability_event	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.IndexedTape	Paper01.SingleLog.IndexedTape.blocks_apply	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.IndexedTape	Paper01.SingleLog.IndexedTape.indexed._proof_2	Quot.sound
+THEOREM	SingleLog.IndexedTape	Paper01.SingleLog.IndexedTape.indexed_succ	propext,Quot.sound
+THEOREM	SingleLog.IndexedTape	Paper01.SingleLog.IndexedTape.uniform_equiv	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.IndexedTape	Paper01.SingleLog.IndexedTape.indexed_zero	propext,Quot.sound
+MODULE	SingleLog.MeasureProtocol
+THEOREM	SingleLog.MeasureProtocol	Paper01.SingleLog.Protocol.zero_error_expected	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.MeasureProtocol	Paper01.SingleLog.Protocol.performance_of_causal_plan	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.MeasureProtocol	_private.SingleLog.MeasureProtocol.0.Paper01.SingleLog.Protocol.event_mass	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.PairCover
+THEOREM	SingleLog.PairCover	_private.SingleLog.PairCover.0.Paper01.SingleLog.PairCover.card_oriented	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PairCover	Paper01.SingleLog.PairCover.ordered_cover	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PairCover	Paper01.SingleLog.PairCover.stable_double_violations	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.Parameters
+THEOREM	SingleLog.Parameters	Paper01.SingleLog.Parameters.classical_cap._proof_1_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Parameters	Paper01.SingleLog.Parameters.classicalStages.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Parameters	_private.SingleLog.Parameters.0.Paper01.SingleLog.Parameters.log_small	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Parameters	Paper01.SingleLog.Parameters.cap_bound	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Parameters	Paper01.SingleLog.Parameters.cap_full_read	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Parameters	Paper01.SingleLog.Parameters.excess.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Parameters	Paper01.SingleLog.Parameters.classical_parameters._proof_1_3	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Parameters	Paper01.SingleLog.Parameters.samples._proof_1	propext
+THEOREM	SingleLog.Parameters	Paper01.SingleLog.Parameters.threshold._proof_1	propext
+THEOREM	SingleLog.Parameters	Paper01.SingleLog.Parameters.windowStages.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Parameters	Paper01.SingleLog.Parameters.compression_budget	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Parameters	Paper01.SingleLog.Parameters.classical_cap	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Parameters	Paper01.SingleLog.Parameters.classical_parameters	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Parameters	Paper01.SingleLog.Parameters.cap.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Parameters	Paper01.SingleLog.Parameters.compression.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Parameters	Paper01.SingleLog.Parameters.window_parameters._proof_1_3	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Parameters	Paper01.SingleLog.Parameters.samples.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Parameters	Paper01.SingleLog.Parameters.window_parameters	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Parameters	Paper01.SingleLog.Parameters.window_cap	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Parameters	Paper01.SingleLog.Parameters.threshold._proof_2	propext
+THEOREM	SingleLog.Parameters	Paper01.SingleLog.Parameters.window_cap._proof_1_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Parameters	Paper01.SingleLog.Parameters.cap_full_read._proof_1_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Parameters	_private.SingleLog.Parameters.0.Paper01.SingleLog.Parameters.parameter_factor	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.PermTicketLaw
+THEOREM	SingleLog.PermTicketLaw	Paper01.SingleLog.PermTicketLaw.first_eq_of_le	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermTicketLaw	Paper01.SingleLog.PermTicketLaw.first.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermTicketLaw	Paper01.SingleLog.PermTicketLaw.first_le	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermTicketLaw	Paper01.SingleLog.PermTicketLaw.first._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermTicketLaw	_private.SingleLog.PermTicketLaw.0.Paper01.SingleLog.PermTicketLaw.transpose._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermTicketLaw	_private.SingleLog.PermTicketLaw.0.Paper01.SingleLog.PermTicketLaw.swap_mem	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermTicketLaw	_private.SingleLog.PermTicketLaw.0.Paper01.SingleLog.PermTicketLaw.transpose.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermTicketLaw	Paper01.SingleLog.PermTicketLaw.rank.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermTicketLaw	Paper01.SingleLog.PermTicketLaw.first._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermTicketLaw	Paper01.SingleLog.PermTicketLaw.first_uniform	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermTicketLaw	_private.SingleLog.PermTicketLaw.0.Paper01.SingleLog.PermTicketLaw.first_transpose	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermTicketLaw	Paper01.SingleLog.PermTicketLaw.first_subset	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermTicketLaw	_private.SingleLog.PermTicketLaw.0.Paper01.SingleLog.PermTicketLaw.uniform_from_equal_mass	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.PermutationSampler
+THEOREM	SingleLog.PermutationSampler	_private.SingleLog.PermutationSampler.0.Paper01.SingleLog.PrivateTape.iterate.match_1.eq_2	
+THEOREM	SingleLog.PermutationSampler	Paper01.SingleLog.PermutationSampler.floorProfile._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermutationSampler	Paper01.SingleLog.PermutationSampler.weightedIterate.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermutationSampler	Paper01.SingleLog.PermutationSampler.weightedIterate.eq_def	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermutationSampler	Paper01.SingleLog.PermutationSampler.floor_pick_mean	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermutationSampler	Paper01.SingleLog.PermutationSampler.Profile.pick_mean	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermutationSampler	Paper01.SingleLog.PermutationSampler.Profile.mk.sizeOf_spec	
+THEOREM	SingleLog.PermutationSampler	Paper01.SingleLog.PrivateTape.iterate.eq_def	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermutationSampler	Paper01.SingleLog.PermutationSampler.Profile.pick._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermutationSampler	Paper01.SingleLog.PermutationSampler.weightedIterate.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermutationSampler	Paper01.SingleLog.PermutationSampler.adaptive_replay	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermutationSampler	_private.SingleLog.PermutationSampler.0.Paper01.SingleLog.PrivateTape.iterate.match_1.eq_1	
+THEOREM	SingleLog.PermutationSampler	Paper01.SingleLog.PermutationSampler.floorProfile._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermutationSampler	Paper01.SingleLog.PermutationSampler.adaptive_replay_integral	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermutationSampler	Paper01.SingleLog.PermutationSampler.Profile.positive	
+THEOREM	SingleLog.PermutationSampler	Paper01.SingleLog.PermutationSampler.ballotStep.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermutationSampler	Paper01.SingleLog.PermutationSampler.pair_mean	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermutationSampler	Paper01.SingleLog.PrivateTape.iterate.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermutationSampler	_private.SingleLog.PermutationSampler.0.Paper01.SingleLog.PermutationSampler.weightedIterate.match_1.eq_2	
+THEOREM	SingleLog.PermutationSampler	_private.SingleLog.PermutationSampler.0.Paper01.SingleLog.PermutationSampler.weightedIterate.match_1.eq_1	
+THEOREM	SingleLog.PermutationSampler	Paper01.SingleLog.PermutationSampler.pick_after_deletion	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermutationSampler	Paper01.SingleLog.PrivateTape.iterate.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PermutationSampler	Paper01.SingleLog.PermutationSampler.Profile.mk.injEq	propext
+THEOREM	SingleLog.PermutationSampler	Paper01.SingleLog.PermutationSampler.Profile.bounded	
+THEOREM	SingleLog.PermutationSampler	Paper01.SingleLog.PermutationSampler.Profile.mk.inj	
+MODULE	SingleLog.PrefixLogWeight
+THEOREM	SingleLog.PrefixLogWeight	Paper01.SingleLog.PrefixLogWeight.scalar	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PrefixLogWeight	Paper01.SingleLog.PrefixLogWeight.prefix_bound._proof_1_2	propext,Quot.sound
+THEOREM	SingleLog.PrefixLogWeight	Paper01.SingleLog.PrefixLogWeight.prefix_bound	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PrefixLogWeight	Paper01.SingleLog.PrefixLogWeight.prefix_bound._proof_1_1	propext,Quot.sound
+MODULE	SingleLog.PrivateTape
+THEOREM	SingleLog.PrivateTape	Paper01.SingleLog.PrivateTape.tapeNonempty	
+THEOREM	SingleLog.PrivateTape	Paper01.SingleLog.PrivateTape.uniform_prod._simp_1_1	propext,Quot.sound
+THEOREM	SingleLog.PrivateTape	Paper01.SingleLog.PrivateTape.uniform_integral._simp_1_1	propext,Quot.sound
+THEOREM	SingleLog.PrivateTape	Paper01.SingleLog.PrivateTape.tape_law_iterates	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PrivateTape	Paper01.SingleLog.PrivateTape.uniform_const	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PrivateTape	Paper01.SingleLog.PrivateTape.uniform_integral	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PrivateTape	Paper01.SingleLog.PrivateTape.uniform_prod	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PrivateTape	Paper01.SingleLog.PrivateTape.tapeNonempty._proof_1	
+THEOREM	SingleLog.PrivateTape	Paper01.SingleLog.PrivateTape.uniform_const._simp_1_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PrivateTape	Paper01.SingleLog.PrivateTape.uniform.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PrivateTape	Paper01.SingleLog.PrivateTape.replay_eq_iterate	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PrivateTape	Paper01.SingleLog.PrivateTape.tapeFintype._proof_3	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.PrivateTape	Paper01.SingleLog.PrivateTape.tapeFintype._proof_6	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.Protocol
+THEOREM	SingleLog.Protocol	Paper01.SingleLog.Protocol.bounded_expected_plan	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Protocol	Paper01.SingleLog.Protocol.distinct.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.Protocol	Paper01.SingleLog.Protocol.zero_error_compiler	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.RawAffordable
+THEOREM	SingleLog.RawAffordable	_private.SingleLog.RawAffordable.0.Paper01.SingleLog.RawAffordable.event_mass	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RawAffordable	Paper01.SingleLog.RawAffordable.raw_performance	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RawAffordable	Paper01.SingleLog.RawAffordable.raw_mean	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RawAffordable	Paper01.SingleLog.RawAffordable.raw_performance._simp_1_1	propext
+MODULE	SingleLog.RawDecoder
+THEOREM	SingleLog.RawDecoder	Paper01.SingleLog.RawDecoder.raw_performance	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RawDecoder	Paper01.SingleLog.RawDecoder.raw_performance._proof_1_1	propext,Quot.sound
+MODULE	SingleLog.RawMean
+THEOREM	SingleLog.RawMean	_private.SingleLog.RawMean.0.Paper01.SingleLog.RawMean.scale	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RawMean	Paper01.SingleLog.RawMean.joint_raw	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RawMean	Paper01.SingleLog.RawMean.expected_raw	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RawMean	_private.SingleLog.RawMean.0.Paper01.SingleLog.RawMean.const	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RawMean	_private.SingleLog.RawMean.0.Paper01.SingleLog.RawMean.add	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RawMean	_private.SingleLog.RawMean.0.Paper01.SingleLog.RawMean.const._simp_1_1	propext,Quot.sound
+THEOREM	SingleLog.RawMean	_private.SingleLog.RawMean.0.Paper01.SingleLog.RawMean.mono	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.RawWeightBounds
+THEOREM	SingleLog.RawWeightBounds	Paper01.SingleLog.RawWeightBounds.step_range	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RawWeightBounds	Paper01.SingleLog.RawWeightBounds.trajectory_range	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RawWeightBounds	Paper01.SingleLog.RawWeightBounds.trajectory_range._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.RawWeightBounds	Paper01.SingleLog.RawWeightBounds.weaken_range	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.RectangleMean
+THEOREM	SingleLog.RectangleMean	Paper01.SingleLog.RectangleMean.truncated_run	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleMean	Paper01.SingleLog.RectangleMean.corrected_expected_paid	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleMean	Paper01.SingleLog.RectangleMean.paid.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleMean	_private.SingleLog.RectangleMean.0.Paper01.SingleLog.RectangleMean.paid_le_table	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleMean	Paper01.SingleLog.RectangleMean.paid_eq_distinct	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleMean	Paper01.SingleLog.RectangleMean.ask.eq_1	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.RectangleRun
+THEOREM	SingleLog.RectangleRun	_private.SingleLog.RectangleRun.0.Paper01.SingleLog.RectangleRun.Algorithm.queries.match_1.eq_1	
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.position.eq_def	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.position_odd	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.causal	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.mask.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.position_agree._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.last_rectangle	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.step.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.quiet_replay._proof_1_3	propext,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.distinct_le	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.distinct_le._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.queries.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.quiet_stage._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.answer.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.quiet_replay._proof_1_8	propext,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.quiet_replay	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	_private.SingleLog.RectangleRun.0.Paper01.SingleLog.RectangleRun.Algorithm.stage.match_1.eq_2	
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.distinct_le._proof_1_7	propext,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.position_even	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.stage.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	_private.SingleLog.RectangleRun.0.Paper01.SingleLog.RectangleRun.Algorithm.stage.match_1.eq_1	
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.quiet_stage	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.mk.sizeOf_spec	propext,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.stage.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.rectangle.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.position.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	_private.SingleLog.RectangleRun.0.Paper01.SingleLog.RectangleRun.Algorithm.queries.match_1.eq_2	
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.distinct_le._proof_1_2	propext,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.Protocol.distinct.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.position.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.actual_run	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.position_even._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.step.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.stage.eq_def	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.mk.injEq	propext,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.corrected_cost._proof_1_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	_private.SingleLog.RectangleRun.0.Paper01.SingleLog.RectangleRun.Algorithm.mask_ext	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.moves.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.batch.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.queries.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.corrected_cost	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.mk.inj	propext,Quot.sound
+THEOREM	SingleLog.RectangleRun	_private.SingleLog.RectangleRun.0.Paper01.SingleLog.RectangleRun.Algorithm.step.match_1.eq_1	
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.position_agree	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	_private.SingleLog.RectangleRun.0.Paper01.SingleLog.RectangleRun.Algorithm.step_ext	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RectangleRun	_private.SingleLog.RectangleRun.0.Paper01.SingleLog.RectangleRun.Algorithm.step.match_1.eq_2	
+THEOREM	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.position_agree._proof_1_5	propext,Quot.sound
+THEOREM	SingleLog.RectangleRun	_private.SingleLog.RectangleRun.0.Paper01.SingleLog.RectangleRun.Algorithm.card_lines	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.RoundedTrajectory
+THEOREM	SingleLog.RoundedTrajectory	Paper01.SingleLog.RoundedTrajectory.inRange.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RoundedTrajectory	Paper01.SingleLog.RoundedTrajectory.valid.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RoundedTrajectory	Paper01.SingleLog.RoundedTrajectory.Controller.mk.sizeOf_spec	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RoundedTrajectory	Paper01.SingleLog.RoundedTrajectory.State.mk.inj	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RoundedTrajectory	Paper01.SingleLog.RoundedTrajectory.choose._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RoundedTrajectory	Paper01.SingleLog.RoundedTrajectory.updated.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RoundedTrajectory	_private.SingleLog.RoundedTrajectory.0.Paper01.SingleLog.RoundedTrajectory.mass_after	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RoundedTrajectory	Paper01.SingleLog.RoundedTrajectory.step_drift	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RoundedTrajectory	Paper01.SingleLog.RoundedTrajectory.State.mk.sizeOf_spec	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RoundedTrajectory	Paper01.SingleLog.RoundedTrajectory.Controller.cols_ne	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RoundedTrajectory	Paper01.SingleLog.RoundedTrajectory.updated.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RoundedTrajectory	Paper01.SingleLog.RoundedTrajectory.inRange._proof_1	propext
+THEOREM	SingleLog.RoundedTrajectory	Paper01.SingleLog.RoundedTrajectory.total.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RoundedTrajectory	Paper01.SingleLog.RoundedTrajectory.Controller.mk.injEq	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RoundedTrajectory	_private.SingleLog.RoundedTrajectory.0.Paper01.SingleLog.RoundedTrajectory.range_after	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RoundedTrajectory	Paper01.SingleLog.RoundedTrajectory.Controller.unit_pay	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RoundedTrajectory	Paper01.SingleLog.RoundedTrajectory.step_valid	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RoundedTrajectory	Paper01.SingleLog.RoundedTrajectory.Controller.mk.inj	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RoundedTrajectory	Paper01.SingleLog.RoundedTrajectory.raw_probability	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RoundedTrajectory	Paper01.SingleLog.RoundedTrajectory.Controller.rows_ne	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RoundedTrajectory	Paper01.SingleLog.RoundedTrajectory.choose.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RoundedTrajectory	Paper01.SingleLog.RoundedTrajectory.choose._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.RoundedTrajectory	Paper01.SingleLog.RoundedTrajectory.State.mk.injEq	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.ScanCostMeasure
+THEOREM	SingleLog.ScanCostMeasure	Paper01.SingleLog.ScanCostMeasure.corrected_performance	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.ScanCounting
+THEOREM	SingleLog.ScanCounting	Paper01.SingleLog.ScanCounting.actual_pair_count	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.ScanDecoder
+THEOREM	SingleLog.ScanDecoder	Paper01.SingleLog.ExactBranch.jointGood.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanDecoder	Paper01.SingleLog.ScanDecoder.corrected_algorithm	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanDecoder	Paper01.SingleLog.ScanDecoder.PathBounds.row	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanDecoder	Paper01.SingleLog.ScanDecoder.result_joint	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanDecoder	Paper01.SingleLog.ScanDecoder.decode.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanDecoder	Paper01.SingleLog.ScanDecoder.performance_of_affordable	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanDecoder	Paper01.SingleLog.ScanDecoder.corrected_performance	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanDecoder	Paper01.SingleLog.ScanDecoder.ask.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanDecoder	Paper01.SingleLog.ScanDecoder.corrected_performance._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.ScanDecoder	Paper01.SingleLog.ScanDecoder.PathBounds.col	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanDecoder	Paper01.SingleLog.ScanDecoder.causal._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.ScanDecoder	Paper01.SingleLog.ScanDecoder.causal	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanDecoder	Paper01.SingleLog.ScanDecoder.actual_joint_path	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanDecoder	Paper01.SingleLog.ScanDecoder.PathBounds.inside	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanDecoder	Paper01.SingleLog.ScanDecoder.performance_on	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.ScanDeletion
+THEOREM	SingleLog.ScanDeletion	Paper01.SingleLog.ScanDeletion.replay	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanDeletion	_private.SingleLog.ScanDeletion.0.Paper01.SingleLog.ScanDeletion.scores_agree	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanDeletion	Paper01.SingleLog.ScanDeletion.replay._proof_1_6	propext,Quot.sound
+THEOREM	SingleLog.ScanDeletion	Paper01.SingleLog.ScanDeletion.certificates	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanDeletion	_private.SingleLog.ScanDeletion.0.Paper01.SingleLog.ScanDeletion.gains_agree	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanDeletion	Paper01.SingleLog.ScanDeletion.replay._proof_1_2	propext,Quot.sound
+THEOREM	SingleLog.ScanDeletion	Paper01.SingleLog.ScanDeletion.replay._proof_1_3	propext,Quot.sound
+THEOREM	SingleLog.ScanDeletion	Paper01.SingleLog.ScanDeletion.replay._proof_1_5	propext,Quot.sound
+THEOREM	SingleLog.ScanDeletion	Paper01.SingleLog.ScanDeletion.replay._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.ScanDeletion	Paper01.SingleLog.ScanDeletion.replay._proof_1_4	propext,Quot.sound
+MODULE	SingleLog.ScanWitness
+THEOREM	SingleLog.ScanWitness	Paper01.SingleLog.CumulativeScan.strictViol.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanWitness	Paper01.SingleLog.ScanWitness.extremum._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanWitness	Paper01.SingleLog.ScanWitness.violations_after_deletion	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanWitness	Paper01.SingleLog.ScanWitness.violations_after_deletion._simp_1_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanWitness	Paper01.SingleLog.ScanWitness.representatives_spec	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanWitness	Paper01.SingleLog.ScanWitness.representatives._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanWitness	Paper01.SingleLog.ScanWitness.needed_card	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanWitness	_private.SingleLog.ScanWitness.0.Paper01.SingleLog.ScanWitness.extremum_spec	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanWitness	Paper01.SingleLog.ScanWitness.protect_run	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScanWitness	Paper01.SingleLog.ScanWitness.violations_after_deletion._simp_1_3	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.ScannerCrossTest
+MODULE	SingleLog.ScannerDeletion
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Setting.local_replay._proof_1_4	propext,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerSpecialists.phaseController.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	_private.SingleLog.ScannerDeletion.0.Paper01.SingleLog.ScannerDeletion.Setting.label_eq	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerSpecialists.controller.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerSpecialists.pick.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerSpecialists.chosen.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Seeds.pos	
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Setting.mk.sizeOf_spec	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Setting.mk.injEq	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Setting.frame._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.micro_agree._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	_private.SingleLog.ScannerDeletion.0.Paper01.SingleLog.ScannerDeletion.Setting.weight.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Setting.state_valid	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Setting.capacity	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Setting.protected_replay	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerSpecialists.retained.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Setting.local_replay._proof_1_3	propext,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Setting.local_replay._proof_1_2	propext,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerSpecialists.phase.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Setting.local_replay	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Seeds.mk.injEq	propext
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerSpecialists.trace.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Setting.state.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.micro_agree._proof_1_4	propext,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerSpecialists.micro.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.retained_agreement	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	_private.SingleLog.ScannerDeletion.0.Paper01.SingleLog.ScannerDeletion.Setting.trace_eq	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.microPick.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Setting.board.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Setting.stages	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerSpecialists.trace.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerSpecialists.scanner.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Setting.protected_replay._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Setting.frame._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Seeds.mk.inj	
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Setting.local_replay._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	_private.SingleLog.ScannerDeletion.0.Paper01.SingleLog.ScannerDeletion.Setting.chosen_eq	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	_private.SingleLog.ScannerDeletion.0.Paper01.SingleLog.ScannerDeletion.Setting.winner.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.micro_agree._proof_1_3	propext,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Setting.rows.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	_private.SingleLog.ScannerDeletion.0.Paper01.SingleLog.ScannerDeletion.Setting.phase_agreement	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Seeds.mk.sizeOf_spec	
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.micro_agree	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.micro_valid	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	_private.SingleLog.ScannerDeletion.0.Paper01.SingleLog.ScannerDeletion.Setting.time_eq	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Setting.cols.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.micro_agree._simp_1_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Setting.frame.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	_private.SingleLog.ScannerDeletion.0.Paper01.SingleLog.ScannerDeletion.Setting.next_memory	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Setting.mk.inj	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerDeletion.Setting.machine.eq_1	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.ScannerJointMoment
+THEOREM	SingleLog.ScannerJointMoment	Paper01.SingleLog.ScannerJointMoment.all_tapes	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerJointMoment	_private.SingleLog.ScannerJointMoment.0.Paper01.SingleLog.ScannerJointMoment.unif_le	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerJointMoment	Paper01.SingleLog.ScannerJointMoment.uniform_measure_mean	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerJointMoment	Paper01.SingleLog.ScannerJointMoment.paired_measure	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerJointMoment	_private.SingleLog.ScannerJointMoment.0.Paper01.SingleLog.ScannerJointMoment.swap._simp_1_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerJointMoment	_private.SingleLog.ScannerJointMoment.0.Paper01.SingleLog.ScannerJointMoment.swap	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.ScannerMain
+THEOREM	SingleLog.ScannerMain	Paper01.SingleLog.ScannerMain.joint	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMain	Paper01.SingleLog.ScannerMain.classical_budget._proof_1_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMain	Paper01.SingleLog.ScannerMain.tapeMass.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMain	Paper01.SingleLog.ScannerMain.window._proof_1_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMain	Paper01.SingleLog.ScannerMain.tradeoff	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMain	Paper01.SingleLog.ScannerMain.classical_all_margins._proof_1_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMain	Paper01.SingleLog.ScannerProtocol.localRule.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMain	Paper01.SingleLog.ScannerMain.classical_budget	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMain	_private.SingleLog.ScannerMain.0.Paper01.SingleLog.ScannerMain.tapeMass_univ	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMain	Paper01.SingleLog.ScannerMain.classical_all_margins	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMain	Paper01.SingleLog.ScannerMain.HasJointAlgorithm._proof_2	propext
+THEOREM	SingleLog.ScannerMain	_private.SingleLog.ScannerMain.0.Paper01.SingleLog.ScannerMain.relax	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMain	Paper01.SingleLog.ScannerMain.window	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMain	Paper01.SingleLog.ScannerMain.joint._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.ScannerMain	Paper01.SingleLog.ExactBranch.fullDecode.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMain	Paper01.SingleLog.ScannerMain.tradeoff._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.ScannerMain	Paper01.SingleLog.ScannerMain.tapeMass.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMain	Paper01.SingleLog.ScannerMain.HasJointAlgorithm._proof_1	propext
+MODULE	SingleLog.ScannerMicroGain
+THEOREM	SingleLog.ScannerMicroGain	Paper01.SingleLog.ScannerSpecialists.micro.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMicroGain	_private.SingleLog.ScannerMicroGain.0.Paper01.SingleLog.ScannerSpecialists.micro.match_1.eq_2	
+THEOREM	SingleLog.ScannerMicroGain	Paper01.SingleLog.RoundedTrajectory.step.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMicroGain	_private.SingleLog.ScannerMicroGain.0.Paper01.SingleLog.ScannerMicroGain.phase_valid	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMicroGain	Paper01.SingleLog.ScannerSpecialists.phase.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMicroGain	Paper01.SingleLog.ScannerMicroGain.atStep.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMicroGain	Paper01.SingleLog.ScannerMicroGain.row_step._simp_1_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMicroGain	Paper01.SingleLog.ScannerSpecialists.trace.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMicroGain	Paper01.SingleLog.ScannerSpecialists.scanner.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMicroGain	Paper01.SingleLog.ScannerMicroGain.row_step	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMicroGain	Paper01.SingleLog.ScannerSpecialists.micro.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMicroGain	Paper01.SingleLog.ScannerMicroGain.col_step._simp_1_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMicroGain	Paper01.SingleLog.ScannerSpecialists.micro.eq_def	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMicroGain	Paper01.SingleLog.ScannerMicroGain.valid_atStep	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMicroGain	Paper01.SingleLog.ScannerSpecialists.scanner.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMicroGain	Paper01.SingleLog.ScannerSpecialists.micro.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMicroGain	Paper01.SingleLog.ScannerMicroGain.at_zero	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMicroGain	_private.SingleLog.ScannerMicroGain.0.Paper01.SingleLog.ScannerSpecialists.micro.match_1.eq_1	
+THEOREM	SingleLog.ScannerMicroGain	Paper01.SingleLog.ScannerMicroGain.atStep.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMicroGain	Paper01.SingleLog.ScannerMicroGain.at_end	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMicroGain	_private.SingleLog.ScannerMicroGain.0.Paper01.SingleLog.ScannerMicroGain.visible	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerMicroGain	Paper01.SingleLog.ScannerMicroGain.col_step	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.ScannerOverflow
+THEOREM	SingleLog.ScannerOverflow	Paper01.SingleLog.Parameters.threshold.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerOverflow	Paper01.SingleLog.ScannerSpecialists.micro.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerOverflow	Paper01.SingleLog.ScannerOverflow.uniform_full	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerOverflow	_private.SingleLog.ScannerOverflow.0.Paper01.SingleLog.ScannerOverflow.threshold_eq	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerOverflow	Paper01.SingleLog.BlockStopped.stream.congr_simp	Classical.choice
+THEOREM	SingleLog.ScannerOverflow	_private.SingleLog.ScannerOverflow.0.Paper01.SingleLog.ScannerOverflow.same_micro._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.ScannerOverflow	Paper01.SingleLog.ScannerOverflow.measure_full	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerOverflow	_private.SingleLog.ScannerOverflow.0.Paper01.SingleLog.ScannerOverflow.same_micro	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerOverflow	Paper01.SingleLog.ScannerSpecialists.micro.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerOverflow	Paper01.SingleLog.ScannerSpecialists.micro.eq_def	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerOverflow	Paper01.SingleLog.ScannerSpecialists.micro.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerOverflow	Paper01.SingleLog.ScannerOverflow.overflow.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerOverflow	_private.SingleLog.ScannerOverflow.0.Paper01.SingleLog.ScannerSpecialists.micro.match_1.eq_2	
+THEOREM	SingleLog.ScannerOverflow	_private.SingleLog.ScannerOverflow.0.Paper01.SingleLog.ScannerSpecialists.micro.match_1.eq_1	
+THEOREM	SingleLog.ScannerOverflow	Paper01.SingleLog.ScannerOverflow.fixed_seeds._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.ScannerOverflow	Paper01.SingleLog.ScannerOverflow.fixed_seeds	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.ScannerPrefixAccum
+THEOREM	SingleLog.ScannerPrefixAccum	Paper01.SingleLog.ScannerPrefixAccum.pathBounds	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerPrefixAccum	_private.SingleLog.ScannerPrefixAccum.0.Paper01.SingleLog.ScannerPrefixAccum.coord_le	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.ScannerProtocol
+THEOREM	SingleLog.ScannerProtocol	Paper01.SingleLog.ScannerProtocol.localRule._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerProtocol	Paper01.SingleLog.ScannerProtocol.localRule._proof_3	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerProtocol	Paper01.SingleLog.ScannerProtocol.protocol	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerProtocol	Paper01.SingleLog.ScannerProtocol.seed_pos	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerProtocol	Paper01.SingleLog.ScannerProtocol.seed_pos._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.ScannerProtocol	Paper01.SingleLog.ScannerProtocol.localRule._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerProtocol	Paper01.SingleLog.ScannerProtocol.localRule._proof_4	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerProtocol	Paper01.SingleLog.ScannerProtocol.scale_bound	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.ScannerQuietBounds
+THEOREM	SingleLog.ScannerQuietBounds	Paper01.SingleLog.ScannerQuietBounds.quiet_endpoints._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.ScannerQuietBounds	Paper01.SingleLog.ScannerQuietBounds.certificate	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerQuietBounds	Paper01.SingleLog.ScannerQuietBounds.quiet_endpoints	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.ScannerRawTape
+THEOREM	SingleLog.ScannerRawTape	Paper01.SingleLog.ScannerRawTape.blockNext_physical	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerRawTape	Paper01.SingleLog.ScannerRawTape.triggered_iff._proof_1_2	propext,Quot.sound
+THEOREM	SingleLog.ScannerRawTape	Paper01.SingleLog.ScannerRawTape.extendOrders.eq_1	propext
+THEOREM	SingleLog.ScannerRawTape	_private.SingleLog.ScannerRawTape.0.Paper01.SingleLog.ScannerRawTape.advance_carry	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerRawTape	_private.SingleLog.ScannerRawTape.0.Paper01.SingleLog.ScannerRawTape.next_at	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerRawTape	_private.SingleLog.ScannerRawTape.0.Paper01.SingleLog.ScannerRawTape.stage_succ	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerRawTape	Paper01.SingleLog.ScannerRawTape.triggered_iff	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerRawTape	Paper01.SingleLog.ScannerRawTape.blockNext_memory	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerRawTape	_private.SingleLog.ScannerRawTape.0.Paper01.SingleLog.ScannerRawTape.phase_congr	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerRawTape	Paper01.SingleLog.ScannerRawTape.tape_at_phase	propext,Quot.sound
+THEOREM	SingleLog.ScannerRawTape	Paper01.SingleLog.ScannerRawTape.stage_physical._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.ScannerRawTape	_private.SingleLog.ScannerRawTape.0.Paper01.SingleLog.ScannerRawTape.moves_phase	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerRawTape	Paper01.SingleLog.ScannerRawTape.triggered_iff._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.ScannerRawTape	Paper01.SingleLog.ScannerRawTape.stage_physical	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.ScannerSampleCounting
+THEOREM	SingleLog.ScannerSampleCounting	Paper01.SingleLog.ScannerSampleCounting.pair_count	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSampleCounting	Paper01.SingleLog.ScannerSampleCounting.seeds.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSampleCounting	Paper01.SingleLog.ScannerSampleCounting.learner_actual	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSampleCounting	Paper01.SingleLog.ScannerSampleCounting.pair_count._proof_1_1	propext,Quot.sound
+MODULE	SingleLog.ScannerSampleMoment
+THEOREM	SingleLog.ScannerSampleMoment	Paper01.SingleLog.ScannerSampleMoment.marginal	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSampleMoment	Paper01.SingleLog.ScannerDeletion.Seeds.mk.congr_simp	
+THEOREM	SingleLog.ScannerSampleMoment	Paper01.SingleLog.ScannerSampleMoment.pair_moment._simp_1_8	propext
+THEOREM	SingleLog.ScannerSampleMoment	Paper01.SingleLog.ScannerSampleCounting.learner.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSampleMoment	Paper01.SingleLog.ScannerSampleMoment.pair_moment._simp_1_5	propext
+THEOREM	SingleLog.ScannerSampleMoment	Paper01.SingleLog.ScannerSampleMoment.pair_moment._simp_1_4	propext
+THEOREM	SingleLog.ScannerSampleMoment	Paper01.SingleLog.ScannerSampleMoment.pair_moment._simp_1_6	propext
+THEOREM	SingleLog.ScannerSampleMoment	Paper01.SingleLog.ScannerSampleMoment.pair_moment._simp_1_2	propext
+THEOREM	SingleLog.ScannerSampleMoment	Paper01.SingleLog.ScannerSampleMoment.pair_moment._simp_1_7	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSampleMoment	Paper01.SingleLog.ScannerSampleMoment.pair_moment	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSampleMoment	Paper01.SingleLog.ScannerSampleMoment.actual_marginals	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSampleMoment	Paper01.SingleLog.ScannerSampleMoment.pair_moment._simp_1_3	propext
+THEOREM	SingleLog.ScannerSampleMoment	Paper01.SingleLog.ScannerSampleMoment.pair_moment._simp_1_1	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.ScannerSeedSets
+THEOREM	SingleLog.ScannerSeedSets	Paper01.SingleLog.ScannerSeedSets.same_controller	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSeedSets	Paper01.SingleLog.ScannerSpecialists.pick.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSeedSets	Paper01.SingleLog.ScannerSpecialists.chosen.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSeedSets	Paper01.SingleLog.ScannerSeedSets.same_queries	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSeedSets	Paper01.SingleLog.CumulativeScan.Local.update.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSeedSets	Paper01.SingleLog.ScannerSpecialists.phase.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSeedSets	Paper01.SingleLog.ScannerSeedSets.same_phase	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSeedSets	Paper01.SingleLog.ScannerSpecialists.controller.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSeedSets	Paper01.SingleLog.ScannerSpecialists.trace.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSeedSets	Paper01.SingleLog.ScannerSpecialists.micro.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSeedSets	Paper01.SingleLog.ScannerSpecialists.scanner.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSeedSets	Paper01.SingleLog.ScannerSpecialists.phase.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSeedSets	Paper01.SingleLog.ScannerSeedSets.support_present	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSeedSets	Paper01.SingleLog.ScannerSeedSets.present.eq_1	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.ScannerSpecialists
+THEOREM	SingleLog.ScannerSpecialists	Paper01.SingleLog.ScannerSpecialists.mem_active._simp_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSpecialists	Paper01.SingleLog.ScannerSpecialists.stageTape_fin	propext
+THEOREM	SingleLog.ScannerSpecialists	Paper01.SingleLog.ScannerSpecialists.chosen_active	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSpecialists	Paper01.SingleLog.ScannerSpecialists.stageTape.eq_1	propext
+THEOREM	SingleLog.ScannerSpecialists	Paper01.SingleLog.ScannerSpecialists.payoff_eq	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSpecialists	Paper01.SingleLog.ScannerSpecialists.choose_mem	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSpecialists	Paper01.SingleLog.ScannerSpecialists.controller._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSpecialists	Paper01.SingleLog.ScannerSpecialists.retained_nonempty	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSpecialists	Paper01.SingleLog.ScannerSpecialists.phaseController._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSpecialists	Paper01.SingleLog.ScannerSpecialists.pick._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSpecialists	Paper01.SingleLog.ScannerSpecialists.pick._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSpecialists	Paper01.SingleLog.ScannerSpecialists.active.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSpecialists	Paper01.SingleLog.ScannerSpecialists.controller._proof_2	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSpecialists	Paper01.SingleLog.ScannerSpecialists.payoff.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSpecialists	Paper01.SingleLog.ScannerSpecialists.active_nonempty._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.ScannerSpecialists	Paper01.SingleLog.ScannerSpecialists.mem_active	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSpecialists	Paper01.SingleLog.ScannerSpecialists.active_nonempty	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.ScannerSpecialists	Paper01.SingleLog.ScannerSpecialists.inside	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.SpecialistPrefix
+THEOREM	SingleLog.SpecialistPrefix	Paper01.SingleLog.SpecialistPrefix.bound	propext,Classical.choice,Quot.sound
+MODULE	SingleLog.SpecialistRates
+THEOREM	SingleLog.SpecialistRates	Paper01.SingleLog.SpecialistRates.rate_bounds	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.SpecialistRates	Paper01.SingleLog.SpecialistRates.log_threshold_pos	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.SpecialistRates	Paper01.SingleLog.SpecialistRates.samples_pos._proof_1_1	propext,Quot.sound
+THEOREM	SingleLog.SpecialistRates	Paper01.SingleLog.SpecialistRates.regret_bounds	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.SpecialistRates	Paper01.SingleLog.SpecialistRates.samples_pos	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.SpecialistRates	_private.SingleLog.SpecialistRates.0.Paper01.SingleLog.SpecialistRates.denominator	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.SpecialistRates	Paper01.SingleLog.SpecialistRates.rate._proof_1	propext
+MODULE	SingleLog.StagePayoffSum
+THEOREM	SingleLog.StagePayoffSum	Paper01.SingleLog.StagePayoffSum.sum_rowDiff._simp_1_3	propext
+THEOREM	SingleLog.StagePayoffSum	Paper01.SingleLog.StagePayoffSum.sum_colDiff	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.StagePayoffSum	Paper01.SingleLog.StagePayoffSum.sum_colDiff._simp_1_4	propext
+THEOREM	SingleLog.StagePayoffSum	Paper01.SingleLog.StagePayoffSum.sum_colDiff._simp_1_7	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.StagePayoffSum	Paper01.SingleLog.StagePayoffSum.sum_colDiff._simp_1_2	propext
+THEOREM	SingleLog.StagePayoffSum	Paper01.SingleLog.StagePayoffSum.sum_colDiff._simp_1_6	propext
+THEOREM	SingleLog.StagePayoffSum	Paper01.SingleLog.StagePayoffSum.rowDiff_mem	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.StagePayoffSum	Paper01.SingleLog.CumulativeBounds.colDelta.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.StagePayoffSum	Paper01.SingleLog.StagePayoffSum.colDiff.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.StagePayoffSum	Paper01.SingleLog.StagePayoffSum.sum_rowDiff._simp_1_8	propext
+THEOREM	SingleLog.StagePayoffSum	Paper01.SingleLog.StagePayoffSum.sum_rowDiff._simp_1_5	propext
+THEOREM	SingleLog.StagePayoffSum	Paper01.SingleLog.StagePayoffSum.masked_col_sum	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.StagePayoffSum	Paper01.SingleLog.CumulativeBounds.rowDelta.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.StagePayoffSum	Paper01.SingleLog.StagePayoffSum.sum_rowDiff._simp_1_6	propext
+THEOREM	SingleLog.StagePayoffSum	Paper01.SingleLog.StagePayoffSum.sum_rowDiff._simp_1_4	propext
+THEOREM	SingleLog.StagePayoffSum	Paper01.SingleLog.StagePayoffSum.sum_rowDiff._simp_1_2	propext
+THEOREM	SingleLog.StagePayoffSum	Paper01.SingleLog.StagePayoffSum.sum_rowDiff._simp_1_7	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.StagePayoffSum	Paper01.SingleLog.StagePayoffSum.sum_colDiff._simp_1_5	propext
+THEOREM	SingleLog.StagePayoffSum	Paper01.SingleLog.StagePayoffSum.sum_colDiff._simp_1_3	propext
+THEOREM	SingleLog.StagePayoffSum	Paper01.SingleLog.StagePayoffSum.masked_row_sum	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.StagePayoffSum	Paper01.SingleLog.StagePayoffSum.sum_colDiff._simp_1_8	propext
+THEOREM	SingleLog.StagePayoffSum	Paper01.SingleLog.StagePayoffSum.rowDiff.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.StagePayoffSum	Paper01.SingleLog.StagePayoffSum.colDiff_mem	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.StagePayoffSum	_private.SingleLog.StagePayoffSum.0.Paper01.SingleLog.StagePayoffSum.diff_mem	propext,Classical.choice,Quot.sound
+THEOREM	SingleLog.StagePayoffSum	Paper01.SingleLog.StagePayoffSum.sum_rowDiff	propext,Classical.choice,Quot.sound
+MODULE	StageBudget
+THEOREM	StageBudget	Paper01.Upper.StageBudget.update_width	propext,Classical.choice,Quot.sound
+THEOREM	StageBudget	Paper01.Upper.StageBudget.width_succ	propext,Classical.choice,Quot.sound
+THEOREM	StageBudget	_private.StageBudget.0.Paper01.Upper.StageBudget.telescopes	propext,Classical.choice,Quot.sound
+THEOREM	StageBudget	Paper01.Upper.StageBudget.inv_sqrt_one_le	propext,Classical.choice,Quot.sound
+THEOREM	StageBudget	Paper01.Upper.StageBudget.trialBatches_le	propext,Classical.choice,Quot.sound
+THEOREM	StageBudget	Paper01.Upper.StageBudget.width._proof_2	propext
+THEOREM	StageBudget	_private.StageBudget.0.Paper01.Upper.StageBudget.tolerance_succ	propext,Classical.choice,Quot.sound
+THEOREM	StageBudget	Paper01.Upper.StageBudget.stages.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	StageBudget	Paper01.Upper.StageBudget.width_pos	propext,Classical.choice,Quot.sound
+THEOREM	StageBudget	Paper01.Upper.StageBudget.total_budget	propext,Classical.choice,Quot.sound
+THEOREM	StageBudget	Paper01.Upper.StageBudget.width.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	StageBudget	Paper01.Upper.StageBudget.stopped	propext,Classical.choice,Quot.sound
+THEOREM	StageBudget	Paper01.Upper.StageBudget.rounded_batch_bound	propext,Classical.choice,Quot.sound
+THEOREM	StageBudget	Paper01.Upper.StageBudget.active	propext,Classical.choice,Quot.sound
+THEOREM	StageBudget	Paper01.Upper.StageBudget.width._proof_1	propext
+THEOREM	StageBudget	_private.StageBudget.0.Paper01.Upper.StageBudget.reaches	propext,Classical.choice,Quot.sound
+THEOREM	StageBudget	Paper01.Upper.StageBudget.total_budget._proof_1_2	propext,Classical.choice,Quot.sound
+MODULE	ZeroError
+THEOREM	ZeroError	_private.ZeroError.0.Paper01.Upper.ZeroError.verify.match_1.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	ZeroError	Paper01.Upper.ZeroError.fallback._proof_1	propext,Classical.choice,Quot.sound
+THEOREM	ZeroError	Paper01.Upper.ZeroError.lo.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	ZeroError	Paper01.Upper.ZeroError.hi.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	ZeroError	Paper01.Upper.ZeroError.verify.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	ZeroError	Paper01.Upper.IntervalSolver.fullGap.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	ZeroError	Paper01.Upper.ZeroError.empirical_accept	propext,Classical.choice,Quot.sound
+THEOREM	ZeroError	Paper01.Upper.ZeroError.exact_pair	propext,Classical.choice,Quot.sound
+THEOREM	ZeroError	_private.ZeroError.0.Paper01.Upper.ZeroError.verify.match_1.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	ZeroError	Paper01.Upper.ZeroError.verify_always_correct	propext,Classical.choice,Quot.sound
+THEOREM	ZeroError	Paper01.Upper.ZeroError.verify.eq_2	propext,Classical.choice,Quot.sound
+THEOREM	ZeroError	Paper01.Upper.ZeroError.observed_lines_suffice	propext,Classical.choice,Quot.sound
+THEOREM	ZeroError	Paper01.Upper.ZeroError.certificate.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	ZeroError	Paper01.Upper.ZeroError.fallback_gap	propext,Classical.choice,Quot.sound
+THEOREM	ZeroError	Paper01.Upper.ZeroError.verify.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	ZeroError	Paper01.Upper.ZeroError.certificate_sound	propext,Classical.choice,Quot.sound
+THEOREM	ZeroError	Paper01.Upper.ZeroError.fallback.congr_simp	propext,Classical.choice,Quot.sound
+THEOREM	ZeroError	Paper01.Upper.ZeroError.lo.eq_1	propext,Classical.choice,Quot.sound
+THEOREM	ZeroError	Paper01.Upper.ZeroError.hi.eq_1	propext,Classical.choice,Quot.sound

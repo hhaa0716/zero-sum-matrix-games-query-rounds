@@ -1,0 +1,3651 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "external_revisions": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "source_sha256": {
+    "AdaptiveTranscript": "7ef9cedd32d7a43bcdf01849d7648f29e4952f6e0b950c960ddd5f10416474d4",
+    "CachedCompiler": "427747c6bc2800ce640be45d14d43bfbbed23cfb5bc8f03014052a40366c157e",
+    "CausalCompiler": "105a02bf8a5a53b9926b35dfc680271ceba58b843321c9b34c5b7302d3990509",
+    "CrossExplicitCompiler": "ea9462580f560ce407195fa8e5eaf69810f1babb129362d55f95c7e000e6508a",
+    "CrossOracleCompiler": "920c13784ec188b37c58d746f99cbfb65e805d771fa333eea33450cbcdf8a5d3",
+    "GameAlternative": "33c5859a545a804bd9ad70bebca4ecee2945f3cc3355705526d66209761898d6",
+    "IntervalSolver": "509e62f7a558bedec1eb52ac5c1e78566333eb7bb0317a8d2a3a0682f7786b3c",
+    "SingleLog": "1861865dc1780ef3c66391130c8e5baa837931297f8f535e21a5748241129c09",
+    "StageBudget": "618dfae8b06cdd9a52ff6cc27f87bd2326eee3c96a6440f8d04914496647feea",
+    "ZeroError": "037af98a0abf9b54ea26ff7fc4a8c0a49aff27856e9bf7a3e8938ad3d4f2bf9f",
+    "SingleLog.AdaptiveBallotBlocks": "d2ef4e791711883c3011a30ea5f1fa9ea3c0afd451383b504733bd0c0d74b30c",
+    "SingleLog.Area": "3c7030a4ee7f0f0b3e9eefed7b5df0608e61feee4304ee08289ec281ef5b7362",
+    "SingleLog.BallotDeletion": "9dba55313cdc951e18502b30eb05ddfc782cfb1759c53137103f501f210a0310",
+    "SingleLog.BallotUpdate": "e65b29dcb55e3c255d7d9d474589f5c0d5b1e80fd2366ebc965898952ab932d3",
+    "SingleLog.BatchPadding": "4ec07d3cc1f04ad16c7bb469aa47fd9afe55a0c5bf76a47e343fc26a677fd336",
+    "SingleLog.BlockScale": "42bc865de83969b584207ac9cb6b527ea1a61db7ddf26bb023e216c6036f43c0",
+    "SingleLog.BlockStage": "b6a40726f7414835f1e0061e4a6d844f7f64824a898df727f884c7ad7318bc63",
+    "SingleLog.BlockStopped": "a7524bf8ee57cfaa064c2f96623788b795d726095740b753cf0f59f9757239e4",
+    "SingleLog.CorrectedZeroOutput": "9a290bfba38920bbf7b714bf293d7f188ac35ad4bdbbb0df924b29085b61bc57",
+    "SingleLog.CumulativeBounds": "3b56ceedfa2c217916662ced699f6d9d9c402283d48d9229be0ac93f0af71862",
+    "SingleLog.CumulativeOutput": "9f081bd9d3fb57c82e8968dc7e2475a859170759e6ceb50e2407dbfa1c544cf4",
+    "SingleLog.CumulativeScan": "bf89edcf60d0092015d9e1d6619dc3d9be3c5479c4c751f06feb86d8a18ddf91",
+    "SingleLog.DriftBridgeReview": "0fc29b79c1404ef0fe4f1501115ab4c1986d4321a03f9e13b931edf4f05ef1a9",
+    "SingleLog.ExactBranch": "e1975bb5a4425ebcac39478c0b56090c536486fb1b0cf071b8c068e8cd91df08",
+    "SingleLog.FallbackPair": "305c98d9fa8f841643722a41bf6b718a8796b648f402b866810fcf1330939f6b",
+    "SingleLog.FirstHit": "1631014caa605b5ed412af44aaea08ae4b7be98be17e9bd56a8b0449360f8674",
+    "SingleLog.FloorExpectation": "78961d53c7d149c4c92ef1bf2e1b63a70a8ffd0e16a7c2af1d182d327296c9d5",
+    "SingleLog.FloorPairUpdate": "d69deccadea2d8b249ff328ae5c428f676053c150a875d5f5c5fd4669a7957d7",
+    "SingleLog.GroupedTickets": "09404317f7955fae404276a245327578c9a4f10a4e422c185615998c0a1dc8da",
+    "SingleLog.GuardBallot": "03cea1a732dd52eaf36916010342316801fc6f5199e27254ccc1c2973e650106",
+    "SingleLog.GuardedMain": "f6522a01aaf46b6cb79b1014acb3fc5c161ecd2ec98bb491acba06c91ee31689",
+    "SingleLog.GuardedReplay": "c4455dc31b9bf8531d603743249aa19f70b9baae67a02b422c8ae6128cda3103",
+    "SingleLog.GuardedScanner": "1097bb135a696e531ba00912043df5fd0e3226c23db762feaa2199529db3bb12",
+    "SingleLog.HeldPairSum": "3d5caceb952b4f5fca32f847e9cf055d7683bf45eb47f449d9c2a4da70b22bb8",
+    "SingleLog.HeldSlots": "c02f0a7825a8b9f815ca7eadf8853b1c870f5cd3e036e37a67ad8866bed6cb41",
+    "SingleLog.IndexedTape": "63aec2e727162a5782163fd61f86c2903cf888a2d4aaddf5b4e1b78b8a2ed48b",
+    "SingleLog.MeasureProtocol": "1c37b1482ed35b1502fb1045502cc7690e852136e0d3de4bc33ca724bdeadfca",
+    "SingleLog.PairCover": "0567f46ecca3bd26f0bd0b4f00ad1ea82140c3fe8f35aa671495fbc0903eb1af",
+    "SingleLog.Parameters": "8f3cc8896ee3056948e2ad6dc10783752e33b34d2860ada824503704a9cdfffb",
+    "SingleLog.PermTicketLaw": "576d7f248fc7659b034057e382b4458b7250b394c421abe1fd7755d0b0734b7e",
+    "SingleLog.PermutationSampler": "5632596fb592755771fbc7cdb88b132066cdcac15530c8a0ca426a649370e58e",
+    "SingleLog.PrefixLogWeight": "8a8eb8ce736920d688a4b4644ae3b110745858b1ffcbd8b8b13651854b3290bb",
+    "SingleLog.PrivateTape": "1514fab3db5237ddedd2aff3547fa8368d6b13ffcbe0c7d379d157228424785c",
+    "SingleLog.Protocol": "6a14c1326bd787c1b0620f08a002d7eaccaf5bf2e74dab84e429521e87260a13",
+    "SingleLog.RawAffordable": "3457b68c521f695d7012acec77913e3bcb2b4306f078521e2153cac4610dc44e",
+    "SingleLog.RawDecoder": "99e3f771cacc6c4e1e0ce7f6c9807ea743e6412f26af9dd9f2cf55cc8b6a2cd3",
+    "SingleLog.RawMean": "e88975e86008f4b2900e8eb6a6eedea46506681f095dd6ccd0d1bb32e6814026",
+    "SingleLog.RawWeightBounds": "f2cba7e9b90612022b39b93919e43d261fbcf084424970ae7f3aec00a8fc450a",
+    "SingleLog.RectangleMean": "131ed74e094ee7eff256ae3fb49d2cf0d6154cef5d49d6744a868911f201241c",
+    "SingleLog.RectangleRun": "391eeea65c0b42c3ba56b7cba807501d2f2f9acdf73f4cc6d098d753523df7e7",
+    "SingleLog.RoundedTrajectory": "d1d31f03df77d415d35a3d6c5f20b5215de6c0e05232056ec458d3546da53403",
+    "SingleLog.ScanCostMeasure": "25ecad4de929b50a6c0731007f37f5896fc2487dab5dae640838dffc65892c0d",
+    "SingleLog.ScanCounting": "d1809ee6ca6656c8169a762e15d69ecc0c5cda3e21e69e82bb00f5518e697dd2",
+    "SingleLog.ScanDecoder": "1ff0c5eabfe31da4a8207707ca014570baf2c0846cc09fe811b0666bbf42cd02",
+    "SingleLog.ScanDeletion": "ed6c902505314dcbca53c729251e935d5ca6ea8f52a49b713933406bdf1fd228",
+    "SingleLog.ScannerCrossTest": "a8fbe5f702904c87cfe206da210f40f2762beb63f3e9a6e0a60ba050dd05142d",
+    "SingleLog.ScannerDeletion": "b7df3d5b6ea01aebd418e7a7393ceda4777583644d6409a7496ea81bcd5a7e16",
+    "SingleLog.ScannerJointMoment": "622f5aae2bbd94325ab860b8f9b28faf16b0b5bc5f3274f4b131ef8a2b2c5fe4",
+    "SingleLog.ScannerMain": "8a87629eff4f0c3b5f9cb3489ee6998b22f35b0d788656489d29176cee996a0c",
+    "SingleLog.ScannerMicroGain": "20a65927235672df048bd343b94bc4596548f84194ce0fbc0fd3517c2b3b8aec",
+    "SingleLog.ScannerOverflow": "cfed47116f7fa3edda23f3d8331b93cbe08004d47ec9f42402147544d60cfedd",
+    "SingleLog.ScannerPrefixAccum": "58c7f5b0f5dee12b51426b09020154e03fd785b709c9aeb2c4c3b28880feb7ed",
+    "SingleLog.ScannerProtocol": "6a685747897f04f9596a4402808ed01488a9fa4ed2f9654271c00fa52e973beb",
+    "SingleLog.ScannerQuietBounds": "e2b36efbd8bd94ddc48463e10343adb9bfb9025ca1ec3e63f64e319a39b080f1",
+    "SingleLog.ScannerRawTape": "37d69a056ec26eedaac19e505593694cc3a22aa17d9bbb14d976bed1d931210a",
+    "SingleLog.ScannerSampleCounting": "0b5339183f06124fb9cee31e07f2d44778e36740cbf9bd29c4fc7a67c4a73300",
+    "SingleLog.ScannerSampleMoment": "deaa02f0f7d3c65c7bdf5414d75b6c3570455afc8b5072c7311456cd4da127e9",
+    "SingleLog.ScannerSeedSets": "8ae38e7c1f226404e30fb690ce74f1da6d93a1168c0f37e33b437241b0f378ce",
+    "SingleLog.ScannerSpecialists": "c8810c6fae99ffa607f3115fdc38c99bdba2c6229ef15d582deebbc4c417afac",
+    "SingleLog.ScanWealthGate": "00245284c69500c7f46c9a49d6e4d13100f4635c4a21d99e802b44be44c82f56",
+    "SingleLog.ScanWitness": "8c7870655cfebd42feb52e95b9f6c6423953467e6bc316094fb99a7cde255101",
+    "SingleLog.SingleLogCap": "8e81e5d929ba419ffa0f6d71c5c48d7f29b5b4cbed8b529228e2d6014288f6c0",
+    "SingleLog.SpecialistPrefix": "312d673b008dcd6f7e49dfada9a5767e85177993b7c284606c0d70e9f203cf0b",
+    "SingleLog.SpecialistRates": "ae9d90407bc28c6a880fe6ba284eb3fff81398785058c0f5a71f1ef16ac4ed35",
+    "SingleLog.StagePayoffSum": "b35affc9a9ab054a17f3d89417a1a1eb671af531bc153d3a1810f327aa766b33",
+    "SingleLog.ZeroBranchPublic": "a5c301121e23114e16595a36c5abe546a78dcaa994caf160fce9f81e01f3af4e",
+    "SingleLog.ZeroModel": "2f574cb2f3d169ee25d78cdc03540d3719250c018c9a9cbf86e6e81924ceec17"
+  },
+  "olean_sha256": {
+    "AdaptiveTranscript": "1e161aebd9ad8f615dd315594711080703e19a5e6bd60025ff4d22aac87eb9bd",
+    "CausalCompiler": "6ed21af65ffaa153256ed38ed362e306ba4e3740c006eb3e8c78abf242829804",
+    "CachedCompiler": "b627240dc05fe4d02d55fd9e3d939cd6c4a4f8b1feb638d08fbdb06d795461f6",
+    "CrossOracleCompiler": "24b28d887f0087aaba5a7cf0318035dc1f17959faa92cefc04fb0e3954739c73",
+    "CrossExplicitCompiler": "ffb1149259077dbcc059fcab0e87be6d678aba75d83abb39ba602c381066e3c0",
+    "GameAlternative": "f8911eba99153524b9f5dacbc2f807932ddeac3ff705a42c78134be66df040d4",
+    "SingleLog.Area": "3b27900e8e29e882a62d973eea2e9979bbfe00f7d03ea5a95a87f800094121cb",
+    "SingleLog.BatchPadding": "d4e371a21c06711d430ea7ba70bb90adda4d149d5e10d195be8512f3638d216f",
+    "SingleLog.BlockStage": "4b4ac7ad5f7ad6c6c5c10459cc1756033741922bbe5f0e1e2c852b96222a2d86",
+    "SingleLog.FallbackPair": "65e8dcda619923c16f3990fa0d00c2221ab379f240bbd08e86a082fb31e4f33d",
+    "SingleLog.FirstHit": "6f1461057e2ccdc10ed0c2ce0aa05349474ea0bee6ef5e33dcc774e565436461",
+    "SingleLog.PairCover": "3990bb66962fd21029b450ec92966b4a7428cc32aca477c1f538926fb9be5d3f",
+    "SingleLog.Parameters": "2b439d82a2978604e03d2b06ebedec6540b398257fcad06a58cd79528deec15e",
+    "SingleLog.PrefixLogWeight": "825f11846c84ab40cbc8b695eaa6e39ac91a65ab7052225fc9b42d02182d554e",
+    "SingleLog.PrivateTape": "f37dc96bc58a2527126358dd6e711703f067e74d94860b078234556499b30621",
+    "SingleLog.BallotUpdate": "bc3e956a06eebf1638431fa427ef4866c09bb249d141ed07116cd5e1612c5955",
+    "SingleLog.DriftBridgeReview": "6f26266a8109dcb34723d2e6071c9aead290543ab56997ec64c88f25576beb86",
+    "SingleLog.BlockScale": "7cb3b9d9f50429d3d6b16683b77aa350a98de95fd2ccf89527bf680d07fed439",
+    "SingleLog.GroupedTickets": "d4cf7cae48e70fe2fbaef4e082bd90fa160d96579a6894869db2b67c6af06cfa",
+    "SingleLog.HeldPairSum": "f30e2b9318619fbb180b66dbc3429fd528d00b9f4b99b6b9b0fd565a891bf5d4",
+    "SingleLog.IndexedTape": "9d3e65554b91f5bd08f72d0e5835b3a2db7492ccd238b84afde468dbd2258b96",
+    "SingleLog.HeldSlots": "0849235d53cb541cf9997f753795a13a2a4a8b0348e6c2d5cb3dbcb2e52d8797",
+    "SingleLog.PermTicketLaw": "c7b06be151be56c635854ce1f2abfdcdb53290e7b04bfe9a59a672a249d38d7a",
+    "SingleLog.PermutationSampler": "778e408708854252db1c91000ed13102ac4e1c6bea9801a7a48df9475f1951e9",
+    "SingleLog.FloorExpectation": "04559c6c92dfb5058fdbc50644723082eacfac8ecb662df40f361d9e6ea99cac",
+    "SingleLog.FloorPairUpdate": "354418c5844fa6f07d794d85c54a909c92154bf2a588b3b62cb3429dd2dda666",
+    "SingleLog.Protocol": "aa30ef689249f2abc11a3a3bc0191db43b3d2724cfe3d2d384598c54b55ffc18",
+    "SingleLog.MeasureProtocol": "853388a92b9ca867c5fe580247de32beb834ed835ed63bb23f462603f6ff7831",
+    "SingleLog.RawWeightBounds": "defab8490ffb5d1bb81621ced5b888737e287f328ec51515441e83688e1afe9b",
+    "SingleLog.RectangleRun": "393280e6857402d0faa571d7bbe2f6fbb529382b7689158c3836f63a350d64b8",
+    "SingleLog.RectangleMean": "745e5b494ee4f57b707a0c7e1db79216a496bbe54a01a0c6f89f9bc6f952c494",
+    "SingleLog.CumulativeScan": "0b16c40aaae36ae4c783945c7207ac664de35666ed5eb63d5b762ff1bc22b133",
+    "SingleLog.CumulativeBounds": "7ed0bd185f750cb804a3ae60b448dc9c8214321780a123af1a791ef4c11a4407",
+    "SingleLog.RawMean": "8e6ada6e7e22eb5231e0a8dbc2f76fe3c7780d27dade1808ecea973df722f9b5",
+    "SingleLog.RawAffordable": "7f398a79db67f7b31fc6976e9394769e94c03c94558439969e3f5aa5b6129708",
+    "SingleLog.RoundedTrajectory": "5b068a5d8b4c03f50105c37e3f4e8519ca66e8369944ccd56f17fd186b66b85b",
+    "SingleLog.BallotDeletion": "70fb914c60c568468cdd398a0906a684c4eee265de30a71b977dc7a9e836549c",
+    "SingleLog.BlockStopped": "4f288d681283dcf29038b841a3ca8646b577964b009376078ab728fe793be55a",
+    "SingleLog.AdaptiveBallotBlocks": "fd50842c7431b1829c23b677c232c551fb82e6a2bd7c77a3e1e66634efdd2dbc",
+    "SingleLog.ScanCostMeasure": "69ef1a5d808710ade6133ad8d114c60082255844e9f06994559ef2b252d4a07b",
+    "SingleLog.ScanWealthGate": "63cea960640739cbe2485949fe466e71baec28a5b4773cc87bf874a100bed83b",
+    "SingleLog.ScanWitness": "814e78b6286987a31b8c37a372832492d4d7c150f293689ea5e4d5fc06d8d48a",
+    "SingleLog.ScanDeletion": "ab729ae2f7f5d5322d748ea0e419f64e87bd0169ffbbf40acc785ef8de8b45df",
+    "SingleLog.ScanCounting": "85c13aeae0b60f04d14783197663e0d30aefbfe624dc06ee63be530d014159d3",
+    "SingleLog.ScannerSpecialists": "45b09c53e2708d15c9f9d7ec8ffab3bdeffe0454ff5a98ac593777a46a45586c",
+    "SingleLog.GuardBallot": "26a7ba21ece42de00b5ba51705fadf351ffe4d32c3634498e2b9bb159ff2c9d7",
+    "SingleLog.ScannerCrossTest": "fd9896ddcbd8368145680e25aaf9840c99f38869ab46bea98d7ed11721d1f062",
+    "SingleLog.GuardedScanner": "2e4714a3e522e5f0d50b136bef6782693161150eb251ed92f29d848eae74b5ac",
+    "SingleLog.ScannerDeletion": "ee5a1fab43ccfb5b4563aa9ed90f8bcde8403da38237e84b79b9903fa06f31a2",
+    "SingleLog.ScannerRawTape": "1e91afc74ebcf13bb831caa5bd105d4b7a0fd6c4cb6551df3ba188c7dcd0b11a",
+    "SingleLog.ScannerOverflow": "e808fbc5f35b86530430f055ab03c7e51f5ef9a570642a9561da30432c331603",
+    "SingleLog.ScannerSeedSets": "aad508e8a5055b63cabccc8c4e67c135963f0f13e7b325e99aaac93354abcc17",
+    "SingleLog.ScannerSampleCounting": "2f4ba40d3f352c5b34f91919ac8446e2901a4095818f78a95ce920ca963fe22b",
+    "SingleLog.ScannerSampleMoment": "27711fcdd1d8461b60eb1380141c5ab2d0dc6924b7a3eb136f1dd5cd3a2bfc14",
+    "SingleLog.ScannerJointMoment": "653b048ab80dad7176bd9e295626dc19803a2c35e35fc3d7409a7d7d39f48055",
+    "SingleLog.SingleLogCap": "1bfb8d41dd0ec1e8b6a0f41d698f0ca26e086e308e1edbed383148150d0561b4",
+    "SingleLog.SpecialistPrefix": "a28bcc2e1be9762f26459be4fc16678c6b16b5d5321e8c3fe305ed2556ede4e7",
+    "SingleLog.SpecialistRates": "8139dbb1649b3949b06336c47b41fa82ce7cf2a6f84a2c2971d5e9d0862f1dd4",
+    "SingleLog.StagePayoffSum": "9cfac93fd4c24b914f0baae86211589496fa8657d2d8583cdd25f99dfdd44b26",
+    "SingleLog.ScannerMicroGain": "26b2691362954be29217dc28ef1e61b8a98c9a97e2a81d07bb482a362b82515f",
+    "StageBudget": "1209d9dcba0f95f3b501094e31d7d06622d39d483325212ea9c169e4eb385600",
+    "IntervalSolver": "59b55bbb959f5aaea355800e5c6a7364133a5beeba5cfcbe5761fc38244058b1",
+    "SingleLog.CumulativeOutput": "c281f5e0a0bb96d3866118fa4e5d907b57a99e66b4b8d7dd29ee3fa8b4c726fb",
+    "ZeroError": "8c26c6e48694c83c3ba61cc690f000e7e54e10ae2e086cf3a46f90f7eb11c5f1",
+    "SingleLog.ExactBranch": "4cbbe547b8365db355f286e63e274beb3a92299c1a25f3ab131cc774397fecbf",
+    "SingleLog.ScanDecoder": "658166c0871c32cd79f0078b947ceb76d52968dc6c99a059c859e288a6cac769",
+    "SingleLog.CorrectedZeroOutput": "c3ee4a62bd353b9665bb5dd2ae3f6251f62c3a417e54a4bc2115ab3c231c89af",
+    "SingleLog.RawDecoder": "efab186426db626c36a0c9c56256481e1271a75db7dbc14fa84649e3808bebcb",
+    "SingleLog.ScannerPrefixAccum": "d3f73ed7d967f09747fad792f3dbb68f562018fbcf1b1ee67ba4903f0556f1da",
+    "SingleLog.ScannerQuietBounds": "01e88b7b3f36c691a3c08e9e68da836f6b6ce52b6cfd65f52b488ebb372b55e1",
+    "SingleLog.GuardedReplay": "edbe2896aa9eedb7eca45f3d3e99f45ebf7aec2fc74de0e50e0eeb575f56124d",
+    "SingleLog.ScannerProtocol": "641c4ac6a6e8a02c7283980169d4d430079a433e71a46d4d44a1079d1abaa2d2",
+    "SingleLog.GuardedMain": "14f1c17577e7f8217fc81bd2ab87593d2431c2d29ce9927277811eb1e55cb1a0",
+    "SingleLog.ScannerMain": "d8a70415bace3d88396b6796ebad64135ba7e44e51c5f60bfd229a6effa0a753",
+    "SingleLog.ZeroModel": "62533dbc7d2e7b4afcbc55c33be4933a53acaa3f9d78d8446620244e40e2ab75",
+    "SingleLog.ZeroBranchPublic": "69608789ad433a0b936abb6766ae6078697cdeb48eb241bc973bf1adf0bc3d67",
+    "SingleLog": "896a50f83aef6383028727a3d46ae02cc456ae0c48c7a440f2182e74d78e6ee4"
+  },
+  "kernel_replay": [
+    "SingleLog.AdaptiveBallotBlocks",
+    "SingleLog.Area",
+    "SingleLog.BallotDeletion",
+    "SingleLog.BallotUpdate",
+    "SingleLog.BatchPadding",
+    "SingleLog.BlockScale",
+    "SingleLog.BlockStage",
+    "SingleLog.BlockStopped",
+    "SingleLog.CorrectedZeroOutput",
+    "SingleLog.CumulativeBounds",
+    "SingleLog.CumulativeOutput",
+    "SingleLog.CumulativeScan",
+    "SingleLog.DriftBridgeReview",
+    "SingleLog.ExactBranch",
+    "SingleLog.FallbackPair",
+    "SingleLog.FirstHit",
+    "SingleLog.FloorExpectation",
+    "SingleLog.FloorPairUpdate",
+    "SingleLog.GroupedTickets",
+    "SingleLog.GuardBallot",
+    "SingleLog.GuardedMain",
+    "SingleLog.GuardedReplay",
+    "SingleLog.GuardedScanner",
+    "SingleLog.HeldPairSum",
+    "SingleLog.HeldSlots",
+    "SingleLog.IndexedTape",
+    "SingleLog.MeasureProtocol",
+    "SingleLog.PairCover",
+    "SingleLog.Parameters",
+    "SingleLog.PermTicketLaw",
+    "SingleLog.PermutationSampler",
+    "SingleLog.PrefixLogWeight",
+    "SingleLog.PrivateTape",
+    "SingleLog.Protocol",
+    "SingleLog.RawAffordable",
+    "SingleLog.RawDecoder",
+    "SingleLog.RawMean",
+    "SingleLog.RawWeightBounds",
+    "SingleLog.RectangleMean",
+    "SingleLog.RectangleRun",
+    "SingleLog.RoundedTrajectory",
+    "SingleLog.ScanCostMeasure",
+    "SingleLog.ScanCounting",
+    "SingleLog.ScanDecoder",
+    "SingleLog.ScanDeletion",
+    "SingleLog.ScanWealthGate",
+    "SingleLog.ScanWitness",
+    "SingleLog.ScannerCrossTest",
+    "SingleLog.ScannerDeletion",
+    "SingleLog.ScannerJointMoment",
+    "SingleLog.ScannerMain",
+    "SingleLog.ScannerMicroGain",
+    "SingleLog.ScannerOverflow",
+    "SingleLog.ScannerPrefixAccum",
+    "SingleLog.ScannerProtocol",
+    "SingleLog.ScannerQuietBounds",
+    "SingleLog.ScannerRawTape",
+    "SingleLog.ScannerSampleCounting",
+    "SingleLog.ScannerSampleMoment",
+    "SingleLog.ScannerSeedSets",
+    "SingleLog.ScannerSpecialists",
+    "SingleLog.SingleLogCap",
+    "SingleLog.SpecialistPrefix",
+    "SingleLog.SpecialistRates",
+    "SingleLog.StagePayoffSum",
+    "SingleLog.ZeroBranchPublic",
+    "SingleLog.ZeroModel"
+  ],
+  "frozen_sources": {
+    "AdaptiveTranscript": "7ef9cedd32d7a43bcdf01849d7648f29e4952f6e0b950c960ddd5f10416474d4",
+    "CachedCompiler": "427747c6bc2800ce640be45d14d43bfbbed23cfb5bc8f03014052a40366c157e",
+    "CausalCompiler": "105a02bf8a5a53b9926b35dfc680271ceba58b843321c9b34c5b7302d3990509",
+    "CrossExplicitCompiler": "ea9462580f560ce407195fa8e5eaf69810f1babb129362d55f95c7e000e6508a",
+    "CrossOracleCompiler": "920c13784ec188b37c58d746f99cbfb65e805d771fa333eea33450cbcdf8a5d3",
+    "GameAlternative": "33c5859a545a804bd9ad70bebca4ecee2945f3cc3355705526d66209761898d6",
+    "IntervalSolver": "509e62f7a558bedec1eb52ac5c1e78566333eb7bb0317a8d2a3a0682f7786b3c",
+    "StageBudget": "618dfae8b06cdd9a52ff6cc27f87bd2326eee3c96a6440f8d04914496647feea",
+    "ZeroError": "037af98a0abf9b54ea26ff7fc4a8c0a49aff27856e9bf7a3e8938ad3d4f2bf9f"
+  },
+  "public_theorems": {
+    "Paper01.SingleLog.AdaptiveBallotBlocks.probability": {
+      "module": "SingleLog.AdaptiveBallotBlocks",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Area.mass_within_budget": {
+      "module": "SingleLog.Area",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Area.joint_accounting": {
+      "module": "SingleLog.Area",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Area.expected_last_area": {
+      "module": "SingleLog.Area",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Area.mean.eq_1": {
+      "module": "SingleLog.Area",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Area.expected_corrected_cost": {
+      "module": "SingleLog.Area",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Area.violation_moment_bound": {
+      "module": "SingleLog.Area",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Area.initial_sample_square": {
+      "module": "SingleLog.Area",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BallotDeletion.updated_agree": {
+      "module": "SingleLog.BallotDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BallotPhase.Frame.mk.sizeOf_spec": {
+      "module": "SingleLog.BallotDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BallotPhase.picks_active": {
+      "module": "SingleLog.BallotDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RoundedTrajectory.step.eq_1": {
+      "module": "SingleLog.BallotDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BallotPhase.replay_valid": {
+      "module": "SingleLog.BallotDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RoundedTrajectory.step.congr_simp": {
+      "module": "SingleLog.ScannerMicroGain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BallotPhase.phase_replay": {
+      "module": "SingleLog.BallotDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BallotPhase.Frame.cols_ne": {
+      "module": "SingleLog.BallotDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PrivateTape.replay.eq_def": {
+      "module": "SingleLog.BallotDeletion",
+      "axioms": []
+    },
+    "Paper01.SingleLog.BallotPhase.Frame.mk.injEq": {
+      "module": "SingleLog.BallotDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BallotPhase.Frame.unit_pay": {
+      "module": "SingleLog.BallotDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BallotDeletion.choose_after_deletion": {
+      "module": "SingleLog.BallotDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BallotPhase.Frame.mk.inj": {
+      "module": "SingleLog.BallotDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BallotDeletion.step_after_deletion": {
+      "module": "SingleLog.BallotDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BallotPhase.choose_mem": {
+      "module": "SingleLog.BallotDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PrivateTape.replay.eq_1": {
+      "module": "SingleLog.BallotDeletion",
+      "axioms": []
+    },
+    "Paper01.SingleLog.RoundedTrajectory.choose.congr_simp": {
+      "module": "SingleLog.BallotDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PrivateTape.replay.eq_2": {
+      "module": "SingleLog.BallotDeletion",
+      "axioms": []
+    },
+    "Paper01.SingleLog.BallotPhase.Frame.rows_ne": {
+      "module": "SingleLog.BallotDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BallotPhase.physical_phase_replay": {
+      "module": "SingleLog.BallotDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BallotUpdate.pair_drift": {
+      "module": "SingleLog.BallotUpdate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BatchPadding.count_pad": {
+      "module": "SingleLog.BatchPadding",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BatchPadding.pad.eq_1": {
+      "module": "SingleLog.BatchPadding",
+      "axioms": []
+    },
+    "Paper01.SingleLog.BatchPadding.run_pad": {
+      "module": "SingleLog.BatchPadding",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BatchPadding.decode_pad": {
+      "module": "SingleLog.BatchPadding",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BatchPadding.strip_run": {
+      "module": "SingleLog.BatchPadding",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BlockScale.probability": {
+      "module": "SingleLog.BlockScale",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BlockStage.streamNat.eq_1": {
+      "module": "SingleLog.BlockStage",
+      "axioms": [
+        "Classical.choice"
+      ]
+    },
+    "Paper01.SingleLog.BlockStage.occurs_iff_at": {
+      "module": "SingleLog.BlockStage",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BlockStage.occurs.eq_2": {
+      "module": "SingleLog.BlockStage",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BlockStage.streamNat.congr_simp": {
+      "module": "SingleLog.BlockStage",
+      "axioms": [
+        "Classical.choice"
+      ]
+    },
+    "Paper01.SingleLog.BlockStage.stepAt.eq_def": {
+      "module": "SingleLog.BlockStage",
+      "axioms": []
+    },
+    "Paper01.SingleLog.BlockStage.streamNat_fin": {
+      "module": "SingleLog.BlockStage",
+      "axioms": [
+        "Classical.choice",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BlockStage.occurs.eq_def": {
+      "module": "SingleLog.BlockStage",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BlockStage.stepNat.eq_1": {
+      "module": "SingleLog.BlockStage",
+      "axioms": []
+    },
+    "Paper01.SingleLog.BlockStage.occurs_iff": {
+      "module": "SingleLog.BlockStage",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BlockStage.stepAt_shift": {
+      "module": "SingleLog.BlockStage",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BlockStage.occurs.eq_1": {
+      "module": "SingleLog.BlockStage",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BlockStage.stepAt.eq_1": {
+      "module": "SingleLog.BlockStage",
+      "axioms": []
+    },
+    "Paper01.SingleLog.BlockStage.stepAt.eq_2": {
+      "module": "SingleLog.BlockStage",
+      "axioms": []
+    },
+    "Paper01.SingleLog.BlockStopped.terminal_valid": {
+      "module": "SingleLog.BlockStopped",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BlockStopped.expected": {
+      "module": "SingleLog.BlockStopped",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BlockStopped.micro.eq_1": {
+      "module": "SingleLog.BlockStopped",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BlockStopped.micro.congr_simp": {
+      "module": "SingleLog.BlockStopped",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BlockStopped.micro.eq_def": {
+      "module": "SingleLog.BlockStopped",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BlockStopped.quiet_eq": {
+      "module": "SingleLog.BlockStopped",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BlockStopped.hit_le": {
+      "module": "SingleLog.BlockStopped",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BlockStopped.micro.eq_2": {
+      "module": "SingleLog.BlockStopped",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BlockStopped.stopped.eq_1": {
+      "module": "SingleLog.BlockStopped",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BlockStopped.stream.eq_1": {
+      "module": "SingleLog.BlockStopped",
+      "axioms": [
+        "Classical.choice"
+      ]
+    },
+    "Paper01.SingleLog.BlockStopped.micro_congr": {
+      "module": "SingleLog.BlockStopped",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CorrectedZeroOutput.corrected_zero_error": {
+      "module": "SingleLog.CorrectedZeroOutput",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CorrectedZeroOutput.actual_path": {
+      "module": "SingleLog.CorrectedZeroOutput",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeBounds.greatestBase.congr_simp": {
+      "module": "SingleLog.CumulativeBounds",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeBounds.leastBase.congr_simp": {
+      "module": "SingleLog.CumulativeBounds",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeBounds.omitted.eq_1": {
+      "module": "SingleLog.CumulativeBounds",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeBounds.cumulative_deviations": {
+      "module": "SingleLog.CumulativeBounds",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeBounds.base.eq_1": {
+      "module": "SingleLog.CumulativeOutput",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeOutput.observe.eq_1": {
+      "module": "SingleLog.CumulativeOutput",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeOutput.TraceData.mk.injEq": {
+      "module": "SingleLog.CumulativeOutput",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeBounds.colDelta.eq_1": {
+      "module": "SingleLog.StagePayoffSum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeOutput.TraceData.mk.inj": {
+      "module": "SingleLog.CumulativeOutput",
+      "axioms": []
+    },
+    "Paper01.SingleLog.CumulativeOutput.midpoint_report": {
+      "module": "SingleLog.CumulativeOutput",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeOutput.observe_causal": {
+      "module": "SingleLog.CumulativeOutput",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeOutput.observe_value_eq": {
+      "module": "SingleLog.CumulativeOutput",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeOutput.joint_output": {
+      "module": "SingleLog.CumulativeOutput",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeBounds.rowDelta.eq_1": {
+      "module": "SingleLog.StagePayoffSum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeOutput.trimMix.congr_simp": {
+      "module": "SingleLog.CumulativeOutput",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeOutput.mean_trimMix": {
+      "module": "SingleLog.CumulativeOutput",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeOutput.report.eq_1": {
+      "module": "SingleLog.CumulativeOutput",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeOutput.TraceData.mk.sizeOf_spec": {
+      "module": "SingleLog.CumulativeOutput",
+      "axioms": []
+    },
+    "Paper01.SingleLog.CumulativeScan.Local.stage_time": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeScan.Local.raw_bill": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeScan.colGain.eq_1": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeScan.Local.excluded": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeScan.State.mk.sizeOf_spec": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeScan.strictViol_disjoint": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeScan.Local.scan_exact": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeScan.addGain.eq_1": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeScan.Local.mk.sizeOf_spec": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeScan.support_card": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeScan.Local.algorithm.eq_1": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeScan.rowGain.eq_1": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeScan.Moves.mk.sizeOf_spec": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": []
+    },
+    "Paper01.SingleLog.CumulativeScan.Local.row_retained": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeScan.Local.col_retained": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeScan.Local.mk.injEq": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeScan.baseline.eq_1": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeScan.Moves.mk.inj": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": []
+    },
+    "Paper01.SingleLog.CumulativeScan.Local.corrected_paid": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeScan.State.mk.inj": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeScan.Local.mk.inj": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeScan.Moves.mk.injEq": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeScan.Local.quiet_score": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeScan.State.mk.injEq": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeScan.Local.stage_score": {
+      "module": "SingleLog.CumulativeScan",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.DriftBridgeReview.crosses.eq_1": {
+      "module": "SingleLog.DriftBridgeReview",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.DriftBridgeReview.frequency.eq_1": {
+      "module": "SingleLog.DriftBridgeReview",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.DriftBridgeReview.finite_maximal": {
+      "module": "SingleLog.DriftBridgeReview",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.DriftBridgeReview.crosses.eq_2": {
+      "module": "SingleLog.DriftBridgeReview",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.DriftBridgeReview.power_le_two": {
+      "module": "SingleLog.DriftBridgeReview",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.DriftBridgeReview.paper_probability": {
+      "module": "SingleLog.DriftBridgeReview",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.DriftBridgeReview.crosses.eq_def": {
+      "module": "SingleLog.DriftBridgeReview",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ExactBranch.classical_joint": {
+      "module": "SingleLog.ExactBranch",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BinaryReduction.CrossExplicitCompiler.read.congr_simp": {
+      "module": "SingleLog.ExactBranch",
+      "axioms": [
+        "Quot.sound"
+      ]
+    },
+    "Paper01.SingleLog.ExactBranch.actual_full_batch": {
+      "module": "SingleLog.ExactBranch",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ExactBranch.fullCells.eq_1": {
+      "module": "SingleLog.ExactBranch",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ExactBranch.fullAsk.eq_1": {
+      "module": "SingleLog.ExactBranch",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ExactBranch.fullAnswer.congr_simp": {
+      "module": "SingleLog.ExactBranch",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ExactBranch.single_log_full_branch": {
+      "module": "SingleLog.ExactBranch",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ExactBranch.window_joint": {
+      "module": "SingleLog.ExactBranch",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.FallbackPair.weighted_gain_zero": {
+      "module": "SingleLog.FallbackPair",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.FallbackPair.exists_nonincreasing_pair": {
+      "module": "SingleLog.FallbackPair",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.FirstHit.cumulative_bound": {
+      "module": "SingleLog.FirstHit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.FirstHit.score.eq_1": {
+      "module": "SingleLog.FirstHit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.FloorExpectation.ballot_counts": {
+      "module": "SingleLog.FloorExpectation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.FloorExpectation.truncate_mean": {
+      "module": "SingleLog.FloorExpectation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.FloorExpectation.floor_pick_payoff": {
+      "module": "SingleLog.FloorExpectation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.FloorPairUpdate.floor_pair_drift": {
+      "module": "SingleLog.FloorPairUpdate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PermutationSampler.floorProfile.congr_simp": {
+      "module": "SingleLog.FloorPairUpdate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GroupedTickets.floorCount.eq_1": {
+      "module": "SingleLog.GroupedTickets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GroupedTickets.floor_cap": {
+      "module": "SingleLog.GroupedTickets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GroupedTickets.floor_mean": {
+      "module": "SingleLog.GroupedTickets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GroupedTickets.grouped_finset_mean": {
+      "module": "SingleLog.GroupedTickets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GroupedTickets.offered_nonempty": {
+      "module": "SingleLog.GroupedTickets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GroupedTickets.offered.eq_1": {
+      "module": "SingleLog.GroupedTickets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GroupedTickets.offered_card": {
+      "module": "SingleLog.GroupedTickets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GroupedTickets.mem_floor_offered_after": {
+      "module": "SingleLog.GroupedTickets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GroupedTickets.offered_mono": {
+      "module": "SingleLog.GroupedTickets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GroupedTickets.mem_offered": {
+      "module": "SingleLog.GroupedTickets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GroupedTickets.grouped_sum": {
+      "module": "SingleLog.GroupedTickets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GroupedTickets.grouped_mean": {
+      "module": "SingleLog.GroupedTickets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GroupedTickets.floor_offered_nonempty": {
+      "module": "SingleLog.GroupedTickets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GuardBallot.exists_safe": {
+      "module": "SingleLog.GuardBallot",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GuardBallot.choose_reaches": {
+      "module": "SingleLog.GuardBallot",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GuardedMain.protocol": {
+      "module": "SingleLog.GuardedMain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Parameters.threshold.eq_1": {
+      "module": "SingleLog.ScannerOverflow",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeScan.Local.update.eq_1": {
+      "module": "SingleLog.ScannerSeedSets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GuardedReplay.certificate": {
+      "module": "SingleLog.GuardedReplay",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GuardedReplay.replay": {
+      "module": "SingleLog.GuardedReplay",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GuardedReplay.initial_bound": {
+      "module": "SingleLog.GuardedReplay",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GuardedReplay.same_stages": {
+      "module": "SingleLog.GuardedReplay",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.lines.eq_1": {
+      "module": "SingleLog.GuardedReplay",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GuardedReplay.pathBounds_transfer": {
+      "module": "SingleLog.GuardedReplay",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GuardedReplay.guarded_replay": {
+      "module": "SingleLog.GuardedReplay",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GuardedReplay.transfer_quiet": {
+      "module": "SingleLog.GuardedReplay",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GuardedReplay.certificate_from_raw": {
+      "module": "SingleLog.GuardedReplay",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GuardedScanner.phase_safe": {
+      "module": "SingleLog.GuardedScanner",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.pick.congr_simp": {
+      "module": "SingleLog.ScannerSeedSets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.chosen.eq_1": {
+      "module": "SingleLog.ScannerSeedSets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GuardedScanner.same_quiet": {
+      "module": "SingleLog.GuardedScanner",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GuardedScanner.trace.congr_simp": {
+      "module": "SingleLog.GuardedScanner",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GuardedScanner.ballot.eq_1": {
+      "module": "SingleLog.GuardedScanner",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GuardedScanner.effective.congr_simp": {
+      "module": "SingleLog.GuardedScanner",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GuardedScanner.phase_effective": {
+      "module": "SingleLog.GuardedScanner",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GuardedScanner.phase.eq_1": {
+      "module": "SingleLog.GuardedScanner",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.controller.congr_simp": {
+      "module": "SingleLog.ScannerSeedSets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GuardedScanner.ballot_safe": {
+      "module": "SingleLog.GuardedScanner",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GuardedScanner.chosen.eq_1": {
+      "module": "SingleLog.GuardedScanner",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.trace.congr_simp": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.phase.eq_1": {
+      "module": "SingleLog.ScannerSeedSets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GuardedScanner.trace_effective": {
+      "module": "SingleLog.GuardedScanner",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.GuardedScanner.chosen.congr_simp": {
+      "module": "SingleLog.GuardedScanner",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.chosen.congr_simp": {
+      "module": "SingleLog.GuardedScanner",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.HeldPairSum.rest_nonempty": {
+      "module": "SingleLog.HeldPairSum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.HeldPairSum.off_diagonal_average": {
+      "module": "SingleLog.HeldPairSum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.HeldSlots.split_rest": {
+      "module": "SingleLog.HeldSlots",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.HeldSlots.splitSample.congr_simp": {
+      "module": "SingleLog.HeldSlots",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.HeldSlots.split_pair": {
+      "module": "SingleLog.HeldSlots",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.HeldSlots.hit_mean": {
+      "module": "SingleLog.HeldSlots",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.IndexedTape.uniform_succ": {
+      "module": "SingleLog.IndexedTape",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.IndexedTape.uniform_blocks": {
+      "module": "SingleLog.IndexedTape",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.IndexedTape.uniform_probability_event": {
+      "module": "SingleLog.IndexedTape",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.IndexedTape.blocks_apply": {
+      "module": "SingleLog.IndexedTape",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.IndexedTape.indexed_succ": {
+      "module": "SingleLog.IndexedTape",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.IndexedTape.uniform_equiv": {
+      "module": "SingleLog.IndexedTape",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.IndexedTape.indexed_zero": {
+      "module": "SingleLog.IndexedTape",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Protocol.zero_error_expected": {
+      "module": "SingleLog.MeasureProtocol",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Protocol.performance_of_causal_plan": {
+      "module": "SingleLog.MeasureProtocol",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PairCover.ordered_cover": {
+      "module": "SingleLog.PairCover",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PairCover.stable_double_violations": {
+      "module": "SingleLog.PairCover",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Parameters.classicalStages.eq_1": {
+      "module": "SingleLog.Parameters",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Parameters.cap_bound": {
+      "module": "SingleLog.Parameters",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Parameters.cap_full_read": {
+      "module": "SingleLog.Parameters",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Parameters.excess.eq_1": {
+      "module": "SingleLog.Parameters",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Parameters.windowStages.eq_1": {
+      "module": "SingleLog.Parameters",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Parameters.compression_budget": {
+      "module": "SingleLog.Parameters",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Parameters.classical_cap": {
+      "module": "SingleLog.Parameters",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Parameters.classical_parameters": {
+      "module": "SingleLog.Parameters",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Parameters.cap.eq_1": {
+      "module": "SingleLog.Parameters",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Parameters.compression.eq_1": {
+      "module": "SingleLog.Parameters",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Parameters.samples.eq_1": {
+      "module": "SingleLog.Parameters",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Parameters.window_parameters": {
+      "module": "SingleLog.Parameters",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Parameters.window_cap": {
+      "module": "SingleLog.Parameters",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PermTicketLaw.first_eq_of_le": {
+      "module": "SingleLog.PermTicketLaw",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PermTicketLaw.first.congr_simp": {
+      "module": "SingleLog.PermTicketLaw",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PermTicketLaw.first_le": {
+      "module": "SingleLog.PermTicketLaw",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PermTicketLaw.rank.eq_1": {
+      "module": "SingleLog.PermTicketLaw",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PermTicketLaw.first_uniform": {
+      "module": "SingleLog.PermTicketLaw",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PermTicketLaw.first_subset": {
+      "module": "SingleLog.PermTicketLaw",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PermutationSampler.weightedIterate.eq_2": {
+      "module": "SingleLog.PermutationSampler",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PermutationSampler.weightedIterate.eq_def": {
+      "module": "SingleLog.PermutationSampler",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PermutationSampler.floor_pick_mean": {
+      "module": "SingleLog.PermutationSampler",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PermutationSampler.Profile.pick_mean": {
+      "module": "SingleLog.PermutationSampler",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PermutationSampler.Profile.mk.sizeOf_spec": {
+      "module": "SingleLog.PermutationSampler",
+      "axioms": []
+    },
+    "Paper01.SingleLog.PrivateTape.iterate.eq_def": {
+      "module": "SingleLog.PermutationSampler",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PermutationSampler.weightedIterate.eq_1": {
+      "module": "SingleLog.PermutationSampler",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PermutationSampler.adaptive_replay": {
+      "module": "SingleLog.PermutationSampler",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PermutationSampler.adaptive_replay_integral": {
+      "module": "SingleLog.PermutationSampler",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PermutationSampler.Profile.positive": {
+      "module": "SingleLog.PermutationSampler",
+      "axioms": []
+    },
+    "Paper01.SingleLog.PermutationSampler.ballotStep.eq_1": {
+      "module": "SingleLog.PermutationSampler",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PermutationSampler.pair_mean": {
+      "module": "SingleLog.PermutationSampler",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PrivateTape.iterate.eq_1": {
+      "module": "SingleLog.PermutationSampler",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PermutationSampler.pick_after_deletion": {
+      "module": "SingleLog.PermutationSampler",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PrivateTape.iterate.eq_2": {
+      "module": "SingleLog.PermutationSampler",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PermutationSampler.Profile.mk.injEq": {
+      "module": "SingleLog.PermutationSampler",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PermutationSampler.Profile.bounded": {
+      "module": "SingleLog.PermutationSampler",
+      "axioms": []
+    },
+    "Paper01.SingleLog.PermutationSampler.Profile.mk.inj": {
+      "module": "SingleLog.PermutationSampler",
+      "axioms": []
+    },
+    "Paper01.SingleLog.PrefixLogWeight.scalar": {
+      "module": "SingleLog.PrefixLogWeight",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PrefixLogWeight.prefix_bound": {
+      "module": "SingleLog.PrefixLogWeight",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PrivateTape.tapeNonempty": {
+      "module": "SingleLog.PrivateTape",
+      "axioms": []
+    },
+    "Paper01.SingleLog.PrivateTape.tape_law_iterates": {
+      "module": "SingleLog.PrivateTape",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PrivateTape.uniform_const": {
+      "module": "SingleLog.PrivateTape",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PrivateTape.uniform_integral": {
+      "module": "SingleLog.PrivateTape",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PrivateTape.uniform_prod": {
+      "module": "SingleLog.PrivateTape",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PrivateTape.uniform.eq_1": {
+      "module": "SingleLog.PrivateTape",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.PrivateTape.replay_eq_iterate": {
+      "module": "SingleLog.PrivateTape",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Protocol.bounded_expected_plan": {
+      "module": "SingleLog.Protocol",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Protocol.distinct.congr_simp": {
+      "module": "SingleLog.Protocol",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Protocol.zero_error_compiler": {
+      "module": "SingleLog.Protocol",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RawAffordable.raw_performance": {
+      "module": "SingleLog.RawAffordable",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RawAffordable.raw_mean": {
+      "module": "SingleLog.RawAffordable",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RawDecoder.raw_performance": {
+      "module": "SingleLog.RawDecoder",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RawMean.joint_raw": {
+      "module": "SingleLog.RawMean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RawMean.expected_raw": {
+      "module": "SingleLog.RawMean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RawWeightBounds.step_range": {
+      "module": "SingleLog.RawWeightBounds",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RawWeightBounds.trajectory_range": {
+      "module": "SingleLog.RawWeightBounds",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RawWeightBounds.weaken_range": {
+      "module": "SingleLog.RawWeightBounds",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleMean.truncated_run": {
+      "module": "SingleLog.RectangleMean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleMean.corrected_expected_paid": {
+      "module": "SingleLog.RectangleMean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleMean.paid.eq_1": {
+      "module": "SingleLog.RectangleMean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleMean.paid_eq_distinct": {
+      "module": "SingleLog.RectangleMean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleMean.ask.eq_1": {
+      "module": "SingleLog.RectangleMean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.position.eq_def": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.position_odd": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.causal": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.mask.eq_1": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.last_rectangle": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.step.eq_1": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.distinct_le": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.queries.eq_2": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.answer.eq_1": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.quiet_replay": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.position_even": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.stage.eq_1": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.quiet_stage": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.mk.sizeOf_spec": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.stage.eq_2": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.rectangle.eq_1": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.position.eq_2": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.Protocol.distinct.eq_1": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.position.eq_1": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.actual_run": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.step.eq_2": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.stage.eq_def": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.mk.injEq": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.moves.eq_1": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.batch.eq_1": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.queries.eq_1": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.corrected_cost": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.mk.inj": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RectangleRun.Algorithm.position_agree": {
+      "module": "SingleLog.RectangleRun",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RoundedTrajectory.inRange.eq_1": {
+      "module": "SingleLog.RoundedTrajectory",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RoundedTrajectory.valid.eq_1": {
+      "module": "SingleLog.RoundedTrajectory",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RoundedTrajectory.Controller.mk.sizeOf_spec": {
+      "module": "SingleLog.RoundedTrajectory",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RoundedTrajectory.State.mk.inj": {
+      "module": "SingleLog.RoundedTrajectory",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RoundedTrajectory.updated.eq_1": {
+      "module": "SingleLog.RoundedTrajectory",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RoundedTrajectory.step_drift": {
+      "module": "SingleLog.RoundedTrajectory",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RoundedTrajectory.State.mk.sizeOf_spec": {
+      "module": "SingleLog.RoundedTrajectory",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RoundedTrajectory.Controller.cols_ne": {
+      "module": "SingleLog.RoundedTrajectory",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RoundedTrajectory.updated.congr_simp": {
+      "module": "SingleLog.RoundedTrajectory",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RoundedTrajectory.total.eq_1": {
+      "module": "SingleLog.RoundedTrajectory",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RoundedTrajectory.Controller.mk.injEq": {
+      "module": "SingleLog.RoundedTrajectory",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RoundedTrajectory.Controller.unit_pay": {
+      "module": "SingleLog.RoundedTrajectory",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RoundedTrajectory.step_valid": {
+      "module": "SingleLog.RoundedTrajectory",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RoundedTrajectory.Controller.mk.inj": {
+      "module": "SingleLog.RoundedTrajectory",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RoundedTrajectory.raw_probability": {
+      "module": "SingleLog.RoundedTrajectory",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RoundedTrajectory.Controller.rows_ne": {
+      "module": "SingleLog.RoundedTrajectory",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RoundedTrajectory.choose.eq_1": {
+      "module": "SingleLog.RoundedTrajectory",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.RoundedTrajectory.State.mk.injEq": {
+      "module": "SingleLog.RoundedTrajectory",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScanCostMeasure.corrected_performance": {
+      "module": "SingleLog.ScanCostMeasure",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScanCounting.actual_pair_count": {
+      "module": "SingleLog.ScanCounting",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ExactBranch.jointGood.congr_simp": {
+      "module": "SingleLog.ScanDecoder",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScanDecoder.corrected_algorithm": {
+      "module": "SingleLog.ScanDecoder",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScanDecoder.PathBounds.row": {
+      "module": "SingleLog.ScanDecoder",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScanDecoder.result_joint": {
+      "module": "SingleLog.ScanDecoder",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScanDecoder.decode.congr_simp": {
+      "module": "SingleLog.ScanDecoder",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScanDecoder.performance_of_affordable": {
+      "module": "SingleLog.ScanDecoder",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScanDecoder.corrected_performance": {
+      "module": "SingleLog.ScanDecoder",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScanDecoder.ask.eq_1": {
+      "module": "SingleLog.ScanDecoder",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScanDecoder.PathBounds.col": {
+      "module": "SingleLog.ScanDecoder",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScanDecoder.causal": {
+      "module": "SingleLog.ScanDecoder",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScanDecoder.actual_joint_path": {
+      "module": "SingleLog.ScanDecoder",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScanDecoder.PathBounds.inside": {
+      "module": "SingleLog.ScanDecoder",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScanDecoder.performance_on": {
+      "module": "SingleLog.ScanDecoder",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScanDeletion.replay": {
+      "module": "SingleLog.ScanDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScanDeletion.certificates": {
+      "module": "SingleLog.ScanDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScanWealthGate.quiet_prefix_of_test": {
+      "module": "SingleLog.ScanWealthGate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScanWealthGate.triggered_iff": {
+      "module": "SingleLog.ScanWealthGate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScanWealthGate.quiet_prefix": {
+      "module": "SingleLog.ScanWealthGate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScanWealthGate.crossing_le_microsteps": {
+      "module": "SingleLog.ScanWealthGate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.CumulativeScan.strictViol.eq_1": {
+      "module": "SingleLog.ScanWitness",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScanWitness.violations_after_deletion": {
+      "module": "SingleLog.ScanWitness",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScanWitness.representatives_spec": {
+      "module": "SingleLog.ScanWitness",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScanWitness.needed_card": {
+      "module": "SingleLog.ScanWitness",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScanWitness.protect_run": {
+      "module": "SingleLog.ScanWitness",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.phaseController.congr_simp": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.controller.eq_1": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerDeletion.Seeds.pos": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": []
+    },
+    "Paper01.SingleLog.ScannerDeletion.Setting.mk.sizeOf_spec": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerDeletion.Setting.mk.injEq": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerDeletion.Setting.state_valid": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerDeletion.Setting.capacity": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerDeletion.Setting.protected_replay": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.retained.eq_1": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.phase.congr_simp": {
+      "module": "SingleLog.ScannerSeedSets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerDeletion.Setting.local_replay": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerDeletion.Seeds.mk.injEq": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.trace.eq_1": {
+      "module": "SingleLog.ScannerSeedSets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerDeletion.Setting.state.eq_1": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.micro.congr_simp": {
+      "module": "SingleLog.ScannerSeedSets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerDeletion.retained_agreement": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerDeletion.microPick.eq_1": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerDeletion.Setting.board.eq_1": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerDeletion.Setting.stages": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.scanner.eq_1": {
+      "module": "SingleLog.ScannerSeedSets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerDeletion.Seeds.mk.inj": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": []
+    },
+    "Paper01.SingleLog.ScannerDeletion.Setting.rows.eq_1": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerDeletion.Seeds.mk.sizeOf_spec": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": []
+    },
+    "Paper01.SingleLog.ScannerDeletion.micro_agree": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerDeletion.micro_valid": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerDeletion.Setting.cols.eq_1": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerDeletion.Setting.frame.eq_1": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerDeletion.Setting.mk.inj": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerDeletion.Setting.machine.eq_1": {
+      "module": "SingleLog.ScannerDeletion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerJointMoment.all_tapes": {
+      "module": "SingleLog.ScannerJointMoment",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerJointMoment.uniform_measure_mean": {
+      "module": "SingleLog.ScannerJointMoment",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerJointMoment.paired_measure": {
+      "module": "SingleLog.ScannerJointMoment",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerMain.joint": {
+      "module": "SingleLog.ScannerMain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerMain.tapeMass.congr_simp": {
+      "module": "SingleLog.ScannerMain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerMain.tradeoff": {
+      "module": "SingleLog.ScannerMain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerProtocol.localRule.congr_simp": {
+      "module": "SingleLog.ScannerMain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerMain.classical_budget": {
+      "module": "SingleLog.ScannerMain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerMain.classical_all_margins": {
+      "module": "SingleLog.ScannerMain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerMain.window": {
+      "module": "SingleLog.ScannerMain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ExactBranch.fullDecode.congr_simp": {
+      "module": "SingleLog.ScannerMain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerMain.tapeMass.eq_1": {
+      "module": "SingleLog.ScannerMain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.micro.eq_2": {
+      "module": "SingleLog.ScannerOverflow",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerMicroGain.atStep.congr_simp": {
+      "module": "SingleLog.ScannerMicroGain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.scanner.congr_simp": {
+      "module": "SingleLog.ScannerMicroGain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerMicroGain.row_step": {
+      "module": "SingleLog.ScannerMicroGain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.micro.eq_def": {
+      "module": "SingleLog.ScannerOverflow",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerMicroGain.valid_atStep": {
+      "module": "SingleLog.ScannerMicroGain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.micro.eq_1": {
+      "module": "SingleLog.ScannerOverflow",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerMicroGain.at_zero": {
+      "module": "SingleLog.ScannerMicroGain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerMicroGain.atStep.eq_1": {
+      "module": "SingleLog.ScannerMicroGain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerMicroGain.at_end": {
+      "module": "SingleLog.ScannerMicroGain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerMicroGain.col_step": {
+      "module": "SingleLog.ScannerMicroGain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerOverflow.uniform_full": {
+      "module": "SingleLog.ScannerOverflow",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.BlockStopped.stream.congr_simp": {
+      "module": "SingleLog.ScannerOverflow",
+      "axioms": [
+        "Classical.choice"
+      ]
+    },
+    "Paper01.SingleLog.ScannerOverflow.measure_full": {
+      "module": "SingleLog.ScannerOverflow",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerOverflow.overflow.congr_simp": {
+      "module": "SingleLog.ScannerOverflow",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerOverflow.fixed_seeds": {
+      "module": "SingleLog.ScannerOverflow",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerPrefixAccum.pathBounds": {
+      "module": "SingleLog.ScannerPrefixAccum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerProtocol.protocol": {
+      "module": "SingleLog.ScannerProtocol",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerProtocol.seed_pos": {
+      "module": "SingleLog.ScannerProtocol",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerProtocol.scale_bound": {
+      "module": "SingleLog.ScannerProtocol",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerQuietBounds.certificate": {
+      "module": "SingleLog.ScannerQuietBounds",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerQuietBounds.quiet_endpoints": {
+      "module": "SingleLog.ScannerQuietBounds",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerRawTape.blockNext_physical": {
+      "module": "SingleLog.ScannerRawTape",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerRawTape.extendOrders.eq_1": {
+      "module": "SingleLog.ScannerRawTape",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerRawTape.triggered_iff": {
+      "module": "SingleLog.ScannerRawTape",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerRawTape.blockNext_memory": {
+      "module": "SingleLog.ScannerRawTape",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerRawTape.tape_at_phase": {
+      "module": "SingleLog.ScannerRawTape",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerRawTape.stage_physical": {
+      "module": "SingleLog.ScannerRawTape",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSampleCounting.pair_count": {
+      "module": "SingleLog.ScannerSampleCounting",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSampleCounting.seeds.eq_1": {
+      "module": "SingleLog.ScannerSampleCounting",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSampleCounting.learner_actual": {
+      "module": "SingleLog.ScannerSampleCounting",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSampleMoment.marginal": {
+      "module": "SingleLog.ScannerSampleMoment",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerDeletion.Seeds.mk.congr_simp": {
+      "module": "SingleLog.ScannerSampleMoment",
+      "axioms": []
+    },
+    "Paper01.SingleLog.ScannerSampleCounting.learner.congr_simp": {
+      "module": "SingleLog.ScannerSampleMoment",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSampleMoment.pair_moment": {
+      "module": "SingleLog.ScannerSampleMoment",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSampleMoment.actual_marginals": {
+      "module": "SingleLog.ScannerSampleMoment",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSeedSets.same_controller": {
+      "module": "SingleLog.ScannerSeedSets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSeedSets.same_queries": {
+      "module": "SingleLog.ScannerSeedSets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSeedSets.same_phase": {
+      "module": "SingleLog.ScannerSeedSets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSeedSets.support_present": {
+      "module": "SingleLog.ScannerSeedSets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSeedSets.present.eq_1": {
+      "module": "SingleLog.ScannerSeedSets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.stageTape_fin": {
+      "module": "SingleLog.ScannerSpecialists",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.chosen_active": {
+      "module": "SingleLog.ScannerSpecialists",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.stageTape.eq_1": {
+      "module": "SingleLog.ScannerSpecialists",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.payoff_eq": {
+      "module": "SingleLog.ScannerSpecialists",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.choose_mem": {
+      "module": "SingleLog.ScannerSpecialists",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.retained_nonempty": {
+      "module": "SingleLog.ScannerSpecialists",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.active.eq_1": {
+      "module": "SingleLog.ScannerSpecialists",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.payoff.eq_1": {
+      "module": "SingleLog.ScannerSpecialists",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.mem_active": {
+      "module": "SingleLog.ScannerSpecialists",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.active_nonempty": {
+      "module": "SingleLog.ScannerSpecialists",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ScannerSpecialists.inside": {
+      "module": "SingleLog.ScannerSpecialists",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.capped_joint_template": {
+      "module": "SingleLog.SingleLogCap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.SpecialistPrefix.bound": {
+      "module": "SingleLog.SpecialistPrefix",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.SpecialistRates.rate_bounds": {
+      "module": "SingleLog.SpecialistRates",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.SpecialistRates.log_threshold_pos": {
+      "module": "SingleLog.SpecialistRates",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.SpecialistRates.regret_bounds": {
+      "module": "SingleLog.SpecialistRates",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.SpecialistRates.samples_pos": {
+      "module": "SingleLog.SpecialistRates",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.StagePayoffSum.sum_colDiff": {
+      "module": "SingleLog.StagePayoffSum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.StagePayoffSum.rowDiff_mem": {
+      "module": "SingleLog.StagePayoffSum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.StagePayoffSum.colDiff.eq_1": {
+      "module": "SingleLog.StagePayoffSum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.StagePayoffSum.masked_col_sum": {
+      "module": "SingleLog.StagePayoffSum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.StagePayoffSum.masked_row_sum": {
+      "module": "SingleLog.StagePayoffSum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.StagePayoffSum.rowDiff.eq_1": {
+      "module": "SingleLog.StagePayoffSum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.StagePayoffSum.colDiff_mem": {
+      "module": "SingleLog.StagePayoffSum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.StagePayoffSum.sum_rowDiff": {
+      "module": "SingleLog.StagePayoffSum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ZeroBranchPublic.window": {
+      "module": "SingleLog.ZeroBranchPublic",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ZeroBranchPublic.classical_all_margins": {
+      "module": "SingleLog.ZeroBranchPublic",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ZeroBranchPublic.classical_budget": {
+      "module": "SingleLog.ZeroBranchPublic",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ZeroBranchPublic.tradeoff": {
+      "module": "SingleLog.ZeroBranchPublic",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ZeroBranchPublic.joint": {
+      "module": "SingleLog.ZeroBranchPublic",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ZeroBranchPublic.relax": {
+      "module": "SingleLog.ZeroModel",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ZeroBranchPublic.expectedCap_le_cap": {
+      "module": "SingleLog.ZeroModel",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ZeroBranchPublic.of_protocol": {
+      "module": "SingleLog.ZeroModel",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ZeroBranchPublic.full_branch": {
+      "module": "SingleLog.ZeroModel",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Paper01.SingleLog.ZeroBranchPublic.expectedCap.eq_1": {
+      "module": "SingleLog.ZeroModel",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

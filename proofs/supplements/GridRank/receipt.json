@@ -1,0 +1,267 @@
+{
+  "toolchain": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "manifest_sha256": "06cafabfb7455d625791646bfbd9176aea71be026a3026108fd2cc1dfa81e6cc",
+  "modules": {
+    "RankCheck.Minors": {
+      "source_sha256": "7fb7a7a600c2288090cf9dd46eaf862cd1f32471eddca9b60dcfb6afce43a8c7",
+      "object_sha256": "a2c2e742d20bb181be651c580b77aca73641c0c7db1b6181eab18da56dc1a344",
+      "compile_output": "",
+      "kernel": "replaying RankCheck.Minors",
+      "axioms": {
+        "RankCheck.Minors.injective_labels": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.Minors.rank_lt_of_minors_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.Minors.exists_nonsingular_minor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.Pivot.prediction.congr_simp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "RankCheck.GridHadamard": {
+      "source_sha256": "1f68ec3f84495c091896d8176dca75f8280a90dff4316ec692939f0686e16c85",
+      "object_sha256": "ed35131b1124511d3cddf3e260bb0ef10978d30b51b81a4f60e261f11482b739",
+      "compile_output": "",
+      "kernel": "replaying RankCheck.GridHadamard",
+      "axioms": {
+        "RankCheck.gridHadamardRowBound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "RankCheck.GridUpper": {
+      "source_sha256": "609dda855569192056370f1e1a9e06377160decfa2a775e6ccfa5bfb8f70e2b5",
+      "object_sha256": "6d01ed479e965940238aa831e7b3ef56c04a933a1cc4f86ed8a4036822ca19ab",
+      "compile_output": "",
+      "kernel": "replaying RankCheck.GridUpper",
+      "axioms": {
+        "_private.RankCheck.GridUpper.0.RankCheck.mixed_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.det_le_of_approx_rank._simp_1_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.det_le_of_approx_rank": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.det_le_of_approx_rank._proof_1_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.RankCheck.GridUpper.0.RankCheck.mixed_zero._proof_1_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "RankCheck.GridRegime": {
+      "source_sha256": "0f6b7152cc0ab3c56afd8cffb51adae45540977b303b908bd5604475e9054af2",
+      "object_sha256": "d5bad89326217ee142b45be52ce23c0cb5b3afb7c240e1d0937f04992a438833",
+      "compile_output": "",
+      "kernel": "replaying RankCheck.GridRegime",
+      "axioms": {
+        "RankCheck.GridRegime.eventually_grid_budget._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.RankCheck.GridRegime.0.RankCheck.GridRegime.one_block": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.GridRegime.coarse_precision_log_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.RankCheck.GridRegime.0.RankCheck.GridRegime.one_block._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.GridRegime.eventually_absorb_constant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.GridRegime.eventually_grid_budget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "RankCheck.Grid": {
+      "source_sha256": "ee14ebb618be93b01f9aa369817c2bab372a46ba4c94f057aba66d96863bcc7e",
+      "object_sha256": "b07939677880448f9729c6bcd9b95be46db228b9ddcae6f6c74ad618cc2b2cd5",
+      "compile_output": "",
+      "kernel": "replaying RankCheck.Grid",
+      "axioms": {
+        "RankCheck.Grid.onGrid_of_finite_grid": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.Grid.fourfold_budget._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.Grid.one_le_scaled_abs_det._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.Grid.rank_lt_four_mul": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.Grid.eventually_rank_lt_mul_all": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.Grid.onGrid_of_finite_grid._simp_1_5": [
+          "propext"
+        ],
+        "RankCheck.Grid.onGrid_submatrix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.Grid.onGrid_of_finite_grid._simp_1_6": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.Grid.onGrid_of_finite_grid._simp_1_4": [
+          "propext"
+        ],
+        "RankCheck.Grid.onGrid_of_finite_grid._simp_1_7": [
+          "propext"
+        ],
+        "RankCheck.Grid.onGrid_of_finite_grid._simp_1_2": [
+          "propext"
+        ],
+        "RankCheck.Grid.det_scaled_integer": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.Grid.rank_lt_of_budget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.Grid.one_le_scaled_abs_det": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.Grid.onGrid_of_finite_grid._simp_1_1": [
+          "propext"
+        ],
+        "RankCheck.Grid.fourfold_budget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.Grid.det_gap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.Grid.onGrid_of_finite_grid._simp_1_3": [
+          "propext"
+        ],
+        "RankCheck.Grid.det_scaled_integer._simp_1_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "GridOriginal": {
+      "source_sha256": "40e45bc1ea57f18091343586208c4a7a24b76a75014b845e32b9741fd29ce778",
+      "object_sha256": "3f3e0222d7af708805cd37203fe76ac420027d1416b975039ef486b06c8ff5f1",
+      "compile_output": "",
+      "kernel": "replaying GridOriginal",
+      "axioms": {
+        "_private.GridOriginal.0.RankCheck.OriginalGrid.jointBill._proof_1": [
+          "propext"
+        ],
+        "RankCheck.OriginalGrid.high_precision._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Paper01.Upper.IntervalSolver.fullGap.congr_simp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.OriginalGrid.log_precision": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.OriginalGrid.joint_rank_capped._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.GridOriginal.0.RankCheck.OriginalGrid.entry_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.GridOriginal.0.RankCheck.OriginalGrid.entry_bound._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.GridOriginal.0.RankCheck.OriginalGrid.jointBill.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.OriginalGrid.joint_rank_capped": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RankCheck.OriginalGrid.high_precision": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.GridOriginal.0.RankCheck.OriginalGrid.full_read": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  },
+  "prior_objects": {
+    "RankCheck/Pivot.olean": "cb8619f56388fd19abf900086b80c8924d536ccbbcc8a82c0c78246a05d6537a",
+    "PivotOriginal.olean": "13bebc8e86b9a61dd92ebbf651446bdd8f70c644fb07f2b6a5a331aadf2dffbb"
+  }
+}

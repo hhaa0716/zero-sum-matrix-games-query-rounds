@@ -1,0 +1,12 @@
+name = "DiagonalOverlay"
+version = "0.1.0"
+defaultTargets = ["DiagonalOverlay"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[require]]
+name = "FrontierOverlay"
+path = "../../frontier/project"
+
+[[lean_lib]]
+name = "DiagonalOverlay"
+roots = ["DiagActualDraws", "DiagAlgorithm", "DiagCoarseCost", "DiagCoarseStage", "DiagCompose", "DiagFine", "DiagFiniteUpper", "DiagFrontBridge", "DiagGoodHistory", "DiagGridProb", "DiagParamFacts", "DiagParameter", "DiagParams", "DiagPolicyRound", "DiagProduct", "DiagSpeed", "DiagTotals", "DiagTrialEnd", "DiagTrialProbability", "DiagTwoRate", "DiagWindowDecode", "DiagWindowExecution", "DiagonalBinaryLower", "DiagonalBudgetArithmetic", "DiagonalCoarse", "DiagonalConfidence", "DiagonalDraws", "DiagonalGateParameters", "DiagonalInterpolate", "DiagonalValueMain"]

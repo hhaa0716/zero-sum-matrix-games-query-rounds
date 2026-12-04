@@ -1,0 +1,2 @@
+'Paper01.SingleLog.RectangleMean.corrected_expected_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.RectangleMean.truncated_run' depends on axioms: [propext, Classical.choice, Quot.sound]

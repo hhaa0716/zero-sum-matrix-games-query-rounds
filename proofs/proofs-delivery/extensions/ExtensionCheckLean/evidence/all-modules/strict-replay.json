@@ -1,0 +1,219 @@
+{
+  "toolchain": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "external_commits": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "modules": {
+    "ColumnBatchOriginal": {
+      "source": "bridges/ColumnBatchOriginal.lean",
+      "source_sha256": "da1e5c07f7ce6829a44b72efe13799d322409710dffb5d89b7b1c49c294b75a6",
+      "object_sha256": "8602eaf7ac54066e934fc3bb6d78f594d5b0d3d627597e7b8664a7e110a63517"
+    },
+    "ExtensionCheck.DegreeException": {
+      "source": "ExtensionCheck/DegreeException.lean",
+      "source_sha256": "92c18638b878c37201d4daab810c93d836b71d34f6a389f74929e3d1d18e4399",
+      "object_sha256": "2ea8db11c80019afc23f5c5670363e4321eb3e7a61e8b05b5b1874cf652b3de0"
+    },
+    "ExtensionCheck.ExceptionLimit": {
+      "source": "ExtensionCheck/ExceptionLimit.lean",
+      "source_sha256": "ccb25030c0ef49766b69bc31d05d722391c483a10046d3fe2fcd66a636ec51f3",
+      "object_sha256": "198dd76759f27e0caa86b4bde78829f805fd5ca1974d75f3db8f8f701c80bd22"
+    },
+    "ExtensionCheck.HiddenSearch": {
+      "source": "ExtensionCheck/HiddenSearch.lean",
+      "source_sha256": "4334827f021349d486d24d5b4cb3033913f3148a4d1017b4c9ad36247898f722",
+      "object_sha256": "9da64d9b4dd4466f2eff89430f7e8affe87afacbbb29412259bb0786b837bde0"
+    },
+    "ExtensionCheck.RectDual": {
+      "source": "ExtensionCheck/RectDual.lean",
+      "source_sha256": "6abfd5f8e33c1b58110b45872cadada071f9025ee8251b370f51e4f58256776a",
+      "object_sha256": "981715bc54540b890ff33a5b37d7f2c1ecd0cf19de797e7c161f0999f5b5719b"
+    },
+    "ExtensionCheck.RectOneBatchLimit": {
+      "source": "ExtensionCheck/RectOneBatchLimit.lean",
+      "source_sha256": "40c6f992fa42c1ba66bd729cdf25f552711b2543ccf91a969d73b69d660138a6",
+      "object_sha256": "d9bfc532c1865ff387fdca3d3ebdea1296dcb64367001fb8aef08fc16e90986f"
+    },
+    "ExtensionCheck.RectStrategyLimit": {
+      "source": "ExtensionCheck/RectStrategyLimit.lean",
+      "source_sha256": "d8efea96228354d9955aa8bb71bab789901ca1846484c43073efed4437596b76",
+      "object_sha256": "f0fc6e715818a61f502ad71190bfa377b358fad961bb195cb6c0d5431d158f79"
+    },
+    "ExtensionCheck.RegularScan": {
+      "source": "ExtensionCheck/RegularScan.lean",
+      "source_sha256": "db1d9570195cbdc934d5e96210a01b963161e2ae701a1b2b68bd9388a4e6a597",
+      "object_sha256": "0c39453e9f5f79a27c7382b16e7ad861ea723b5bc7f59212a08b363f24f17fed"
+    },
+    "ExtensionCheck.RegularUpper": {
+      "source": "ExtensionCheck/RegularUpper.lean",
+      "source_sha256": "30660a62aa8ea09cc5bf60b67504fe705586e585b588784dc724e3f7a6ada962",
+      "object_sha256": "0593ebb037364180c6030a989cd9889436a5411d9ab3b7972de9b44819293409"
+    },
+    "ExtensionCheck.StarMatching": {
+      "source": "ExtensionCheck/StarMatching.lean",
+      "source_sha256": "8c7e9269728485303f700887f97b6a166cbca3c249440643f83e2ebf7a6be3d8",
+      "object_sha256": "da7bcaf1508c64c805a201bd090d9841270111c9a5118839d1bfddfd40185f21"
+    },
+    "RectOneBatchOriginal": {
+      "source": "bridges/RectOneBatchOriginal.lean",
+      "source_sha256": "c2748a27398465940a6cdf04ae313b9b2dababb8e3b9ea3e0789cb96780c653a",
+      "object_sha256": "ac408f898164b3ff62bb7325fed8eae1e4c0f1143ddd360911ce285184e476c6"
+    },
+    "RectOneBatchUpper": {
+      "source": "bridges/RectOneBatchUpper.lean",
+      "source_sha256": "7b16985ac7941d11e0756bf230c9c49d951a3e8bd2205d2d9238a0006adb4926",
+      "object_sha256": "8e911c5d271db8ba799773f23cad04e17b16a61c2ed6d7c2d65045d26b3c623f"
+    },
+    "ExceptionOriginal": {
+      "source": "bridges/ExceptionOriginal.lean",
+      "source_sha256": "e5695e5e24159ca812b29dbffc8d8f563a95089fe4f9620dc387f61996d090bd",
+      "object_sha256": "5c6ee044f798ea8b152470972021a3020268d7937287e4b248b0a6323a502660"
+    },
+    "ExtensionCheck.BalancedBatches": {
+      "source": "ExtensionCheck/BalancedBatches.lean",
+      "source_sha256": "aa183a221fd25a8afe57fcc4cbc9d785e6e3099bc1945f59f0e8e6508cedb970",
+      "object_sha256": "9e34e3704536ffcaf8e8cdd6dc38fe85839a6715413fc0f0b6388edad276b83f"
+    },
+    "ExtensionCheck.ExceptionUpper": {
+      "source": "ExtensionCheck/ExceptionUpper.lean",
+      "source_sha256": "86827c5ac5d0bb8a8a3301642927a97ef0b60fc4a3376759be26db7e67dcdde0",
+      "object_sha256": "a1987b0d6129d94be876649db11bcd1c24d79d2cbad093111cca6ac730983884"
+    },
+    "ExtensionCheck.ObservedMatching": {
+      "source": "ExtensionCheck/ObservedMatching.lean",
+      "source_sha256": "87d64de1aa6c7f8c7df9c0aa02ae9556c9440e01b0ccf21792c75174f1a1f61c",
+      "object_sha256": "aee6e4bace0bd591727fbafa80a378605de8ee69c24aa28befc0ee53fca05c6a"
+    },
+    "ExtensionCheck.RectValueCertificate": {
+      "source": "ExtensionCheck/RectValueCertificate.lean",
+      "source_sha256": "33e916966bcd80e4575b7e8fba954b810f62998c8f91eeb6648984c7cecc9e32",
+      "object_sha256": "3658d6e7d1b053e3e32d6cb4777c0dafd70dd9eb1cc1dce210219208cd94f342"
+    },
+    "ExtensionCheck.RegularEndToEnd": {
+      "source": "ExtensionCheck/RegularEndToEnd.lean",
+      "source_sha256": "59321aeba6b36be08bffb9889120bc4fd566d9ff2514693b636b7bdd06b2eddf",
+      "object_sha256": "9da2628565a803df2efe1f708cb5f51b36bcc88195f95cd62869cfeff10f1394"
+    },
+    "ExtensionCheck.RegularLift": {
+      "source": "ExtensionCheck/RegularLift.lean",
+      "source_sha256": "ea99b292fe5bcccc72ce0ee9d9c2faa892d0e5c70ac47d01ba07f1643a854839",
+      "object_sha256": "f6957b7e0bbd3bb4d5bb42d4c45a0140be4982549df451de7c783c3547cae869"
+    },
+    "ExtensionCheck.StarOracle": {
+      "source": "ExtensionCheck/StarOracle.lean",
+      "source_sha256": "2ace47275a972ce0c0ae1bd636cd337fdac32c2960150fc766ed645e1d1d604c",
+      "object_sha256": "bfa74a4a4d818ce9fb8cf98335e1689f150b86c13d4e025be3e8a87d4a7c8bfb"
+    },
+    "RectOneBatchBudget": {
+      "source": "bridges/RectOneBatchBudget.lean",
+      "source_sha256": "0b9ea095905a7384904f208ed2d4dc8295796278bb04b188c5ef09961332f403",
+      "object_sha256": "34880d6977fb1ae5433c8b37bf231098ead34e9e29791c264376407defc300c9"
+    },
+    "RectOriginal": {
+      "source": "bridges/RectOriginal.lean",
+      "source_sha256": "06ab451836e7af3f4c7542d0dcbad68c7fd2613424e8b440d2970f19d4878474",
+      "object_sha256": "cd143f7aa1e20d40c85b44e70bde7795343410706d7cb8cf895f438c0700dfb0"
+    },
+    "RectValueCounting": {
+      "source": "bridges/RectValueCounting.lean",
+      "source_sha256": "1cc57821978358ede202ed40050a01f2e04e899dcb54523dc74f9a68a46c815a",
+      "object_sha256": "50b1df731bf569479e83eb1c08fea9a0a529ce83b88cb08a1549629c0841c5eb"
+    },
+    "ExceptionBudget": {
+      "source": "bridges/ExceptionBudget.lean",
+      "source_sha256": "0aa79a04f7e4e40f997ee62af61663aebd5035fef4e9b311a67fdc4b9648bc44",
+      "object_sha256": "18f89e615457cb81fe37f7422501733100192b272cc30bb8f5c4b1dacef30568"
+    },
+    "ExtensionCheck.ExceptionScan": {
+      "source": "ExtensionCheck/ExceptionScan.lean",
+      "source_sha256": "cc672b8a15653e5bda713dcab6fa5adf15c4c5196684864dfee814b9ac28b023",
+      "object_sha256": "eb0cad17c5e0703c57c2fb0cfd3c5035c07bcc8e4599396af6974c215095cfd5"
+    },
+    "ExtensionCheck.StarSquare": {
+      "source": "ExtensionCheck/StarSquare.lean",
+      "source_sha256": "3f27a28d12af6a3a5b508961516ba13807f48f44d8607df073be577362e4e84b",
+      "object_sha256": "d13bcf785ab2d821d1b879ef4555cc6a8d4de0ec86c0beb42f8c2c8263a53c9f"
+    },
+    "RectStrategyOptimal": {
+      "source": "bridges/RectStrategyOptimal.lean",
+      "source_sha256": "9767da91bf1dd588db1380a8b3a9c34b59f9a53b1e4388dcd0250de8a54ce240",
+      "object_sha256": "e0cb869a20ecbe735d566a64b7532a3d55fdff789075ce1c394f49442c7bfe83"
+    },
+    "RectValueOriginal": {
+      "source": "bridges/RectValueOriginal.lean",
+      "source_sha256": "d6e9e6e82efff82c9900064dcf2c6603c10b6fa890db1732874478891ac77825",
+      "object_sha256": "163315995872baf75fa81afef48347d0465448761fa9fc305e4ac45f74265be9"
+    },
+    "RegularOriginal": {
+      "source": "bridges/RegularOriginal.lean",
+      "source_sha256": "f61df265cd275f73639bfb665cf205f88496b5da7041e07011768db90f235d4d",
+      "object_sha256": "b978d88c67f0f1a8362cb38cfe69c0fada89108c968fc881f42f52e8d8ca6cea"
+    },
+    "ExtensionCheck.ExceptionRandomized": {
+      "source": "ExtensionCheck/ExceptionRandomized.lean",
+      "source_sha256": "8e840d642727c8697bd43b212c2fc46330868fec2d10974f1cb6e0e29d176e7d",
+      "object_sha256": "ac36e1ba0328c7a9420d6b49ef0236b7fcf8bc179b4e5a9d7401f8cc221ca471"
+    },
+    "RectValueOptimal": {
+      "source": "bridges/RectValueOptimal.lean",
+      "source_sha256": "235b2f75078a9d28c46fae30ae36de8fd9f32724f2b5cd41cc31b528080bf020",
+      "object_sha256": "d38fb181ad97f8b151204e6e153f7520cb534433946898d63728ce661cc4e1f0"
+    },
+    "StarOriginal": {
+      "source": "bridges/StarOriginal.lean",
+      "source_sha256": "199b7c4e7b90b92a34fc29b6e6b5e5d038a8cdd334d4141c419bd40194650c82",
+      "object_sha256": "65cdfcb4fef00de898dd47c0e2edc24ea1f4aed9a2e03a2f097e402086dab1c1"
+    },
+    "ExceptionFiniteLaw": {
+      "source": "bridges/ExceptionFiniteLaw.lean",
+      "source_sha256": "5ed6740c28eda8e40e8f8d8abf516c3236d35ec81d92d85a74c119b17e7904b2",
+      "object_sha256": "8a25a0a1af6689f624cb8335b4af992abd0df508c2d8d363261b1cbcef484d7e"
+    },
+    "ExceptionScanOriginal": {
+      "source": "bridges/ExceptionScanOriginal.lean",
+      "source_sha256": "f9adb157f3dc2ffac16857c04038c13b1c819687d4baa77d2b7a3fae966d218d",
+      "object_sha256": "4cfa8f6cab6bc290b97d84721cacf024702fd5215f8a0c4548895682c1c8bf14"
+    },
+    "ExtensionCheck": {
+      "source": "ExtensionCheck.lean",
+      "source_sha256": "624e68b352194a32c0b0dfdd62307cdb044c65e7bb51e06419a11d98366d8d9b",
+      "object_sha256": "e0128915cbf65f2eb271be10c08eebc7e4ccb5a3da687986731eb2734fa74c4e"
+    },
+    "RectOneBatchMain": {
+      "source": "bridges/RectOneBatchMain.lean",
+      "source_sha256": "ea2237108e47482cb361750908e4e0d4b695aa123f7e15a5c6da1729c43ef128",
+      "object_sha256": "008f01c369a926312ca259465be0ef971194e5fac4b1c9cd32629d9d7cdea7ac"
+    },
+    "ExceptionMatchEdges": {
+      "source": "bridges/ExceptionMatchEdges.lean",
+      "source_sha256": "245138ddabed52622210ea1c63aa6055ffa3dea6a516c94c7fa4e88c2ce177fc",
+      "object_sha256": "fa8576f50a65c45bc53783e3cf1956d462b73aab9182c6bbc6a9feb0c7811803"
+    },
+    "ExceptionOptimal": {
+      "source": "bridges/ExceptionOptimal.lean",
+      "source_sha256": "162f5d356c7231612359f70018f0386cacb8ccde54b8562d7a46712a26d8ebc8",
+      "object_sha256": "444cec1557100dea68ecf41fb450d189fff4cb5fa37a63e54bfc1cf46ba4ac93"
+    }
+  },
+  "transitive_axioms": {
+    "path": "theorem-axioms.tsv",
+    "sha256": "d4efed1785b10b30a74d45eb20d6297934eb0e5f3217511e88a303a7259ccb0b",
+    "theorems": 736
+  },
+  "historical_dependencies": {
+    "AdaptiveTranscript": "1e161aebd9ad8f615dd315594711080703e19a5e6bd60025ff4d22aac87eb9bd",
+    "DegreeOneCounting": "ec8d6513e399ed5aad7932584953029d995218912edf7b2bd4df8057003d5275",
+    "DegreeTwoExecutor": "b64f6b10f6b03343ac64076ba5f8a87c9542755804f41bea3b1c4795747e35b3",
+    "GapEndSymmetry": "030efe6ca2ef41705cab09f2b55fb22e3be03cf040be7c4cf2511d6962086b8b",
+    "IntervalSolver": "59b55bbb959f5aaea355800e5c6a7364133a5beeba5cfcbe5761fc38244058b1",
+    "ZeroError": "8c26c6e48694c83c3ba61cc690f000e7e54e10ae2e086cf3a46f90f7eb11c5f1"
+  }
+}

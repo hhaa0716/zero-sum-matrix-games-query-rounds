@@ -1,0 +1,42 @@
+{
+  "scope_en": "Claims actually identified in the historical 754-module source set. Subsequent proof additions have independent reports.",
+  "scope_zh": "以下是旧版 754 个不同模块中逐一定位的正式声明。后续新增证明按其独立核验记录计入。",
+  "results": [
+    {
+      "paper": "A",
+      "scope_en": "All three tasks, both rational and binary square payoffs. For fixed 0≤a<1, 0<s<1 and worst-input expected budget n^(1+a+o(1)), the optimal uniform batch cap lies between 1/(24 sqrt(s max{a,s})) and 2322/sqrt(s max{a,s}). The constants are uniform; the asymptotic query bound quantifies all positive exponent slacks after fixing a and s.",
+      "scope_zh": "有理及二元方阵、三项任务、先固定 0≤a<1 与 0<s<1，量化每个正指数松弛。最优批数的常数可以统一。",
+      "declarations": [["FrontAllPrecision","Paper01.FrontAllPrecision.optimal_bounds"],["FrontBitAllPrecision","Paper01.FrontBitRates.optimal_window"]]
+    },
+    {
+      "paper": "B (historical upper bound)",
+      "scope_en": "An input-independent joint rule on arbitrary bounded rational payoffs, absolute value error s/2 and full gap s simultaneously with probability at least 2/3 per matrix. For 0<s≤1, at most 2 ceil(1/s)+3 batches and a pathwise min(n²,30000 n log²(2n)/s⁵) charge. The single-logarithm revision requires a materially different budget proof.",
+      "scope_zh": "全有理输入，联合成功事件逐输入至少 2/3。旧的逐路径双对数预算和 2⌈1/s⌉+3 批已建立。新单对数预算应另查新增证明。",
+      "declarations": [["CrossMain","BinaryReduction.CrossMain.queryRule_correct"],["CrossMain","BinaryReduction.CrossMain.complete"]]
+    },
+    {
+      "paper": "B (window and leading coefficient)",
+      "scope_en": "For each input class and each task separately, the minimum near-linear-budget batch cap lies in [2 ceil(1/s)−2,2 ceil(1/s)+3] if 0<s<1/4. Its product with s tends to 2 as s decreases to zero. This fixes s prior to the large-dimension condition.",
+      "scope_zh": "每种输入类、每项任务各自有五批窗口及右极限系数 2。先固定 s，再令维数充分大。",
+      "declarations": [["WholeWindow","BinaryReduction.WholeWindow.five_batch_window"],["WindowLimitAll","BinaryReduction.WholeWindow.optimal_coefficient_two"]]
+    },
+    {
+      "paper": "C.1 (one percent)",
+      "scope_en": "At s=1/100 the six optima each lie in [201,203]. The source does not assert equality of the six integers. For either of the two single tasks, using at most 200 batches entails a c n^(1+1/990) lower bound on worst-input expected cost in every sufficiently large dimension.",
+      "scope_zh": "百分之一处两种输入、三项任务的最优值各自在 [201,203]，并有对单任务、每个充分大维数的超线性期望成本下界。",
+      "declarations":[["PairWholeWindow","BinaryReduction.PairWholeWindow.one_percent"],["PairUniform","Paper01.PairUniform.one_percent"]]
+    },
+    {
+      "paper": "C, F (earlier value-only cases)",
+      "scope_en": "For x=ln n and s=1/x, a value-only rational/binary upper bound uses O(n x^(13/2)) queries and O(x/sqrt(ln x)) batches. Binary value at O_e(n x^(3+e)) for fixed e>0 has the same upper order; the matching lower bound applies for 0<e≤4. At the strict O(n x³) endpoint, the historical general binary value rules give an O(x) upper and an Ω(x/sqrt(ln x)) lower. The continuous-budget curve, joint task, sharpened constants and additional structured classes require their own theorems.",
+      "scope_zh": "旧代码给出变精度估值的若干指数点、固定正指数余量以及严格预算的一般二元估值上下界。连续预算、联合任务、改进常数和结构类另列。",
+      "declarations":[["GapInterMain","Paper01.GapInterMain.upper"],["DiagonalValueMain","Paper01.DiagonalValueMain.lower"],["GapTierMain","Paper01.GapTierMain.upper"],["GapTierTransfer","Paper01.GapTierTransfer.lower"],["TightValueMain","Paper01.TightValueMain.inverse_log"],["TightBudgetLower","Paper01.TightBudgetLower.classical_budget"]]
+    },
+    {
+      "paper":"S",
+      "scope_en":"Unknown additive row/column baseline, with each row and column of the residual having at most d exceptions. The joint upper theorem and the degree at least two matching theorem have the precision restrictions stated in their source. The degree-one case has a separate exact batch-count theorem.",
+      "scope_zh":"未知行列加性基线，每行、每列残差的例外点至多 d 个。联合上界、d≥2 时的匹配界及度一的精确批数分别核对。",
+      "declarations":[["OriginalQueryUpper","Paper01.Upper.OriginalQueryUpper.sparse_query_upper"],["SparseMatching","Paper01.Upper.SparseMatching.square_root_matching"],["DegreeOneOptimal","Paper01.Upper.DegreeOneOptimal.exactly_two"]]
+    }
+  ]
+}

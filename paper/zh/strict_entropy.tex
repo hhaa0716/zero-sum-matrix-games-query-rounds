@@ -1,0 +1,86 @@
+\noindent 写 $x=\ln n$、$y=\ln x$。以下固定任意预算系数 $C>0$，令 $n$ 充分大。
+
+\par\Needspace{5\baselineskip}
+\pdfbookmark[2]{一般矩阵的最优估值误差}{strict-direct-bookmark}
+\hypertarget{strict-direct}{}\paragraph{一般矩阵的最优估值误差。}
+给定 $Cnx^3$ 的最坏输入期望查询预算。对所有整数 $1\le b\le x/(128y)$，可由至多 $b$ 批、逐输入成功率至少 $2/3$ 的算法保证的绝对误差半径，其下确界为 $\Theta(1/b)$。上界在一般有理方阵上逐路径满足预算；下界仅用二元方阵。
+
+\emph{充分性。} \hyperlink{joint-var}{附录 F.5} 用 $2\lceil1024/w\rceil$ 批、逐路径 $O(nx/w^2)$ 次查询给出宽至多 $w$ 的含值区间，$1/x\le w\le1$。当 $b>4096$ 时取 $w=4096/b$，在 $b$ 批内返回中点。较小的 $b$ 直接报 $1/2$ 也有 $O(1/b)$ 误差。费用在整个区间一致为 $O(nxb^2)=O(nx^3/y^2)$，最终小于 $Cnx^3$。
+
+\emph{必要性。} 在\hyperlink{proof-lower}{附录 A.5.2}取 $h=1$、$L=b$、$m=\lfloor(n/[2(b+1)])^{1/b}\rfloor$。展开后的二元表有 $2(b+1)m^b$ 阶，复制行动补到 $n$ 阶，强弱两值仍相距至少 $1/[2(b+1)]$。因 $b\le x/(128y)$，对充分大的 $n$ 一致有 $m\ge x^{120}$ 及 $(1+1/m)^b\le2$。结合取整上界 $n<2(b+1)(m+1)^b$，得 $m^{b+1}>nm/[4(b+1)]$。
+取 $B=\lceil12Cnx^3\rceil$，在超出 $B$ 的整批发出前停止。每张输入上，原算法成功且费用不超过 $B$ 的概率至少为 $7/12$，此时原输出得以保留。按附录 A.5.2 沿公共记录计数，首次分歧的概率至多为 $B/m^{b+1}=o(1)$。等概率选择强表或弱表，截断规则的平均判别成功率因而至多为 $1/2+o(1)$。若估值误差严格小于 $1/[4(b+1)]$，上述每个保留的输出都能判别两表，两界矛盾。\hfill$\square$
+
+在 $b\to\infty$ 且 $b^2=o(x)$ 的区间，把上式中的常数也计入，最优绝对误差恰为 $(1+o(1))/b$。证明累计记录每个行动历次超过局部值的收益，使有限批数中的误差能够共同计费。详见\hyperlink{error-coefficient}{附录 I.4}。
+
+若双方都能用较分散的策略接近博弈值，同一预算下能否估得更准？
+
+\paragraph{承诺与任务。}
+写 $U=(1/n,\ldots,1/n)$、$\tau=1/(16x)$，令
+$F(p)=\sum_i p_i\ln(np_i)$，其中 $0\ln0=0$。给定半径 $0\le D\le x$，
+要求存在 $p,q\in\Delta_n$，满足
+\[
+ F(p),F(q)\le D,\qquad
+ \min_j p^\top A e_j\ge v-\tau,\qquad
+ \max_i e_i^\top A q\le v+\tau,\qquad v=\val(A).
+\]
+例如，均匀分布在 $k$ 个行动上的策略有 $F=\ln(n/k)$。半径 $D=x$ 覆盖所有矩阵。
+算法只需知道半径 $D$。在上述预算内，
+记 $E_b(D)$ 为至多 $b$ 批能以逐输入成功概率 $2/3$ 保证的绝对误差半径的下确界。
+记 $R(D,\alpha)$ 为保证误差 $\alpha/(2x)$ 所需的最少最坏批数。
+
+\par\Needspace{4\baselineskip}
+\pdfbookmark[2]{定理 D　严格预算下的估值}{main-D}
+\hypertarget{strict-theorem}{}\paragraph{定理 D（严格预算下的估值）。}
+上界适用于所有满足承诺的 $[0,1]$ 有理方阵，且每条随机路径均满足预算。下界在二元方阵上已成立，即使将预算放宽为最坏输入的期望付费。
+\begin{enumerate}
+ \item 对所有 $0\le D\le x$，单批最优误差为
+ \[
+ E_1(D)=\Theta\!\left(\frac{1+D\min\{1,D/y\}}{x}\right).
+ \]
+ 若 $128y\le D\le x$ 且 $1\le b\le D/(128y)$，还有
+ $E_b(D)=\Theta(D/(xb))$。
+ \item 对每个固定 $0<\gamma<1$，同时对 $0\le D\le x^{1-\gamma}$、
+ $1\le\alpha\le x/2$，最优批数为
+ \[
+ R(D,\alpha)=
+ \Theta_\gamma\!\left(1+\frac{D}{\max\{\alpha,\sqrt{\alpha y}\}}\right).
+ \]
+ 该下界适用于全部 $D\le x$。在较粗精度 $y\le\alpha\le x/2$，
+ 对全部 $D\le x$ 有 $R(D,\alpha)=\Theta(1+D/\alpha)$。
+\end{enumerate}
+当 $D=x$，第一项的多批公式恢复本节开头的一般矩阵推论。
+若只准一批，当 $D$ 从 $0$ 增至 $\sqrt y$ 时，误差一直为 $\Theta(1/x)$；再增至 $y$，误差按 $D^2/(xy)$ 增长；越过 $y$ 后按 $D/x$ 增长。即使 $D=0$，均匀策略也只承诺在 $\tau$ 内近优，这一点对第一段的下界至关重要。第二项取 $\alpha=1$ 时给出 $\Theta_\gamma(1+D/\sqrt y)$ 批。
+
+\paragraph{为什么一批能做到这个精度？}
+将一个真实近优策略按其相对均匀分布的概率密度分层。密度截在 $e^t$ 时，截去的剩余质量至多为 $O(D/t)$。算法在两侧预先抽样，读取第一层样本的整线，以及各层样本之间的小矩形。未读的一格必须同时避开两侧第一层，并且有一端避开全部样本。因此未读收益造成的误差受\emph{两个}尾部质量的乘积控制。读到的部分只需表示两份事先固定的近优策略，但表示误差必须同时覆盖每个可能被选中的局部对手。对侧各层独立取样使这个一致估计成立。反过来，在基表中分别隐藏一个行标签和一个列标签，只改变二者相交的那个基表条目，就能产生同阶的值差。详见\hyperlink{strict-one-proof}{附录 H.1}。
+
+\paragraph{增加批次何时有用？}
+先用分块乘法权重定位一个较宽的含值区间，随后只在该区间内检验阈值。当两侧对同一阈值的切割都能继续时，至少一侧的策略中心须移动，或本轮产生足够大的抽样误差。前一种损失由总相对熵预算 $D$ 支付，后一种损失由跨轮误差界控制。第一层整线负担得起时，可以并行检验全部阈值；当半径升高时，顺次收缩区间能节省查询。相反方向的证明将附录 A.5.2 的隐藏前缀嵌入一个四块博弈，只需很小的特殊行组质量就能维持可检测的值差。两种计量在定理 D 的范围内给出相同阶数。参数与证明见\hyperlink{strict-rate-proof}{附录 H.2}。
+
+\paragraph{精细估值尚余多大差距？}
+取 $D=x/y$，它最终超过每一个固定 $\gamma>0$ 对应的 $x^{1-\gamma}$。对于
+$1\le\alpha\le y$，现有上下界为
+\[
+ \Omega\!\left(\frac{D}{\sqrt{\alpha y}}\right)
+ \ \le\ R(D,\alpha)\ \le\
+ O\!\left(\frac{D}{\max\{\alpha,\sqrt{\alpha\ln y}\}}\right).
+\]
+取原精度 $\alpha=1$，下表比较三类输入。预算量级为 $O(nx^3)$。下界对任意固定预算系数成立，并且只需二元矩阵；一般行的 $O(x)$ 上界使用充分大的固定系数。该行的必要系数见\hyperlink{endpoint-general}{附录 I.1}。
+\begin{center}
+\small\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+输入条件 & 必要批数 & 充分批数\\
+\midrule
+$D\le x^{1-\gamma}$，固定 $0<\gamma<1$ &
+$\Omega_\gamma(1+D/\sqrt y)$ & $O_\gamma(1+D/\sqrt y)$\\
+$D=x/y$ & $\Omega(x/y^{3/2})$ & $O(x/(y\sqrt{\ln y}))$\\
+任意矩阵（$D=x$） & $(\sqrt2-o(1))x/\sqrt y$ & $O(x)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{现有困难实例能证明多强的下界？}
+对于 $D=x/y$ 和 $D=x$，构造下界时要区分两种已知的博弈值。允许把构造中的每个有理收益 $z$ 展成任意一个每行、每列均恰含 $ez$ 个 $1$ 的 $e\times e$ 二元块。按构造复制列并补齐维数，复制时沿用同一编码，最后任意打乱物理行列次序。在得到的整个实例族上，仍有算法在 $O(D/\sqrt{\alpha y})$ 批、逐路径 $o(nx^3)$ 次查询内区分这两个值（$1\le\alpha\le y$）。原因是对一组相位取均值仍可读出原表系数，算法据此逐段恢复前缀。因此若要借助下界收窄以上区间，仅在这个困难族内部改变这类编码和排列，能得到的批数已经达到上限。\hyperlink{strict-lift-proof}{附录 H.3} 给出可用的公开参数及解码步骤。
+
+\smallskip\noindent 一般矩阵的少批估值误差界已在原模型中完成形式化，涵盖二元与有理输入。带熵承诺的推广在本版保留书面证明。

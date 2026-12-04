@@ -1,0 +1,164 @@
+\pdfbookmark[2]{G.3 Which first-layer entries determine local payoffs?}{s4-mask}
+\hypertarget{mask-certificate}{}\subsection*{G.3\quad Which first-layer entries determine local payoffs?}
+We use the layers and local strategy sets of \hyperlink{multiscale-estimation}{Appendix F.4}.
+The sample in that algorithm must work for all local strategies, including those selected after
+observing the transcript. Which first-layer entries must an algorithm read to give such a
+guarantee? The following finite bound allows an arbitrary query order, private randomness,
+and any payoff predictor based on the transcript.
+
+Let $R_0,C_0$ be the nonempty first-layer action sets, and let $R,C$ be the unions of the
+row and column action sets over all layers. These sets and the predictor may depend on the
+private random tape and on the transcript observed so far. Fix $0<\beta\le 1$ such that
+$\beta\le b_i$ at every layer. Put
+\[
+   S=(R_0\times[n])\cup([n]\times C_0).
+\]
+A report is accurate if, on the same random tape, its predicted payoff is within $\eta$ of
+the true payoff for every pair of local strategies.
+
+\noindent\textbf{Proposition (Cost of uniform local payoff prediction).}
+Suppose that $0\le\eta<\beta/2$, that the entries are independent uniform bits, and that
+the private random tape is independent of the input. For every integer $k\ge0$,
+\[
+    \Pr\{\text{accurate report and at least }k\text{ unread entries in }S\}\le 2^{-k}.
+\]
+In particular, if the report is accurate with probability at least $2/3$ on every matrix,
+there is an input and a successful execution on which the algorithm reads all its first-layer
+rows and columns in full. An action sampled more than once is counted only once.
+
+\textbf{Proof.} Fix $i\in R_0$ and $j_0\in C_0$. The prediction for these two pure strategies
+determines $A_{ij_0}$ whenever the report is accurate, since $2\eta<1$. For any column $j$,
+let the column player choose $j_0$ with probability $1-\beta$ and $j$ with probability
+$\beta$. This is a feasible local strategy, since it places at most $\beta$ mass outside
+any layer. The payoff is $(1-\beta)A_{ij_0}+\beta A_{ij}$. Once the anchor bit is known,
+the two possible values of $A_{ij}$ give payoffs that differ by $\beta>2\eta$. At most one is
+consistent with the prediction. Interchanging rows and columns recovers each full column
+indexed by $C_0$. Thus an accurate report determines every bit in $S$.
+
+Fix a private random tape and a possible transcript. These fix the report and its set $S$.
+Every assignment to the unread entries yields the same adaptive query transcript. If $u$ bits
+in $S$ remain unread, at most one assignment to those bits is consistent with an accurate
+report. On any transcript with $u\ge k$, the conditional probability of success under the
+uniform input distribution is therefore at most $2^{-u}\le 2^{-k}$. Average over the
+transcript and the private random tape.\hfill$\square$
+
+If all pools are fixed and $R\times C$ is revealed for free, there are still
+\[
+    D=|R_0|(n-|C|)+(n-|R|)|C_0|
+\]
+first-layer entries outside that rectangle. Let only these $D$ bits vary independently.
+The same count shows that if every execution reads at most $q\le D$ of these bits, some
+matrix has success probability at most $2^{q-D}$. For $\beta=b_H=10B/x$ as in
+Appendix F.4, errors of order $1/x$ lie in the stated range for all sufficiently large
+dimensions.
+
+\subsubsection*{The cost of estimating the local game value in one batch}
+Can an algorithm save the cost of reading full first-layer rows and columns if it only
+estimates the local game value? First consider a single batch. Keep the pools fixed,
+write $m=|R_0|$ and $L=n-|C|>0$, and take $\beta=b_H\le1$. Set every entry in the
+columns of $C$ to $1$. Each remaining column contains a $1$ only in a hidden first-layer
+row $i$. This matrix has local value $1$. Changing a single entry $(i,j)$ to $0$, for
+$j\notin C$, reduces the local value to $1-\beta$. Indeed, pure row $i$ obtains at least
+$1-\beta$ against every local column strategy. The column strategy placing masses $1-\beta$
+and $\beta$ on $j_0\in C_0$ and $j$, respectively, pays exactly $1-\beta$ against every row.
+
+Suppose a one-batch algorithm estimates the local value within $\eta<\beta/2$ with
+probability at least $2/3$ on every input. Couple its executions on the two matrices by
+using the same private random tape. Both estimates are correct with probability at least
+$1/3$. On this event the outputs must differ, and the answers can differ only if the
+algorithm queries $(i,j)$. Each $(i,j)\in R_0\times([n]\setminus C)$ therefore has
+inclusion probability at least $1/3$, since the batch is selected before any answers are
+observed. Summing gives an expected cost of at least $mL/3$ for this strip alone. Every
+entry of the small rectangle $R\times C$ is $1$ on this input family, so the bound also
+holds if the rectangle is revealed in advance. This expected cost is attainable on the
+family. With probability $1/3$, read the entire strip and distinguish the two values
+exactly. Otherwise, guess one of the two values uniformly. The success probability on
+each input is exactly $2/3$.
+
+On the same family, two batches suffice to compute the value exactly with at most $m+L$
+entries. Choose any column outside $C$ and read its $m$ entries in $R_0$. If they are all
+zero, this is the modified column. Otherwise the unique $1$ identifies row $i$. A second
+batch reads that row in all $L$ outside columns and distinguishes the two values. On the
+unmodified (strong) matrix, the true local gap of any candidate $(p,q)$ is exactly
+$\beta(1-p_i)$. Pure row $i$ earns $1$ against $q$, and the column player can reduce the
+payoff of $p$ to $1-\beta+\beta p_i$ by placing mass $\beta$ on any outside column and
+the rest on $j_0$. Thus a single candidate chosen from the common all-ones core has local
+gap strictly below $\beta/2$ for at most one hidden row $i$. Now publicly set a row outside
+$R$ to all ones in both matrices. Both global values become $1$, while the local values are
+$1$ and $1-\beta+\beta^2$, respectively. When $2\eta<\beta(1-\beta)$, the same count gives
+the one-batch expected lower bound $mL/3$ even if the common global value is known.
+
+\textbf{Fixing the input before sampling the initial pools.}
+Let $16\le d\le n$, and suppose the first-layer row set contains $d$ indices drawn
+independently and uniformly from $[n]$, with replacement. All layer action sets are
+determined by a private random tape independent of the input. The algorithm may use its
+tape to choose at most $n/16$ complete columns, read them for free, and select one paid
+batch based on the answers. For this preview to cover $R\times C$, all columns in $C$ must
+be included in the free allowance. The target is the local value defined by \emph{the sampled
+pools}. If the algorithm achieves error at most $\eta<\beta/2$ with probability at least
+$2/3$ on every binary matrix, then its per-execution cap $q$ on paid entries satisfies
+\[
+                                q\ \ge\ nd/256 .
+\]
+For each fixed $0<\varepsilon\le1$, the parameters in
+\hyperlink{multiscale-estimation}{Appendix F.4} satisfy $16\le d_0\le n$ for sufficiently
+large dimensions, and the total number of sampled columns is at most $n/16$. Thus, when
+this step is run on its own from a uniform center, estimating the random local value in
+one paid batch requires $\Omega(nd_0)$ entries even if these columns are revealed for free.
+
+To prove the bound, partition the $n$ rows as evenly as possible into $M=\lfloor d/16\rfloor$
+groups. All columns consist of ones except for a special column $j$. This column is all
+zero in the weak matrix. In the strong matrix it is $1$ exactly on some group $g$. If the
+first layer hits $g$, the strong matrix has local value $1$. On the weak matrix the column
+player can place at least $\beta$ mass on $j$, so the local value is at most $1-\beta$.
+The first layer hits each fixed group with probability at least $8/9$, since each group
+contains at least $n/(2M)$ rows and the miss probability is at most
+$(1-1/(2M))^d\le e^{-8}$. Even if the pools are correlated with the other private random
+choices, the probability on the common tape of both estimates being correct and the first
+layer hitting $g$ is at least $1/3-1/9$.
+
+Fix the random tape and consider the entries queried after an all-ones preview. The preview
+columns cover at most $Mn/16$ group--column pairs $(g,j)$, and the paid entries touch at
+most $q$ additional pairs. For any pair touched by neither, the strong and weak matrices
+yield the same output. Summing the preceding probability bound over all $Mn$ pairs gives
+$q\ge Mn(1/3-1/9-1/16)\ge nd/256$. This argument uses independence of the initial action
+pools from the input. If earlier paid answers have revealed the special column, the count
+no longer applies directly. On this family, reading any full first-layer row either reveals
+the special column or exhibits a feasible all-ones row. In the first case, reading that
+column reconstructs the full matrix. In the second, the algorithm can immediately report
+local value $1$.
+
+\subsubsection*{What can one batch certify for a selected candidate?}
+Suppose the rectangle $R\times C$ has been read in full, and the algorithm uses its
+finite transcript to select a pair $(p,q)$ of local strategies. Each local strategy places
+at most $\rho=b_H$ total mass outside its side of the rectangle. Use a fresh random seed
+independent of the preceding transcript. Conditional on the transcript, take independent
+draws within each group from its specified distribution. The four groups may share the same
+seed. On the column side, draw $k$ indices from $q$ and another $k$ from $q$ conditioned
+on the complement of $C$. On the row side do the same for $p$ and $R$. Read these full rows
+and columns in one batch, paying for at most $4nk$ additional entries on every tape. If
+a tail has zero mass, omit its conditional sample.
+
+For $i\in R$, compute $\sum_{j\in C}q_j A_{ij}$ exactly and estimate the remaining term by
+the mean payoff on the conditional column sample multiplied by $q(C^{\mathrm c})$. For
+$i\notin R$, estimate $(Aq)_i$ by the sample mean from the full distribution. Denote the
+resulting vector by $\hat u$, and similarly use the row samples to estimate $p^\top A$ by
+$\hat v$. Conditional on the transcript used to choose the candidate, the fresh samples
+have the specified laws. Take $k=\lceil\tau^{-2}\log(8n/\delta)\rceil$. By Hoeffding's
+inequality and a union bound, all sample means have error at most $\tau$ with probability
+at least $1-\delta$. On this event the coordinates in $R$ have error at most $\rho\tau$,
+and all remaining coordinates have error at most $\tau$. Every local row strategy puts
+at most $\rho$ mass on these remaining coordinates, so its expected payoff has error at
+most $2\rho\tau$. The same estimate holds on the column side.
+
+Let $P,Q$ be the local strategy sets. From the transcript compute
+$\widehat G=\max_{p'\in P}\langle p',\hat u\rangle-\min_{q'\in Q}\langle\hat v,q'\rangle$.
+On the event above, this estimate differs from the candidate's true local gap by at most
+$4\rho\tau$. Take $\tau=e/(16\rho)$. If $\widehat G\le e/2$, the true gap is at most
+$3e/4$, and every candidate with true gap at most $e/4$ passes the test. With $e=1/(4x)$
+as in Appendix F.4, the test costs $O(nB^2\log(n/\delta))$ entries. Incorporating it into
+a value estimation algorithm still requires finding a candidate that passes or controlling
+the number of retries after rejection.
+
+\par\Needspace{7\baselineskip}
+\input{scalar_gap}

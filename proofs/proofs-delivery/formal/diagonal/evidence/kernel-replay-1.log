@@ -1,0 +1,15 @@
+checked DiagGridProb
+checked DiagonalCoarse
+checked DiagCoarseStage
+checked DiagWindowExecution
+checked DiagTrialEnd
+checked DiagPolicyRound
+checked DiagParamFacts
+checked DiagFiniteUpper
+checked DiagParameter
+checked DiagonalDraws
+checked DiagActualDraws
+checked DiagTotals
+checked DiagonalGateParameters
+checked DiagFrontBridge
+checked DiagonalValueMain

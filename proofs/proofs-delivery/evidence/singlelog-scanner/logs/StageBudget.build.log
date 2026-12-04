@@ -1,0 +1,2 @@
+'Paper01.Upper.StageBudget.total_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.Upper.StageBudget.rounded_batch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,20 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "jobs": 1,
+  "modules": {
+    "FareyDyadic": {
+      "source_sha256": "87e12a43ba1ebccab11716878496edce304d9894b12127914de995ce9b1fb8c9",
+      "object_sha256": "5ba18383220903812208e4243ff3b780c6282d937d79a6a63ee811de0638459e",
+      "output": ""
+    },
+    "FareySeparation": {
+      "source_sha256": "98d2825b49e0bfcb9021ee084e3a30a06c2f8d8007d041260ad7c9467e6983a2",
+      "object_sha256": "2aecfb52c9b741350f44272fb8b12c8c7aa72d5208d273c25ca2e5828aa071e7",
+      "output": "'Paper01.FareySeparation.separation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareySeparation.sharp_pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareySeparation.least_positive_difference' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  },
+  "kernel": [
+    "checked FareyDyadic",
+    "checked FareySeparation"
+  ]
+}

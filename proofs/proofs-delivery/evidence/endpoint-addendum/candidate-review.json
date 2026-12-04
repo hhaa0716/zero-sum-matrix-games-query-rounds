@@ -1,0 +1,64 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "Endpoint14.BatchSample": {
+      "source_sha256": "5ef84d131e56eee620fc5ec3ee2a4a1ad2183a00f970c8f4946415f426219413",
+      "dependencies": [],
+      "status": "strict compile passed",
+      "returncode": 0,
+      "olean_sha256": "9d884563df437594aa27654e67a3ede46824be8142ca169631a05302da8cd205"
+    },
+    "Endpoint14.Coupling": {
+      "source_sha256": "8555badb75e9d9bca37d392b16e4b335b83c4b0f11f617c7fe00e4474764d9fe",
+      "dependencies": [],
+      "status": "strict compile failed",
+      "returncode": 1
+    },
+    "Endpoint14.Projection": {
+      "source_sha256": "05516a7b85eab328cba6ad2617938ae80914a25b7d40bad1edd7c8944c922e5d",
+      "dependencies": [],
+      "status": "strict compile passed",
+      "returncode": 0,
+      "olean_sha256": "0df4f2a5c8286e4a29a5c8b6da89629ac2a3c10c988e8502300e5b2c67150116"
+    },
+    "Endpoint14.ReplayPhase": {
+      "source_sha256": "39597b5f38258b462c61bb2d8385c6ee31680f003113d46ddf3ed24178821a60",
+      "dependencies": [],
+      "status": "strict compile passed",
+      "returncode": 0,
+      "olean_sha256": "d8e872885722613f7eed94b395756fc3579916abfbf9bddc43e28062b8224817"
+    },
+    "Endpoint14.TreeInstance": {
+      "source_sha256": "35b6ee2ea640aea93c8ef56538ee9af07d5b62a6a661fe3db4c138420ea5ceb3",
+      "dependencies": [],
+      "status": "strict compile passed",
+      "returncode": 0,
+      "olean_sha256": "e7efc97515b755871d2a5dbe53cf2a047a39ecaee060af982db4fe5f9886a47f"
+    },
+    "Endpoint14.WordFamily": {
+      "source_sha256": "408a01fadbeb3ebeaa8638f0bbef3fe03434bf3def694baaea7d4015c943c6ca",
+      "dependencies": [],
+      "status": "strict compile passed",
+      "returncode": 0,
+      "olean_sha256": "a0e91612918a703ea8c2882ffeaa07c6055f4f43fe13c503a915368e78bcd342"
+    },
+    "Endpoint14.TreeWeights": {
+      "source_sha256": "df5e16d22f2b676954b7e9f65560feb3e6615b803f13bc30b52d7038370357d3",
+      "dependencies": [
+        "Endpoint14.WordFamily"
+      ],
+      "status": "strict compile passed",
+      "returncode": 0,
+      "olean_sha256": "7865988c2a43a01044b72c449cdf0cb57a5010a540572661197ac64c3cdc9f4e"
+    },
+    "Endpoint14.TreeDual": {
+      "source_sha256": "c2e6745e0fada8c639c7067a211620a17adf12433568f063e92f6cca2ec936b2",
+      "dependencies": [
+        "Endpoint14.TreeWeights"
+      ],
+      "status": "strict compile passed",
+      "returncode": 0,
+      "olean_sha256": "20a25d655fce07a5813b47c324bf060d51c440e991500b5a6569077c6df30e3c"
+    }
+  }
+}

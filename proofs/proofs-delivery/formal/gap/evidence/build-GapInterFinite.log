@@ -1,0 +1,1 @@
+'Paper01.GapInterFinite.finite_hard' depends on axioms: [propext, Classical.choice, Quot.sound]

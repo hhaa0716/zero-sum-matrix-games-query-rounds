@@ -1,0 +1,12 @@
+{
+  "CoinAveraging": "95a1488d5efb68318240be45a5f9c6538e03230cb8891b12d6b98b61b8c73d36",
+  "CollisionBound": "f48d1ded610f45ec3ec6f12f0e4b55d07e994b813932aa57ca2f3f2db6652a68",
+  "ColumnSampling": "7656284ebc3cdd719aebab0af6cbaf6a9dcfb75c45bcd2f40e86b0d12e41d2d8",
+  "CommonSubgradient": "9d88a469d247f0b3c04ad0ce7ab0345b073f2ef702e665aff63db449526ccc4f",
+  "CostPadding": "5863dcad55d6d20c04d6a5f41d272a7af0e220459d2cc474bafa2ae2e8e71988",
+  "CrossAsymptotic": "e65963119343a5cdaec4234018a970bf24d5a65012f71239a41dbdf209057bb8",
+  "CrossAverage": "e21e247adca129e644bc48b7b26a882f8116c85a3d74a59a11d86e0ee1b8bf6d",
+  "CrossBudget": "2be530b24e4f7e9e1bed155bd66207344b5a3578220f974f2ccb3942a3e06dab",
+  "CrossCells": "d0440b01817453bf89fcb7623b24e8f8a5b9a1e3eddc08825f416e0af859e6df",
+  "CrossCoins": "e9627d451e1db48bb92094efc8b238f5286bc175914129f9f814da064592ba9d"
+}

@@ -1,0 +1,6 @@
+'Paper01.Graph.RegularLift.simulate_lift_first_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.Graph.RegularLift.decode_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.Graph.RegularLift.extend_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.Graph.RegularLift.column_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.Graph.RegularLift.active_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.Graph.RegularLift.simulate_lift' depends on axioms: [propext, Quot.sound]

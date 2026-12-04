@@ -1,0 +1,3 @@
+'Paper01.GapEndSymmetry.sound_from_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapEndSymmetry.value_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapEndSymmetry.upper_readout' depends on axioms: [propext, Classical.choice, Quot.sound]

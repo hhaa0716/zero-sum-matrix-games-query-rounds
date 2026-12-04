@@ -1,0 +1,8 @@
+MODULE	TwoLineOptimal
+THEOREM	TwoLineOptimal	RankCheck.TwoLineOptimal.exactly_two._proof_1_2	propext,Quot.sound
+THEOREM	TwoLineOptimal	RankCheck.TwoLineOptimal.Joint._proof_2	propext
+THEOREM	TwoLineOptimal	_private.TwoLineOptimal.0.RankCheck.TwoLineOptimal.resources	propext,Classical.choice,Quot.sound
+THEOREM	TwoLineOptimal	RankCheck.TwoLineOptimal.radius._proof_1	propext
+THEOREM	TwoLineOptimal	RankCheck.TwoLineOptimal.exactly_two._proof_1_1	propext,Quot.sound
+THEOREM	TwoLineOptimal	RankCheck.TwoLineOptimal.Joint._proof_1	propext
+THEOREM	TwoLineOptimal	RankCheck.TwoLineOptimal.exactly_two	propext,Classical.choice,Quot.sound

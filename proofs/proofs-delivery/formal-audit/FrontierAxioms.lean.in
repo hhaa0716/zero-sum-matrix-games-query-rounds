@@ -1,0 +1,36 @@
+open Lean
+
+run_cmd do
+  let env ← getEnv
+  let modules : Array Name := __MODULES__
+  let mut allLocal : Std.HashSet Name := {}
+  let mut sources := #[]
+  for m in modules do
+    let some idx := env.getModuleIdx? m | throwError "missing module {m}"
+    let d := env.header.moduleData[idx.toNat]!
+    sources := sources.push (m,d)
+    for n in d.constNames do allLocal := allLocal.insert n
+  let mut seenExternal : Std.HashSet Name := {}
+  let mut count := 0
+  let mut skipped := 0
+  for (m,d) in sources do
+    for n in d.constNames, ci in d.constants do
+      count := count + 1
+      unless n == ci.name do throwError "mismatched stored name in {m}: {n}"
+      if ci.isAxiom then throwError "raw local axiom in {m}: {n}"
+      if ci.isUnsafe || ci.isPartial then skipped := skipped + 1
+      let mut deps := ci.type.getUsedConstants
+      if let some v := ci.value? true then deps := deps ++ v.getUsedConstants
+      match ci with
+      | .inductInfo v => deps := deps ++ v.ctors.toArray
+      | .recInfo v =>
+        for r in v.rules do deps := (deps.push r.ctor) ++ r.rhs.getUsedConstants
+      | _ => pure ()
+      for k in deps do
+        if allLocal.contains k || seenExternal.contains k then continue
+        unless (env.find? k).isSome do throwError "missing external reference in {m}/{n}: {k}"
+        let axs ← collectAxioms k
+        unless axs.all (fun a => a == `propext || a == `Classical.choice || a == `Quot.sound) do
+          throwError "unexpected external axioms in {m}/{n} via {k}: {axs}"
+        seenExternal := seenExternal.insert k
+  IO.println s!"raw frontier OK: {modules.size} modules, {count} declaration occurrences, {allLocal.size} distinct names, {seenExternal.size} external constants, {skipped} unsafe or partial occurrences"

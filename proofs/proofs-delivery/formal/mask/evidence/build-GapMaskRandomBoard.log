@@ -1,0 +1,2 @@
+'Paper01.GapMaskRandomBoard.strong_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapMaskRandomBoard.weak_w' depends on axioms: [propext, Classical.choice, Quot.sound]

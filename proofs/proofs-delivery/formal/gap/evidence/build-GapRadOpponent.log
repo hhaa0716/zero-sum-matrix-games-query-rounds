@@ -1,0 +1,1 @@
+'Paper01.GapRad.arbitrary_opponents_of_hinge' depends on axioms: [propext, Classical.choice, Quot.sound]

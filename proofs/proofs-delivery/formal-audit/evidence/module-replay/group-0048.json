@@ -1,0 +1,14 @@
+{
+  "NearSampling": "56fe2b451db9b46df78b58c88fdc4c5d4eb98335b91b516fe28c92fbb4ae48b1",
+  "NearSamplingAggregate": "04db34f12531d1cca96ca73a773a404a10b1a1ef17a4854f097cce7b9c25d0a1",
+  "NearSamplingColumns": "790048af02388a0a279b3cdb7eabcb1063b3119e808ebeba32df27107f39ea1b",
+  "NearSamplingNested": "03dd8f6879d52a353a52dd9964ff600b26cb2c40e628c233f789cfbae4b949fd",
+  "NearSamplingRows": "d53cd61123f37c4178e27c98adac406703e57dddab050643cffc4687855ae2d1",
+  "NearSimulation": "533582b831f7ff5da589c40072b4ed67dde033d419b3c5222e78c1d3b64bb02e",
+  "NearStrong": "f84df5836d30996276412ba4c313acc37e7f419ddba447bb15c1b8c1ca9df30e",
+  "NearUnion": "756df7d7b7184ec6cd2e395a917547aad373efce4fc80d05978be2be5f73887a",
+  "NearWeak": "6f03c571927ca65f8b75417811352746d5bb712f59bab01e3633e8079cf277b4",
+  "NearWeakIdentities": "b541b9f16d1801fcc8a7a9e4b4455c5fbdd9b41875289cb3f08049e37850ee1f",
+  "NeedleBoard": "8c0d431353fed232cdef6235249f4a502f72541488880b99a35fb633fd552206",
+  "NeedleOptimal": "65540814d943a83746b038043cc7999d3e700554ff39af0e07da227c8ac23e7c"
+}

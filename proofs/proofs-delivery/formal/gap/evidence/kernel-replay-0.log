@@ -1,0 +1,12 @@
+checked GapInterDefs
+checked GapProbeMarginal
+checked GapRadGhostProduct
+checked GapEntropy
+checked GapTierFirst
+checked GapTierFirstUse
+checked GapTierCompose
+checked GapEndLowerCost
+checked GapEndUniformMany
+checked GapEndPhaseConfidence
+checked GapEndResult
+checked GapGameDenominator

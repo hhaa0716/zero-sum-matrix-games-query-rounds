@@ -1,0 +1,1 @@
+'Paper01.Graph.RegularScan.regular_scan_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

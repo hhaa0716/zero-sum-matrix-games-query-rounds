@@ -1,0 +1,7 @@
+在 Python 3.11 或更新版、Git、Lean 4.33.1 和已构建的九项锁定外部依赖就绪后运行
+
+python replay_lower.py --tree "<包含 01-201批、01-批数差距、Lean01-NearLinear-Complete 的目录>" --lean-bin "<Lean 4.33.1 的 bin 目录>" --packages "<已有的 .lake/packages 目录>" --out "<尚不存在的输出目录>"
+
+也可将 --tree 及其路径换为 --zip 和交接档案《01-201批下界与上界探索.zip》的路径。脚本复制本项目源码到新的工作区，核对文件摘要、工具链和全部外部依赖的 Git 提交，然后运行 lake --no-cache build。它分别核对类型检查中的两个主定理、135 条公理输出，并用 LeanChecker 对 48 个数学模块重放。输出目录的 evidence/verification.json 仅在所有核验成功后生成。Lean 自带的 LeanChecker 从已编译的导入环境重核指定模块的各条声明。
+
+默认会编译目标所需的本地路径依赖。如有已经核验且源码、构建配置与锁文件逐字节相同的旧工程，可额外传入 --gap-cache "<旧 01-批数差距/Lean 目录>" 和 --cross-cache "<旧 Lean01-NearLinear-Complete/lean 目录>"。脚本会在复制旧依赖的 .lake/build 前逐一核对源码与配置，并将所复用 .olean 的 SHA-256 记入 evidence/cold-start.json。本次独立运行使用了这两个选项。本次新下界项目的 49 个本地源文件（48 个证明模块及 1 个汇总驱动）均从空的本项目构建目录编译。

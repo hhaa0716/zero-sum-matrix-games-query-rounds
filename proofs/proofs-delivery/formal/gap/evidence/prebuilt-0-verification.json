@@ -1,0 +1,426 @@
+{
+  "overall_exit": 0,
+  "initial_gap_objects": 0,
+  "build_order": [
+    "GapInterDefs",
+    "GapInterFinite",
+    "GapInterCost",
+    "GapInterMain",
+    "GapRationalReadout",
+    "GapRationalProtocol",
+    "GapRationalSparseGeometry",
+    "GapRationalScale",
+    "GapGameLP",
+    "GapExtremeMax",
+    "GapRationalDirectional",
+    "GapRationalMinor",
+    "GapRationalVertex",
+    "GapBoundedCramer",
+    "GapGameDenominator",
+    "GapRationalSparse"
+  ],
+  "roots": [
+    "GapInterMain",
+    "GapRationalSparse"
+  ],
+  "endpoints": {
+    "Paper01.GapInterMain.upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterMain.lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterFinite.finite_hard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterCost.rates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalSparse.uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalSparse.growing_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalSparse.promise_of_sparse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "started_utc": "2026-11-27T01:10:30.987101+00:00",
+  "finished_utc": "2026-11-27T01:30:31.626528+00:00",
+  "source_sha256": {
+    "GapBoundedCramer.lean": "11a9c622dfa52c2d208e4d3cf096db0f313108b9f6166f4cd381bc40e8d32d8c",
+    "GapExtremeMax.lean": "0ee8817412f17a8e7653f9647ac0038672bd0d7bb6f2565538f4eca810778b0d",
+    "GapGameDenominator.lean": "03b800ef645f4b5a4ceed8307b5e85b474fb01bcc07bc9412d14be191706a5ba",
+    "GapGameLP.lean": "5214ad5aee20518af6dbfc4e2da2c27acf2bf6783ddf67c3c10c44b792444836",
+    "GapInterCost.lean": "dfdb3e5b65584735f117ea10a2ed9781d461197ac35965eb094581cadee01445",
+    "GapInterDefs.lean": "b4a85826484d2242e1609d3e59823dbbaa162a882869b1d48e9581926ebd7de7",
+    "GapInterFinite.lean": "685cea772ac159da959c6c6db1fc0a18004dfec7ba9478a63b8236f78ee6dab9",
+    "GapInterMain.lean": "f2b62779431a01fd3d0d4bf78322cc5a27f33fe8fc1dd986761756b7ba3b03b4",
+    "GapRationalDirectional.lean": "3e5fc0f278297660b26be030d976e1cfcb16ee0ff9aa272e07b23a93beb4f7b3",
+    "GapRationalMinor.lean": "1e886d7497c0ac68baf23da5798e905b32a42a50556cc0a909e623a17df306b5",
+    "GapRationalProtocol.lean": "d993df5904f5bbde5d8bef562e43fae635152a227e6891377a980f9cfe1af2b5",
+    "GapRationalReadout.lean": "1e18b4dd8ca6bf87c323659b89027e05da8a5bb593e9fde9abcff0c3f3440713",
+    "GapRationalScale.lean": "8207a8511f9af763f9f1d329d0016c0449ec27f26debd727a6aec10e059afa35",
+    "GapRationalSparse.lean": "5b8987365e7210d8cc125c9efed14d8d4fa4ac5e1260f0671865b309ebc725f4",
+    "GapRationalSparseGeometry.lean": "13ca9325de63cea4641ab1c4dd1f446f45e660045280d6ac46d44ae73bb28a48",
+    "GapRationalVertex.lean": "e44eccc57358a4c7422a31a0cb2345bb6a2847449e298c8e5119358d5fca7b43",
+    "lake-manifest.json": "d6adbdd637907e57380acd1e58761f30cb9ac298f4ac0f100c8ef7d33e4a8fdb",
+    "lakefile.toml": "eee055369e04c994271dae1605dd3b8c46492c83e6e5bc688fdf1a8dbdfcfb2a",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "object_sha256": {
+    "GapInterDefs": "3ecaad909165e0798c86e122ab6851c3af98decff4b57bc1698cf98cccc4a670",
+    "GapRationalReadout": "28ef5656ed34416c25ac741f0da78bef18788b13526b2d6c40e699a330dd5d71",
+    "GapRationalSparseGeometry": "5e9b3caf60e598ca6bee6a5745286898e25c0eef773bf19178147a7106373e35",
+    "GapInterFinite": "fe5c29f86671497f72914e7b28e0e5930fe98f5962dc6fd47c46ac7d1f4131f9",
+    "GapInterCost": "a37322fbf4f47913e270baa4ea4e7aef44aab45ce7fab19f041613b5386f1ad5",
+    "GapRationalProtocol": "ab84c9ee3bc2071d9bb94cf6a16d1fc02454acabace55e34213a310bccc8deb2",
+    "GapRationalScale": "77168c33ce94242b4c910d05d14cea1cc7c41e616fc181ef6b0888ba0a2e9659",
+    "GapInterMain": "750d9805f87d24b685ae38df6859e184dd3b25600996e6c555ad2127155c2128",
+    "GapGameLP": "420072485919d6e34901fd51ed7677daa4460c86e371423ed07b6fa968184497",
+    "GapExtremeMax": "e799fd6de1cc0ceec2536e610c3ab0bb600808b86346eac90c95fe89b9be48ad",
+    "GapRationalDirectional": "86d2f1ff362e03f7cc809cf5c7b8abac6431ed17ff679f5c5070f56913bf16f8",
+    "GapRationalMinor": "1d605976126f3049f131453fec7488ec2d6ce02ecac3a0faabfb308d1359c4d1",
+    "GapBoundedCramer": "ad75fd42a32d99531543843d918a17cda6a1f61754673b15e0ef4f71acf4a452",
+    "GapRationalVertex": "4c888531e2b2f9911f06281c3bcbf62d54b2cf098b5ded4f7719051f561fd3ac",
+    "GapGameDenominator": "6fd5d5b06dfaeff5ae915bc9f816d4b0627db80e718ebc978cbe5e31aa1f3d71",
+    "GapRationalSparse": "b39bca3cf5b82382ca57461c5a4ec01821a680d1583685c8258b673fc367493f"
+  },
+  "public_axioms": {
+    "GapRationalMinor.exists_int_minor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapBoundedCramer.coordinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapBoundedCramer.coordinate_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapBoundedCramer.det_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapExtremeMax.coordinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapExtremeMax.endpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapGameDenominator.rational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapGameDenominator.rectangular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapGameLP.coeff.eq_1": [
+      "propext"
+    ],
+    "Paper01.GapGameLP.coeff.eq_2": [
+      "propext"
+    ],
+    "Paper01.GapGameLP.coeff.eq_3": [
+      "propext"
+    ],
+    "Paper01.GapGameLP.coeff.eq_4": [
+      "propext"
+    ],
+    "Paper01.GapGameLP.coeff.eq_5": [
+      "propext"
+    ],
+    "Paper01.GapGameLP.coeff.eq_6": [
+      "propext"
+    ],
+    "Paper01.GapGameLP.coeff_abs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapGameLP.compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapGameLP.mem_region": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapGameLP.optimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapGameLP.rhs.eq_1": [],
+    "Paper01.GapGameLP.rhs.eq_2": [],
+    "Paper01.GapGameLP.rhs.eq_3": [],
+    "Paper01.GapGameLP.rhs.eq_4": [],
+    "Paper01.GapGameLP.rhs.eq_5": [],
+    "Paper01.GapGameLP.rhs_abs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterCost.rates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterFinite.fine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterFinite.finite_hard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterFinite.mesh_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterFinite.mesh_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterFinite.out₀.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterFinite.out₁.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterFinite.pilot_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterFinite.precision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterFinite.rule₀.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterFinite.rule₁.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterMain.lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapInterMain.upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalProtocol.postprocess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalProtocol.uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalProtocol.val.congr_simp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalReadout.approximate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalReadout.decode.eq_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalReadout.decode_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalReadout.precision_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalReadout.precision_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalReadout.separation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalScale.consequences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalScale.factorial_fourth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalSparse.growing_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalSparse.promise_of_sparse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalSparse.uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalSparseGeometry.column_bracket": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalSparseGeometry.mean_complement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalSparseGeometry.row_bracket": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalSparseGeometry.saddle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalVertex.direction_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Paper01.GapRationalVertex.tight_rows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "predecessor_libraries": {
+    "tight": {
+      "count": 46,
+      "sha256": "79784db46f21808b4f3067460c91105ad5bd3df61667e2c0868ee42d9c86c691"
+    },
+    "diagonal": {
+      "count": 30,
+      "sha256": "4b019557c796f144c609bb02ed6cec484a0a27c58ce064498bc1ff49c62931b1"
+    },
+    "frontier": {
+      "count": 107,
+      "sha256": "e74bb9f7c29f15243241304fb6ff28f76d0219a6b7f5d0f6721fe221ba91a437"
+    },
+    "base": {
+      "count": 286,
+      "sha256": "4c0c68e15bc81dfb6079c3794a1820969ead7550081afd99ac25f9a55392f975"
+    }
+  },
+  "predecessor_source_registry": {
+    "tight": {
+      "count": 49,
+      "sha256": "2d610a7eff73aad838c3e0ad5179d5a88b0b4c1db37db917652485455167e41f"
+    },
+    "diagonal": {
+      "count": 33,
+      "sha256": "2afa271a8ac587bb1a1271768f77b46bdad6e29e5b918174862438cd4c8a01c4"
+    },
+    "frontier": {
+      "count": 110,
+      "sha256": "637fd1e9fe2e9066761e5261f7b2f7b4266777978de929fca48888218cfd3d8f"
+    },
+    "base": {
+      "count": 289,
+      "sha256": "3b8297f8c784301ed8d9aef1529abd9fad3d398c18722c4842df08877e87a13d"
+    }
+  },
+  "predecessor_source_bundle_sha256": "09fe88a869334007c213ebb1f2f14e28e5864328b034451ec7ab987a8dce9575",
+  "external_revisions": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "kernel_replayed": [
+    "GapBoundedCramer",
+    "GapExtremeMax",
+    "GapGameDenominator",
+    "GapGameLP",
+    "GapInterCost",
+    "GapInterDefs",
+    "GapInterFinite",
+    "GapInterMain",
+    "GapRationalDirectional",
+    "GapRationalMinor",
+    "GapRationalProtocol",
+    "GapRationalReadout",
+    "GapRationalScale",
+    "GapRationalSparse",
+    "GapRationalSparseGeometry",
+    "GapRationalVertex"
+  ]
+}

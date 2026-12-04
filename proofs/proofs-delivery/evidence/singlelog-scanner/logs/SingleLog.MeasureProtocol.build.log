@@ -1,0 +1,2 @@
+'Paper01.SingleLog.Protocol.performance_of_causal_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.Protocol.zero_error_expected' depends on axioms: [propext, Classical.choice, Quot.sound]

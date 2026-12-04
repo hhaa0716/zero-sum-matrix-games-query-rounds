@@ -1,0 +1,5 @@
+'Paper01.SingleLog.ScannerMain.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.ScannerMain.tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.ScannerMain.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.ScannerMain.classical_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.ScannerMain.classical_all_margins' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,662 @@
+{
+  "base_package": "Lean01-NearLinear-Complete/lean",
+  "base_sha256": "abc388f38ee3c0ff54c961a5603dd5ed370cf03727b7d67e49a79abc2621629f",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "dependency_revisions": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "new_module_olean_directory_initially_empty": true,
+  "cached_base_source_and_configuration_verified": true,
+  "default_build_exit": 0,
+  "audit_build_exit": 0,
+  "warnings_as_errors": true,
+  "print_axioms_exit": 0,
+  "kernel_replay_method": "installed LeanChecker.replayFromImports",
+  "kernel_replay_exit": 0,
+  "kernel_replayed_modules": [
+    "FloorUpper",
+    "GuardCollision",
+    "GuardExpected",
+    "GuardForced",
+    "GuardHardRisk",
+    "GuardNoisePayoffs",
+    "GuardNoiseRisk",
+    "GuardPairPayoffs",
+    "GuardPayoffs",
+    "GuardReplay",
+    "GuardScale",
+    "GuardTraceRisk",
+    "MixtureObstruction",
+    "TunedOriginal",
+    "TunedUpper",
+    "VerifiedWindow"
+  ],
+  "fresh_kernel_replays_this_build": [
+    "GuardScale",
+    "GuardForced",
+    "VerifiedWindow"
+  ],
+  "replay_reused_after_checking_unchanged_transitive_sources": [
+    "FloorUpper",
+    "GuardCollision",
+    "GuardExpected",
+    "GuardHardRisk",
+    "GuardNoisePayoffs",
+    "GuardNoiseRisk",
+    "GuardPairPayoffs",
+    "GuardPayoffs",
+    "GuardReplay",
+    "GuardTraceRisk",
+    "MixtureObstruction",
+    "TunedOriginal",
+    "TunedUpper"
+  ],
+  "build_summaries": [
+    "Build completed successfully (3813 jobs).",
+    "Build completed successfully (3813 jobs)."
+  ],
+  "accepted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "theorems": [
+    {
+      "module": "FloorUpper",
+      "name": "BinaryReduction.FloorUpper.admissible",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "FloorUpper",
+      "name": "BinaryReduction.FloorUpper.strict_slack",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "FloorUpper",
+      "name": "BinaryReduction.FloorUpper.window",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardCollision",
+      "name": "Paper01.GuardCollision.fixed_batch_count",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardCollision",
+      "name": "Paper01.GuardCollision.fixed_batch_probability",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardCollision",
+      "name": "Paper01.GuardCollision.one_cell",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardExpected",
+      "name": "Paper01.GuardExpected.comparison",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardForced",
+      "name": "Paper01.GuardForced.for_fixed_depth",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardForced",
+      "name": "Paper01.GuardForced.forced",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardForced",
+      "name": "Paper01.GuardForced.one_percent",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardForced",
+      "name": "Paper01.GuardForced.strong_batches",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardHardRisk",
+      "name": "Paper01.GuardHardRisk.hard_gap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardHardRisk",
+      "name": "Paper01.GuardHardRisk.hard_value",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardNoisePayoffs",
+      "name": "Paper01.GuardNoisePayoffs.counted_binary",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardNoisePayoffs",
+      "name": "Paper01.GuardNoisePayoffs.gap_forces_mass",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardNoisePayoffs",
+      "name": "Paper01.GuardNoisePayoffs.margin",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardNoisePayoffs",
+      "name": "Paper01.GuardNoisePayoffs.secure",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardNoisePayoffs",
+      "name": "Paper01.GuardNoisePayoffs.separated",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardNoisePayoffs",
+      "name": "Paper01.GuardNoisePayoffs.value_bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardNoiseRisk",
+      "name": "Paper01.GuardNoiseRisk.layer_ratio",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardNoiseRisk",
+      "name": "Paper01.GuardNoiseRisk.markov_ratio",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardNoiseRisk",
+      "name": "Paper01.GuardNoiseRisk.risk_budget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardNoiseRisk",
+      "name": "Paper01.GuardNoiseRisk.terminal_risk",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardPairPayoffs",
+      "name": "Paper01.GuardPairPayoffs.counted_pair",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardPayoffs",
+      "name": "Paper01.GuardPayoffs.board_le_guard",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardPayoffs",
+      "name": "Paper01.GuardPayoffs.first_discrepancy",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardPayoffs",
+      "name": "Paper01.GuardPayoffs.guard_binary",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardPayoffs",
+      "name": "Paper01.GuardPayoffs.guard_gap_mass",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardPayoffs",
+      "name": "Paper01.GuardPayoffs.guard_separated",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardPayoffs",
+      "name": "Paper01.GuardPayoffs.guard_values",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardPayoffs",
+      "name": "Paper01.GuardPayoffs.lift_value",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardReplay",
+      "name": "Paper01.GuardReplay.prefix_answer",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardReplay",
+      "name": "Paper01.GuardReplay.real_answer",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardReplay",
+      "name": "Paper01.GuardReplay.replay",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardReplay",
+      "name": "Paper01.GuardReplay.same_prefix",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardReplay",
+      "name": "Paper01.GuardReplay.sizes_mono",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardReplay",
+      "name": "Paper01.GuardReplay.visible",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardScale",
+      "name": "Paper01.GuardScale.first",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardScale",
+      "name": "Paper01.GuardScale.fit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardScale",
+      "name": "Paper01.GuardScale.inner",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardScale",
+      "name": "Paper01.GuardScale.ratios",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardScale",
+      "name": "Paper01.GuardScale.sizes_eq",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardScale",
+      "name": "Paper01.GuardScale.tail",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardScale",
+      "name": "Paper01.GuardScale.thresholds",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardTraceRisk",
+      "name": "Paper01.GuardTraceRisk.agrees",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "GuardTraceRisk",
+      "name": "Paper01.GuardTraceRisk.risk_trace",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "MixtureObstruction",
+      "name": "Paper01.MixtureObstruction.all_phase_mixtures",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "MixtureObstruction",
+      "name": "Paper01.MixtureObstruction.binary",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "MixtureObstruction",
+      "name": "Paper01.MixtureObstruction.first_marks",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "MixtureObstruction",
+      "name": "Paper01.MixtureObstruction.local_saddle",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "MixtureObstruction",
+      "name": "Paper01.MixtureObstruction.private_income",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "MixtureObstruction",
+      "name": "Paper01.MixtureObstruction.subsequent_marks",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "MixtureObstruction",
+      "name": "Paper01.MixtureObstruction.uniform_attains",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "TunedOriginal",
+      "name": "BinaryReduction.TunedOriginal.admissible",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "TunedOriginal",
+      "name": "BinaryReduction.TunedOriginal.nonreciprocal_window",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "TunedOriginal",
+      "name": "BinaryReduction.TunedOriginal.paper01_tasks",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "TunedOriginal",
+      "name": "BinaryReduction.TunedOriginal.strict_ceiling_slack",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "TunedUpper",
+      "name": "BinaryReduction.TunedUpper.aux_le_one",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "TunedUpper",
+      "name": "BinaryReduction.TunedUpper.aux_pos",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "TunedUpper",
+      "name": "BinaryReduction.TunedUpper.complete",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "TunedUpper",
+      "name": "BinaryReduction.TunedUpper.near_linear",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "VerifiedWindow",
+      "name": "BinaryReduction.VerifiedWindow.one_percent",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "VerifiedWindow",
+      "name": "BinaryReduction.VerifiedWindow.window",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "sha256": {
+    "TunedUpper.lean": "811b7bedf4c0935812c4208aea7f9dc6dfe9dad50df600b7a2f4cf098e016e21",
+    "TunedOriginal.lean": "9f77e38a7c4ab74a385891645cca82e8a2747e9e304d431904ba74d4efbff9f2",
+    "FloorUpper.lean": "e68879f99c3e1f28cfbd35d1f9057e4c3960d24189313f05c692f01e00a89ff7",
+    "MixtureObstruction.lean": "e2c484b1669c09c3732c865d767014fe3249efb58d89129feaa0c2d150bb3fa9",
+    "GuardPayoffs.lean": "f97ce4f41bcff635ce53fbbcbf1d01abf8ea6f63ea3c65beaf96379c8e17e2f8",
+    "GuardReplay.lean": "eac1771b5d7b46f90f688952b6c9a3fedf6d9afbaf6a02f3e605f935366033cf",
+    "GuardCollision.lean": "990586424ffbe8d750d4f4c16a363cc3e5c39e401f07016ece184c07b0cafbcd",
+    "GuardNoiseRisk.lean": "3e4027ce01afb5779ed023289ae1a7b6f6580555a024a3655bba77c0ee8c5a15",
+    "GuardNoisePayoffs.lean": "386a5a0a896c2f6b55a3a3e38eecccef9cb8738c8dee3a656f50eea2adc2c988",
+    "GuardTraceRisk.lean": "926375a3255fe7ad84270f6a7d04eb04618a944751cb143e21c25cc800540ec3",
+    "GuardHardRisk.lean": "2b4a75bf84ab41a028d3d288dd131c76986958a531f5edffb5380a0faedaa2a0",
+    "GuardExpected.lean": "238a6a74b0a439deac96e6a354575466e1b0b2fdf0f5b9b7ed1e8472612969ab",
+    "GuardPairPayoffs.lean": "bb2657252a64e824350b226dc2bc759b9e24cbe7f311f1adc4c6613e7d992876",
+    "GuardScale.lean": "029a61fb01f41a045abb9bede7b8b297956f9e95d564f83fca97010e1b9c6641",
+    "GuardForced.lean": "d9afb8e951e60541b963a460f5fb6e35759b1f76f81b3cca28b78f2891158bf4",
+    "VerifiedWindow.lean": "124e8cae96bb050389787ea2ae189a8d9bf15665fe43332a3d576a3301b7ce7e",
+    "BatchGapAudit.lean": "3c0d4d2f88f9c5f0a2ef3feea868eafd1f1e74c7e205175176b89cceb284a62a",
+    "lakefile.toml": "6d18bbc086d13f4888fb69be23c81e00f0e87ce157f6298cef47ee5db03eea62",
+    "lake-manifest.json": "b3a1f7c21a3f4d01ca4eaf7a07b87958727ed62cf9cd791b0fae302624876e2a",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "README.md": "a748982cbf757928d8e02af7f617d2b9134a776425bd4a835a52c4ab68581f5b",
+    "axioms.txt": "1d7a7db8f1b65f1046aaf4bf34b589278eb990a375862868d92a6482a4e20c0a",
+    "kernel-replay.txt": "a74f081bd12f40207259f0f1a013c8b4de4afcd3b741f448e9b199668ea5a662"
+  },
+  "checked_utc": "2026-11-26T18:16:52.131224+00:00"
+}

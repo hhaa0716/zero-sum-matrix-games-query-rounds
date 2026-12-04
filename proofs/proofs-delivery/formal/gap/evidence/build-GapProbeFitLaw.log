@@ -1,0 +1,3 @@
+'Paper01.GapProbeFitLaw.conditional_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapProbeFitLaw.stage_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapProbeFitLaw.first_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'Paper01.TightParams.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.TightParams.tail_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.TightParams.resources' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,14 @@
+{
+  "FrontCoarseZero": "69a5302eadfd0afe6f238fcf7afb905b9c72fb6dc04894d16ffa2be6b4ee6023",
+  "FrontConcreteCore": "620365b042a1dabeab392333c6b360b99021fd71aa15ec150115391af8094ae4",
+  "FrontConcreteK": "a904603bdc988dc83fe21209c16eb0e58ad7d4141f8a7c0985926ae97002708e",
+  "FrontCover": "9de58d38f2f966f8cf0ad55b548108d7156ff3463259cc89e0d4053fbfb14083",
+  "FrontCritical": "21473233853ddd8098239571dde686ee131d121f42b28fb406926ed6c119da00",
+  "FrontDeadlineCost": "1085981217bd24bcd53a2e9a14d226b507701a8cb3c9c59ca2d65c28975c49ae",
+  "FrontDigitBoard": "75f083282bfca0f3376b757c629fbf3c931463e77a570473f866b90ba8d21c60",
+  "FrontDigitCoupling": "fda47707619038b1b65097bbccb877a828fc47f9063902b2c4977ee0491feff2",
+  "FrontDigitLocal": "1347a99dd157b99c4dc00aeb97ecd2128dc275220df033d5e7c51d34e6c5e799",
+  "FrontDigitTrace": "217e32c83464210dd8aec06deac17f49a5d8e6cc590e56a53446bdb2a82da67f",
+  "FrontEncoding": "faffbc9ca707964c776c3c8aa2fddf72c1ba3bd91d88b39cb85453832c9c0206",
+  "FrontExponentFloor": "9d62a9eb242f9c4a3013e1e4906daf5e2ef09b8e13e53264847dc5bc46226b26"
+}

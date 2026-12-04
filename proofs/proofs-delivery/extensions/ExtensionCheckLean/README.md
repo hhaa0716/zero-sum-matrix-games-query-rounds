@@ -1,0 +1,44 @@
+# Appendix K and L, finite models
+
+This Lean 4.33.1 project accompanies the Chinese and English versions of paper 01. Run `lake build` for the self-contained mathematical modules with the packages pinned by `lake-manifest.json`. Historical interfaces for adaptive queries and game values appear in additional source files under `bridges/`.
+
+## Certified statements
+
+* At the start of Appendix K, `Paper01.ExtensionCheck.RectOriginal.game_value` and `full_gap` apply to all finite nonempty action sets and all payoff tables. They give the exact value and full-gap identities for complementing and transposing a matrix. For every rational table, each private tape, every history-dependent rule and decoder, and every batch horizon, `joint_event` identifies the two joint-success events under the swap. `entry_cost` preserves the length of every complete paid transcript, and `cached_cost` preserves the number of distinct addresses.
+* The combined Appendix K.3 theorem is `Paper01.ExtensionCheck.RectOneBatchMain.all_tasks`. Its `logarithmic` corollary gives the normalized limit pλ at s=1/ln N when M/(ln N)³ tends to λ>0. Its task-specific endpoints are `Paper01.ExtensionCheck.RectValueOptimal.vanishing` (value) and `Paper01.ExtensionCheck.RectStrategyOptimal.vanishing` (strategy and joint tasks). Fix any success threshold p in [0,1]. Along every sequence of positive rectangular sizes N,M with both sides tending to infinity and nonnegative accuracies tending to zero, the infimum feasible expected query budget divided by NM tends to p. The feasible set quantifies over algorithms in the original one-batch model with arbitrary private probability spaces and per-input success. Both the binary and the rational [0,1] input classes are covered. `RectStrategyOptimal.fixed` gives the strategy and joint conclusions for every fixed accuracy strictly between zero and one.
+* For the degree-one star forests in Appendix L, `Paper01.StarForest.Original.adjacency_original` constructs rules and decoders before quantifying over the square Boolean adjacency table. For every positive side length and every integer centre cap k ≥ 2, on inputs with one neighbour per column and at most k active rows it finds the maximum matching size in at most 2k−2 batches and a maximum matching in at most 2k−1 batches. On every Boolean table the costs are bounded by the corresponding batch count times the side length. Repeated cells are included in these costs. The decoder reads the accumulated history alone. `compiled_rule_correct` proves exact conservation of its line-tree cost after compilation into `Paper01.Adaptive.Rule`.
+* For the exceptional-degree family in Appendix L, `Paper01.Graph.DegreeException.zero_query_size` supplies a single constant size decoder. For every square table with at most d+1 active rows, all degrees d or d+1, at least one full-degree candidate column, and at least d+1 columns, it proves the existence of a matching of size d+1 and bounds all matchings by d+1.
+
+* The regular-degree reduction in `Paper01.Graph.RegularLift` applies to any degree-one source graph and any finite number of new rows that are adjacent to every column. It duplicates one fixed original column as many times as there are new rows. `extend_maximum` and `decode_maximum` transfer maximum witnesses both ways, increase the maximum size by exactly that number, and permit any maximum matching on the enlarged graph. `simulate_lift` and `simulate_lift_first_reads` preserve the simulated answer state on each batch and bound both total and distinct physical reads in the reduction.
+
+* `Paper01.Graph.RegularEndToEnd.fixed_degree_upper` proves the deterministic upper bounds for every graph in which each column has degree d and at most k rows are active, with 1 ≤ d < k. For R rows and C columns, finding the size takes at most 2(k−d) batches and R(k−d)+Ck cell requests. Returning a maximum matching takes at most 2(k−d)+1 batches and R(k−d+1)+Ck requests. The algorithm uses the answers of completed batches. The counts in this theorem quantify over the promised graphs. In the original transcript model, `Paper01.Graph.RegularOriginal.fixed_degree_original` imposes the same fee ceilings on every Boolean input by truncating unaffordable batches. It preserves both correct outputs on the promised graphs.
+* For the exceptional-degree graphs, `Paper01.Graph.HiddenSearch.ExceptionGraph.appendix_L_matching_lower` takes every probability space of private tapes, every b ≥ 1, and every tape-dependent adaptive rule/decoder which returns a maximum matching with probability at least p on each graph in the specified family. The success events are measurable and the first-read costs integrable. At least one graph with d public rows and a single hidden extra edge among h candidate columns has expected cost at least (b+1)[p(n−d)h−1]/(2b) when the candidate set is nonempty and n ≥ d+1. The proof counts new candidate cells on each deterministic all-negative path and then integrates over tapes. The historical bridge `Paper01.Graph.HiddenSearch.ExceptionGraph.Original.all_inputs_matching_lower` recovers the order and repetitions of the actual address-list transcript and transfers this lower bound to rules that meet the promise on every admissible input.
+
+* `Paper01.Graph.ExceptionScanOriginal.randomized_original` supplies an input-independent randomized rule for the upper direction for the exceptional-degree graphs. For every candidate set of h columns, b ≥ 1, h ≥ 1 and n ≥ d+1, and for every p in [0,1], it gives an actual maximum matching with success mass p on every admissible input in at most b batches. Its expected number of cell requests, including repetitions, is at most pn[d+1+h(b+1)/(2b)+1/2].
+
+* The exceptional-degree matching endpoint is `Paper01.Graph.ExceptionOptimal.appendix_L`. Its optimum is the infimum of feasible worst-input expected first-read charges for actual historical rules, decoders and private probability spaces. For fixed d, any p in [0,1] and h tending to infinity, the cost divided by nh equals p(b+1)/(2b) up to an error tending to zero uniformly in the side length, the batch count b ≥ 1 and the public candidate labels. The explicit `uniform_remainder` bound is (d+2)/h for every n>d and nonempty candidate set. The finite proof uses a uniform cyclic shift of the candidate order, which gives each designated full column a uniform position.
+
+## Reproduce
+
+First rebuild the historical modules using the bundle's `formal-audit` instructions. Use its `objects` directory as the historical import path. Supply a new output directory.
+
+```text
+python verify.py --bin "/path/to/lean-4.33.1/bin" --packages "/path/to/project/.lake/packages" --historical-objects "/path/to/historical-build/objects" --out "./fresh-extension-check"
+```
+
+The command checks pinned third-party Git revisions, rebuilds every source in this project using a new local object directory and strict warnings, invokes `Lean.replayFromImports` separately for each object, and records object and source hashes. The final declaration audit lists all local theorems and their transitive axioms in `theorem-axioms.tsv`; it rejects local axioms and dependencies outside `propext`, `Classical.choice` and `Quot.sound`. Per-module receipts permit `--resume` in the same output directory. The optional `--module StarOriginal` selects the degree-one theorem and its dependencies. The optional `--min-free-gib` sets the Windows memory headroom for starting a new compiler or kernel process. The proof bundle also provides `verify_extensions.py` for an independent rebuild, full transitive axiom inventory and kernel replay with checked historical inputs.
+
+The frozen run rebuilt and kernel-replayed all 38 distributed Lean sources. Modules were checked in separate empty local object directories; matching receipts were reused only after validating source, object, dependency and kernel-log hashes. A final joint audit enumerated 736 local theorem declarations, including compiler-generated auxiliary declarations. Their transitive axiom union is `propext`, `Classical.choice` and `Quot.sound`. The full receipt and per-module raw logs are in `evidence/all-modules/`; `evidence/frozen-sources.json` records all source hashes.
+
+## Scope
+
+Appendix K.1 (aspect ratios) and K.2 (the short-side threshold and its parallel-path construction) require further end-to-end proofs. The present project includes their orientation reduction and proves the one-batch asymptotic in K.3. In Appendix L the fixed-k lower bounds require the adaptive hidden-prefix distributions. The growing-k result additionally requires the stopping, accounting and limit arguments. The fixed-k upper algorithms, the regular-degree reduction, the zero-query exception result and the optimal exceptional-degree matching cost have the scopes given above.
+
+
+
+
+
+
+
+
+

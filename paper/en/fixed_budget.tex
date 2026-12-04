@@ -1,0 +1,82 @@
+Theorem A gives the order of the round complexity jointly in $a$ and $s$. For fixed $a$, we can also make the dependence on accuracy and logarithmic factors in the dimension explicit. We give two algorithms. The first samples a set of rows at the start of each threshold test. When the payoff estimates are accurate, it flags each row at most once during the test. The second samples rows in groups according to the number of times they have been flagged and applies to every fixed $0<a<1$.
+
+\textbf{Theorem A.1 (Explicit upper bounds for a fixed query exponent).} Given $0<a<1$ and $0<s<1$, a randomized algorithm returns, with probability at least $2/3$ in a single run, both a strategy pair with full saddle-point gap at most $s$ and a value estimate with absolute error at most $s/2$. Every run uses at most $O_a(s^{-1/2})$ rounds and $n^{1+a}\operatorname{poly}_a(1/s,\log(2n))$ entry queries. A second algorithm uses $O(s^{-1/2})$ rounds and $O_s(n^{3/2}\log(2n))$ queries. Conversely, suppose an algorithm succeeds with probability at least $2/3$ on each input and, at each fixed accuracy, its worst-case expected query count is $o(n^2)$. As $s\downarrow0$, even estimating the value alone to error $s$, or finding a strategy pair alone with each player's regret at most $s$, requires $\Omega(s^{-1/2})$ rounds.
+
+We prove both upper bounds below. The lower bound for degree-two matrices in Appendix B applies with value tolerance $s$ and also with regret tolerance $s$ for each player, giving the final assertion.
+
+\pdfbookmark[2]{A.1 Sampled rows and local games}{sub-a-1}
+\hypertarget{fixed-local}{}\subsection*{A.1\quad Sampled rows and local games}
+Given a threshold $v$ and tolerance $e$, the algorithm returns either a row strategy that guarantees at least $v-e$ against every column or a column strategy under which every row earns at most $v+e$. We first bound how many row constraints a candidate column strategy can violate, then bound its payoff at each step.
+
+\textbf{Lemma A.1 (Simultaneous bound on violating rows).} Given a nonempty row set $G$, a threshold $v$, and $0<\eta,\delta,\xi<1$, sample $O(\eta^{-1}[\delta^{-2}\log^2(2n)+\log(2/\xi)])$ rows independently and uniformly from $G$, or read all rows of $G$. With probability at least $1-\xi$, every $y\in\Dlt$ satisfying $A_i y\le v+\delta$ on the sample satisfies
+$|\{i\in G:A_i y>v+3\delta\}|\le\eta |G|$.
+
+\textit{Proof.} Each $y$ admits an empirical strategy on $k=\lceil2\delta^{-2}\ln(4n)\rceil$ draws whose payoffs differ from those of $y$ by less than $\delta/2$ simultaneously on all rows \pr{8}\pr{9}. There are at most $n^k$ such strategies. For each empirical strategy, consider the rows of $G$ on which its payoff exceeds $v+2\delta$. A sample of $\lceil\eta^{-1}(k\ln n+\ln(1/\xi))\rceil$ rows hits every such set of relative size greater than $\eta$ with the stated probability. If $y$ is feasible on the sampled rows, its empirical strategy earns less than $v+2\delta$ on each of them. Every row on which $y$ earns more than $v+3\delta$ belongs to the corresponding set. This gives the claimed bound on its relative size.
+
+Fix a candidate value $v$. Let $B$ be the set of rows read in full and let $K(B)=\{p\in\Dlt:A_Bp\le v\one\}$. If $K(B)$ is empty, the finite minimax theorem gives a row strategy supported on $B$ whose payoff against every column is strictly greater than $v$. If $K(B)$ is nonempty, let $p$ minimize over $K(B)$ the potential $F$ from Lemma 2 of Appendix A.4, and set $r=(p+\one/n)/2$. This center $p$ can be computed by linear programming. Set $D=2^{8+\lceil a\log_2(2n)\rceil}$. Sample a set $J$ of columns from $r$ as in Lemma 1 and read them in full. Define $M$ to agree with the true payoffs on the rows of $B$ and the columns of $J$, and set every other entry to $1$. For this matrix, solve the local game
+\[
+ Y=\{y\in\Dlt:A_By\le(v+\delta)\one\},\quad
+ w=\min_{y\in Y}\max_i(M y)_i
+   =\max_{x\in\Dlt}\min_{y\in Y}x^\top M y .
+\]
+Write $y_t,x_t$ for optimal column and row strategies at this step, respectively, and $w_t=w$ for the local value. Since $A\le M$, we have $\max_i(Ay_t)_i\le w_t$. Draw $O(\delta^{-2}\log(2n/\xi))$ row indices independently from $x_t$ to form an empirical strategy $\hat x$. With probability at least $1-\xi$, we have $\|(\hat x-x_t)^\top M\|_\infty\le\delta$. In the next round, read the rows in the support of $\hat x$ in full and add them to $B$. In the same round, sample the same number of columns from $y_t$ and read them in full. Use the sample means to estimate $A_i y_t$ for every row. With probability at least $1-\xi$, all estimates are within $\delta$ of their true values. Flag each row whose estimate exceeds $v+4\delta$.
+
+\textbf{Movement of the center bounds the local value.} Let $B'\supseteq B\cup\operatorname{supp}\hat x$ be the set of fully read rows at the next step. If $K(B')$ is nonempty, let $q$ be its center and set
+$u_j=\min(q_j,Dr_j)$ and $h=\sum_j(q_j-Dr_j)_+$. Lemma 1 gives a vector $\tilde u$ supported on $J$ with the same total mass as $u$. The column strategy $z'=\tilde u+q-u$ satisfies $A_Bz'\le(v+\delta)\one$, so $z'\in Y$. On the intersection of the sampling events above,
+\[
+ w\ \le\ x_t^\top M z'\ \le\ \hat x^\top Mz'+\delta
+ \ \le\ \hat x^\top A q+2\delta+h\ \le\ v+2\delta+h .
+\]
+The third inequality uses $M\tilde u=A\tilde u$, $\|A(\tilde u-u)\|_\infty\le\delta$, $0\le M-A\le1$, and $\|q-u\|_1=h$. The last follows from $q\in K(B')$ and $\operatorname{supp}\hat x\subseteq B'$. Lemma 1 holds simultaneously for all vectors satisfying the coordinate bounds, so it applies even when the answers in the current round determine $q$.
+
+Let $B_t$ denote the set of fully read rows when the center is chosen at step $t$. If all $T+1$ feasible regions are nonempty, then $K(B_{t+1})\subseteq K(B_t)$. For the above choice of $D$, Lemma 2 of Appendix A.4 gives $\sum_{t=1}^T h_t\le C_a$, where $C_a=8/a$. Since $w_t\le v+2\delta+h_t$, it follows that
+\[
+  \sum_{t=1}^T\bigl((w_t-v)_++\delta\bigr)\le C_a+3T\delta .
+\]
+After the queries at step $T$, also check $K(B_{T+1})$. If it is empty, use the row strategy supported on $B_{T+1}$ as the certificate.
+
+\pdfbookmark[2]{A.2 Flagging each row at most once}{sub-a-2}
+\hypertarget{fixed-once}{}\subsection*{A.2\quad Flagging each row at most once}
+First fix $a=1/4$. Before each test of a threshold $v$, sample
+\[
+ K=\left\lceil C\sqrt n\,[\delta^{-1}\log(2n)+\sqrt{\log(2/\xi)}]\right\rceil
+\]
+rows uniformly from all rows and read them in full to form the initial set $B$. Here $C$ is a sufficiently large absolute constant. If $K\ge n$, read the entire matrix. If $K<n$, take $\eta=K/n$ in Lemma A.1. On the event in that lemma, every candidate strategy satisfying $A_i y\le v+\delta$ on the sampled rows has $A_i y>v+3\delta$ on at most $K$ rows. If all empirical payoff estimates are also accurate, every flagged row lies among these at most $K$ rows, and the true payoff on each unflagged row is at most $v+5\delta$. If more than $K$ rows are newly flagged in a step, the algorithm stops and reports failure. Otherwise, in the next round it reads all newly flagged rows in full and adds them to $B$. Once a row belongs to $B$, every subsequent column strategy earns at most $v+\delta$ on that row, so accurate estimates never flag it again.
+
+\textbf{Amortizing a single violation in the mixture.} Suppose all $T+1$ feasible regions are nonempty. Take $e_t=(w_t-v)_++\delta$ and let $\bar y$ mix the $y_t$ with weights proportional to $1/e_t$. Fix any row. It is flagged at most once, and even at that step its true payoff is at most $w_t\le v+e_t$. Thus
+\[
+ \max_i A_i\bar y\le v+5\delta+\left(\sum_{t=1}^T1/e_t\right)^{-1}
+ \le v+5\delta+\frac{C_a+3T\delta}{T^2}.
+\]
+The last inequality uses the bound $\sum_t e_t\le 3T\delta+\sum_t h_t$ from Appendix A.1 and the Cauchy--Schwarz inequality $(\sum_t e_t)(\sum_t1/e_t)\ge T^2$. Setting $\delta=e/16$ and $T=\lceil\sqrt{2C_a/e}\rceil$ gives $\max_i A_i\bar y\le v+e$. Each step takes at most three rounds, which read, in order, the column sample, the row and column samples for the two empirical estimates, and the newly flagged rows.
+
+\textbf{Joint output from threshold tests.} Maintain an interval $[\ell,u]$ and two strategies, a row strategy guaranteeing $\ell$ against all columns and a column strategy ensuring that all rows earn at most $u$. Start with $[0,1]$ and arbitrary strategies. Test at $v=(\ell+u)/2$ with $e=(u-\ell)/8$. If the test returns a row strategy, save it and move the lower endpoint to $v-e$. If it returns a column strategy, save it and move the upper endpoint to $v+e$. Each test multiplies the interval width by $5/8$, so the round counts sum geometrically to $O(s^{-1/2})$. When the width is at most $s$, the saved strategies have full gap at most $s$, and the interval midpoint differs from the game value by at most $s/2$.
+
+\textbf{Success probability and query count.} Given $s,n$, we can bound in advance the number of tests, the steps per test, and the total number $N$ of sampling events. Give each event conditional failure probability at most $\xi=1/(6N)$. A union bound gives success probability at least $5/6$ on each input. The algorithm stops whenever the number of flagged rows exceeds the budget, so failed runs also obey the query bound. With $a=1/4$, each run samples and reads $O_s(n^{1/4}\log^2(2n))$ full columns for Lemma 1 and a total of $O_s(\sqrt n\log(2n))$ rows from the initial samples and subsequent flags. Including both empirical estimates, this costs $O_s(n^{3/2}\log(2n))$ entry queries. The family of empirical strategies contributes only the logarithm of its size to the number of samples, which is polynomial in $1/s$. The local games and centers can be computed between rounds by linear programming.
+
+\pdfbookmark[2]{A.3 Grouped sampling and an explicit budget}{sub-a-3}
+\hypertarget{fixed-group}{}\subsection*{A.3\quad Grouped sampling and an explicit budget}
+To handle any fixed $0<a<1$, group rows by the number of times they have been flagged in the current test. Put $H=\lceil1/a\rceil+1$ and $\eta=n^{-a}/T$. At the start of each step, sample within each nonempty group as in Lemma A.1 and add the sampled full rows to $B$. If the required sample size reaches the group size, read the whole group. Then follow Appendix A.1 to test feasibility, compute the center, and read the full rows in the support of the dual strategy $\hat x$. The row payoffs can all be estimated by sampling full columns, so the flag counts can be updated without reading the newly flagged rows in full. If any row is flagged $H$ times, stop and report failure.
+
+Conditioned on the transcript before the round, membership in each group is fixed. If the sampling event of Lemma A.1 holds and all empirical payoff estimates are accurate, the fraction of rows flagged in this step is at most $\eta$ within every group. Write $N_{t,h}$ for the number of rows flagged at least $h$ times in the first $t$ steps, with $N_{t,0}=n$ and $N_{0,h}=0$ for $h>0$. Every row that reaches $h$ flags at this step previously had exactly $h-1$ flags, so
+\[
+ N_{t,h}\le N_{t-1,h}+\eta N_{t-1,h-1}
+ \le n\binom{t}{h}\eta^h .
+\]
+If $n=1$, simply read the sole entry. For $n>1$, taking $h=H$ and using $t\le T$ and $1-aH<0$ gives $N_{t,H}\le n^{1-aH}<1$. On these events, each row is flagged at most $H-1$ times, so the algorithm never stops because of the flag count. Again using the reciprocals of the local errors as mixing weights gives
+\[
+ \max_i A_i\bar y\le v+5\delta+
+ H\left(\sum_t1/e_t\right)^{-1}
+ \le v+5\delta+H(C_a+3T\delta)/T^2 .
+\]
+Taking $\delta=e/[16(H+1)]$ and $T=\lceil\sqrt{2HC_a/e}\rceil$ gives the error bound. In the last step, once the rows supporting the dual strategy have been read in full, it suffices to check the final feasible region. The algorithm only adds constraints to $B$, so Lemma 2 of Appendix A.4 applies to all successive pairs of centers.
+
+Each step has at most $H$ nonempty groups. Each group requires $O(Tn^a[\delta^{-2}\log^2(2n)+\log(2/\xi)])$ sampled rows, and all groups can be sampled and read in the same round. The number of columns needed for Lemma 1 is $n^a$ times a polynomial in $1/\delta,\log(2n),\log(1/\xi)$. Using the interval updates and failure probabilities from Appendix A.2 gives $O_a(s^{-1/2})$ rounds and $n^{1+a}\operatorname{poly}_a(1/s,\log(2n))$ queries. Taking $a=1/2$ also yields a subquadratic budget. The first algorithm samples its initial rows just once per test and has a smaller exponent of $\log(2n)$ in its query bound.
+
+\input{explicit_budget}
+
+\textbf{A zero-error variant with an expected query budget.} Run the preceding algorithm with target gap $s/2$ and total failure probability $\zeta=(2n)^{-3}$. If it returns candidate strategies, each player draws $O(s^{-2}\log(2n))$ actions independently from their strategy to obtain an empirical pair $(\hat x,\hat y)$. In one round read the rows and columns in their supports in full and compute
+\[
+ L_*=\min_j(\hat x^\top A)_j,\qquad H_*=\max_i(A\hat y)_i .
+\]
+Since $\val(A)\in[L_*,H_*]$, if $H_*-L_*\le s$, return $(\hat x,\hat y)$ and $(L_*+H_*)/2$. If the algorithm obtains no candidate pair or the gap exceeds $s$, read the rest of the matrix in one more round and compute an exact saddle point and its value. Conditional on the candidate strategies, Hoeffding's inequality ensures that each player's empirical payoffs are simultaneously accurate to $s/4$ against all pure opposing actions, with failure probability at most $\zeta$ for each player. When both estimates are accurate and the candidate pair meets the target, the empirical gap is at most $s$. Thus the probability of reading the rest of the matrix is at most $3\zeta$. There are at most two extra rounds. Reading the rows and columns in the empirical supports and the expected cost of at most $3n^2\zeta$ for reading the remaining entries both fit within the stated query bound.

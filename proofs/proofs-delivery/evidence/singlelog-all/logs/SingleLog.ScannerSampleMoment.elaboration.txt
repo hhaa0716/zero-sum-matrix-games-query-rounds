@@ -1,0 +1,2 @@
+'Paper01.SingleLog.ScannerSampleMoment.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.ScannerSampleMoment.actual_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]

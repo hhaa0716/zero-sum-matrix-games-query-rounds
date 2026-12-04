@@ -1,0 +1,14 @@
+{
+  "DiagonalDraws": "b1f18609e73d054db2f3cbdc85d1a8a52aa517b74d1305b72966b1c293f5b6e2",
+  "DiagonalGateParameters": "296e31542a348de5168bb05cfa083a06c164957db64721ad7e8d8cbc05a7dbfb",
+  "DiagonalInterpolate": "f57c22e313b12c1d4ea0feee05d563d557b0e2816f4a53ff0e685af3f6bd0b99",
+  "DiagonalValueMain": "3258f10b6f55f914dfde0f776fcbcc96e65e095d7d0f7c8b89168c2bcadccf07",
+  "DrawApplications": "fa0fe5fb28b2c4315a70d9828c56220e336b84ce78121415e0f04184e2600204",
+  "DrawCounts": "5bd357d1e7811f044d31e6d6da76fb12b18ef58a7b2cda497139dff277c6889e",
+  "DyadicCount": "f450e024bf5cc506eabf4228eb3aec6ba4891d0c42321c8a204c8702565d1378",
+  "DyadicParameters": "eb1e3d336b5bb918fa2983863a35c113df38dabb1fa3d4106e4ef1eedc8f10fa",
+  "EarlyPublic": "9317cd5bb515b9ba05b9717d06eb66474d5e4996fb68724e1d0f9b7ec0c84480",
+  "EarlyPublicCausal": "2250ac70af803b570c3dba4042744fe7d3209882b8aeb71fe39f3befe6e25429",
+  "EarlyPublicDecision": "ab0860f41945ae586c2c16f9b32febd61b16fb346d0d3f241d46cf7826380bfe",
+  "EarlyPublicMeasured": "b2834ef21ae08326bc8f3a3afd0f986c41c1124f02aca940648aed61ec0f9963"
+}

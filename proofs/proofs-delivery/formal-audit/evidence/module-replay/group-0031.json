@@ -1,0 +1,14 @@
+{
+  "GapInterMain": "750d9805f87d24b685ae38df6859e184dd3b25600996e6c555ad2127155c2128",
+  "GapMaskAdaptive": "e5517df31a346b6092366eba1738bbcc40dc7ae02ed9f73706d89faf74995987",
+  "GapMaskAverage": "b5945d1b78d9ce463ee908b508120ba84d168fbb7e6047d96796b0b061e144ed",
+  "GapMaskCube": "6853611c8ac2d75692c573dce7aeca336d0177aba9350abb640f35de21c510b7",
+  "GapMaskExpected": "a0b2072b8df2a2bfd7913d4b3ac3f0a611c4d46df1dc38e4f8c8fc08ac2df8ae",
+  "GapMaskGuard": "6d2d476acfb9735b50c5e95518905d09668ffe8f3f8c75c41fbf0b555cfedc11",
+  "GapMaskGuardMain": "088f04e21f0cf9b14f660ef1b04637944c2342fa2aa6aaf7968a42e331332d0c",
+  "GapMaskLocalValueBoard": "422d47b9e82514c43b199a57873d205510b8df1d6cee3daa60a4eccc41a94483",
+  "GapMaskLocalValueCount": "66f3091f9df91ed98d5c2a3e33ab6e2142ef9edfe7be9e379b1533543433aec0",
+  "GapMaskLocalValueGap": "2043ab9a4838ec95246c987f007c30db70e2bb079f2033ab92d2e01ac16f0e6f",
+  "GapMaskLocalValueMain": "7f187894d292456c5c223a34bb2c70074c125f748cdff6b5d4829fb1349b38b0",
+  "GapMaskMain": "18db1e8bdb5a19fe3632688ea4c5ea258e40c72a7cb624c3f8bd42a91fd2a298"
+}

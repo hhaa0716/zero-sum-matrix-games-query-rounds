@@ -1,0 +1,15 @@
+checked DiagCompose
+checked DiagAlgorithm
+checked DiagParams
+checked DiagWindowDecode
+checked DiagTwoRate
+checked DiagGoodHistory
+checked DiagTrialProbability
+checked DiagFine
+checked DiagCoarseCost
+checked DiagProduct
+checked DiagonalConfidence
+checked DiagSpeed
+checked DiagonalBudgetArithmetic
+checked DiagonalInterpolate
+checked DiagonalBinaryLower

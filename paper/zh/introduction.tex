@@ -1,0 +1,25 @@
+\input{opening}
+\clearpage
+\papersection{2\quad 每阶段两批，怎样保住查询量？}{两批查询与跨阶段累计}{reader-upper}
+\input{read_upper}
+
+\clearpage
+\papersection{3\quad 为什么仅估值也要等这么久？}{隐藏末列与估值下界}{reader-lower}
+\input{read_lower}
+
+\clearpage
+\papersection{4\quad 严格预算下，哪些秩范围已经闭合？}{严格预算与隐藏近似秩}{reader-rank}
+\input{read_rank}
+
+\readhead{按问题查找完整证明}
+{\renewcommand{\arraystretch}{1.16}
+\noindent\begin{tabularx}{\linewidth}{@{}p{.31\linewidth}X@{}}
+\toprule
+\textbf{要核对什么} & \textbf{证明入口}\\
+\midrule
+固定精度的批数 & \hyperlink{mainclaim}{A.5\enspace 完整预算曲线}；\hyperlink{near-cumulative-log}{A.6.1\enspace 近线性上界}；\hyperlink{hidden-last-column}{A.6.2\enspace 仅估值下界}\\
+精度随维数提高 & \hyperlink{diagonalcurve}{F\enspace 对数精度的曲线}；\hyperlink{strict-entropy}{H\enspace 严格预算下的估值误差}\\
+秩的作用 & \hyperlink{rank-structure}{J.1--J.3\enspace 精确秩}；隐藏近似秩见 \hyperlink{j-hidden-net}{J.2}、\hyperlink{j-approx-rank}{J.4--J.6}\\
+复核与验证 & \hyperlink{checks}{D\enspace 有限算例、已核验的 Lean 定理及书面证明的范围}\\
+\bottomrule
+\end{tabularx}}

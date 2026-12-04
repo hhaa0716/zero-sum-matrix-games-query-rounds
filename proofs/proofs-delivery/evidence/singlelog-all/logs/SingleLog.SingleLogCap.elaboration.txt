@@ -1,0 +1,1 @@
+'Paper01.SingleLog.capped_joint_template' depends on axioms: [propext, Classical.choice, Quot.sound]

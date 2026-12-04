@@ -1,0 +1,2 @@
+'Paper01.GapCertCount.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapCertCount.inverse_log' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,39 @@
+\par\Needspace{5\baselineskip}
+\pdfbookmark[2]{I.5 从单侧策略候选池估值}{pool-bookmark}
+\hypertarget{pool-validation}{}\subsection*{I.5\quad 从单侧策略候选池估值}\label{sec:pool-validation}
+
+一份行策略的安全收益是它对最不利纯列的收益。若已有记录给出一组显式行策略，算法只需估出其中最高的安全收益即可利用这份候选池；事先无需知道哪个候选最好。以下界限允许根据已读条目产生候选。
+
+\textbf{候选池验证命题。}
+固定 $A\in[0,1]^{n\times n}$ 及其任一已有查询历史。设历史确定了 $L\ge1$ 份可供抽样的行策略 $p^1,\ldots,p^L$，令
+\[
+ W=\max_{a\le L}\min_{j\le n}(p^a)^\top A e_j,\qquad d(N)=1+\log^*N ,
+\]
+其中 $\log^*$ 为以二为底的迭代对数。对 $0<\varepsilon,\delta<1$，存在验证算法，以至少 $1-\delta$ 的条件概率输出误差至多 $\varepsilon$ 的 $W$ 估计。每条随机路径的新增付费条目为 $O(nL\varepsilon^{-2}(1+\ln(1/\delta)))$，新增批数为 $O(d(n)d(L))$。
+
+\textbf{先看一层淘汰。}
+设有 $N$ 个未知分数。给定历史，每个分数都能在 $B$ 批、至多 $D u^{-2}(1+\ln(1/\rho))$ 次查询内估到误差 $u$，条件失败率至多 $\rho$。同一阶段中，各对象的子程序可以逐批并行。我们估计这 $N$ 个分数的最小值；最大值可对分数取负得到。令
+\[
+ h_0=8,\quad h_{t+1}=2^{h_t/2},\quad M_t=\lceil N2^{8-h_t}\rceil .
+\]
+起初名单含全部 $M_0=N$ 个对象。若 $M_t>1$，估计当前每个分数，保留估计最低的 $M_{t+1}$ 个，平局按编号。取
+\[
+ u_t=\varepsilon 2^{-t-4},\quad \delta_t=\delta 2^{-t-2},\quad
+ \rho_t=\delta_t/(1+M_t/M_{t+1}).
+\]
+记当前最低真分为 $m$。固定一名取得 $m$ 的对象，其估计超过 $m+u_t$ 的概率至多 $\rho_t$。真分高于 $m+2u_t$ 而估到 $m+u_t$ 以下（含等号）的对象数期望至多 $M_t\rho_t$。由 Markov 界，该数达到 $M_{t+1}$ 的概率至多 $M_t\rho_t/M_{t+1}$。这两种例外都未发生时，即使原最优对象被淘汰，留下的对象中也有一个真分至多为 $m+2u_t$。这个计数允许同阶段各估计相关。最终剩一个对象，用误差 $\varepsilon/2$、失败率 $\delta/2$ 复估。因 $\sum_t2u_t\le\varepsilon/4,\ \sum_t\delta_t\le\delta/2$，所得最小值估计满足所需保证。
+
+当 $M_t>1$ 时，有 $M_t\le2N2^{8-h_t}$ 及 $M_t/M_{t+1}\le2^{1+h_{t+1}-h_t}$。各阶段费用相加，至多为常数倍的
+\[
+ DN\varepsilon^{-2}\sum_{t\ge0}4^t 2^{-h_t}
+       \big(h_{t+1}+t+1+\ln(1/\delta)\big).
+\]
+由 $h_t\ge2^{t+3}$ 及 $2^{-h_t}h_{t+1}=2^{-h_t/2}$，总费用连同最后的复估为 $O(DN\varepsilon^{-2}(1+\ln(1/\delta)))$。又因 $h_{t+2}\ge2^{h_t}$，至多 $O(d(N))$ 个阶段就达到 $M_t=1$，共用 $O(Bd(N))$ 批。
+
+\textbf{在固定矩阵上嵌套两层。}
+对指定的 $(a,j)$，独立按 $p^a$ 抽取 $\lceil \ln(2/\rho)/(2u^2)\rceil$ 个行指标并读取对应的第 $j$ 列条目。Hoeffding 界给出一批内的基础估计。每个 $a$ 先用一层淘汰估计所有 $n$ 列中的最低收益；再把这个子程序作为外层的分数估计器，在 $L$ 个候选中求最大值。第二次应用上段结论时，$D=O(n),\,B=O(d(n))$，得到命题。各次新抽样都使用独立于此前历史的随机数，重复地址可直接复用记录。各阶段名单长度和抽样次数都有确定上限，故失败路径也满足所列预算。
+
+\textbf{严格预算下剩下的任务。}
+令 $x=\ln n$，固定 $0<\gamma<1$，取 $\tau=(1-\gamma)/x$。假设前段用 $r$ 批、逐路径 $O(nx^3)$ 次查询生成 $L=O(x)$ 个候选，并逐输入以至少 $9/10$ 的概率使 $W\ge\val(A)-\tau$。在这个事件上，$\val(A)\in[W,W+\tau]$。验证取 $\varepsilon=\gamma/(2x),\ \delta=1/10$，输出 $\widehat W+\tau/2$；其误差至多 $\varepsilon+\tau/2=1/(2x)$。两段同时成功的概率至少为 $81/100$，因为验证保证对每段历史都成立。总费用为逐路径 $O_\gamma(nx^3)$，验证增加的 $O(d(n)d(L))$ 批为 $o(x/\sqrt{\ln x})$。例如 $\gamma=1/4$ 时，候选的安全收益距值 $3/(4x)$ 以内便已足够。一般输入上怎样在 $o(x)$ 批生成这样一组候选，仍然开放。
+
+单层有限轮最优臂识别的 $\log^*$ 现象已有专门研究；随机行动对观测下的极大极小行动识别也有固定置信度算法。这里使用两层淘汰，把同一矩阵已有历史产生的候选换成严格预算内的估值。相关工作见 \href{https://proceedings.mlr.press/v65/agarwal17c.html}{Agarwal、Agarwal、Assadi 与 Khanna（COLT 2017）}及 \href{https://proceedings.mlr.press/v49/garivier16b.html}{Garivier、Kaufmann 与 Koolen（COLT 2016）}。

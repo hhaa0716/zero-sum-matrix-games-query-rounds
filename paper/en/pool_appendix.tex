@@ -1,0 +1,39 @@
+\par\Needspace{5\baselineskip}
+\pdfbookmark[2]{I.5 Estimating the value from one-sided strategy candidates}{pool-bookmark}
+\hypertarget{pool-validation}{}\subsection*{I.5\quad Estimating the value from one-sided strategy candidates}\label{sec:pool-validation}
+
+The security payoff of a row strategy is its payoff against its worst pure column. Given a transcript that specifies a list of row strategies, the algorithm need only estimate the largest security payoff on the list. It need not know in advance which candidate attains it. The following bound allows the candidates to depend on entries already read.
+
+\textbf{Proposition (Validating a candidate pool).}
+Fix $A\in[0,1]^{n\times n}$ and any query history for this matrix. Suppose the history determines $L\ge1$ row strategies $p^1,\ldots,p^L$ from which we can sample. Write
+\[
+ W=\max_{a\le L}\min_{j\le n}(p^a)^\top A e_j,\qquad d(N)=1+\log^*N ,
+\]
+where $\log^*$ is the base-two iterated logarithm. For $0<\varepsilon,\delta<1$, there is a validation algorithm that estimates $W$ to within $\varepsilon$ with conditional probability at least $1-\delta$. On every random path it pays for at most $O(nL\varepsilon^{-2}(1+\ln(1/\delta)))$ additional entries in $O(d(n)d(L))$ additional batches.
+
+\textbf{One level of elimination.}
+Consider $N$ unknown scores. Conditional on the history, each can be estimated to within $u$, with failure probability at most $\rho$, in $B$ batches and at most $D u^{-2}(1+\ln(1/\rho))$ queries. Within each stage the subroutines for different scores can run in parallel, batch by batch. We estimate the minimum of the $N$ scores. Negating the scores gives the maximum. Set
+\[
+ h_0=8,\quad h_{t+1}=2^{h_t/2},\quad M_t=\lceil N2^{8-h_t}\rceil .
+\]
+The initial list contains all $M_0=N$ objects. If $M_t>1$, estimate every score on the current list and keep the $M_{t+1}$ objects with the lowest estimates, breaking ties by index. Take
+\[
+ u_t=\varepsilon 2^{-t-4},\quad \delta_t=\delta 2^{-t-2},\quad
+ \rho_t=\delta_t/(1+M_t/M_{t+1}).
+\]
+Let $m$ be the lowest true score on the current list. Fix an object attaining $m$. The probability that its estimate exceeds $m+u_t$ is at most $\rho_t$. The expected number of objects with true score above $m+2u_t$ and estimate at most $m+u_t$ is at most $M_t\rho_t$. By Markov's inequality the probability that this number reaches $M_{t+1}$ is at most $M_t\rho_t/M_{t+1}$. Outside these two events, at least one retained object has true score at most $m+2u_t$, even if the minimizer itself is eliminated. This argument permits dependence among the estimates within a stage. Reestimate the sole remaining object with error $\varepsilon/2$ and failure probability $\delta/2$. Since $\sum_t2u_t\le\varepsilon/4,\ \sum_t\delta_t\le\delta/2$, this gives the required estimate of the minimum.
+
+When $M_t>1$, we have $M_t\le2N2^{8-h_t}$ and $M_t/M_{t+1}\le2^{1+h_{t+1}-h_t}$. The total cost of the elimination stages is at most a constant times
+\[
+ DN\varepsilon^{-2}\sum_{t\ge0}4^t 2^{-h_t}
+       \big(h_{t+1}+t+1+\ln(1/\delta)\big).
+\]
+Since $h_t\ge2^{t+3}$ and $2^{-h_t}h_{t+1}=2^{-h_t/2}$, the total cost, including the final estimate, is $O(DN\varepsilon^{-2}(1+\ln(1/\delta)))$. Also $h_{t+2}\ge2^{h_t}$, so $M_t=1$ within $O(d(N))$ stages, using $O(Bd(N))$ batches in all.
+
+\textbf{Two levels on a fixed matrix.}
+For a specified $(a,j)$, independently draw $\lceil \ln(2/\rho)/(2u^2)\rceil$ row indices from $p^a$ and read their entries in column $j$. Hoeffding's inequality gives the basic estimate in one batch. For each $a$, one level of elimination estimates the lowest payoff over all $n$ columns. Use this subroutine as the score estimator in an outer elimination to find the maximum over the $L$ candidates. For this second application, $D=O(n),\,B=O(d(n))$, proving the proposition. Each new draw uses randomness independent of the preceding history. Repeated addresses can be read from the transcript. The list lengths and sample counts at every stage have deterministic upper bounds, so the stated budgets hold on failure paths as well.
+
+\textbf{Candidate generation under a hard budget.}
+Let $x=\ln n$, fix $0<\gamma<1$, and set $\tau=(1-\gamma)/x$. Suppose an initial procedure generates $L=O(x)$ candidates in $r$ batches and $O(nx^3)$ queries on every path, with $W\ge\val(A)-\tau$ with probability at least $9/10$ on each input. On this event $\val(A)\in[W,W+\tau]$. Validate with $\varepsilon=\gamma/(2x),\ \delta=1/10$ and report $\widehat W+\tau/2$. Its error is at most $\varepsilon+\tau/2=1/(2x)$ when validation succeeds. The two procedures succeed together with probability at least $81/100$, since the validation guarantee holds conditionally on every first-stage history. The total pathwise cost is $O_\gamma(nx^3)$, and validation adds $O(d(n)d(L))=o(x/\sqrt{\ln x})$ batches. For example, when $\gamma=1/4$, it suffices for one candidate to have security payoff within $3/(4x)$ of the value. Generating such a list in $o(x)$ batches on general inputs remains open.
+
+The $\log^*$ dependence in single-level best-arm identification with finitely many rounds has been studied previously. Fixed-confidence algorithms are also known for identifying maximin actions from stochastic observations of action pairs. Here the two levels of elimination convert candidates obtained from the history of the same matrix into a value estimate under a hard budget. See \href{https://proceedings.mlr.press/v65/agarwal17c.html}{Agarwal, Agarwal, Assadi, and Khanna (COLT 2017)} and \href{https://proceedings.mlr.press/v49/garivier16b.html}{Garivier, Kaufmann, and Koolen (COLT 2016)}.

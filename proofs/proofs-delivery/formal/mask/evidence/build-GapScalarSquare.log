@@ -1,0 +1,7 @@
+'Paper01.GapScalarSquare.depends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapScalarSquare.core_public' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapScalarSquare.candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapScalarSquare.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapScalarSquare.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapScalarSquare.low_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapScalarSquare.high_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

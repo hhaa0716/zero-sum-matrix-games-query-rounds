@@ -1,0 +1,12 @@
+name = "Pair201Audit"
+version = "0.1.0"
+defaultTargets = ["Pair201Audit"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[require]]
+name = "BatchGapAudit"
+path = "../../01-批数差距/Lean"
+
+[[lean_lib]]
+name = "Pair201Audit"
+roots = ["FullAdaptiveUnion", "GeoRectangle", "GeoShell", "GuardGeometry", "GuardGeometryScale", "NoiseConcentration", "NoiseExploreBase", "NoiseExponential", "NoiseExposure", "NoiseFiber", "NoiseLaplace", "NoiseWorld", "NoisyTerminalCharge", "Pair201Audit", "PairAdaptive", "PairBase", "PairBoardFacts", "PairCouple", "PairDeterministic", "PairEndToEnd", "PairEnvelope", "PairExpected", "PairFinite", "PairFiniteInput", "PairFirst", "PairGeneralDeterministic", "PairHardRisk", "PairHiddenMass", "PairLabelRisk", "PairLabels", "PairMappedQuery", "PairNoiseRisk", "PairPadGame", "PairPadTransfer", "PairPowerExtend", "PairRiskCore", "PairRiskCount", "PairScale", "PairScaleLimit", "PairScaleReady", "PairSharperGeometry", "PairSharperHardRisk", "PairSharperPointwise", "PairSharperScale", "PairSharperTransfer", "PairShell", "PairUniform", "PairUniformBase", "PairVisible"]

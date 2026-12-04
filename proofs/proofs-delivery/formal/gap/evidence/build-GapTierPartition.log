@@ -1,0 +1,3 @@
+'Paper01.GapTierPartition.local_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapTierPartition.effective_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapTierPartition.draw_card' depends on axioms: [propext, Classical.choice, Quot.sound]

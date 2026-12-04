@@ -1,0 +1,31 @@
+A value estimator need never construct either player's strategy. The companion paper\pr{14} proves a lower bound using two binary matrices that differ in a single entry. How much can one entry change the value, and how many rounds does it take to find that entry?
+
+\readhead{How one entry changes the value}
+Consider three marked rows. Columns within each group are identical, and all unmarked rows are zero. The groups are hidden from the algorithm. Only one entry in the last column changes.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lccc@{\hskip 2em}cc@{}}
+\toprule
+  & \multicolumn{3}{c}{Shared column groups} & \multicolumn{2}{c}{Last column}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+  & Group 1 & Group 2 & Group 3 & Weak & Strong\\
+\midrule
+$i_0$ & 1 & 0 & 0 & 0 & 0\\
+$i_1$ & 0 & 1 & 0 & 0 & 0\\
+$i_2$ & 0 & 0 & 1 & \textbf{0} & \textbf{1}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column of the weak matrix is zero, so the column player can hold the value to $0$. In the strong matrix, every column has exactly one unit entry. Mixing uniformly over the three marked rows guarantees $1/3$, while mixing uniformly over one column from each of the first three groups gives the matching upper bound of $1/3$. With $k$ marked rows the two values are $0$ and $1/k$. Whenever $ks<1$, the intervals of valid estimates are disjoint.
+
+\readhead{The next layer is revealed after the queries are fixed}
+Hide the $k$ distinct marked rows uniformly among the $n$ row labels. Independently generate nested column sets $T_0=[n]\supset\cdots\supset T_k$, drawing $T_a$ uniformly from the subsets of the preceding set of size $\lceil n^{1-a/k}\rceil$. For sufficiently large $n$, each successive difference is nonempty, and $T_k$ is a singleton. Marked row $i_a$ has ones on $T_a\setminus T_{a+1}$. Once the row is known, the algorithm can query it directly, narrow the column set, and target the next layer in a later round.
+
+To account for lucky guesses, use a common simulator for the two matrices. Only after the algorithm fixes its queries for round $2a+1$ does the simulator reveal $i_a$ internally. For this round it answers as if row $i_a$ were one throughout $T_a$. Only after the queries for round $2a+2$ are fixed does it reveal $T_{a+1}$ and answer accordingly. The algorithm sees only payoffs. A repeated query receives its first answer. Its random tape and the labels already revealed to the simulator at the start of a round determine all queries in that round. Until the first discrepancy, the real and simulated queries coincide.
+
+\readhead{The cost of guessing a layer early}
+Condition on the rows and column sets revealed to the simulator before the batch is chosen. The remaining row labels and future column sets are still independent. A new query can cause a discrepancy only by hitting both a still-hidden marked row and a column of $T_{a+1}$. Its probability is at most $[k/(n-k)]\max_a |T_{a+1}|/|T_a|=O_k(n^{-1-1/k})$. A union bound over the at most $B$ first queries along the simulated transcript in the first $2k-1$ rounds gives $O_k(Bn^{-1-1/k})$. Conditioning only on information revealed at the start of the round preserves the independence used in this calculation.
+
+Choose the strong or weak matrix with equal probability. An estimate based on the common simulated transcript succeeds with probability at most $1/2$ on average. If the worst-case expected cost is $q$, truncate before issuing a round that would exceed $B=\lceil12q\rceil$ entries. The success probability on each input remains at least $7/12$. Averaging over the private random tape gives $7/12\le1/2+O_k(Bn^{-1-1/k})$, so $q=\Omega_k(n^{1+1/k})$. \hyperlink{hidden-last-column}{Appendix A.6.2 gives the full proof}.
+
+\readout{Fix $0<s<1/4$ and take $k=\lceil1/s\rceil-1$. Then $1/k>s$, and for sufficiently large $n$ the cost of guessing early exceeds a near-linear budget. Thus \textbf{even value estimation alone requires at least $2k=2\lceil1/s\rceil-2$ rounds}. Together with the two upper bounds on the first page, this shows that the classical query bound permits a leading coefficient arbitrarily close to $2$, while $O(ns^{-4}\log(2n))$ queries bring the upper and lower bounds within five rounds.}

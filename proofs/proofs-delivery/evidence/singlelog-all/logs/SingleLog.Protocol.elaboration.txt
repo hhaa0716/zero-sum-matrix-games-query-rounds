@@ -1,0 +1,2 @@
+'Paper01.SingleLog.Protocol.bounded_expected_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.Protocol.zero_error_compiler' depends on axioms: [propext, Classical.choice, Quot.sound]

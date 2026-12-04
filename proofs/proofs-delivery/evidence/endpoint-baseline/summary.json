@@ -1,0 +1,30 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "strict_warnings": true,
+  "external_checkouts": 9,
+  "fresh_local_modules": 14,
+  "replayed_local_modules": 14,
+  "local_theorem_declarations": 282,
+  "endpoint14_theorem_declarations": 157,
+  "theorems_by_module": {
+    "AdaptiveTranscript": 38,
+    "Endpoint14": 0,
+    "Endpoint14.Amortized": 22,
+    "Endpoint14.Calibration": 21,
+    "Endpoint14.Copies": 6,
+    "Endpoint14.Density": 24,
+    "Endpoint14.Examples": 19,
+    "Endpoint14.Fibers": 10,
+    "Endpoint14.FreshGuess": 3,
+    "Endpoint14.Midpoint": 1,
+    "Endpoint14.Phase": 30,
+    "Endpoint14.Separation": 11,
+    "Endpoint14.Weights": 10,
+    "HiddenPathValues": 87
+  },
+  "observed_transitive_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

@@ -1,0 +1,2 @@
+'Paper01.SingleLog.RawWeightBounds.trajectory_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.RawWeightBounds.weaken_range' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'Paper01.GapMaskPoolScale.scheduled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapMaskPoolScale.actual' depends on axioms: [propext, Classical.choice, Quot.sound]

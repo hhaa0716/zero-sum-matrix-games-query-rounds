@@ -1,0 +1,5 @@
+# Preserve the bytes used by the proof manifests and the reviewed PDFs.
+* -text
+*.pdf binary
+*.zip binary
+proofs/**/evidence/** linguist-generated

@@ -1,0 +1,2 @@
+weak: 20x20 -> 80x80, all 400 blocks binary, all 3200 clone row/column sum identities exact; base and lifted saddle value 1/2; concentrated-clone gap 1 -> projected gap 0.
+strong: 20x20 -> 80x80, all 400 blocks binary, all 3200 clone row/column sum identities exact; base and lifted saddle value 11/20; concentrated-clone gap 1 -> projected gap 0.

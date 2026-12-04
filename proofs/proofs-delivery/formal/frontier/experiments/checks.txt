@@ -1,0 +1,7 @@
+Proxy certificates for distinct observed-type sets: 502
+k=4, log2(n)=6144, repeated marks=2, sum positive excess=1, prefix failure < 2^-200: True
+k=5, log2(n)=10240, repeated marks=3, sum positive excess=3/2, prefix failure < 2^-200: True
+k=6, log2(n)=15360, repeated marks=4, sum positive excess=2, prefix failure < 2^-200: True
+k=8, log2(n)=28672, repeated marks=6, sum positive excess=3, prefix failure < 2^-200: True
+k=12, log2(n)=67584, repeated marks=10, sum positive excess=5, prefix failure < 2^-200: True
+k=16, log2(n)=122880, repeated marks=14, sum positive excess=7, prefix failure < 2^-200: True

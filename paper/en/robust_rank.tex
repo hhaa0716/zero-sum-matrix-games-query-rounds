@@ -1,0 +1,81 @@
+\pdfbookmark[2]{J.4 Approximate rank under entrywise perturbations}{nav-j-approx-rank}
+\hypertarget{j-approx-rank}{}\subsection*{J.4\quad Approximate rank under entrywise perturbations}
+In J.1 every nonzero residual reveals a new independent direction in the actual matrix. For rational payoffs, an arbitrarily small entrywise perturbation can give the actual matrix full rank. Here we count only residuals that cause a saddle-point test to fail. Each failure reveals a new column and produces a vector in the hidden low-dimensional row space at a fixed distance from all the vectors produced by earlier failures.
+
+\noindent\textbf{Theorem (hidden approximate rank).}
+Let $0<s\le1$ and $e=s/20$. The input is $A\in([0,1]\cap\mathbb Q)^{n\times n}$.
+Suppose that a real matrix $B$ satisfies $\max_{ij}|A_{ij}-B_{ij}|\le e$ and $\operatorname{rank}B\le r$.
+A deterministic rule querying only $A$, with neither $r$ nor $B$ supplied, jointly returns a value estimate of error at most $s/2$ and a strategy pair with full gap at most $s$. Set $T=\lfloor11^r/2\rfloor$. The rule uses at most $4T+2$ rounds and pays for at most
+$\min\{n^2,(T+1)(3\cdot7^r+4)n\}$ entries. Thus constant approximate rank suffices for a constant number of rounds and linear query cost, uniformly in $s$.
+
+\textit{Representative rows on the known columns.}
+Let $C$ be the set of columns read in full, initially empty. Enumerate row sets $R$ in order of increasing cardinality until every $i$ admits coefficients satisfying
+\[
+ \sum_{h\in R}|\lambda_{ih}|\le 3/2,\qquad
+ \left\|A_{i,C}-\sum_{h\in R}\lambda_{ih}A_{h,C}\right\|_\infty\le 5e/2 .
+\]
+For this $R$, solve one linear program per row to minimize the fitting error on the left, breaking ties by a fixed rule that selects a rational solution. For empty features use zero coefficients. The search uses only previous query answers. Enumeration takes place between query rounds.
+
+Why do $7^r$ representatives suffice? In the analysis set $u_i=B_{i,C}$ and equip the span of these vectors with the unit ball $K=\operatorname{conv}\{\pm u_i\}$. If their span is zero, the empty set is feasible. Otherwise choose an inclusion-maximal set of row indices $S$ whose vectors are $1/3$-separated in the $K$-norm. Open balls of radius $1/6$ centered at these points are disjoint and lie in $(7/6)K$. Relative volumes give $|S|\le7^r$. Each $u_i$ lies within $1/3$ of a representative, so $K\subseteq K_S+K/3$, where $K_S=\operatorname{conv}\{\pm u_h:h\in S\}$.
+Comparing support functions in each direction gives $K\subseteq(3/2)K_S$. Thus every $u_i$ has an exact representation whose sum of absolute coefficients is at most $3/2$. Replacing the rows of $B$ by the corresponding rows of $A$ introduces entrywise error at most $(1+3/2)e$. The representatives are feasible on the observed entries, hence $|R|\le |S|\le7^r$.
+
+\textit{Testing a saddle point and choosing a new column.}
+In the first round of a stage, read the whole rows in $R$ and form the known matrix $H_{i,:}=\sum_{h\in R}\lambda_{ih}A_{h,:}$. Find a saddle point $(p,q)$ of $H$. Because $\operatorname{rank}H\le|R|$, Carathéodory's theorem allows each support to be reduced to at most $|R|+1$ actions while preserving $p^\top H$ and $Hq$, respectively.
+In the second round, read the full lines on the two supports and compute $L=\min_j(p^\top A)_j$ and $U=\max_i(Aq)_i$. If $U-L\le s$, return $(p,q)$ and $(L+U)/2$. Otherwise, some observed support entry $(i,k)$ satisfies $|A_{ik}-H_{ik}|>s/2$. Indeed, if all these errors were at most $s/2$, averaging over the respective supports would give $U\le\val(H)+s/2$ and $L\ge\val(H)-s/2$.
+In round three read row $i$, put $g=A_{i,:}-H_{i,:}$ and choose $j_*$ attaining $M=|g_{j_*}|=\|g\|_\infty>s/2$. The errors on the old columns are at most $5e/2$, so $j_*\notin C$. In round four read column $j_*$, add it to $C$ and start a new stage. Even without the rank promise, the rule returns a solution only when its measured gap passes the test, and every failed stage adds a new column.
+
+\textit{Counting failures.}
+Replace the rows defining $g$ by the corresponding rows of $B$, and divide by $M$. The resulting vector belongs to the row space of $B$:
+\[
+ f=\left(B_{i,:}-\sum_{h\in R}\lambda_{ih}B_{h,:}\right)\big/M .
+\]
+Its entrywise distance from $g/M$ is at most $5e/(2M)<1/4$. Consequently $\|f\|_\infty\le5/4$, $|f_{j_*}|\ge3/4$ on the new column, and $|f_j|\le1/2$ on all old columns. Compare two failures on the column chosen by the earlier one. Their vectors remain at distance at least $1/4$ with either choice of sign for each vector. Within a stage $f$ and $-f$ are at distance at least $3/2$. After $t$ failures, the open balls of radius $1/8$ centered at the $2t$ signed vectors are disjoint and lie inside the ball of radius $11/8$. Comparing volumes in the row space of $B$ gives $2t\le11^r$. At rank zero the first stage succeeds. Each failure uses at most four rounds and the final stage uses at most two. A stage reads at most $|R|+2(|R|+1)+2$ full lines. Caching gives the stated cost.\hfill$\square$
+
+\textbf{Consequence for the strict budget.}
+If $s=1/\log n$ and $1\le r\le(\log\log n)/(2\log11)$, then $11^r\le\sqrt{\log n}$ and $77^r\le\log n$. The same deterministic rule solves the joint task in $O(\sqrt{\log n})$ rounds and $O(n\log n)$ entries. In this range, the exactly low-rank binary hard instances of J.3 satisfy the entrywise approximation promise, so all three tasks require $\Omega(r)$ rounds even at budget $O(n\log^3 n)$. For fixed $r\ge1$ and $0<s<1$, the linear dependence of the joint query cost on $n$ is optimal. The all-zero matrix has value 0 and a matrix with ones only in row $i$, all along that row, has value 1. Choose $i$ uniformly and couple the two executions by one private random tape. Per-input success of at least $2/3$ forces distinct transcripts with probability at least $1/3$, since the acceptable value intervals are disjoint. A difference requires querying row $i$ on the all-zero path, so the expected query count on that input is at least $n/3$.
+
+\textbf{An alternative argument for binary inputs.}
+Pick one representative from each distinct physical row of a binary $A$. Their corresponding $B$ rows have infinity norm at most $1+e$ and pairwise distance at least $1-2e$. Comparing open balls of radius $(1-2e)/2$ in the row space of $B$ bounds the number of distinct physical rows by
+$k\le(1+2(1+e)/(1-2e))^r\le(10/3)^r$. Thus $\operatorname{rank}A\le k$, and the exact interpolation algorithm of J.1 already gives an exact saddle point and its value in
+$2k+1$ rounds and $O(n(k+1)^2)$ queries.
+The perturbation theorem above also applies to rational matrices that take many distinct values in an arbitrarily short interval and may have actual rank $n$. \hyperlink{j-grid-rank}{Section J.6} uses the discreteness of nonzero minors to prove polynomial rank bounds uniform in the accuracy for binary payoffs and fixed payoff grids.
+
+\input{rank_one_two_batches}
+
+\pdfbookmark[2]{J.5 A five-round algorithm for approximate rank two}{nav-j-approx-rank-two}
+\hypertarget{j-approx-rank-two}{}\subsection*{J.5\quad A five-round algorithm for approximate rank two}
+When the approximating matrix has rank at most two, the first three rounds test a pair of pure strategies. If the pair fails, the observed payoff differences give two measurement directions with sufficiently large scales to solve the game in two further rounds.
+
+\noindent\textbf{Theorem (approximate rank two).}
+Under the hypotheses of J.4 with $r=2$, a deterministic algorithm solves the joint task in five rounds and at most $\min\{n^2,57n\}$ queries. With one extra round it can verify the same candidate directly on the actual matrix, at total cost at most $\min\{n^2,163n\}$. The verification is valid on any input and succeeds on every promised input.
+
+\textit{The first three rounds.}
+Read a fixed column $j$ and choose $t$ attaining $p=A_{tj}=\max_i A_{ij}$. If $p\le s$, column $j$ paired with any row has gap at most $p$, and $p/2$ estimates the value. Otherwise read row $t$, find the minimum $m=A_{tk}$, then read column $k$ to obtain $U=\max_i A_{ik}$. If $U-m\le s$, return $(t,k)$ and $(U+m)/2$. Henceforth suppose $U-m>s$. Write $v=m/p\in[0,1]$ and $g_i=A_{ik}-vA_{ij}$. We have $g_t=0$ and, on a row attaining $A_{ik}=U$, $g_i\ge U-m>s$. Thus $G=\|g\|_\infty>s$.
+
+\textit{Round four selects two basis rows.}
+The observed vectors $Y_i=(A_{ij}/p,g_i/G)$ lie in $[-1,1]^2$. In particular $Y_t=(1,0)$, and some row has a second coordinate of absolute value 1. Choose $a,b$ maximizing $D=|\det(Y_a,Y_b)|$, so $D\ge1$, and read rows $a,b$ in round four. Replace $A$ by $B$ in the numerators of $Y_i$ to form $F_i$. The two coordinate errors are at most $1/20$ and $1/10$, respectively. Expanding the determinant bounds each $2$-by-$2$ determinant error by $2(1/20+1/10+1/200)=31/100$. Hence $F_a,F_b$ are independent. The linear measurement map is injective on the row space of $B$, whose dimension is at most two. Cramer's rule expresses each true row $B_{i,:}$ as a linear combination of $B_{a,:},B_{b,:}$ with sum of absolute coefficients at most
+\[
+ L_2=\frac{262}{69},\qquad
+ 2\,\frac{D+31/100}{D-31/100}\le L_2 .
+\]
+
+\textit{Round five reads representative columns.}
+Each column has known features $d_\ell=(A_{a\ell},A_{b\ell})$. Use $K=\operatorname{conv}\{\pm d_\ell\}$ as a unit ball. The two observed rows are already linearly independent on columns $j,k$, so $K$ is two-dimensional.
+Let $\delta=1/13$. Greedily select representatives from antipodal vertex pairs $\{w,-w\}$ of $K$, taking an actual column feature from each selected pair, so that distinct representatives $u,w$ obey $\min\{\|u-w\|_K,\|u+w\|_K\}>\delta$. Continue until no further pair can be added. If $h$ physical columns are selected, their $2h$ signed centers lie on the boundary of the unit ball, with pairwise distances exceeding $\delta$. Their disjoint open balls of radius $\delta/2$ lie in the annulus between the concentric balls of radii $1\pm\delta/2$. Comparing areas gives
+\[
+   2h(\delta/2)^2\le (1+\delta/2)^2-(1-\delta/2)^2=2\delta,
+   \qquad h\le52 .
+\]
+Write $S$ for the selected column set. Every vertex is within $\delta$ of a signed representative, so the support-function argument of J.4 gives
+$(1-\delta)K\subseteq\operatorname{conv}\{\pm d_k:k\in S\}$. The two observed rows therefore determine a representation $d_\ell=\sum_{k\in S}\lambda_{\ell k}d_k$ with $\sum_k|\lambda_{\ell k}|\le13/12$.
+In round five read the whole columns in $S$ and put $H_{:,\ell}=\sum_k\lambda_{\ell k}A_{:,k}$.
+
+This interpolation is exact on the observed rows $a,b$. Replacing $A$ by $B$ introduces error at most $(1+13/12)e$ on those rows. The coefficient bound for the true row basis transfers the error to every row. Passing back to $A$ gives
+\[
+ \eta=\max_{i,\ell}|A_{i\ell}-H_{i\ell}|
+ \le(1+13/12)(1+262/69)e=\frac{8275}{828}e<s/2 .
+\]
+Let $(x,q)$ be a saddle point of $H$, with $w=\val(H)$. On $A$, $x$ guarantees at least $w-\eta$ against every column, and $q$ allows at most $w+\eta$ against every row. Thus $w$ estimates the value to within $\eta$ and the same pair has full gap at most $2\eta$. The five rounds read at most $1+1+1+2+52=57$ full lines.
+
+\textit{Direct verification in a sixth round.}
+For any input, $H$ is generated by at most 52 columns. Preserving the expected payoff vectors in $H$ reduces each saddle-point support to at most 53 actions. Scanning the full lines in both supports in one round gives the actual endpoints $L,U$. If $U-L\le s$, return the strategies and the midpoint. Otherwise a general-input algorithm may continue from the current transcript. This test adds at most $106n$ queries. On a promised input the compressed pair is still a saddle point of $H$ and therefore passes the test.\hfill$\square$

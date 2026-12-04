@@ -1,0 +1,2 @@
+'Paper01.SingleLog.FallbackPair.weighted_gain_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.FallbackPair.exists_nonincreasing_pair' depends on axioms: [propext, Classical.choice, Quot.sound]

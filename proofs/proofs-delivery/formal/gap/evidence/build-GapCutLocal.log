@@ -1,0 +1,2 @@
+'Paper01.GapCutLocal.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapCutLocal.stage' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+First batch: 8/16 cells; 6 local vertices, 36 vertex pairs.
+Certified local saddle x=y=(3/4, 3/16, 1/16, 0), proxy value=249/512.
+Max true-proxy discrepancy=7/256; product bound=1/32.
+Second batch: 7 new cells; row lower certificate 1/4 > v-e=1/8; cell (3,3) still unread.
+Clipping with caps 1,2: small/large tails=1/4,3/128; outside pools=3/128,3/128.
+Both block errors=1/1024,1/1024; composed error=1/512 <= 2*delta=1/32.

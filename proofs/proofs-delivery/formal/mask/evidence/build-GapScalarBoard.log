@@ -1,0 +1,2 @@
+'Paper01.GapScalarBoard.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapScalarBoard.exact' depends on axioms: [propext, Classical.choice, Quot.sound]

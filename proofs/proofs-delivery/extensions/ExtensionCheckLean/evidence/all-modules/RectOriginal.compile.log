@@ -1,0 +1,5 @@
+'Paper01.ExtensionCheck.RectOriginal.game_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.ExtensionCheck.RectOriginal.full_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.ExtensionCheck.RectOriginal.joint_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.ExtensionCheck.RectOriginal.entry_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.ExtensionCheck.RectOriginal.cached_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

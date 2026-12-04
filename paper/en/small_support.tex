@@ -1,0 +1,19 @@
+For a binary matrix $A$, write $v=\val(A)$. If $v$ is close to a rational with a small denominator, a coarse estimate of $v$ suffices to identify that rational. A small-support strategy of either player can provide this promise.
+
+\noindent\textbf{Proposition (value estimation under a promise).}
+There is a dimension threshold above which the following holds for every $n$. Given a positive integer $D$, put $t=1/(4D^2)$. For any $0\le s\le t$, the same randomized algorithm uses at most $8200D^2$ batches and $\min\{n^2,98400\,n\log(n)D^4\}$ queries on every binary input and every random tape. On each matrix whose value lies within $s/2$ of a rational with denominator at most $D$, the algorithm estimates $v$ to within $s/2$ with probability at least $2/3$.
+
+\textit{Decoding.}
+First estimate $v$ to within $t/2$, obtaining $z$. On success, the promised rational lies in $[z-t,z+t]$. Two distinct rationals with denominators at most $D$ are at least $1/D^2>2t$ apart. Enumerating $1\le q\le D$ and the fractions $p/q$ in this interval therefore identifies the unique candidate value. If the interval has no candidate, output $0$.
+
+\textit{Uniform budget.}
+Write $x=\log n$. For any $0<t\le1$, the block simulation of \hyperlink{tightbudget}{Appendix F.3} can use $\eta=t/8$, $B=\lceil1024/t\rceil$ blocks, block length $b=\lceil x/t\rceil$, and $T=Bb$ steps in total. For each step take $d=\lceil(1+\eta)^b\log(48T)\rceil$ candidates on each side. If $n^2\le6150nx/t^2$, read the whole matrix directly. Otherwise $b=O(\sqrt{nx})$, $T=O(n)$, and $(1+\eta)^b\le\exp((x+t)/8)$. Thus $bd^2=O(n^{3/4}x^{5/2})\le n$ for all sufficiently large $n$, with the dimension threshold independent of $t$. Since $T\ge128\log(24n^2)/t^2$, the ideal process fails with probability at most $1/12$. The probability of rejecting every candidate in any fixed pool is at most $1/(48T)$, costing at most a further $1/24$ in success probability over the $T$ steps on both sides. The batch and entry counts are bounded, respectively, by
+\[
+  2B\le2050/t,\qquad B[(bd)^2+2nb]\le3nBb\le6150nx/t^2 .
+\]
+Substituting $t=1/(4D^2)$ gives the budgets in the proposition.
+
+\textit{How small supports imply the promise.}
+If the row player has a strategy on at most $w\ge1$ actions guaranteeing payoff at least $v-s/2$, retaining only its support rows gives a restricted game with value in $[v-s/2,v]$. Its linear program uses at most $w$ probability variables and one value variable. An optimal vertex has a linearly independent system of tight constraints with coefficients in $0,\pm1$. By Cramer's rule and the determinant expansion, the restricted value can be written $p/q$ with $1\le q\le(w+1)!$. If the column player can cap the payoff at $v+s/2$ using at most $w$ actions, apply the same argument to $1-A^\top$ and use $1-p/q$ to approximate the original value. Thus with $D=(w+1)!$ and $0\le s\le1/(4D^2)$, the proposition gives accuracy $s/2$. The algorithm needs to know only $w$. Both the side satisfying the condition and its support labels may be unknown.
+
+In particular, if either player has an optimal strategy on at most $w$ actions, taking $s=0$ gives the exact value. When $4(w+1)^2\le\log\log n$, we have $((w+1)!)^4\le\log n$. The resulting bounds are $8200\sqrt{\log n}$ batches and $98400\,n\log^2 n$ queries.

@@ -1,0 +1,14 @@
+{
+  "TightActualBinary": "d823b06010844468d69bb44c40678aad9370c728e9689d3b4e34751f9ec02186",
+  "TightBatchMachine": "edc803bf94d7db28f7ffd2bcf2bcb2d43a1fdc36a4a9d09ee4cf0201dc4496a1",
+  "TightBinaryModel": "9f3506170cf1482981aca305f09bfb7ded7601d84e5ef671aad13e2f439b06da",
+  "TightBinaryReader": "1c0e429193fdd18fd8fb8c591a72f25670878a6f65e97d151fd2ec97db91cd8d",
+  "TightBlock": "f749eab8e464a104bea8010929053fc2962ebc84cbed096a535cae341b93d34b",
+  "TightBudgetLower": "0c7e01476ece664995fd6c133bc7c1a0096a9faba29c3fe46fb7518d6dfd4b0a",
+  "TightCompression": "c05ab931fd89acac00f578e9aa081a2833394ab6cd1b8cb70b7f1f3056e358dd",
+  "TightCross": "e7162fdcd4c220e177b7b7f351957d6b8e7bd51aa4faee512a1847f5b5903ed1",
+  "TightFamilyCertificate": "619299b3ea0b7180225ccae118bce1a995b4ff44c4f5a3d0e862689a0c15f075",
+  "TightFamilyLargeRun": "9b355b3aad16549bd66dba64958b677616ea0632b93d9625a92ec3a86ea59fe8",
+  "TightFamilySparseRun": "0ec4049b967ca0e898aa437486d6e00276e3dd13da75c873927b276802732e1f",
+  "TightFamilyValue": "e279a4695e4a2de4642313e3de8667a73e49123e2b08b2d8244d2fae7f570116"
+}

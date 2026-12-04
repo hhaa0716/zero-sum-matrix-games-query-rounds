@@ -1,0 +1,276 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=23mm,right=23mm,top=22mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,tabularx,fancyhdr}
+\usepackage{needspace}
+\usepackage[table]{xcolor}
+\usepackage{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{ink}{HTML}{183440}\definecolor{teal}{HTML}{16686D}
+\hypersetup{unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={01 零和矩阵博弈的最优查询批数},pdfsubject={经典查询量下的等待批数与隐藏近似秩},bookmarksnumbered=true}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{teal}零和矩阵博弈的最优查询批数}\fancyhead[R]{\small\color{teal}\nouppercase{\leftmark}}\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\ctexset{section={format=\large\bfseries\color{teal},beforeskip=8pt,afterskip=4pt}}
+\setlength{\parskip}{3pt}\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\val}{\operatorname{val}}\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\Dlt}{\Delta_n}\newcommand{\one}{\mathbf1}
+\newcommand{\pr}[1]{\hyperlink{ref-#1}{[#1]}}
+\newcommand{\querymask}{%
+  \begingroup\small\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.08}%
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    行组\,$\backslash$\,列组 & 小样本 & 仅大样本 & 两者以外\\
+    \midrule
+    小样本   & \cellcolor{teal!13}整行、整列 & \cellcolor{teal!13}整行 & \cellcolor{teal!13}整行\\
+    仅大样本 & \cellcolor{teal!13}整列 & \cellcolor{teal!24}子矩形 & 未读\\
+    两者以外 & \cellcolor{teal!13}整列 & 未读 & 未读\\
+    \bottomrule
+  \end{tabular}\endgroup}
+% 目的地放在标题首行的字面上方，随该行一起分页。
+\NewCommandCopy{\paperpdfbookmark}{\pdfbookmark}
+\NewCommandCopy{\paperhypertarget}{\hypertarget}
+\newcommand{\paperraisedanchor}[1]{\raisebox{\baselineskip}[0pt][0pt]{#1}}
+\newcommand{\paperplaceanchor}[1]{%
+  \ifvmode
+    \AddToHookNext{para/begin}{\paperraisedanchor{#1}}%
+  \else
+    \paperraisedanchor{#1}%
+  \fi}
+\newcommand{\papertarget}[1]{\paperplaceanchor{\paperhypertarget{#1}{}}}
+\makeatletter
+\RenewDocumentCommand{\pdfbookmark}{O{0} m m}{%
+  \par
+  \if@nobreak\else\Needspace{5\baselineskip}\fi
+  \paperplaceanchor{\paperpdfbookmark[#1]{#2}{#3}}}
+\RenewDocumentCommand{\hypertarget}{m m}{%
+  \IfBlankTF{#2}{%
+    % 跨文件接续的段落标题先结束上一段，再安放锚点。
+    \@ifnextchar\paragraph{\par\papertarget{#1}}{\papertarget{#1}}%
+  }{\papertarget{#1}#2}}
+\makeatother
+\newcommand{\papersection}[3]{%
+  \pdfbookmark[1]{#1}{nav-#3}\hypertarget{#3}{}%
+  \section*{#1}\markboth{#2}{}}
+\newcommand{\proofsubsection}[3]{%
+  \pdfbookmark[2]{#1\space #2}{nav-#3}\hypertarget{#3}{}%
+  \subsection*{#1\quad #2}}
+% The exposition uses separate lines for a proof step and its supporting text.
+% Appendix headings and pagination retain their own hierarchy.
+\newcommand{\readhead}[1]{%
+  \par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}%
+  \noindent{\sffamily\bfseries #1}\par\nobreak}
+\newcommand{\readout}[1]{%
+  \par\addvspace{.45\baselineskip}\noindent
+  \begin{tabularx}{\linewidth}{@{}!{\color{teal}\vrule width 1.3pt}@{\hspace{.75em}}>{\raggedright\arraybackslash}X@{}}
+  \strut #1\strut
+  \end{tabularx}\par\addvspace{.4\baselineskip}}
+\newcommand{\readtheorem}[3]{%
+  \par\addvspace{.58\baselineskip}\Needspace{4\baselineskip}%
+  \noindent{\large\sffamily\bfseries\color{teal}主定理 #1}\quad
+  {\sffamily\bfseries #2}\hfill #3\par\nobreak}
+\begin{document}\color{ink}\markboth{查询模型与主要结论}{}
+\thispagestyle{plain}
+\noindent{\LARGE\bfseries 01 零和矩阵博弈的最优查询批数}\par
+\noindent{\large 经典查询量下的等待批数与隐藏近似秩}\par\medskip
+
+\input{introduction}
+
+\newpage
+\papersection{附录 A\quad 固定精度的算法与批数下界}{固定精度的证明}{fixedbudget}
+正文第 2 节的算法及其单对数预算证明在\hyperlink{near-cumulative-log}{A.6.1}，第 3 节的二元估值下界在\hyperlink{hidden-last-column}{A.6.2}。以下先列有限维的条目预算，再证明容许多读条目时的算法和下界。
+\input{scope}
+\input{fixed_budget}
+
+\proofsubsection{A.4}{策略的抽样表示与截断误差}{commontools}
+\input{tools}
+
+\proofsubsection{A.5}{查询预算与最优批数的匹配界}{mainproof}
+\input{mechanisms}
+\input{frontier}
+\input{frontier_upper}
+\input{frontier_lower}
+
+\proofsubsection{A.6}{近线性预算下的首项系数}{nearlinearproof}
+\input{nearlinear_upper}
+\input{nearlinear_lower}
+\input{nearlinear_window}
+\input{linear_obstruction}
+
+\proofsubsection{A.7}{与相关工作的比较}{s1-prior}
+\input{related}
+
+\newpage
+\papersection{附录 B\quad 稀疏偏差矩阵的算法与下界}{稀疏偏差矩阵}{sparseproof}
+\hypertarget{sparseclass}{}
+\input{sparse}
+\input{sparse_proofs}
+
+\newpage
+\papersection{附录 C\quad 百分之一精度的批数窗口}{百分之一精度}{percentproof}
+\begingroup
+\linespread{1.16}\selectfont
+\setlength{\parskip}{2pt}
+\input{one_percent}
+\endgroup
+
+\newpage
+\papersection{附录 D\quad 有限算例与精确复核}{有限算例}{checks}
+查验一条查询复杂度定理，须同时核对输入承诺、规则何时取得答案、付费上限和成功事件。
+特别是，联合任务要求同一次运行同时交付估值和策略。下表按论文中的命题区分核验范围。
+\par\smallskip
+{\small\noindent\begin{tabularx}{\linewidth}{@{}p{.27\linewidth}X@{}}
+\toprule
+结论 & 证明位置与核验范围\\
+\midrule
+固定精度的预算曲线（定理 A） & 附录 A.5。二元及有理方阵上的批数上下界、三种任务及反向预算界均有原模型声明。重复访问可按首次读取计费：缓存保留每条随机带上的输出，故保留逐输入的成功事件。\\
+近线性端点（定理 B） & A.6 的两项单对数上界均已从原模型证出，包括按条目收费的实际算法、每条路径的硬上限和同次联合成功。另有零错误版本，每条带均正确，每张输入的期望费用受限。\\
+五批窗口与百分之一精度 & 分别在 $n^{1+o(1)}$ 和 $O_s(n\ln(2n))$ 预算下定义最优批数。对于两类输入、三项任务，均已证明五批窗口、极限系数 $2$，以及 $s=1/100$ 时的 $[201,203]$。C.2 的三条 $201$ 批保证各带额外条件。\\
+对数精度（定理 C、D） & 附录 F、H。对充分大 $n$，$x=\ln n$，F.5 的有理联合保证在整个 $1/x\le\tau\le1$ 区间已按原模型核验，同次成功率至少 $5/6$。取 $\tau=1/x$，逐路径至多 $4100x$ 批、$24600nx^3$ 次查询；二元输入另有 $2050x$ 批、$6150nx^3$ 次查询的 $2/3$ 保证。对每个固定 $C>0$，在 $Cnx^3$ 预算和 $1\le b\le x/(128\ln x)$ 的范围内，两类输入的最优估值误差半径均至少为 $1/[4(b+1)]$；二元与有理输入的逐路径上界分别为 $1025/b$ 与 $2050/b$。\\
+秩、稀疏性与附加结构 & 定理 S 的原模型证明见附录 B。\hyperlink{j-rank-one}{J.4.1} 的两批联合上界、仅估值与仅求策略的一批下界均已接入原模型。\hyperlink{sec:endpoint-close}{I.14} 的两项类批数为 $\Theta(x/\ln x)$：一正项子类给出下界，给定公开相位配对的整个两项类有逐路径上界。三项类另有带公开密度区间的下界。三者均有原模型证明。\\
+\bottomrule
+\end{tabularx}}\par\smallskip
+随源码所附索引给出对应的声明、假设与重放命令。单对数证明在同一随机带上连接实际票序、双留出计数、首次读取的账单以及末轮解码。固定 $0<\gamma\le1$ 时，经典预算的显式逐路径上限为 $\min\{n^2,426240\,n\ln(2n)/(\gamma^2s^2)\}$；五批窗口使用 $\min\{n^2,426240\,n\ln(2n)/s^4\}$。零错误版本仍逐带保证精度，单对数费用界按每张输入的期望计。
+
+附录 K.3 另有矩形单批首项：令两边趋于无穷、$s\to0$，逐输入成功率为 $p$ 时，三种任务的最优最坏输入期望费用各为 $(p+o(1))NM$。附录 L 的星林上界也已接入逐边查询模型：每列度一、活跃行至多 $k$ 且 $k\ge2$ 时，$2k-2$ 批可报出最大匹配大小，$2k-1$ 批可输出见证。
+F.7 的连续预算曲线已完整核验。令 $nx^4\le Q\le n^2/(1000x^2)$，对两类输入和三种任务，最优批数均为 $\Theta(x/\sqrt{\ln(Q/n)})$，常数对整个区间统一。F.8 对任意缓慢发散倍率的证明、J 中一般隐藏近似秩的随机上界，以及 K.1--K.2 的完整长宽比权衡仍含书面环节。以下算例仅作数值复核。
+
+\subsection*{两尺度上界与隐藏前缀下界}
+\textbf{给定预算时的批数下界。} 在附录 A.5.3的构造中取 $s=10^{-4}$、$a=0.01$、$h=7$、$L=99$，则 $2hs(hL+1)=0.9716<1$ 且 $1/L>a$。因此，在预算 $n^{1.01+o(1)}$ 下，三项任务各自的维数无关批数上限均至少为 $694$。
+
+\input{check_frontier}
+\subsection*{对数精度下的估值}
+精确分数程序枚举了阶数 $1$ 至 $3$ 的全部 $530$ 张二元方阵。对 $4770$ 组窗口参数和 $11660$ 个容许的阈值回复序列复核了\hyperlink{diagonal-upper}{附录 F.1} 的解码误差界，其中 $2650$ 个序列不单调。另在 $81$ 张二阶有理矩阵上检查了缩窄窗口后的 $1134$ 个容许回复序列。\hyperlink{diagonal-lower}{附录 F.2} 的整数构造另在 $14$ 个大维数和 $18$ 个取整边界算例上核对。
+对\hyperlink{tightbudget}{附录 F.3} 的算法，程序在 $2880$ 组有限候选池上用精确分数核对了首次接受的分布。另检查了 $384$ 条跨四个块的轨迹，其中 $361$ 条出现候选池耗尽。仅使用已读条目所得的块末权重和查询费用均通过复核。
+
+对\hyperlink{capped-threshold}{附录 F.8}，复核程序枚举三种行动、大小一至四的全部样本多重集。在 $63\,750$ 组有理参数上，按坐标枚举顶点、按收益排序填充、对阈值取最小值和按样本位置分配质量所得的支持函数值逐一相等，其中 $50\,625$ 组含重复标签。另一个三行两列的例子在四个带符号的纯方向上均通过检验，混合方向却检出 $1/2$ 的同时逼近误差。这解释了 F.8 为何须在对称凸包上作分离。一般维数的结论使用 F.8 的统一估计。
+
+\subsection*{近线性端点的去极值平均}
+\input{check_near}
+单对数算法另在 $48$ 张五阶矩阵上逐次删除样本，核对 $192$ 组留二恒等式，包含留出的两个位置恰好抽到同一行动的情形。附录 J.5 的五批算法在 $135$ 张有理矩阵上复算了真实博弈值与满鞍点间隙，其中 $68$ 张执行到第五批。相应证明和运行命令见源码包的单对数与近似秩复核材料。
+\subsection*{显式算法与稀疏偏差矩阵}
+\input{check_sparse}
+\smallskip\noindent 附录 E 的分母批数界另有相邻分数与循环块复算。I.10--I.13 的记录可核查物理相位、最优策略、新旧表证书、公开边际与交叉块查询。附录 L 的程序核对隐藏中心的逐批揭示及匹配见证的费用。
+
+\par\bigskip
+\papersection{附录 E\quad 小分母博弈值与二元矩阵的小支撑}{小分母与小支撑}{smallsupport}
+\input{small_support}
+\input{farey_batches}
+
+\newpage
+\papersection{附录 F\quad 对数精度下的算法与下界证明}{对数精度下的证明}{logappendix}
+\hypertarget{diagonalcurve}{}
+\input{log_main}
+\input{diagonal}
+\input{tightbudget}
+\input{tightuniform}
+\input{multiscale}
+\input{variable_joint}
+\input{variable_phase}
+\input{variable_curve}
+\input{capped_threshold}
+
+\par\bigskip
+\papersection{附录 G\quad 受限输入、局部估值与候选核验}{受限输入与局部核验}{localappendix}
+\input{tightfamily}
+\input{endpoint}
+\input{mask_certificate}
+\input{permuted_family}
+\input{capped_obstruction}
+\input{capped_actual_step}
+\newpage
+\papersection{附录 H\quad 严格预算下的估值证明}{严格预算下的估值证明}{strict-proofs}
+\hypertarget{strict-entropy}{}
+\input{strict_entropy}
+\input{strict_proofs}
+
+\newpage
+\papersection{附录 I\quad 严格预算下的估值与提前停止}{严格预算的估值界}{endpoint-foundations}
+\hypertarget{structure-results}{}
+\input{structure_results}
+\input{endpoint_appendix}
+\input{cumulative_appendix}
+\input{pool_appendix}
+\input{pool_generate}
+\input{pool_hidden}
+\input{boundary_stop}
+\input{support_stop}
+\begingroup\linespread{0.97}\selectfont\setlength{\parskip}{2pt}
+\input{pattern_stop}
+\input{dense_stop}
+\par\Needspace{6\baselineskip}\pdfbookmark[2]{I.10 稀疏列在中点附近的最优批数}{i-sparse-midpoint}
+\input{sparse_midpoint}
+\input{rational_sparse}
+\input{public_insertion}
+\input{menu_tradeoff}
+\input{certified_window}
+\input{cross_certificate}
+\input{core_diameter}
+\input{endpoint_close}
+\par\endgroup
+
+\newpage
+\papersection{附录 J\quad 秩与等待批数}{秩与等待批数}{rank-structure}
+\input{rank_appendix}
+
+\newpage
+\papersection{附录 K\quad 矩形的短边与等待批数}{长宽比与短边门槛}{rectangle-proof}
+\input{rect_appendix}
+\newpage
+\papersection{附录 L\quad 隐藏前缀在二部匹配中的应用}{匹配大小与输出见证}{graph-application}
+\begingroup\linespread{0.97}\selectfont\setlength{\parskip}{1.5pt}
+Mande、Sanyal 与 Zamaraev \pr{24} 证明，在同样的邻接位接口下，
+恢复一个隐藏的 $n$ 边完美匹配需要 $\Theta(n^2)$ 次随机查询，尽管大小事先已知。
+估计匹配大小与输出匹配的空间分离也见于图流 \pr{25}。
+本节在活跃左点数有上限的图上计算最少等待批数。配套稿 \pr{14} 第 4.2 节的末列构造
+已能用于检测空列；这里的两项匹配任务均在没有空列的相同输入上比较。
+另一种查询权衡出现在最大度二的分层置换图族中。若旧匹配、旧最小点覆盖、度数和待插边都公开，读取旧图仍计费，那么在 $L$ 层、偶数宽 $m$ 的该族上，用 $1\le b\le L$ 批判明单次插边是否使匹配数增加，最优最坏输入期望费用为 $\Theta(mL+(L-b)m^2)$。逐输入成功率取 $2/3$；证明见随包的独立图查询补件。
+\par\medskip
+\input{graph_basis}
+\input{graph_transfer}
+\input{graph_growing}
+\par\endgroup
+\newpage
+\begingroup\footnotesize\linespread{0.94}\selectfont
+\pdfbookmark[1]{参考文献}{bibliography}\markboth{参考文献}{}
+\noindent\textbf{参考文献}\par
+\newcommand{\refitem}[2]{\noindent\hangindent=1.7em\hangafter=1 \hypertarget{ref-#1}{[#1]}\enspace #2\par}
+\setlength{\parskip}{0pt}
+\refitem{1}{Goldberg, P. W. and Roth, A. (2016). \href{https://www.cs.ox.ac.uk/people/paul.goldberg/papers/GR-TEAC16.pdf}{\emph{Bounds for the Query Complexity of Approximate Equilibria}}. ACM Trans. Econ. Comput. 4(4), Art. 24.}
+\refitem{2}{Grigoriadis, M. D. and Khachiyan, L. G. (1995). \href{https://doi.org/10.1016/0167-6377(95)00032-0}{\emph{A Sublinear-Time Randomized Approximation Algorithm for Matrix Games}}. Oper. Res. Lett. 18, 53--58.}
+\refitem{3}{Karmarkar, I., O'Carroll, L. and Sidford, A. (2026). \href{https://doi.org/10.1145/3798129.3800880}{\emph{Solving Matrix Games with Near-Optimal Matvec Complexity}}. STOC, 1728--1738.}
+\refitem{4}{Wu, W. and Fang, C. (2026). \href{https://arxiv.org/abs/2610.02095}{\emph{Randomized Matvec Lower Bounds for Simplex-Based Matrix Games}}. arXiv:2610.02095.}
+\refitem{5}{Daskalakis, C. and Papadimitriou, C. H. (2009). \href{https://arxiv.org/abs/1102.2280}{\emph{On Oblivious PTAS's for Nash Equilibrium}}. STOC.}
+\refitem{6}{Fearnley, J. and Savani, R. (2016). \href{https://doi.org/10.1145/2956579}{\emph{Finding Approximate Nash Equilibria of Bimatrix Games via Payoff Queries}}. ACM Trans. Econ. Comput.}
+\refitem{7}{Hadiji, H., Sachs, S., van Erven, T. and Koolen, W. M. (2023). \href{https://arxiv.org/abs/2304.12768}{\emph{Towards Characterizing the First-order Query Complexity of Learning (Approximate) Nash Equilibria in Zero-sum Matrix Games}}. NeurIPS.}
+\refitem{8}{Lipton, R. J. and Young, N. E. (1994). \href{https://arxiv.org/abs/cs/0205035}{\emph{Simple Strategies for Large Zero-Sum Games with Applications to Complexity Theory}}. STOC.}
+\refitem{9}{Althöfer, I. (1994). \href{https://doi.org/10.1016/0024-3795(94)90357-3}{\emph{On Sparse Approximations to Randomized Strategies and Convex Combinations}}. Linear Algebra Appl.}
+\refitem{10}{McMahan, H. B., Gordon, G. J. and Blum, A. (2003). \href{https://www.cs.cmu.edu/~ggordon/mcmahan-ggordon-blum.icml2003.pdf}{\emph{Planning in the Presence of Cost Functions Controlled by an Adversary}}. ICML.}
+\refitem{11}{Bopardikar, S. D., Borri, A., Hespanha, J. P., Prandini, M. and Di Benedetto, M. D. (2010). \href{https://web.ece.ucsb.edu/~hespanha/published/CDC10_0815_FI.pdf}{\emph{Randomized Sampling for Large Zero-Sum Games}}. IEEE CDC.}
+\refitem{12}{Clarkson, K. L. (1995). \href{https://doi.org/10.1145/201019.201036}{\emph{Las Vegas Algorithms for Linear and Integer Programming When the Dimension Is Small}}. J. ACM.}
+\refitem{13}{Objois, E. and Vladu, A. (2026). \href{https://doi.org/10.4230/LIPIcs.ESA.2026.40}{\emph{Adaptive Sparsification for Linear Programming}}. ESA, Article 40.}
+\refitem{14}{本研究配套稿 (2026). \emph{02 低秩零和矩阵博弈的三档查询复杂度}，第 2、4.2 节。见配套稿集第 02 稿（PDF 的 SHA-256 前十二位为 \texttt{85cb9f2b8e06}）。本文\hyperlink{hidden-last-column}{附录 A.6.2} 重述所用估值下界的构造与证明。}
+\refitem{15}{Bouland, A., Getachew, Y. M., Jin, Y., Sidford, A. and Tian, K. (2023). \href{https://proceedings.mlr.press/v202/bouland23a.html}{\emph{Quantum Speedups for Zero-Sum Games via Improved Dynamic Gibbs Sampling}}. ICML, 2932--2952.}
+\refitem{16}{Maiti, A., Boczar, R., Jamieson, K. and Ratliff, L. J. (2025). \href{https://doi.org/10.1145/3732787}{\emph{Query-Efficient Algorithm to Find all Nash Equilibria in a Two-Player Zero-Sum Matrix Game}}. ACM Trans. Econ. Comput. 13(3).}
+\refitem{17}{Fearnley, J., Gairing, M., Goldberg, P. W. and Savani, R. (2015). \href{https://www.jmlr.org/papers/volume16/fearnley15a/fearnley15a.pdf}{\emph{Learning Equilibria of Games via Payoff Queries}}. J. Mach. Learn. Res. 16, 1305--1344.}
+\refitem{18}{Moran, S., Shpilka, A., Wigderson, A. and Yehudayoff, A. (2015). \href{https://ieee-focs.org/FOCS-2015-Papers/8191a040.pdf}{\emph{Compressing and Teaching for Low VC-Dimension}}. FOCS, Section IV.A.}
+\refitem{19}{Hazan, E. and Koren, T. (2016). \href{https://doi.org/10.1145/2897518.2897536}{\emph{The Computational Power of Optimization in Online Learning}}. STOC, 128--141.}
+\refitem{20}{Braverman, M., Mao, J. and Peres, Y. (2019). \href{https://proceedings.mlr.press/v99/braverman19a.html}{\emph{Sorted Top-$k$ in Rounds}}. COLT, PMLR 99, 342--382.}
+\refitem{21}{Dallant, J., Haagensen, F., Jacob, R., Kozma, L. and Wild, S. (2024). \href{https://doi.org/10.4230/LIPIcs.ESA.2024.44}{\emph{An Optimal Randomized Algorithm for Finding the Saddlepoint}}. ESA, Article 44.}
+\refitem{22}{Ben Daniel, S. (2026). \href{https://arxiv.org/abs/2611.24913v2}{\emph{Sharp Bounds for Selector Advice and Oblivious Equilibrium Search}}. arXiv:2611.24913v2.}
+\refitem{23}{Gleixner, A. and Steffy, D. E. (2020). \href{https://doi.org/10.1007/s10107-019-01444-6}{\emph{Linear Programming Using Limited-Precision Oracles}}. Math. Program. 183, 525--554.}
+\refitem{24}{Mande, N. S., Sanyal, S. and Zamaraev, V. (2025, rev. 2026). \href{https://arxiv.org/abs/2507.03151v2}{\emph{Complexity of Learning Matchings and Half Graphs via Edge Queries}}. arXiv:2507.03151v2.}
+\refitem{25}{Assadi, S., Khanna, S. and Li, Y. (2017). \href{https://sanjeevkhanna.org/papers/soda17_matching_size.pdf}{\emph{On Estimating Maximum Matching Size in Graph Streams}}. SODA.}
+\refitem{26}{Moran, S. and Yehudayoff, A. (2015). \href{https://arxiv.org/abs/1503.06960}{\emph{Sample Compression Schemes for VC Classes}}. arXiv:1503.06960, Section 2.}
+\refitem{27}{Carolan, J., Gilani, A. S. and Vempati, M. (2025). \href{https://arxiv.org/pdf/2410.02665\#page=52}{\emph{Quantum Advantage and Lower Bounds in Parallel Query Complexity}}. arXiv:2410.02665v2, Appendix C, Lemma 76.}
+\refitem{28}{Li, Q., Ouyang, M. and Wang, Y. (2024). \href{https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ISAAC.2024.45}{\emph{A Simple Distributed Algorithm for Sparse Fractional Covering and Packing Problems}}. ISAAC, Article 45.}
+\refitem{29}{Bhattacharya, S., Kiss, P. and Saranurak, T. (2023). \href{https://arxiv.org/abs/2207.07519}{\emph{Dynamic Algorithms for Packing-Covering LPs via Multiplicative Weight Updates}}. SODA.}
+\refitem{30}{Bopardikar, S. D. and Langbort, C. (2016). \href{https://doi.org/10.1016/j.automatica.2016.02.018}{\emph{On Incremental Approximate Saddle-Point Computation in Zero-Sum Matrix Games}}. Automatica 69, 150--156.}
+\refitem{31}{Qiao, D. and Wang, Y.-X. (2024). \href{https://proceedings.mlr.press/v235/qiao24b.html}{\emph{Near-Optimal Reinforcement Learning with Self-Play under Adaptivity Constraints}}. ICML, PMLR 235, 41430--41455, Theorem 5.1.}
+\refitem{32}{Hanneke, S. and Kontorovich, A. (2021). \href{https://proceedings.mlr.press/v132/hanneke21a.html}{\emph{Stable Sample Compression Schemes: New Applications and an Optimal SVM Margin Bound}}. ALT, PMLR 132, 697--721.}
+\refitem{33}{Lipton, R. J., Markakis, E. and Mehta, A. (2003). \href{https://pages.cs.aueb.gr/~markakis/research/ec03-approx-nash.pdf}{\emph{Playing Large Games Using Simple Strategies}}. ACM EC, Section 4.}
+\refitem{34}{Awerbuch, B. and Kleinberg, R. D. (2004). \href{https://doi.org/10.1145/1007352.1007367}{\emph{Adaptive Routing with End-to-End Feedback: Distributed Learning and Geometric Approaches}}. STOC, 45--53.}
+\refitem{35}{Freund, Y., Schapire, R. E., Singer, Y. and Warmuth, M. K. (1997). \href{https://cseweb.ucsd.edu/~yfreund/papers/SpecializedExperts.pdf}{\emph{Using and Combining Predictors that Specialize}}. STOC.}
+\refitem{36}{Goyal, N. and Saks, M. (2010). \href{https://theoryofcomputing.org/articles/v006a006/}{\emph{Rounds vs. Queries Tradeoff in Noisy Computation}}. Theory Comput. 6, 113--134.}
+\endgroup
+
+\end{document}

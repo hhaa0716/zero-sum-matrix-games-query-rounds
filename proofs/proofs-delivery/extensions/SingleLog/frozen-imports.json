@@ -1,0 +1,11 @@
+{
+  "AdaptiveTranscript": "7ef9cedd32d7a43bcdf01849d7648f29e4952f6e0b950c960ddd5f10416474d4",
+  "CachedCompiler": "427747c6bc2800ce640be45d14d43bfbbed23cfb5bc8f03014052a40366c157e",
+  "CausalCompiler": "105a02bf8a5a53b9926b35dfc680271ceba58b843321c9b34c5b7302d3990509",
+  "CrossExplicitCompiler": "ea9462580f560ce407195fa8e5eaf69810f1babb129362d55f95c7e000e6508a",
+  "CrossOracleCompiler": "920c13784ec188b37c58d746f99cbfb65e805d771fa333eea33450cbcdf8a5d3",
+  "GameAlternative": "33c5859a545a804bd9ad70bebca4ecee2945f3cc3355705526d66209761898d6",
+  "IntervalSolver": "509e62f7a558bedec1eb52ac5c1e78566333eb7bb0317a8d2a3a0682f7786b3c",
+  "StageBudget": "618dfae8b06cdd9a52ff6cc27f87bd2326eee3c96a6440f8d04914496647feea",
+  "ZeroError": "037af98a0abf9b54ea26ff7fc4a8c0a49aff27856e9bf7a3e8938ad3d4f2bf9f"
+}

@@ -1,0 +1,3 @@
+'Paper01.GapEndProposal.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapEndProposal.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapEndProposal.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]

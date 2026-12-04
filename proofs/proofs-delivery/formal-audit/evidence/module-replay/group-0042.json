@@ -1,0 +1,14 @@
+{
+  "GroupedFinalRates": "9dec3ccfc422bc9b1377baad1c98548fde7c3c6c2e0e5ed020fb6657a96ec23f",
+  "GroupedKernel": "bdb614111e1bc21c372abb839643b8f2bed5adc810a66351da9aef3da2783eac",
+  "GroupedMain": "80028652c919238ccaf5d37c70844def001e9f8f877320fe826e195d9d6389c7",
+  "GroupedOuter": "b519c81f2baebb1b070c6048631e7f812c4bb931d09ad0f561aea3ba08e8821c",
+  "GroupedParameters": "bfcc579b873d62a549a467382a4f706746ba095a28e02f529ed2f62710c7bfc3",
+  "GroupedPathBudget": "7bacf7c3c8a089d26e6b707dac09c6f8397a8810b44e1ce51d40952eb3714791",
+  "GroupedPathQueries": "963c966d57064d1946579ed32421800c3c0e63e0c1e4044ae8e0b34bb263fead",
+  "GroupedPrefix": "50d2f624b7c7131ea8c3dec5da268d78752df1d239552eadae11a3476bd6cb5f",
+  "GroupedPrivateAtom": "5afe57c5443df5aa5a5440b1279a33547ae61df21a00b441712597eb157dee21",
+  "GroupedPrivateMain": "5e76f03250a3a52e0755eb485cbfbd1cbe9d2a161017756199a8b18ca57b2a22",
+  "GroupedPrivateTrial": "3092e428a05fec58a196c6cfb030819366beb382a556eb1cae307b2f338d3bcd",
+  "GroupedQueryUpper": "7c27b4ceb2122174d330c05d760e1379a071ae0caac5c545076451dbc5bb6559"
+}

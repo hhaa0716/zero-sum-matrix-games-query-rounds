@@ -1,0 +1,32 @@
+\pdfbookmark[2]{F.5 Strategy certificates for general rational payoffs}{s4-joint-var}
+\hypertarget{joint-var}{}\subsection*{F.5\quad Strategy certificates for general rational payoffs}
+Write $x=\log n$, $y=\log x$, and $s=1/x$. For row and column strategies $r,q$, let
+$\ell(r)=\min_j(r^\top A)_j$ and $u(q)=\max_i(Aq)_i$. Then
+$\ell(r)\le\operatorname{val}(A)\le u(q)$. If a value-estimation algorithm retains strategies certifying the two endpoints of an interval of width $s$, both guarantees hold on the same run. We show how to recover these strategies from the query transcript.
+
+\textbf{Coarse estimation produces strategies for both endpoints.}
+For $s\le\tau\le1$, apply the weight update of \hyperlink{tightbudget}{Appendix F.3} with step size $\eta=\tau/8$. Let $I_t,J_t$ be the selected actions and let $r_0,q_0$ be their empirical distributions. Reading the corresponding full rows and columns allows us to compute exactly
+\[
+ L=\ell(r_0)=1-K/T,\qquad U=u(q_0)=H/T,
+ \quad H=\max_i\sum_t A_{iJ_t},\quad K=\max_j\sum_t(1-A_{I_tj}).
+\]
+In the ideal process, the conditional expectation of the product of the total row and column weights is again bounded by its previous value times $(1+\eta/2)^2$, as in Appendix F.3. For $0\le a\le1$, we have $\log(1+\eta a)\ge a\log(1+\eta)$. Thus the final potential is at least $(1+\eta)^{H+K}$ even for fractional payoffs. The logarithmic estimate of Appendix F.3 and Markov's inequality give
+\[
+ \Pr[U-L>\tau]\le n^2\exp(-T\tau^2/128).
+\]
+
+Use $M=\lceil1024/\tau\rceil$ blocks of $b=\lceil x/\tau\rceil$ steps, so $T=Mb$. For each step and each player, take a pool of
+$d=\lceil G\log(48T)\rceil$ candidates, where $G=(1+\eta)^b$. At the beginning of a block, draw all candidates from the respective initial distributions and query the rectangle determined by the candidate rows and columns. Within the block, accept candidates in the order specified in Appendix F.3. A candidate row $i$ is accepted with probability $g_i/G$, where $g_i$ is the product of the factors $1+\eta A_{iJ_t}$ for columns selected earlier in the block. For columns use the factors $1+\eta(1-A_{I_tj})$. For the analysis, condition only on the input, the history before the block, and the prefix of selected actions within the block. Although the whole rectangle has been read, the selection of each earlier action uses no future candidate pool. Under this conditioning the future pools remain mutually independent. The probability that a pool yields no accepted action is at most $\exp(-d/G)$. Conditional on acceptance, the action has exactly the current ideal distribution. The probability of a coupling failure over all steps and both players is at most $2T\exp(-d/G)\le1/24$. Each block requires two rounds, the second of which reads the full rows and columns of the selected actions. For sufficiently large $n$, the ideal process fails with probability at most $1/24$, so the actual process returns an interval of width at most $\tau$ with probability at least $5/6$. For every sample outcome the transcript directly certifies both endpoints.
+
+Uniformly over the parameter range, $b=O(x^2)$, $T=O(x^3)$, $G=O(n^{1/8})$, and $bd^2=o(n)$. At most $(bd)^2+2nb$ entries are read in each block. Thus every path costs $O(nx/\tau^2)$ queries and uses $O(1/\tau)$ rounds. Set $\tau=s$. If $U-L\le s$, output $r_0,q_0,(L+U)/2$, and otherwise return a fixed output. This gives a joint algorithm for general rational matrices with a hard budget of $O(nx^3)$ queries and $O(x)$ rounds.
+
+\textbf{The rational-payoff implementation used in Lean.}
+Put $m=\lceil8\ln n\rceil$ and $k_{ij}=\lfloor mA_{ij}\rfloor$. Give each row and column $m$ phase labels. The virtual binary payoff at phases $u,v$ is $\one\{(u+v)\bmod m<k_{ij}\}$. Uniform mixing over phases restores the grid payoff $k_{ij}/m$. Conversely, project virtual strategies by summing their phase masses. Averaging each pure deviation over phases shows that projection cannot increase the gap. Passing from the rounded matrix back to $A$ increases its value and can raise the gap of a fixed pair by at most $1/m$ each. Thus accuracy $\tau/2$ in the virtual game suffices. Reading one physical entry $(i,j)$ simulates every phase query at that entry. Block widths and pool sizes use the physical dimension $n$, and full lines cost queries only to the $n$ physical actions. A single dimension threshold works for all $1/\ln n\le\tau\le1$. Every run uses at most $4100/\tau$ rounds and $\min\{n^2,24600n\ln(n)/\tau^2\}$ entries. On every rational input it attains value error $\tau/2$ and full gap $\tau$ simultaneously with probability at least $5/6$. This provides a second implementation of the guarantee proved above by direct updates with fractional payoffs.
+
+\textbf{Fine estimation recovers strategies from the full rows and columns already read.}
+For a threshold $w$ and a tolerance $e>0$, write $\hat r_j,\hat q_j$ for the empirical strategies from previous steps. The threshold test maintains the two feasible sets
+\[
+ X=\{r\in\Delta_n:r^\top A\hat q_j\ge w+e\ \text{for every }j\},\qquad
+ Y=\{q\in\Delta_n:\hat r_j^\top A q\le w-e\ \text{for every }j\}.
+\]
+If $X$ is empty, then $\max_r\min_j r^\top A\hat q_j<w+e$. By finite minimax, some convex combination $q$ of the previous empirical column strategies satisfies $u(q)<w+e$. If $Y$ is empty, the same argument gives a convex combination $r$ of the previous empirical row strategies with $\ell(r)>w-e$. The full rows and columns already read determine the coefficients of these finite programs and the complete payoff vectors of their output strategies. Thus each one-sided certificate remains valid as the interval contracts, however the threshold and strategies are chosen from the transcript.

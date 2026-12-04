@@ -1,0 +1,2 @@
+'Paper01.GapEndBudget.parametric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapEndBudget.rates' depends on axioms: [propext, Classical.choice, Quot.sound]

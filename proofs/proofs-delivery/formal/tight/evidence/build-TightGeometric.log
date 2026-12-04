@@ -1,0 +1,2 @@
+'Paper01.TightGeometric.fail_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.TightGeometric.fail_linear' depends on axioms: [propext, Classical.choice, Quot.sound]

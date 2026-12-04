@@ -1,0 +1,70 @@
+\pdfbookmark[3]{A.5.1 Upper bound via a two-scale algorithm}{s3-upper}
+\hypertarget{proof-upper}{}
+\subsubsection*{A.5.1\quad Upper bound via a two-scale algorithm}
+
+\textbf{Two certificates for a threshold.}
+We first design a threshold test for $0<a\le1/2$. Given $v\in[0,1]$ and a tolerance $0<e\le1$, the test need only produce one of two certificates. A row certificate is a row strategy that guarantees a payoff of at least $v-e$ against every column. A column certificate is a column strategy that holds every row's payoff to at most $v+e$. Let $\hat x_j,\hat y_j$ be the empirical strategies chosen at step $j$. By the end of that step, the algorithm has read every row and column in their respective supports and hence knows $\hat x_j^\top A$ and $A\hat y_j$. At the start of step $t$, these vectors define the feasible regions
+\[
+ \begin{aligned}
+ X_t&=\{x\in\Dlt:x^\top A\hat y_j\ge v+e\text{ for every }j<t\},\\
+ Y_t&=\{y\in\Dlt:\hat x_j^\top Ay\le v-e\text{ for every }j<t\}.
+ \end{aligned}
+\]
+If $X_t$ is empty, then for every $x$ some $j<t$ satisfies $x^\top A\hat y_j<v+e$. By compactness and the finite minimax theorem, some convex combination of the previous column strategies holds every row's payoff strictly below $v+e$, giving a column certificate. An empty $Y_t$ similarly yields a row certificate. The coefficients of the combination can be computed from the observed vectors. The feasible regions shrink with $t$, so once one becomes empty, its certificate remains available. The algorithm runs for a prescribed number of steps and then extracts a certificate from the transcript.
+
+\textbf{Queries at each step.}
+For each nonempty feasible region, take as its center a minimizer $p$ of the piecewise-linear potential $F$ from Lemma~2. For an empty region, use a fixed center. Let $r=(p+\one/n)/2$ and set
+\[
+ \delta=e/16,\qquad b_S=\tfrac14\sqrt{e/a},\qquad b_L=\tfrac14\sqrt{ae}.
+\]
+On each side draw two samples from $r$. To cover the vectors $u\le Dr$ in Lemma~1, use the two truncation factors $D_S=2^{8+\lceil a\log_2(2n)\rceil}$ and $D_L=2^{8+\lceil(1/2)\log_2(2n)\rceil}$. Choose the corresponding sample sizes $d_S,d_L$ according to Lemma~1, with error $\delta$ and failure probability $\xi$ for each sample. Each step uses fresh randomness. Fix the input and condition on the entire history before this step. The current centers and distributions are then fixed, and each sample, marginally, consists of independent draws from $r$ on its side. The two sides, the two scales, and the different thresholds may share the fresh randomness for this step because the argument uses only a union bound on the individual failure probabilities. Denote the sets of sampled rows by $I_S,I_L$ and those of sampled columns by $J_S,J_L$.
+
+The first batch reads all rows in $I_S$, all columns in $J_S$, and all entries in $(I_S\cup I_L)\times(J_S\cup J_L)$. For the current threshold, form a matrix $M$ using the true payoffs at precisely these positions. Fill all other positions with zeros, even if they were queried at a different step or for a different threshold. A local row strategy satisfies $x(I_S^c)\le b_S$ and $x((I_S\cup I_L)^c)\le b_L$. Local column strategies satisfy the corresponding two constraints. Both local strategy sets are nonempty because the small sample sets are nonempty. They are compact convex polytopes. Compute a saddle point $(x_t,y_t)$ and the value $w_t$ of $M$ on these polytopes.
+
+For any pair of local strategies, the payoffs in the local and true matrices differ by at most
+\[
+          \bigl|x^\top(A-M)y\bigr|\le 2b_S b_L .
+\]
+Every position filled with a zero lies in $I_S^c\times J_S^c$, and on at least one side its index lies outside the union of the two sample sets. Each of these two cases has mass at most $b_S b_L$ under the product distribution $x\otimes y$.
+
+The first batch determines the local saddle point. The second prepares constraints for the next step that can be evaluated on every pure action. Using fresh randomness independent of the previous history and the first batch of this step, draw empirical strategies $\hat x_t,\hat y_t$ from $x_t,y_t$, respectively. The second batch reads all rows and columns in their respective supports, obtaining the payoff vectors needed to update $X_{t+1},Y_{t+1}$. On each side, $O(\delta^{-2}\log(2n/\xi))$ draws suffice to ensure, with probability at least $1-\xi$, that the empirical and original strategies' true payoff vectors differ by at most $\delta$ in every coordinate.
+
+\textbf{One feasible region must become empty.}
+If both sides remain feasible, the new row center must earn at least $v+e$ against $\hat y_t$, and $\hat x_t$ must earn at most $v-e$ against the new column center. Accurate representations of both centers in the local game would force the same local value to satisfy incompatible bounds. Condition on the event that all coverage and empirical approximation guarantees hold throughout this threshold test. Suppose both regions remain nonempty after the update, and let $p'$ be the new center on either side. Relative to the previous distribution $r$ on that side, write
+\[
+ h_i=\sum_j(p'_j-D_i r_j)_+,\qquad i\in\{S,L\}.
+\]
+If $h_S\le b_S,\ h_L\le b_L$, the current local strategy set contains a strategy whose true payoff vector differs from that of $p'$ by at most $2\delta$ in every coordinate. To see this, decompose $p'$ coordinatewise as
+\[
+ p'=\min(p',D_Sr)
+       +\bigl[\min(p',D_Lr)-\min(p',D_Sr)\bigr]
+       +\bigl[p'-\min(p',D_Lr)\bigr].
+\]
+The first two terms are bounded by $D_Sr,D_Lr$, respectively. Use Lemma~1 to represent them on the corresponding sample sets, preserving the mass of each and incurring coordinatewise payoff error at most $\delta$ for each. Retaining the third term gives a probability vector with mass at most $h_S$ outside the small sample set and at most $h_L$ outside the union. Lemma~1 covers all dominated vectors simultaneously, so it applies even to a center $p'$ chosen after observing the answers at this step.
+
+If all four tail masses of the new centers $x',y'$ meet their respective bounds, write $\tilde x,\tilde y$ for their local representations. Since $x'\in X_{t+1}$ and $y'\in Y_{t+1}$, the two local saddle-point inequalities give
+\[
+ \begin{aligned}
+ v+e &\le (x')^\top A\hat y_t
+       \le \tilde x^\top M y_t+3\delta+2b_Sb_L
+       \le w_t+3\delta+2b_Sb_L,\\
+ v-e &\ge \hat x_t^\top A y'
+       \ge x_t^\top M\tilde y-3\delta-2b_Sb_L
+       \ge w_t-3\delta-2b_Sb_L .
+ \end{aligned}
+\]
+In each inequality the $3\delta$ comprises the $2\delta$ error of the local representation and the $\delta$ error of the empirical strategy. Subtraction yields $2e\le6\delta+4b_Sb_L=5e/8$, contradicting $e>0$. Thus whenever both regions remain nonempty, at least one tail mass exceeds its bound. Since $a b_S=b_L=\sqrt{ae}/4$, each such step contributes weighted tail mass at least
+\[
+       a(h_S^x+h_S^y)+h_L^x+h_L^y\ \ge\ \sqrt{ae}/4 .
+\]
+Apply Lemma~2 to the nested feasible regions on one side, using truncation scales $D_S,D_L$ separately for the same sequence of centers. This gives $\sum_t h_S\le8/a$ and $\sum_t h_L\le16$. Summed over both sides and all steps, the left-hand side of the displayed inequality is at most $48$. Thus at most $192/\sqrt{ae}$ steps can leave both regions nonempty. After $T=\lceil193/\sqrt{ae}\rceil$ steps, at least one region is empty and yields a certificate.
+
+\textbf{Parallel thresholds and query budget.}
+A single threshold test takes at most $2T$ batches. Several thresholds can use the same batch. Set $e=s/4$ and divide $[0,1]$ into $\lceil2/s\rceil$ equal intervals. Run a test at each grid point, combining the queries for each step into two batches across all thresholds. Conditional on the transcript before a step of a given test, the probability that any of its four coverage guarantees or two empirical approximations fails is at most $6\xi$. Choose $\xi$ so that $6\xi T(\lceil2/s\rceil+1)\le1/3$. By a union bound, all tests succeed simultaneously with probability at least $2/3$ on each input matrix, even if different thresholds use the same seed within a batch.
+
+After step $T$, each test extracts a certificate from the transcript. If both regions are still nonempty, it returns a predetermined default strategy and type. At the left endpoint always use a row certificate, and at the right endpoint always use a column certificate. The payoff range $[0,1]$ guarantees their validity. Take the first column certificate from the left. The preceding grid point has a row certificate. On the success event, the two certificates bound the value in an interval of width at most $s/2+2e=s$. The resulting strategy pair therefore has full saddle-point gap at most $s$, and the interval midpoint estimates the value to within $s/2$. Fix all solution selection rules in advance. Given the input, each sample can be drawn by partitioning the unit interval according to the cumulative probabilities of its finitely many outcomes and using a uniform seed to select the label. The test has finite depth and every branch is measurable, so the success event and the number of paid entries are measurable.
+
+Fix $a,s$, and write $k$ for the empirical sample size on each side. Once the rows and columns of the small samples have been read, at most $d_L^2$ entries of the cross rectangle remain to be read. Each step for one threshold thus reads at most \mbox{$2nd_S+d_L^2+2nk$} entries. Lemma~1 gives $d_S=O_{a,s}(n^a\log^2(2n))$ and \mbox{$d_L=O_{a,s}(\sqrt n\log^2(2n))$}, while $k=O_{a,s}(\log(2n))$. The number of thresholds and $T$ are independent of $n$, so the number of paid entries on every path is at most $n^{1+a+o(1)}$. The batch count is $2T=2\lceil386/\sqrt{as}\rceil\le774/\sqrt{as}$.
+
+\textbf{Combining the parameter ranges.}
+If $a\le s$, the near-linear algorithm of \hyperlink{nearlinearproof}{Theorem B(i)} needs only $2\lceil1/s\rceil+3\le7/s$ batches. If $s<a<1/8$, use the two-scale algorithm above. In the remaining case $s<a$ and $a\ge1/8$, use the algorithm with exponent slack $1/8$, which takes at most $774\sqrt8/\sqrt s$ batches. Combining the three cases gives $B_{a,t}(s)\le2322/\sqrt{su}$. We next construct binary inputs in every sufficiently large dimension to prove a matching batch lower bound.

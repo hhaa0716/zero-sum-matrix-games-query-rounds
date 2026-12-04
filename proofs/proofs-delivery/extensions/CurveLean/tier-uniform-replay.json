@@ -1,0 +1,134 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "jobs": 1,
+  "modules": {
+    "CurveBudgetOptimalLift": {
+      "source_sha256": "971c0c5bb7d776f8ff8e6bc7f996b67bbe7783491d36458cf5e3654c5e1fe6ed",
+      "object_sha256": "ed99a266aef4b7b79e4a2e8518a588e27458d9c58aebb7c15443d91516ed7baa",
+      "output": "'Paper01.CurveBudgetOptimal.lift_pathwise' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveFineReliable": {
+      "source_sha256": "6f4365ef7226197926194850bf71db909f0f73bbabcc2817ecd64c285af12cae",
+      "object_sha256": "de3a85568ded5a99fc5b1cb1a05c9280146f9e1090cd8b302f32433bcc1e315f",
+      "output": "'Paper01.CurveFineReliable.actual' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveFineWindow": {
+      "source_sha256": "93ce44df56d5c0625ec6a64b660ea61bbb4e3a8b2cc33e14693d8710aed98844",
+      "object_sha256": "981db7257e52661743fc99ebee7b561c65cb9620aee66131b506c1ec400ad1ff",
+      "output": "'Paper01.CurveFineWindow.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveJointEvent": {
+      "source_sha256": "bc60803c1dd091560a68c02211d3ad53f8d1a5e34091ca19ff6a131dbfe789cc",
+      "object_sha256": "257bcb91ccb7a982e41c8b9d5ed2f0915de6b61111aa0b009dcd89503d4cf942",
+      "output": "'Paper01.CurveJointEvent.ideal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveJointEvent.actual_success' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveJointModel": {
+      "source_sha256": "cc2bff157c3129cba76bd8d54cd6d662f5a870a5b28a3582e0d10cdc066fdce8",
+      "object_sha256": "fd90f01cb56143671d5fddad1759ef042d5d4255d4478fc321e68753a576e86f",
+      "output": "'Paper01.CurveJoint.of_private_rule' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveJoint.public_correct' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveLiftTolerance": {
+      "source_sha256": "1a880f69c148c296c22fdd082d980194e4c348f21a1b8d8f8dc09432ccf8ee75",
+      "object_sha256": "ecbe35a90e25b115f874d571ca91ba26bee97471c1aeade841a74db5bc94d15d",
+      "output": "'Paper01.CurveLiftTolerance.budget' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveLocalizedReport": {
+      "source_sha256": "56249ed4338f6815b91ac4544930e9fe02dba79b63847a1602a84b2b44c978d3",
+      "object_sha256": "1245ca31e8a94793f2a21fec509b06722a0364c6dacf7df446c663a99f6009ba",
+      "output": "'Paper01.CurveLocalizedReport.correct' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurvePhaseCompiler": {
+      "source_sha256": "5f0c2025edc5a822b6b31fd47476de92fba3ed683c034d6fc854801c330bf317",
+      "object_sha256": "cf57f0237ea0481fb80431918c9bbfbaab185057c4fee29722e2dc911624ab34",
+      "output": "'Paper01.CurvePhaseCompiler.actual' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveRoundTransfer": {
+      "source_sha256": "93eac781e96721087b2c831bd98bbe75bc14d3890588d68cc488cbb754c66c65",
+      "object_sha256": "6a476bed2bd29ed22827183cb741ccf89e19439d800423a7804b3ca293f13b38",
+      "output": "'Paper01.CurveRoundTransfer.count_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveRoundTransfer.entry' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveRoundTransfer.value_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveRoundTransfer.transfer_err' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveRoundTransfer.good' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveTierRateBridge": {
+      "source_sha256": "4a8c2da10059843f13135e29afcb53bd25fe8b79f237699919a61aba51a9619a",
+      "object_sha256": "53ed86a225c1dc465a9801cf83eaf7cad8003c6ca52c7cf026e71368acb9f964",
+      "output": "'Paper01.CurveTierRateBridge.rates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveTierRateBridge.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurvePhasePayoff": {
+      "source_sha256": "46f34eab75d0e0dd65387c4db6282a6823cd7bda0afed1e657f409e301070dcc",
+      "object_sha256": "07d788770e6972fb86c2f492506eeda38c86ab3d6236187afb2ef0a37bd3bc2b",
+      "output": "'Paper01.CurvePhasePayoff.value_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurvePhasePayoff.gap_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurvePhasePayoff.report_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurvePhysicalCost": {
+      "source_sha256": "4e08d3c37cf710a64882f913e40353e2ecc61f9b04841616734f114956b78759",
+      "object_sha256": "6fd191c55ed80ca6f6cee9d65f0f769f14983e9196d68694643b6e30816a8a4c",
+      "output": "'Paper01.CurvePhysicalCost.resources' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveProjectedMW": {
+      "source_sha256": "2d45fd19a501db6892a0eada1993a722f8d1c69b2d17c4cb6fabcbea1cfc0017",
+      "object_sha256": "0f48300df2d929132cb0b1b999c5dd04030e59a6ca8f9505a750cc0a396d8928",
+      "output": "'Paper01.CurveProjectedMW.actual' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveProjectedMW.certified_report' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveRationalModel": {
+      "source_sha256": "cfaf72599fe0806141012f43ecebaf9b9143c9547c76c5a65e289bea7f789554",
+      "object_sha256": "edbc8619e950db3767adc8c6b79a136a5395d8a946fd25b6eadbac4e12fd0618",
+      "output": "'Paper01.CurveRational.of_virtual' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveTierCompose": {
+      "source_sha256": "de11db2fba54c341537f270fabbde7ead6d8c4d3f45f39e0c084d1e47b59370a",
+      "object_sha256": "afee8d75e014407abb231d12becd9ad6a861b75506e92bd5ba45a728fc828290",
+      "output": "'Paper01.CurveTierCompose.shared' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveTierCompose.finite' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveUniformTolerance": {
+      "source_sha256": "4163e820dade4f9e1180bde0a5cdedfe4151a014b70ef3ce934f7cb9f991940e",
+      "object_sha256": "7c2e24e3333330c7b3d6b823999437db047b108e4d6614fc9ab93c61795d6478",
+      "output": "'Paper01.CurveRationalConfidence.uniform_tolerance' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurvePhysicalUniform": {
+      "source_sha256": "52b0dd4cfd273730f1a0e5c463a8f213c980037b71c4432b0f58280fef408669",
+      "object_sha256": "d23e45f3915e3775d8f48a8148e151f6b61a0f22367671e6d6ecd9eb11e65540",
+      "output": "'Paper01.CurvePhysicalUniform.resources' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveRationalConfidence": {
+      "source_sha256": "e14d2705ef4649b2903d4c5e2251d116dbcfdbd2c3c7c6753bab3fef1987ee2a",
+      "object_sha256": "2f3043188eea2cdafbb176e97ac41584f8919ebbcfec43646bb42edcb2c29a77",
+      "output": "'Paper01.CurveRationalConfidence.actual_success' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveRationalConfidence.available' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveRationalConfidence.of_virtual' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveRationalConfidence.finite' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveConfidenceUniform": {
+      "source_sha256": "b5e371307c2291b550a8fc47a5126d09b7bdcebb068f5accb67d70b008bbd0b2",
+      "object_sha256": "d14d268ff5224f976f214ef80e083b01eea43f0c372531ecae36bfdeb77c43ad",
+      "output": "'Paper01.CurveRationalConfidence.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveRationalConfidence.inverse_log_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveRationalFinitePilot": {
+      "source_sha256": "33975f2cfb85e946fd3ff731d00a6bf54fff6ae31c9f0c926b93eff2f376110e",
+      "object_sha256": "87db8652a0859161e294d9e2ce5f32bb069c89dd111e0e36673260a6355ba2d2",
+      "output": "'Paper01.CurveRationalFinitePilot.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveTierUniform": {
+      "source_sha256": "831dc1e6aa094e7fa597244a22d8a222ea842c3155c343aeabce6e0ff9797915",
+      "object_sha256": "b024acaa5068474f2e88a037c066a865f511ebbe7acbdf21278abca07842bfe0",
+      "output": "'Paper01.CurveTierUniform.upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveTierUniform.fixed_budget' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  },
+  "kernel": [
+    "checked CurveBudgetOptimalLift",
+    "checked CurveFineReliable",
+    "checked CurveFineWindow",
+    "checked CurveJointEvent",
+    "checked CurveJointModel",
+    "checked CurveLiftTolerance",
+    "checked CurveLocalizedReport",
+    "checked CurvePhaseCompiler",
+    "checked CurveRoundTransfer",
+    "checked CurveTierRateBridge",
+    "checked CurvePhasePayoff",
+    "checked CurvePhysicalCost",
+    "checked CurveProjectedMW",
+    "checked CurveRationalModel",
+    "checked CurveTierCompose",
+    "checked CurveUniformTolerance",
+    "checked CurvePhysicalUniform",
+    "checked CurveRationalConfidence",
+    "checked CurveConfidenceUniform",
+    "checked CurveRationalFinitePilot",
+    "checked CurveTierUniform"
+  ]
+}

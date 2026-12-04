@@ -1,0 +1,11 @@
+checked GapNoise
+checked GapRadLinear
+checked GapExecProtocol
+checked GapTierLevels
+checked GapCutProgress
+checked GapTierReliability
+checked GapEndLowerBlock
+checked GapEndUniformPhase
+checked GapEndScore
+checked GapEndPick
+checked GapRationalDirectional

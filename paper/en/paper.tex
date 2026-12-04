@@ -1,0 +1,279 @@
+% !TeX program = xelatex
+\documentclass[a4paper,10pt]{article}
+\usepackage[left=23mm,right=23mm,top=22mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{fontspec}\usepackage[english]{babel}\usepackage{microtype,titlesec}\usepackage{amsmath,amssymb,mathtools,booktabs,tabularx,fancyhdr}
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+\usepackage{needspace}
+\usepackage[table]{xcolor}
+\usepackage{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{ink}{HTML}{183440}\definecolor{teal}{HTML}{16686D}
+\hypersetup{unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Optimal Query Rounds for Zero-Sum Matrix Games},pdfsubject={Round complexity with classical query budgets and hidden approximate rank},bookmarksnumbered=true}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{teal}Zero-Sum Matrix Games}\fancyhead[R]{\small\color{teal}\nouppercase{\leftmark}}\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\titleformat{\section}{\Large\bfseries\color{teal}}{}{0pt}{}\titlespacing*{\section}{0pt}{9pt}{5pt}\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\val}{\operatorname{val}}\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\Dlt}{\Delta_n}\newcommand{\one}{\mathbf1}
+\newcommand{\pr}[1]{\hyperlink{ref-#1}{[#1]}}
+\newcommand{\querymask}{%
+  \begingroup\small\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.08}%
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Row group\,$\backslash$\,column group & Small sample & Large only & Neither\\
+    \midrule
+    Small sample & \cellcolor{teal!13}Rows and columns & \cellcolor{teal!13}Rows & \cellcolor{teal!13}Rows\\
+    Large only & \cellcolor{teal!13}Columns & \cellcolor{teal!24}Submatrix & Unread\\
+    Neither & \cellcolor{teal!13}Columns & Unread & Unread\\
+    \bottomrule
+  \end{tabular}\endgroup}
+% Keep each destination on the page of the first line of its heading.
+\NewCommandCopy{\paperpdfbookmark}{\pdfbookmark}
+\NewCommandCopy{\paperhypertarget}{\hypertarget}
+\newcommand{\paperraisedanchor}[1]{\raisebox{\baselineskip}[0pt][0pt]{#1}}
+\newcommand{\paperimmediateanchor}[1]{%
+  \ifvmode\nointerlineskip\vbox to 0pt{\vss\hbox{#1}}\nobreak\nointerlineskip\else #1\fi}
+\newcommand{\paperplaceanchor}[1]{%
+  \ifvmode
+    \AddToHookNext{para/begin}{\paperraisedanchor{#1}}%
+  \else
+    \paperraisedanchor{#1}%
+  \fi}
+\newcommand{\papertarget}[1]{\paperplaceanchor{\paperhypertarget{#1}{}}}
+\makeatletter
+\RenewDocumentCommand{\pdfbookmark}{O{0} m m}{%
+  \par
+  \if@nobreak\else\Needspace{5\baselineskip}\fi
+  \paperplaceanchor{\paperpdfbookmark[#1]{#2}{#3}}}
+\RenewDocumentCommand{\hypertarget}{m m}{%
+  \IfBlankTF{#2}{%
+    % A paragraph heading can start a new input file.
+    \@ifnextchar\paragraph{\par\papertarget{#1}}{\papertarget{#1}}%
+  }{\papertarget{#1}#2}}
+\makeatother
+\newcommand{\papersection}[3]{%
+  \pdfbookmark[1]{#1}{nav-#3}\hypertarget{#3}{}%
+  \section*{#1}\markboth{#2}{}}
+\newcommand{\proofsubsection}[3]{%
+  \pdfbookmark[2]{#1\space #2}{nav-#3}\hypertarget{#3}{}%
+  \subsection*{#1\quad #2}}
+% The exposition uses separate lines for a proof step and its supporting text.
+% Appendix headings and pagination retain their own hierarchy.
+\newcommand{\readhead}[1]{%
+  \par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}%
+  \noindent{\sffamily\bfseries #1}\par\nobreak}
+\newcommand{\readout}[1]{%
+  \par\addvspace{.45\baselineskip}\noindent
+  \begin{tabularx}{\linewidth}{@{}!{\color{teal}\vrule width 1.3pt}@{\hspace{.75em}}>{\raggedright\arraybackslash}X@{}}
+  \strut #1\strut
+  \end{tabularx}\par\addvspace{.4\baselineskip}}
+\newcommand{\readtheorem}[3]{%
+  \par\addvspace{.58\baselineskip}\Needspace{4\baselineskip}%
+  \noindent{\large\sffamily\bfseries\color{teal}Theorem #1}\quad
+  {\sffamily\bfseries #2}\hfill #3\par\nobreak}
+\begin{document}\color{ink}\markboth{The query model and main results}{}
+\thispagestyle{plain}
+\noindent{\Large\sffamily\bfseries Optimal Query Rounds for Zero-Sum Matrix Games}\par
+\noindent{\large Classical query budgets and hidden approximate rank}\par\medskip
+
+\input{introduction}
+
+\newpage
+\papersection{Appendix A\quad Fixed-accuracy algorithms and round lower bounds}{Fixed accuracy}{fixedbudget}
+\hyperlink{near-cumulative-log}{Section A.6.1} proves the single-logarithm query bound for the algorithm in Section 2. \hyperlink{hidden-last-column}{Section A.6.2} proves the binary value-estimation lower bound from Section 3. We first give finite-dimensional query bounds, then establish upper and lower round bounds as the query budget increases.
+\input{scope}
+\input{fixed_budget}
+
+\proofsubsection{A.4}{Empirical strategies and truncation error}{commontools}
+\input{tools}
+
+\proofsubsection{A.5}{Matching round bounds as a function of the query budget}{mainproof}
+\input{mechanisms}
+\input{frontier}
+\input{frontier_upper}
+\input{frontier_lower}
+
+\proofsubsection{A.6}{The leading coefficient under near-linear budgets}{nearlinearproof}
+\input{nearlinear_upper}
+\input{nearlinear_lower}
+\input{nearlinear_window}
+\input{linear_obstruction}
+
+\proofsubsection{A.7}{Related work}{s1-prior}
+\input{related}
+
+\newpage
+\papersection{Appendix B\quad Algorithms and lower bounds for sparse deviations}{Sparse deviations}{sparseproof}
+\hypertarget{sparseclass}{}
+\input{sparse}
+\input{sparse_proofs}
+
+\newpage
+\papersection{Appendix C\quad The round window at one-percent accuracy}{One-percent accuracy}{percentproof}
+\begingroup
+\linespread{1.16}\selectfont
+\setlength{\parskip}{2pt}
+\input{one_percent}
+\endgroup
+
+\newpage
+\papersection{Appendix D\quad Finite examples and exact checks}{Finite examples and verification}{checks}
+For a query-complexity theorem, verification must track the input promise, when the rule receives its answers, the query budget and the success event. In particular, the joint task requires both a value estimate and strategies from the same run. The table distinguishes these guarantees for the individual claims.
+\par\smallskip
+{\small\noindent\begin{tabularx}{\linewidth}{@{}p{.27\linewidth}X@{}}
+\toprule
+Result & Proof and verification coverage\\
+\midrule
+Fixed accuracy (Theorem A) & Appendix A.5. The original-model statements cover both input classes, all three tasks, and the inverse budget bound. Caching preserves the output on each tape and hence the per-input success event, while charging only for first access.\\
+Near-linear endpoint (Theorem B) & Both single-logarithm upper bounds in A.6 have original-model proofs, including the actual paid rule, its worst-path budget and joint success on one run. A second rule is correct on every tape, with bounded expected cost on each input.\\
+Five-round and one-percent windows & Define the optimal round count separately under $n^{1+o(1)}$ and $O_s(n\ln(2n))$ queries. The five-round window, limiting coefficient $2$ and interval $[201,203]$ at $s=1/100$ have formal proofs for both input classes and all three tasks under each budget. The three $201$-round guarantees in C.2 have separate conditions.\\
+Logarithmic accuracy (Theorems C and D) & Appendices F and H. For all sufficiently large $n$, let $x=\ln n$. F.5 has a rational-input, original-model joint guarantee with probability at least $5/6$ throughout $1/x\le\tau\le1$. At $\tau=1/x$ its pathwise bounds are $4100x$ rounds and $24600nx^3$ queries. On binary inputs the $2/3$ guarantee is also available in $2050x$ rounds and $6150nx^3$ queries. For each fixed $C>0$, with budget $Cnx^3$ and $1\le b\le x/(128\ln x)$, the optimal estimation radius is at least $1/[4(b+1)]$ on either input class. The pathwise upper bounds are $1025/b$ on binary inputs and $2050/b$ on rational inputs.\\
+Rank, sparsity and other structure & See Appendix B for the original-model proof of Theorem S. In \hyperlink{j-rank-one}{J.4.1}, the two-round joint upper bound and the separate one-round lower bounds for value and for strategies are formalized in the original model. In \hyperlink{sec:endpoint-close}{I.14}, a lower bound with one positive entry and a pathwise upper bound for the full two-term class with public phase pairs give $\Theta(x/\ln x)$ rounds. The three-term lower bound also controls a public density interval. All three statements have original-model proofs.\\
+\bottomrule
+\end{tabularx}}\par\smallskip
+The source index lists the declarations, hypotheses and replay commands. The single-logarithm proof connects the actual ticket draws, leave-two-out count, first-read charges and final decoder on the same random tape. At fixed $0<\gamma\le1$, the explicit pathwise cap for the classical budget is $\min\{n^2,426240\,n\ln(2n)/(\gamma^2s^2)\}$. The five-round window uses $\min\{n^2,426240\,n\ln(2n)/s^4\}$. The zero-error rule meets the accuracy target on every tape and has a single-logarithm expected bill on each input.
+
+Appendix K.3 also has original-model theorems for the leading one-round cost on rectangles. As both sides grow and $s\to0$, each task has optimal worst-input expected cost $(p+o(1))NM$ for per-input success probability $p$. In Appendix L the adjacency-query rule for star forests is formalized: with column degree one and at most $k$ active rows, where $k\ge2$, it returns the maximum matching size in $2k-2$ rounds or a witness in $2k-1$ rounds.
+The full F.7 curve has been verified. For $nx^4\le Q\le n^2/(1000x^2)$, each of the three tasks on each input class has optimal round count $\Theta(x/\sqrt{\ln(Q/n)})$, with constants uniform over the interval. The arbitrarily slowly diverging budget multiplier in F.8, the randomized upper bound for general hidden approximate rank in J, and the full aspect-ratio tradeoffs in K.1--K.2 still have steps proved on paper. The finite examples below give numerical checks.
+
+\subsection*{The two-scale upper bound and the hidden-prefix lower bound}
+\textbf{A round lower bound at a specified budget.} In the construction of Appendix A.5.3 take $s=10^{-4}$, $a=0.01$, $h=7$ and $L=99$. Then $2hs(hL+1)=0.9716<1$ and $1/L>a$. Under a budget of $n^{1.01+o(1)}$ queries, any dimension-independent bound on the number of rounds must therefore be at least $694$ for each of the three tasks.
+
+\input{check_frontier}
+\subsection*{Value estimation at logarithmic accuracy}
+An exact rational-arithmetic program enumerated all $530$ binary square matrices of orders $1$ through $3$. It checked the decoding-error bound of \hyperlink{diagonal-upper}{Appendix F.1} on $4770$ sets of window parameters and $11660$ admissible sequences of threshold replies, including $2650$ nonmonotone sequences. For a narrower window it checked $1134$ admissible reply sequences on $81$ rational matrices of order two. Tests of the integer construction in \hyperlink{diagonal-lower}{Appendix F.2} included $14$ large dimensions and $18$ rounding-boundary cases.
+For the algorithm in \hyperlink{tightbudget}{Appendix F.3}, the program checked the distribution of the first acceptance using exact arithmetic on $2880$ finite candidate pools. It also verified $384$ trajectories over four blocks, of which $361$ exhausted a candidate pool. The final weights in each block and the query cost were recovered from the queried entries alone.
+
+For \hyperlink{capped-threshold}{Appendix F.8}, the program enumerated all sample multisets of sizes one through four on three actions. It checked four evaluations of the support function: vertex enumeration in coordinates, greedy filling in payoff order, minimization over thresholds and mass allocation to sample positions. All four agreed on $63\,750$ rational parameter sets, including $50\,625$ with repeated labels. A separate three-row, two-column example passed the checks in all four signed pure directions, but a mixed direction exposed a simultaneous approximation error of $1/2$. This example explains the use of separation on a symmetric convex hull in F.8. The result in arbitrary dimension uses the uniform estimate proved there.
+
+\subsection*{Averaging after removing the extreme stages}
+\input{check_near}
+Further tests of the single-logarithm algorithm deleted samples on $48$ matrices of order five and verified $192$ leave-two-out identities, including cases where the two omitted positions sampled the same action. The true value and full saddle-point gap were recomputed for the five-round algorithm in Appendix J.5 on $135$ rational matrices, of which $68$ reached round five. The verification materials on the single-logarithm bound and approximate rank include the proofs and reproduction commands.
+\subsection*{Explicit algorithms and sparse-deviation matrices}
+\input{check_sparse}
+\smallskip\noindent The denominator-dependent round bound in Appendix E has separate checks for neighboring fractions and cyclic blocks. The records for I.10--I.13 check physical phases, optimal strategies, certificates for the old and new tables, public marginals and queries to the cross block. The programs for Appendix L check the round-by-round revelation of the hidden centers and the query cost of producing a matching witness.
+
+\par\bigskip
+\papersection{Appendix E\quad Small-denominator values and small supports in binary matrices}{Small denominators and supports}{smallsupport}
+\input{small_support}
+\input{farey_batches}
+
+\newpage
+\papersection{Appendix F\quad Algorithms and lower bounds at logarithmic accuracy}{Logarithmic accuracy}{logappendix}
+\hypertarget{diagonalcurve}{}
+\input{log_main}
+\input{diagonal}
+\input{tightbudget}
+\input{tightuniform}
+\input{multiscale}
+\input{variable_joint}
+\input{variable_phase}
+\input{variable_curve}
+\input{capped_threshold}
+
+\par\bigskip
+\papersection{Appendix G\quad Restricted inputs, local estimation and candidate verification}{Restricted inputs and local verification}{localappendix}
+\input{tightfamily}
+\input{endpoint}
+\input{mask_certificate}
+\input{permuted_family}
+\input{capped_obstruction}
+\input{capped_actual_step}
+\newpage
+\papersection{Appendix H\quad Value estimation under the strict budget}{Strict-budget value estimation}{strict-proofs}
+{\let\paperplaceanchor\paperimmediateanchor\hypertarget{strict-entropy}{}}
+\input{strict_entropy}
+\input{strict_proofs}
+
+\newpage
+\papersection{Appendix I\quad Value estimation and early stopping under the strict budget}{Value bounds under the strict budget}{endpoint-foundations}
+\hypertarget{structure-results}{}
+\input{structure_results}
+\input{endpoint_appendix}
+\input{cumulative_appendix}
+\input{pool_appendix}
+\input{pool_generate}
+\input{pool_hidden}
+\input{boundary_stop}
+\input{support_stop}
+\begingroup\linespread{0.97}\selectfont\setlength{\parskip}{2pt}
+\input{pattern_stop}
+\input{dense_stop}
+\par\Needspace{6\baselineskip}\pdfbookmark[2]{I.10 Optimal rounds for sparse columns near the midpoint}{i-sparse-midpoint}
+\input{sparse_midpoint}
+\input{rational_sparse}
+\input{public_insertion}
+\input{menu_tradeoff}
+\input{certified_window}
+\input{cross_certificate}
+\input{core_diameter}
+\input{endpoint_close}
+\par\endgroup
+
+\newpage
+\papersection{Appendix J\quad Rank and query rounds}{Rank and rounds}{rank-structure}
+\input{rank_appendix}
+
+\newpage
+\papersection{Appendix K\quad The short side of a rectangular matrix}{Aspect ratios}{rectangle-proof}
+\input{rect_appendix}
+\newpage
+\papersection{Appendix L\quad Hidden prefixes in bipartite matching}{Matching size and witnesses}{graph-application}
+\begingroup\linespread{0.97}\selectfont\setlength{\parskip}{1.5pt}
+Mande, Sanyal and Zamaraev \pr{24} showed that with adjacency-bit queries,
+recovering a hidden perfect matching of $n$ edges requires $\Theta(n^2)$ randomized queries even when its size is known.
+A space separation between estimating the size of a matching and outputting one also occurs in graph streams \pr{25}.
+Here we determine the optimal number of rounds on graphs with a bound on the number of active left vertices. The last-column construction in Section~4.2 of the companion manuscript \pr{14}
+already detects an empty column. The two matching tasks studied here are compared on the same inputs, all of which have no empty column.
+A different tradeoff arises for layered permutation graphs of maximum degree two. Suppose the old matching, an old minimum vertex cover, the degrees and the edge to be inserted are public, and querying the old graph incurs a cost. On this family with $L$ layers of even width $m$, the optimal worst-input expected cost of deciding in $1\le b\le L$ rounds whether inserting the edge increases the matching size is $\Theta(mL+(L-b)m^2)$. The required success probability is $2/3$ on every input. The separate graph-query supplement in the source distribution gives the proof.
+\par\medskip
+\input{graph_basis}
+\input{graph_transfer}
+\input{graph_growing}
+\par\endgroup
+\newpage
+\begingroup\footnotesize\linespread{0.94}\selectfont
+\pdfbookmark[1]{References}{bibliography}\markboth{References}{}
+\noindent\textbf{References}\par
+\newcommand{\refitem}[2]{\noindent\hangindent=1.7em\hangafter=1 \hypertarget{ref-#1}{[#1]}\enspace #2\par}
+\setlength{\parskip}{0pt}
+\refitem{1}{Goldberg, P. W. and Roth, A. (2016). \href{https://www.cs.ox.ac.uk/people/paul.goldberg/papers/GR-TEAC16.pdf}{\emph{Bounds for the Query Complexity of Approximate Equilibria}}. ACM Trans. Econ. Comput. 4(4), Art. 24.}
+\refitem{2}{Grigoriadis, M. D. and Khachiyan, L. G. (1995). \href{https://doi.org/10.1016/0167-6377(95)00032-0}{\emph{A Sublinear-Time Randomized Approximation Algorithm for Matrix Games}}. Oper. Res. Lett. 18, 53--58.}
+\refitem{3}{Karmarkar, I., O'Carroll, L. and Sidford, A. (2026). \href{https://doi.org/10.1145/3798129.3800880}{\emph{Solving Matrix Games with Near-Optimal Matvec Complexity}}. STOC, 1728--1738.}
+\refitem{4}{Wu, W. and Fang, C. (2026). \href{https://arxiv.org/abs/2610.02095}{\emph{Randomized Matvec Lower Bounds for Simplex-Based Matrix Games}}. arXiv:2610.02095.}
+\refitem{5}{Daskalakis, C. and Papadimitriou, C. H. (2009). \href{https://arxiv.org/abs/1102.2280}{\emph{On Oblivious PTAS's for Nash Equilibrium}}. STOC.}
+\refitem{6}{Fearnley, J. and Savani, R. (2016). \href{https://doi.org/10.1145/2956579}{\emph{Finding Approximate Nash Equilibria of Bimatrix Games via Payoff Queries}}. ACM Trans. Econ. Comput.}
+\refitem{7}{Hadiji, H., Sachs, S., van Erven, T. and Koolen, W. M. (2023). \href{https://arxiv.org/abs/2304.12768}{\emph{Towards Characterizing the First-order Query Complexity of Learning (Approximate) Nash Equilibria in Zero-sum Matrix Games}}. NeurIPS.}
+\refitem{8}{Lipton, R. J. and Young, N. E. (1994). \href{https://arxiv.org/abs/cs/0205035}{\emph{Simple Strategies for Large Zero-Sum Games with Applications to Complexity Theory}}. STOC.}
+\refitem{9}{Althöfer, I. (1994). \href{https://doi.org/10.1016/0024-3795(94)90357-3}{\emph{On Sparse Approximations to Randomized Strategies and Convex Combinations}}. Linear Algebra Appl.}
+\refitem{10}{McMahan, H. B., Gordon, G. J. and Blum, A. (2003). \href{https://www.cs.cmu.edu/~ggordon/mcmahan-ggordon-blum.icml2003.pdf}{\emph{Planning in the Presence of Cost Functions Controlled by an Adversary}}. ICML.}
+\refitem{11}{Bopardikar, S. D., Borri, A., Hespanha, J. P., Prandini, M. and Di Benedetto, M. D. (2010). \href{https://web.ece.ucsb.edu/~hespanha/published/CDC10_0815_FI.pdf}{\emph{Randomized Sampling for Large Zero-Sum Games}}. IEEE CDC.}
+\refitem{12}{Clarkson, K. L. (1995). \href{https://doi.org/10.1145/201019.201036}{\emph{Las Vegas Algorithms for Linear and Integer Programming When the Dimension Is Small}}. J. ACM.}
+\refitem{13}{Objois, E. and Vladu, A. (2026). \href{https://doi.org/10.4230/LIPIcs.ESA.2026.40}{\emph{Adaptive Sparsification for Linear Programming}}. ESA, Article 40.}
+\refitem{14}{Companion manuscript (2026). \emph{02 Three Query-Complexity Regimes for Low-Rank Zero-Sum Matrix Games}, Sections 2 and 4.2. Paper 02 in the companion collection; the first twelve hexadecimal digits of its PDF SHA-256 are \texttt{85cb9f2b8e06}. \hyperlink{hidden-last-column}{Appendix A.6.2} restates the construction and proof of the value-estimation lower bound used here.}
+\refitem{15}{Bouland, A., Getachew, Y. M., Jin, Y., Sidford, A. and Tian, K. (2023). \href{https://proceedings.mlr.press/v202/bouland23a.html}{\emph{Quantum Speedups for Zero-Sum Games via Improved Dynamic Gibbs Sampling}}. ICML, 2932--2952.}
+\refitem{16}{Maiti, A., Boczar, R., Jamieson, K. and Ratliff, L. J. (2025). \href{https://doi.org/10.1145/3732787}{\emph{Query-Efficient Algorithm to Find all Nash Equilibria in a Two-Player Zero-Sum Matrix Game}}. ACM Trans. Econ. Comput. 13(3).}
+\refitem{17}{Fearnley, J., Gairing, M., Goldberg, P. W. and Savani, R. (2015). \href{https://www.jmlr.org/papers/volume16/fearnley15a/fearnley15a.pdf}{\emph{Learning Equilibria of Games via Payoff Queries}}. J. Mach. Learn. Res. 16, 1305--1344.}
+\refitem{18}{Moran, S., Shpilka, A., Wigderson, A. and Yehudayoff, A. (2015). \href{https://ieee-focs.org/FOCS-2015-Papers/8191a040.pdf}{\emph{Compressing and Teaching for Low VC-Dimension}}. FOCS, Section IV.A.}
+\refitem{19}{Hazan, E. and Koren, T. (2016). \href{https://doi.org/10.1145/2897518.2897536}{\emph{The Computational Power of Optimization in Online Learning}}. STOC, 128--141.}
+\refitem{20}{Braverman, M., Mao, J. and Peres, Y. (2019). \href{https://proceedings.mlr.press/v99/braverman19a.html}{\emph{Sorted Top-$k$ in Rounds}}. COLT, PMLR 99, 342--382.}
+\refitem{21}{Dallant, J., Haagensen, F., Jacob, R., Kozma, L. and Wild, S. (2024). \href{https://doi.org/10.4230/LIPIcs.ESA.2024.44}{\emph{An Optimal Randomized Algorithm for Finding the Saddlepoint}}. ESA, Article 44.}
+\refitem{22}{Ben Daniel, S. (2026). \href{https://arxiv.org/abs/2611.24913v2}{\emph{Sharp Bounds for Selector Advice and Oblivious Equilibrium Search}}. arXiv:2611.24913v2.}
+\refitem{23}{Gleixner, A. and Steffy, D. E. (2020). \href{https://doi.org/10.1007/s10107-019-01444-6}{\emph{Linear Programming Using Limited-Precision Oracles}}. Math. Program. 183, 525--554.}
+\refitem{24}{Mande, N. S., Sanyal, S. and Zamaraev, V. (2025, rev. 2026). \href{https://arxiv.org/abs/2507.03151v2}{\emph{Complexity of Learning Matchings and Half Graphs via Edge Queries}}. arXiv:2507.03151v2.}
+\refitem{25}{Assadi, S., Khanna, S. and Li, Y. (2017). \href{https://sanjeevkhanna.org/papers/soda17_matching_size.pdf}{\emph{On Estimating Maximum Matching Size in Graph Streams}}. SODA.}
+\refitem{26}{Moran, S. and Yehudayoff, A. (2015). \href{https://arxiv.org/abs/1503.06960}{\emph{Sample Compression Schemes for VC Classes}}. arXiv:1503.06960, Section 2.}
+\refitem{27}{Carolan, J., Gilani, A. S. and Vempati, M. (2025). \href{https://arxiv.org/pdf/2410.02665\#page=52}{\emph{Quantum Advantage and Lower Bounds in Parallel Query Complexity}}. arXiv:2410.02665v2, Appendix C, Lemma 76.}
+\refitem{28}{Li, Q., Ouyang, M. and Wang, Y. (2024). \href{https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ISAAC.2024.45}{\emph{A Simple Distributed Algorithm for Sparse Fractional Covering and Packing Problems}}. ISAAC, Article 45.}
+\refitem{29}{Bhattacharya, S., Kiss, P. and Saranurak, T. (2023). \href{https://arxiv.org/abs/2207.07519}{\emph{Dynamic Algorithms for Packing-Covering LPs via Multiplicative Weight Updates}}. SODA.}
+\refitem{30}{Bopardikar, S. D. and Langbort, C. (2016). \href{https://doi.org/10.1016/j.automatica.2016.02.018}{\emph{On Incremental Approximate Saddle-Point Computation in Zero-Sum Matrix Games}}. Automatica 69, 150--156.}
+\refitem{31}{Qiao, D. and Wang, Y.-X. (2024). \href{https://proceedings.mlr.press/v235/qiao24b.html}{\emph{Near-Optimal Reinforcement Learning with Self-Play under Adaptivity Constraints}}. ICML, PMLR 235, 41430--41455, Theorem 5.1.}
+\refitem{32}{Hanneke, S. and Kontorovich, A. (2021). \href{https://proceedings.mlr.press/v132/hanneke21a.html}{\emph{Stable Sample Compression Schemes: New Applications and an Optimal SVM Margin Bound}}. ALT, PMLR 132, 697--721.}
+\refitem{33}{Lipton, R. J., Markakis, E. and Mehta, A. (2003). \href{https://pages.cs.aueb.gr/~markakis/research/ec03-approx-nash.pdf}{\emph{Playing Large Games Using Simple Strategies}}. ACM EC, Section 4.}
+\refitem{34}{Awerbuch, B. and Kleinberg, R. D. (2004). \href{https://doi.org/10.1145/1007352.1007367}{\emph{Adaptive Routing with End-to-End Feedback: Distributed Learning and Geometric Approaches}}. STOC, 45--53.}
+\refitem{35}{Freund, Y., Schapire, R. E., Singer, Y. and Warmuth, M. K. (1997). \href{https://cseweb.ucsd.edu/~yfreund/papers/SpecializedExperts.pdf}{\emph{Using and Combining Predictors that Specialize}}. STOC.}
+\refitem{36}{Goyal, N. and Saks, M. (2010). \href{https://theoryofcomputing.org/articles/v006a006/}{\emph{Rounds vs. Queries Tradeoff in Noisy Computation}}. Theory Comput. 6, 113--134.}
+\endgroup
+
+\end{document}

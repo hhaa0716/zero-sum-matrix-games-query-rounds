@@ -1,0 +1,4 @@
+'Paper01.SingleLog.BatchPadding.run_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.BatchPadding.count_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.BatchPadding.strip_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.BatchPadding.decode_pad' depends on axioms: [propext, Classical.choice, Quot.sound]

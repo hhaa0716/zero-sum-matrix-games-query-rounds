@@ -1,0 +1,10 @@
+checked GapMaskAverage
+checked GapMaskProbe
+checked GapMaskCube
+checked GapMaskOracle
+checked GapMaskAdaptive
+checked GapMaskMain
+checked GapMaskWeighted
+checked GapMaskWeightCost
+checked GapMaskExpected
+checked GapMaskSchedule

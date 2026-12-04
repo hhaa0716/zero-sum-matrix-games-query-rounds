@@ -1,0 +1,5 @@
+'BinaryReduction.TightWholeWindow.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryReduction.TightWholeWindow.optimal_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryReduction.TightWholeWindow.five_batch_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryReduction.TightWholeWindow.optimal_coefficient_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryReduction.TightWholeWindow.one_percent' depends on axioms: [propext, Classical.choice, Quot.sound]

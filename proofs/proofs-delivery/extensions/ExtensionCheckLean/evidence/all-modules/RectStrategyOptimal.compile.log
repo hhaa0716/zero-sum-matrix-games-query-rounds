@@ -1,0 +1,3 @@
+'Paper01.ExtensionCheck.RectStrategyOptimal.feasible_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.ExtensionCheck.RectStrategyOptimal.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.ExtensionCheck.RectStrategyOptimal.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]

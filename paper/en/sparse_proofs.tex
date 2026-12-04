@@ -1,0 +1,78 @@
+\pdfbookmark[2]{B.1 Normalized baselines and proof of Theorem S}{sub-b-1}
+\hypertarget{sparse-alg}{}\subsection*{B.1\quad Normalized baselines and proof of Theorem S}
+
+In the representation $A_{ij}=b_i+c_j+E_{ij}$, adding a constant to every $b_i$ and subtracting it from every $c_j$ leaves the observed matrix unchanged. We fix a reference row to remove this ambiguity. Daskalakis and Papadimitriou discuss uniform strategies for a zero baseline in Section~2.1 of \pr{5}. Here the baselines may vary by action.
+
+\textbf{Normalization and small dimensions.} If $n<4d+1$, read the entire matrix in the first round, solve the game, and return the exact solution. Suppose henceforth that $n\ge4d+1$. In the first round, read any $4d+1$ complete columns and any $2d+1$ complete rows. Fix a row $i_0$. For each row $i$, at most $2d$ of the queried columns have a deviation in row $i$ or row $i_0$. The strict majority value of $A_{ij}-A_{i_0j}$ is therefore $\tilde b_i=b_i-b_{i_0}$. For each column $j$, at most $d$ of the queried rows have a deviation in that column, so the strict majority value of $A_{ij}-\tilde b_i$ is $\tilde c_j=c_j+b_{i_0}$. The query transcript uniquely determines these majority values, and $\tilde b_i+\tilde c_j=b_i+c_j$. Below, $b_i,c_j$ denote the normalized baselines.
+
+Any two columns have a row where both deviations vanish, so the two column baselines differ by at most one in absolute value. Each row also has at least one entry with zero deviation. Thus $b_i+c_j\in[-1,2]$ for all $i,j$, and $|E_{ij}|\le U_0:=2$.
+
+\textbf{Threshold test.} For a threshold $v$ and a tolerance $\epsilon>0$, set
+\[
+ M=\left\lceil U_0d/\epsilon\right\rceil,\qquad
+ \tau=\epsilon/(2U_0d),\qquad
+ T=\left\lceil\sqrt{2U_0/\epsilon}\right\rceil .
+\]
+If $M>n$, read the entire matrix and return the exact solution. Otherwise, let $t$ be the $M$th largest row baseline, read every row with $b_i>t$ in full, and introduce a virtual row with payoffs $V_j=t+c_j$. The row player can replace the virtual row with the uniform strategy on the $M$ rows having the highest baselines. Each pure column has at most $d$ deviations in these rows, so the replacement has payoff at least $V_j-U_0d/M$ against column $j$.
+
+Initialize the constraint set $R$ with the high-baseline rows just read, and let $F$ initially contain all columns. During this test, $F$ contains the columns still available to search for deviations. At iteration $\ell$ ($1\le\ell\le T$), consider
+\[
+ K_\ell=\{y\in\Delta_n : A_{i,:}y\le v\ (i\in R),\; Vy\le v\}.
+\]
+If $K_\ell$ is empty, the minimax theorem gives a row strategy supported on $R$ and the virtual row whose payoff against every actual column strictly exceeds $v$. Replacing the virtual row leaves a strategy that guarantees at least $v-\epsilon$, and the test ends.
+
+If $K_\ell$ is nonempty, choose $y^\ell$ in it minimizing $\sum_{j\in F}(y_j-\tau)_+$, where $(u)_+=\max(u,0)$. A rational linear program computes this strategy. Write
+\[
+ B_\ell=\{j\in F:y^\ell_j\ge\tau\},\qquad
+ m_\ell=\sum_{\{j\in F:\,y^\ell_j>\tau\}} y^\ell_j .
+\]
+Read all columns in $B_\ell$ in one round and identify every row with $E_{ij}\ne0$ in one of these columns. In the next round read these rows in full and add them to $R$, then remove $B_\ell$ from $F$. Reuse entries already read. The algorithm queries columns whose probability equals the threshold, while $m_\ell$ counts only probabilities strictly above it. The same rule applies in the last iteration.
+
+\textbf{Mass removed at each iteration.} Suppose the feasible sets are nonempty at all $T$ iterations. For any $z\in K_\ell$, the one-sided directional derivative of the objective at its minimizer $y^\ell$ in the direction $z-y^\ell$ is nonnegative. Thus
+\[
+ 0\le\sum_{\{j\in F:y^\ell_j>\tau\}}(z_j-y^\ell_j)
+ +\sum_{\{j\in F:y^\ell_j=\tau\}}(z_j-\tau)_+
+ \ \le\ z(B_\ell)-m_\ell .
+\]
+The constraints accumulate, so $y^T\in K_\ell$ for every $\ell$. Taking $z=y^T$ and using the disjointness of the sets $B_\ell$ gives $\sum_{\ell=1}^T m_\ell\le\sum_\ell y^T(B_\ell)\le1$.
+
+\textbf{Excess payoff of each row.} For a row already in $R$, its constraint gives $A_{i,:}y^\ell\le v$. Every other row has $b_i\le t$, so the virtual-row constraint gives $b_i+c^\top y^\ell\le v$. All deviations in such a row lie in $F$, since removing a column from $F$ adds every row with a deviation in that column to $R$. Deviations on columns of probability at most $\tau$ contribute at most $U_0d\tau$ in total. The remaining deviations contribute at most $U_0m_\ell$. This latter term can occur only for a row with a deviation in $B_\ell$, which joins $R$ before the next iteration. Each row therefore incurs the extra term $U_0m_\ell$ at most once.
+
+If $m_\ell=0$ at some iteration, $y^\ell$ already bounds every row payoff by $v+U_0d\tau$. Otherwise, mix $y^1,\ldots,y^T$ with weights proportional to $1/m_\ell$ to obtain a column strategy $y$. The previous bounds and the Cauchy--Schwarz inequality give
+\[
+ \max_i(Ay)_i\le v+U_0d\tau+
+       \frac{U_0}{\sum_{\ell=1}^T 1/m_\ell}
+ \le v+U_0d\tau+\frac{U_0}{T^2}\le v+\epsilon .
+\]
+
+\textbf{From threshold tests to a strategy pair.} Start with $[L,H]=[0,1]$ and maintain a row strategy guaranteeing the lower bound $L$ and a column strategy guaranteeing the upper bound $H$. While the interval has width $W=H-L>s$, take $v=(L+H)/2$ and $\epsilon=W/8$. If the test returns a column strategy, store it and update the upper bound to $v+\epsilon$. If it returns a row strategy, store it and update the lower bound to $v-\epsilon$. Either update reduces the width to $5W/8$. Once the width is at most $s$, the stored strategies have full saddle-point gap at most $s$. The game value lies in $[L,H]$, so reporting the midpoint gives absolute error at most $(H-L)/2\le s/2$.
+
+\textbf{Query count.} Each iteration reads at most $1/\tau$ complete columns and $d/\tau$ complete rows. Including the initial high-baseline rows, one test uses $O(\epsilon^{-1/2})$ rounds and queries $O(nd^2\epsilon^{-3/2})$ entries. Summing over the geometrically decreasing interval widths gives the bounds in Theorem~S. In the branches that read the entire matrix, either $n<4d+1$ or $n<M=O(d/s)$, and in both cases $n^2$ fits within the stated budget. All stages share the cache, so at most $n^2$ distinct entries are read.
+
+\pdfbookmark[2]{B.2 A hidden path in degree-two matrices}{sub-b-2}
+\hypertarget{sparse-path}{}\subsection*{B.2\quad A hidden path in degree-two matrices}
+\textbf{Proposition B.1 (degree-two lower bound).} Fix an integer $k\ge1$ and $0<s<1/[4k(k+1)]$. The value task requires absolute error at most $s$. The strategy task requires each player's unilateral regret to be at most $s$. For either task, every algorithm that uses at most $2k$ rounds and succeeds with probability at least $2/3$ on each input requires $\Omega_{k,s}(n^2)$ queries in expectation on its worst input among matrices of degree at most $2$. This family also lies in the class with any fixed degree bound $d\ge2$ and in the unrestricted matrix class.
+
+\textbf{Difference between the two game values.} Section~2 of the companion paper on low rank \pr{14} uses the same construction and round-by-round coupling. Let $n>2k+1$. Sample the row labels $i_1,\ldots,i_{k+1}$ uniformly without replacement, and independently sample the column labels $j_1,\ldots,j_k$ uniformly without replacement. First construct a signed matrix $D$. Row $i_1$ has baseline $1/k$, and all other baselines are zero. Along an alternating path, for each $1\le a\le k$, subtract one at $(i_a,j_a)$ and add one at $(i_{a+1},j_a)$, with the last addition made precisely when the bit $b$ is one. Put $A=(\one\one^\top+D)/2$. Its row baselines are $1/2$ or $1/2+1/(2k)$, its column baselines are zero, and each row and column has at most two deviations.
+
+For $b=0$, mixing uniformly over the marked columns gives payoff zero in every row of $D$, and any unmarked row guarantees zero. For $b=1$, mixing uniformly over the marked rows guarantees $1/[k(k+1)]$ against every column. The column player attains the same upper bound by assigning probability $(k+1-a)/[k(k+1)]$ to $j_a$ and the remaining mass to unmarked columns. After normalization the two game values therefore differ by $\Delta=1/[2k(k+1)]$.
+
+\textbf{Coupling the query transcripts.} Fix the algorithm's random tape, and stop before the next round if executing the whole round would bring the query count above $B_0$. Order the path vertices as $i_1,j_1,i_2,\ldots,j_k,i_{k+1}$. To simulate round $t$, first choose its queries using the simulated answers generated from the first $t-1$ vertices. Then answer them using the truncated matrix containing only the initial row baseline and the edges between the first $t$ vertices. Conditional on the first $t-1$ vertices, both endpoints of each omitted edge still lie outside that prefix. Their labels are independent and uniform among the remaining labels on their respective sides. Thus the conditional probability that a selected address hits any omitted edge is at most $2k/(n-2k-1)^2$. Summing over at most $B_0$ addresses in the simulated transcript bounds the hit probability by $p=2kB_0/(n-2k-1)^2$. Counting along the simulated trajectory requires conditioning only on the revealed prefix. A first discrepancy between the real and simulated answers must occur at one of these addresses. The two bits share the simulated transcript, and $s<\Delta/2$. Hence, with a uniform bit, the truncated algorithm succeeds at value estimation with probability at most $1/2+p$.
+
+\textbf{Lower bound for strategies alone.} Take $b=1$. If each player's unilateral regret is at most $s$, the row strategy $x$ guarantees at least $\val(A)-2s$ against every column. Against the uniform mixture over marked columns its payoff is $1/2+x_{i_{k+1}}/(2k)$, so $x_{i_{k+1}}\ge 2k(\Delta-2s)>0$ is necessary. Given the entire simulated prefix, the last row is still uniform among at least $n-k$ remaining labels. Since the probabilities in the simulated output sum to one, the chance of giving the last row this much mass is at most $1/[(n-k)2k(\Delta-2s)]$. The truncated algorithm's success probability for the strategy task is at most this bound plus $p$.
+
+Let $q$ be the algorithm's worst-input expected query count and take $B_0=\lceil12q\rceil$. By Markov's inequality, truncating before a whole round decreases the success probability on each input by at most $1/12$. Averaging over the original random tape gives success probability at least $7/12$ for the truncated algorithm. Comparing this bound with each of the two upper bounds gives $q=\Omega_{k,s}(n^2)$ for either task. First fix $s,k$ and let $n$ grow. Then, for sufficiently small $s$, choose $k=\Theta(s^{-1/2})$ satisfying the hypothesis. A subquadratic query budget thus requires $\Omega(s^{-1/2})$ rounds even with unlimited computation between rounds.
+
+\pdfbookmark[2]{B.3 A two-round algorithm for degree-one matrices}{sub-b-3}
+\hypertarget{sparse-matching}{}\subsection*{B.3\quad A two-round algorithm for degree-one matrices}
+\textbf{Proposition B.2 (round complexity at degree one).} For degree bound $d=1$ and fixed accuracy $0<s<1/4$, two rounds and $O_s(n)$ entry queries suffice to estimate the value and find strategies simultaneously. With only one round, either task alone requires $\Omega_s(n^2)$ queries in expectation on the worst input. For $d=0$, reading one row and one column in a single round recovers every payoff. A row of maximum baseline and a column of minimum baseline form a pure saddle point.
+
+\textit{Two-round upper bound.} Take $U_0=2$ and $M=\lceil 2U_0/s\rceil$. If $n<\max\{5,M\}$, read the entire matrix in one round and return the exact solution. Otherwise, use the majority rule of Section~B.1 to recover the normalized baselines in the first round. Let $t$ be the $M$th largest $b_i$ and $q$ the $M$th smallest $c_j$. In the second round read all rows with $b_i>t$ and all columns with $c_j<q$ in full. Retain these actions and their neighbors identified by the observed nonzero deviations. The deviation edges form a matching, so every newly discovered action has exactly one deviation. Its baseline and that observed entry, together with the opposing baselines, determine all its payoffs.
+
+Add one virtual row and one virtual column to the retained actions and solve the resulting subgame. The virtual row has payoff $t+c_j$ against retained column $j$, the virtual column has payoff $b_i+q$ against retained row $i$, and their intersection has payoff $t+q$. Each discarded row has $b_i\le t$ and no deviation on the retained columns, so its payoff there is bounded above, column by column, by that of the virtual row. Symmetrically, each discarded column has payoffs on the retained rows at least as high as those of the virtual column.
+
+Replace the virtual row with the uniform strategy on the $M$ rows of highest baseline, and the virtual column with the uniform strategy on the $M$ columns of lowest baseline. Write $w$ for the subgame value and $(x,y)$ for the resulting strategies. Each pure opponent action has at most one deviation, so the one-sided loss from replacing a virtual action is at most $U_0/M$. Hence $(x^\top A)_j\ge w-U_0/M$ for every actual pure column, and $(Ay)_i\le w+U_0/M$ for every actual pure row. The full saddle-point gap is at most $2U_0/M\le s$, and the value estimate $w$ has absolute error at most $U_0/M$.
+
+\textit{One-round lower bound.} Choose a row $I$ and a column $J$ independently and uniformly. Matrix $A^0$ is identically $1$ on row $I$ and $1/2$ on every other row. Matrix $A^1$ changes only entry $(I,J)$ to $1/2$. Their values are $1$ and $1/2$, respectively. With total queries capped at $B$, the single round hits $(I,J)$ with probability at most $B/n^2$. If it misses, the two matrices give identical answers. Since $s<1/4$, under the uniform choice of matrix the success probability for value estimation is at most $1/2+B/n^2$.
+
+For the strategy task take $A^1$. An ordinary $s$-equilibrium requires $\max_i(A^1y)_i\le1/2+2s$. Substituting the payoff of row $I$ gives $y_J\ge1-4s$. In a simulation using $A^0$, the output is independent of $J$, so the probability that it assigns this much mass to $J$ is at most $1/[n(1-4s)]$. Adding the probability of querying the differing entry and applying the whole-round truncation argument of Appendix~B.2 yields the expected query lower bound for the strategy task.

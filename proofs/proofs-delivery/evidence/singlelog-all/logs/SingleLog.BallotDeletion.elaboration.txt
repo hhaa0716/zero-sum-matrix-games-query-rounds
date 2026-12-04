@@ -1,0 +1,4 @@
+'Paper01.SingleLog.BallotDeletion.step_after_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.BallotPhase.phase_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.BallotPhase.picks_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.BallotPhase.physical_phase_replay' depends on axioms: [propext, Classical.choice, Quot.sound]

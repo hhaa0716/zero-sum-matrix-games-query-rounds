@@ -1,0 +1,68 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "jobs": 1,
+  "modules": {
+    "FareyCutoff": {
+      "source_sha256": "e46b7c57d313d94eec51486bf23f667b581d493121a4e8383605fbc4af313bd2",
+      "object_sha256": "213ebc08db5eabb09f248e632c617f90818392ac96bcd17a9ef8b155d219cfd5",
+      "output": "'Paper01.FareyCutoff.width_lt_qD' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyCutoff.sum_pre' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyCutoff.round_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyCutoff.query_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyCutoff.eventually_strict_budget' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "FareyDyadic": {
+      "source_sha256": "87e12a43ba1ebccab11716878496edce304d9894b12127914de995ce9b1fb8c9",
+      "object_sha256": "5ba18383220903812208e4243ff3b780c6282d937d79a6a63ee811de0638459e",
+      "output": ""
+    },
+    "FareyPointGap": {
+      "source_sha256": "a02f5b93452e4b236cb77446ad5030962cc5f71f2085337922d40040c71376ad",
+      "object_sha256": "317e5aff14f0e41ca672234a9f5e7816c094d82eeaa59c7ce9b9b65007d0d28e",
+      "output": "'Paper01.FareyPointGap.point_gap' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "FareyStageRun": {
+      "source_sha256": "30abb155cc186e11b62e5f475062e0be03f0b8502a5a2c53286a2b4160b0369e",
+      "object_sha256": "6af4bd78b459328353844ce6002ff4c92a21c7350891100549983f72f6b04fa4",
+      "output": "'Paper01.FareyStageRun.split_run' depends on axioms: [propext, Quot.sound]\n'Paper01.FareyStageRun.observed_stopping_time' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyStageRun.stopped_replay' depends on axioms: [propext, Quot.sound]\n'Paper01.FareyStageRun.budget' depends on axioms: [propext, Quot.sound]\n'Paper01.FareyStageRun.first_sound' depends on axioms: [propext, Quot.sound]\n'Paper01.FareyStageRun.first_none_iff' depends on axioms: [propext, Quot.sound]\n'Paper01.FareyStageRun.reached_ofFn' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyStageRun.stageCharge_zero_after_cert' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "FareyStopping": {
+      "source_sha256": "9c5b5dc8efd9acdf104f9332ed0be4feab6e704f0d36a413716f6ba1a2dbeaa1",
+      "object_sha256": "78fd28c52f774040c1937e8ef5f358115b4efc3390caa73552c7a7675e87b4b1",
+      "output": "'Paper01.FareyStopping.decode_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyStopping.complete_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyStopping.complete_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyStopping.expected_extra' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyStopping.exact_on_tape' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyStopping.two_extra' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "FareyTightStage": {
+      "source_sha256": "70b5dd2ef3f123e04f52eeb11535afe4ff02c03d273ad41974c04b010a340645",
+      "object_sha256": "5d286e65ebc4392bfa8e29f4f1314a0e1cc8673e1b1d8f235a702988adfe5535",
+      "output": "'Paper01.FareyTightStage.finite' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyTightStage.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "FareyStageExpectation": {
+      "source_sha256": "e89199409600a360e453562c05b45a1e646d0786dc8ff25bd9c6c250fa5efa48",
+      "object_sha256": "14431e3a58e1bb6f946bf96eeaa118d98f255bb75f55b92ce508c78f6227553c",
+      "output": "'Paper01.FareyStageExpectation.expected_wait' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "FareyStageFinite": {
+      "source_sha256": "a0f57382d251fc9c5be6b6154f40ab2856ab8612f810bfe4a24ed3a2b6e98514",
+      "object_sha256": "794b32ebc4225aafc825c2dc7da035b170b9953f4592982f3a30dce72b3541d5",
+      "output": "'Paper01.FareyStageFinite.compress' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyStageFinite.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "FareyGridProtocol": {
+      "source_sha256": "b7e53eb486f5ff28c13985e1087871e4d952f4cf4df4bf5743e5a76aeb96fd91",
+      "object_sha256": "2ef5975e71f06ad1c2801629ca1608d76fb90f28a61888218dc9b1900ba1137d",
+      "output": "'Paper01.FareyGridProtocol.cert_at' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyGridProtocol.halt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyGridProtocol.paid_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyGridProtocol.batches_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyGridProtocol.success' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyGridProtocol.success_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "FareyPerInputUpper": {
+      "source_sha256": "3e502ab6861a6c3ef9ed41c81389589baafa8821c1e9bac347deaef9cc5363c5",
+      "object_sha256": "635a34210596992ccddd114b10ef1b34f01febaaff81f9b56e2dca74cf9eecc2",
+      "output": "'Paper01.FareyPerInputUpper.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.FareyPerInputUpper.strict' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  },
+  "kernel": [
+    "checked FareyCutoff",
+    "checked FareyDyadic",
+    "checked FareyPointGap",
+    "checked FareyStageRun",
+    "checked FareyStopping",
+    "checked FareyTightStage",
+    "checked FareyStageExpectation",
+    "checked FareyStageFinite",
+    "checked FareyGridProtocol",
+    "checked FareyPerInputUpper"
+  ]
+}

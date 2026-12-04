@@ -1,0 +1,4 @@
+'Paper01.Graph.DegreeException.maximum_matching_of_full_column' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Paper01.Graph.DegreeException.zero_query_size' depends on axioms: [propext, Classical.choice, Quot.sound]

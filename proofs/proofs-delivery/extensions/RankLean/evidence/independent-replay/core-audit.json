@@ -1,0 +1,1563 @@
+{
+  "project": "RankLean",
+  "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "strict_warnings": true,
+  "external_commits": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "manifest_sha256": "da186684f71f650d235c7c2939d4b2648152ab7a1a46b619225958d22166deac",
+  "modules": {
+    "AdaptiveTranscript": {
+      "source": "formal/lean/AdaptiveTranscript.lean",
+      "source_sha256": "7ef9cedd32d7a43bcdf01849d7648f29e4952f6e0b950c960ddd5f10416474d4",
+      "olean_sha256": "1e161aebd9ad8f615dd315594711080703e19a5e6bd60025ff4d22aac87eb9bd",
+      "reused_strict_object": true,
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.SplitIfs"
+      ]
+    },
+    "Controller": {
+      "source": "extensions/RankLean/bridges/Controller.lean",
+      "source_sha256": "d75137a6ac8bcbfe1b9546a1783b79557b9458628d3e461e09e7287dea9fd268",
+      "olean_sha256": "c7a87609149d70c7ff6d6dc22fd32347cdacfd1aa596cadc2d358819dc835bc6",
+      "reused_strict_object": false,
+      "imports": [
+        "AdaptiveTranscript"
+      ]
+    },
+    "RankCheck.RankOne": {
+      "source": "extensions/RankLean/RankCheck/RankOne.lean",
+      "source_sha256": "2dfdd2836b95c73e44710f5985de7b3b172acc6863901da11b77a016cbadc799",
+      "olean_sha256": "c3b77a9e8af2e4f85467ef8ea74838b9ee76f4de8c7b7ddf08796af91c41be0f",
+      "reused_strict_object": false,
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.Rank",
+        "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+        "Mathlib.Data.Real.Basic"
+      ]
+    },
+    "RankCheck.OnePayoff": {
+      "source": "extensions/RankLean/RankCheck/OnePayoff.lean",
+      "source_sha256": "9117214900008a76a127b33d2112950b71709fa6170f670747069a0e531c34f4",
+      "olean_sha256": "502cd9fa234fd87f6a21e72ee4465b0abdac4b7cb60df91eb8a52024b679b8df",
+      "reused_strict_object": false,
+      "imports": [
+        "Mathlib.Tactic",
+        "RankCheck.RankOne"
+      ]
+    },
+    "TwoLinesOriginal": {
+      "source": "extensions/RankLean/bridges/TwoLinesOriginal.lean",
+      "source_sha256": "413a907d147d857b4768a30ecabb9d6a385cc3eefb428b387aaa1a18a3402e33",
+      "olean_sha256": "f7f73fe26e2378ba61c0b198c5dc50abfe91b0420c6b86a88f1a946bf59e70d8",
+      "reused_strict_object": false,
+      "imports": [
+        "RankCheck.OnePayoff",
+        "AdaptiveTranscript"
+      ]
+    },
+    "StageBudget": {
+      "source": "formal/lean/StageBudget.lean",
+      "source_sha256": "618dfae8b06cdd9a52ff6cc27f87bd2326eee3c96a6440f8d04914496647feea",
+      "olean_sha256": "1209d9dcba0f95f3b501094e31d7d06622d39d483325212ea9c169e4eb385600",
+      "reused_strict_object": true,
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Algebra.Ring.GeomSum",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    "IntervalSolver": {
+      "source": "formal/lean/IntervalSolver.lean",
+      "source_sha256": "509e62f7a558bedec1eb52ac5c1e78566333eb7bb0317a8d2a3a0682f7786b3c",
+      "olean_sha256": "59b55bbb959f5aaea355800e5c6a7364133a5beeba5cfcbe5761fc38244058b1",
+      "reused_strict_object": true,
+      "imports": [
+        "StageBudget",
+        "Mathlib.Analysis.Convex.StdSimplex",
+        "Mathlib.Data.Finset.Lattice.Fold",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    "JointTwoLine": {
+      "source": "extensions/RankLean/bridges/JointTwoLine.lean",
+      "source_sha256": "7f4900e4ffbfadfd0efa871b24304d1fa0c81e246284853049b16e9b71291b4f",
+      "olean_sha256": "fe7d8aec21276513dfe080132092e5936bbd609f0e717a4c9f3e6907eeeb3b3f",
+      "reused_strict_object": false,
+      "imports": [
+        "TwoLinesOriginal",
+        "IntervalSolver"
+      ]
+    },
+    "CausalCompiler": {
+      "source": "formal/lean/CausalCompiler.lean",
+      "source_sha256": "105a02bf8a5a53b9926b35dfc680271ceba58b843321c9b34c5b7302d3990509",
+      "olean_sha256": "6ed21af65ffaa153256ed38ed362e306ba4e3740c006eb3e8c78abf242829804",
+      "reused_strict_object": true,
+      "imports": [
+        "AdaptiveTranscript"
+      ]
+    },
+    "CausalComposition": {
+      "source": "formal/lean/CausalComposition.lean",
+      "source_sha256": "bbdb4252e1208156afe1f0b1cd44c717b187d59930fbe079ac07802a568cb7fd",
+      "olean_sha256": "d6287ae6c3a159d4e0dd5767b7750b5f0480cebca21cef48213e10ada48bfb64",
+      "reused_strict_object": true,
+      "imports": [
+        "CausalCompiler"
+      ]
+    },
+    "CachedCompiler": {
+      "source": "formal/lean/CachedCompiler.lean",
+      "source_sha256": "427747c6bc2800ce640be45d14d43bfbbed23cfb5bc8f03014052a40366c157e",
+      "olean_sha256": "b627240dc05fe4d02d55fd9e3d939cd6c4a4f8b1feb638d08fbdb06d795461f6",
+      "reused_strict_object": true,
+      "imports": [
+        "CausalCompiler",
+        "Mathlib.Data.Finset.Card"
+      ]
+    },
+    "SparseMass": {
+      "source": "formal/lean/SparseMass.lean",
+      "source_sha256": "8337b9d5b0c736c736bd32d07d77e4ba6bebff801464864642d676ac4a77ed5c",
+      "olean_sha256": "e3b19e252549c1e3db410993f6dc9d96121183b38e19f4ca8f3fd9898b8ead67",
+      "reused_strict_object": true,
+      "imports": [
+        "Mathlib.Analysis.Convex.Basic",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    "SparseFeasible": {
+      "source": "formal/lean/SparseFeasible.lean",
+      "source_sha256": "ed39e4cbc7ab60d764422b4821bc92abe964a02078fcba49b683cb0d82e560cd",
+      "olean_sha256": "f2d992c95ade65069892848e967c85ac31f9e36b624f66a3c480da427897753f",
+      "reused_strict_object": true,
+      "imports": [
+        "SparseMass",
+        "Mathlib.Analysis.Convex.StdSimplex",
+        "Mathlib.Tactic.FunProp"
+      ]
+    },
+    "SparsePayoff": {
+      "source": "formal/lean/SparsePayoff.lean",
+      "source_sha256": "0944b86fc01da3f14cc7fb8c53eb4389ff70a18033a4646247afaee26c41da4b",
+      "olean_sha256": "5ebc09684c57e9cce450e6ee71b5eba9c2ce125130e172a2aa4801430ac2fa8f",
+      "reused_strict_object": true,
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Algebra.BigOperators.Field",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    "SparseRun": {
+      "source": "formal/lean/SparseRun.lean",
+      "source_sha256": "f59570d0b3f816f4785384bb44df802ef8397bf7dc1e79a5d182fea6e3793af3",
+      "olean_sha256": "38c359915336528f94786eb3c132464906b162d1212f73ff1d17b45caca3cbd0",
+      "reused_strict_object": true,
+      "imports": [
+        "SparseFeasible",
+        "SparsePayoff"
+      ]
+    },
+    "SparseCost": {
+      "source": "formal/lean/SparseCost.lean",
+      "source_sha256": "33aad3b6763c74434516e1e26fd5ef4f53f9d08444827b37bca9542c199ab103",
+      "olean_sha256": "77dd7f8b9e689c4667e6df1156b733da7d9819324cb32bbec82ce35f3541baac",
+      "reused_strict_object": true,
+      "imports": [
+        "SparseRun",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+        "Mathlib.Data.Finset.Prod"
+      ]
+    },
+    "SparseCostScale": {
+      "source": "formal/lean/SparseCostScale.lean",
+      "source_sha256": "e621ebbca0857b98f65e2373b7cf6ed7efb71b5a2bffc5abd4275095b6ab125f",
+      "olean_sha256": "ce3426f055c91a4a94deffe07a3d5f742ae1e5b04db8846b309c5604a9e3294e",
+      "reused_strict_object": true,
+      "imports": [
+        "StageBudget"
+      ]
+    },
+    "SparseOuter": {
+      "source": "formal/lean/SparseOuter.lean",
+      "source_sha256": "229b323b24176901dd176f6243705752ffadde0c09aea39d155628ee354b3fdf",
+      "olean_sha256": "5cdb2464252d484d84dd94f72df5ece8094bbaba0ac73d78f430722786f060f0",
+      "reused_strict_object": true,
+      "imports": [
+        "SparseCost",
+        "SparseCostScale",
+        "IntervalSolver"
+      ]
+    },
+    "IntervalQueryProtocol": {
+      "source": "formal/lean/IntervalQueryProtocol.lean",
+      "source_sha256": "6b62359c900cdcbd02b79b6ba08e30dbe8e9615c3042a5cf9453e5f1bbe9a6d1",
+      "olean_sha256": "613f7b50c753c47145b9f3c75057b38bb694b90464d4e53009da36033a960520",
+      "reused_strict_object": true,
+      "imports": [
+        "CausalComposition",
+        "CachedCompiler",
+        "SparseOuter"
+      ]
+    },
+    "SparseLocality": {
+      "source": "formal/lean/SparseLocality.lean",
+      "source_sha256": "01889ecf81da3c8a8026a42670e3643de97b05fdf54202c75425592d9371c0d7",
+      "olean_sha256": "3ad91d305d446eb1e4a260d0103d08f41f4f2d573fbf6efd131aa8815d00f815",
+      "reused_strict_object": true,
+      "imports": [
+        "SparseRun"
+      ]
+    },
+    "SparseSchedule": {
+      "source": "formal/lean/SparseSchedule.lean",
+      "source_sha256": "c99708e1751d1392bdb4d8f75ab66b9cb28f2e987b74c3cb2b69238a06284d72",
+      "olean_sha256": "5ed11d717b8039afa3cf1cd4bff54e3f4c7b2673c0d5e13196d8dc3729db5d7d",
+      "reused_strict_object": true,
+      "imports": [
+        "SparseLocality"
+      ]
+    },
+    "GameAlternative": {
+      "source": "formal/lean/GameAlternative.lean",
+      "source_sha256": "33c5859a545a804bd9ad70bebca4ecee2945f3cc3355705526d66209761898d6",
+      "olean_sha256": "f8911eba99153524b9f5dacbc2f807932ddeac3ff705a42c78134be66df040d4",
+      "reused_strict_object": true,
+      "imports": [
+        "Mathlib.Topology.Sion",
+        "Mathlib.Topology.Algebra.Module.Basic",
+        "Mathlib.Analysis.Convex.StdSimplex",
+        "Mathlib.Analysis.Convex.Quasiconvex",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    "VirtualRow": {
+      "source": "formal/lean/VirtualRow.lean",
+      "source_sha256": "d022c2334d3813a102069885b9846815b0dace457764cac8444c2043707420d5",
+      "olean_sha256": "355f3c40deacb8ae048717b22eb8dd3f1d9f506d21b66d088cb068f17eabc66f",
+      "reused_strict_object": true,
+      "imports": [
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Algebra.Order.Field.Basic",
+        "Mathlib.Algebra.BigOperators.Field",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Positivity"
+      ]
+    },
+    "SparseDual": {
+      "source": "formal/lean/SparseDual.lean",
+      "source_sha256": "c54a65d1848f5ab828f5753279e427cc101c1d418a14848a27aff40db7569917",
+      "olean_sha256": "b23bc0e83646737a4801578074094fb5d1748a9d1343dae95d1dc175e2f20396",
+      "reused_strict_object": true,
+      "imports": [
+        "GameAlternative",
+        "SparseFeasible",
+        "VirtualRow"
+      ]
+    },
+    "InverseMix": {
+      "source": "formal/lean/InverseMix.lean",
+      "source_sha256": "c88fe7a9ed1822c3af14487d9082b65341dc7e3b3b24729c14914955a2876619",
+      "olean_sha256": "74202ce1183980bc4035eb3dde389851aed4afa4b8790a12585f18aa2349e4c2",
+      "reused_strict_object": true,
+      "imports": [
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Analysis.Real.Sqrt",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    "SparseMix": {
+      "source": "formal/lean/SparseMix.lean",
+      "source_sha256": "b067df5cce523a195f0dbf22b7b9c37c401e94f08153f13d1c6e34012997a698",
+      "olean_sha256": "4a1efe3bb58f2df61e6b88e9fd7cb9728e5d1223ed63b249ea645ab79b524bb2",
+      "reused_strict_object": true,
+      "imports": [
+        "SparsePayoff",
+        "InverseMix"
+      ]
+    },
+    "SparseAlgorithm": {
+      "source": "formal/lean/SparseAlgorithm.lean",
+      "source_sha256": "a6dca1f233873055033a5ab9763ab333fa1053b4d7dc4886fa9c82279753eece",
+      "olean_sha256": "5c3f93dbedb995f1b05c2bf3b43a2fc346449196d924638bef57fa4ea792f10b",
+      "reused_strict_object": true,
+      "imports": [
+        "SparseRun",
+        "SparseDual",
+        "SparseMix"
+      ]
+    },
+    "SparseTerminal": {
+      "source": "formal/lean/SparseTerminal.lean",
+      "source_sha256": "a9e48a27c46c84f076b2ea66b6e1cdaacfeb13b4c90e00694fe1e2feedc5cd5d",
+      "olean_sha256": "c461b1a2f7dbdfd56485b8f3aca4caf3f6f8d9170d5473428e392f46480f5ed5",
+      "reused_strict_object": true,
+      "imports": [
+        "SparseSchedule",
+        "SparseAlgorithm"
+      ]
+    },
+    "SparseProtocol": {
+      "source": "formal/lean/SparseProtocol.lean",
+      "source_sha256": "f120a50acfca67ffbac1d212d01fcf4e2ed7afefc9c95258e67fd4baf92ea3fe",
+      "olean_sha256": "3e5e960dd5b09e15b1121ef0d63f88fce01c403ef025eb277ba856ce3ac11ac0",
+      "reused_strict_object": true,
+      "imports": [
+        "CausalCompiler",
+        "SparseTerminal"
+      ]
+    },
+    "SparseBaseline": {
+      "source": "formal/lean/SparseBaseline.lean",
+      "source_sha256": "9c7fb70cddb2cdf5e7e3e89ad9ff88b88e481d88f76bf6e944c9882bb71ae340",
+      "olean_sha256": "1484e34d3fd9f8c05ff6f6427c814ed0280d68b4f13142b262f8fdb2a37dd213",
+      "reused_strict_object": true,
+      "imports": [
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Data.Finset.Prod",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    "SparseInput": {
+      "source": "formal/lean/SparseInput.lean",
+      "source_sha256": "b807da2d8adf6490800e7f83b84b9cd5600bac55ea535586127326bf804ce867",
+      "olean_sha256": "cd306ee06f5ad17deb108f03b07b12f21a63cf446881759c042efe7e69690f81",
+      "reused_strict_object": true,
+      "imports": [
+        "SparseAlgorithm",
+        "SparseBaseline"
+      ]
+    },
+    "OriginalStageProtocol": {
+      "source": "formal/lean/OriginalStageProtocol.lean",
+      "source_sha256": "06584b2a70f2f082fe369b9250494f521e863188d291866534f6ae1f0428747d",
+      "olean_sha256": "356d7348082385ac78f731c7f52fb04783bb5b2a173eca981a2d047fd1c537d3",
+      "reused_strict_object": true,
+      "imports": [
+        "SparseProtocol",
+        "SparseInput",
+        "CausalComposition"
+      ]
+    },
+    "SparseScheduleCost": {
+      "source": "formal/lean/SparseScheduleCost.lean",
+      "source_sha256": "8b83368a5973222e8360a935c8b874d07f32566f4852376e8f4c1f0f673b30e5",
+      "olean_sha256": "d0d1d93f1c88efa641853a96f83c5693e62fd07c2447de5d16b17934efb9be3a",
+      "reused_strict_object": true,
+      "imports": [
+        "SparseCost",
+        "SparseSchedule"
+      ]
+    },
+    "SparseProtocolCost": {
+      "source": "formal/lean/SparseProtocolCost.lean",
+      "source_sha256": "1de6b957235bc2918fd65059c6d61e7115d0377a8126d6a81588e18e49309b97",
+      "olean_sha256": "964af1e15004e9dcaf7bdf99fc579892d9fce88f5bfbe8135b5a27b7adc41549",
+      "reused_strict_object": true,
+      "imports": [
+        "SparseProtocol",
+        "SparseScheduleCost",
+        "SparseCostScale"
+      ]
+    },
+    "RealPromise": {
+      "source": "formal/lean/RealPromise.lean",
+      "source_sha256": "38df27aadf72830c0ad51b44652d3adb15eb7ab42a165b0cd16eee1c7e83f894",
+      "olean_sha256": "f1a016c2b0bdde181a2f206da686a1e3f2572b7c25d6db7722c48ac7679fb62b",
+      "reused_strict_object": true,
+      "imports": [
+        "SparseBaseline",
+        "Mathlib.Data.Real.Basic"
+      ]
+    },
+    "OriginalStageCost": {
+      "source": "formal/lean/OriginalStageCost.lean",
+      "source_sha256": "ec972a7c9d1c0218003c1aec89cd6378b5abf7512ad6228836225bf043d352e8",
+      "olean_sha256": "fe97d2fefe8c27328271003677e5b79f553e9a209e61314c525abbde914cdfd4",
+      "reused_strict_object": true,
+      "imports": [
+        "OriginalStageProtocol",
+        "SparseProtocolCost",
+        "RealPromise"
+      ]
+    },
+    "OriginalQueryUpper": {
+      "source": "formal/lean/OriginalQueryUpper.lean",
+      "source_sha256": "4c7b2edc1759dd6ecd65e32b578bdaaf667d0bc89509907f622c67717adf1972",
+      "olean_sha256": "4f3635d1d1cf7bfef539f65fdf5f2548b911fce870d7483ea5930492037b9479",
+      "reused_strict_object": true,
+      "imports": [
+        "IntervalQueryProtocol",
+        "OriginalStageCost"
+      ]
+    },
+    "PathTranscript": {
+      "source": "formal/lean/PathTranscript.lean",
+      "source_sha256": "3d46eba68d6e85f8e147e2f120fc354fad220a67ac0ddc461b3d0b24c048c6c6",
+      "olean_sha256": "e45624d0cecf2e715f99f2af73758b671d2ef4f78437d4fa0fbe7d5c7043a07a",
+      "reused_strict_object": true,
+      "imports": [
+        "AdaptiveTranscript"
+      ]
+    },
+    "CollisionBound": {
+      "source": "formal/lean/CollisionBound.lean",
+      "source_sha256": "3dec2084979e46a4ea107aeb72688e063f836eb18efffd99780fc8c111c316a9",
+      "olean_sha256": "f48d1ded610f45ec3ec6f12f0e4b55d07e994b813932aa57ca2f3f2db6652a68",
+      "reused_strict_object": true,
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Data.Fintype.Perm",
+        "Mathlib.Data.Fintype.Prod",
+        "Mathlib.Logic.Equiv.Basic",
+        "Mathlib.Tactic"
+      ]
+    },
+    "UniformCompletion": {
+      "source": "formal/lean/UniformCompletion.lean",
+      "source_sha256": "c5fcd284bc0fd46fc1eba06bca1bd7270bd40ae7ec9016c95490e2e032e7f62f",
+      "olean_sha256": "75f4d9d4dd896ab676c4d63e876c54af71ea2c351a203854d427c22617e1c536",
+      "reused_strict_object": true,
+      "imports": [
+        "CollisionBound",
+        "Mathlib.Data.Fintype.Perm",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Tactic"
+      ]
+    },
+    "PathCollision": {
+      "source": "formal/lean/PathCollision.lean",
+      "source_sha256": "80832c82484c0418667b3ba83a29a3530e1b5275e9c4e34029f66712afeb4fcb",
+      "olean_sha256": "f0209ac153ad4ff991fb817aa45b2bbcb482cbc8b17bf15ceb82d10d383a562f",
+      "reused_strict_object": true,
+      "imports": [
+        "PathTranscript",
+        "CollisionBound",
+        "UniformCompletion"
+      ]
+    },
+    "HiddenPathValues": {
+      "source": "formal/lean/HiddenPathValues.lean",
+      "source_sha256": "966ffa4fd487f113372457c5e1a7d6e14bd5a71f027328e4ae0e7591b765acbf",
+      "olean_sha256": "1965609b587d39951c3ca7dac217b95c96cd419202e63617055133f1b109748b",
+      "reused_strict_object": true,
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Tactic"
+      ]
+    },
+    "Relabel": {
+      "source": "formal/lean/Relabel.lean",
+      "source_sha256": "1a93bd948b35c4b0d9de92015e23939e7333eda9623d0ea7d516d2644a4c8c80",
+      "olean_sha256": "79d81f1bba036a33ca200ebf1200ed2a7631ff5df06114d61f944dd824eff9aa",
+      "reused_strict_object": true,
+      "imports": [
+        "HiddenPathValues",
+        "Mathlib.Logic.Function.Basic"
+      ]
+    },
+    "PathValueBridge": {
+      "source": "formal/lean/PathValueBridge.lean",
+      "source_sha256": "d198bc16f60efe714335c622ace97e87713d7dd969cd5c9d4f8ffce3190467d4",
+      "olean_sha256": "07b1440b18c82d90266acc1b2607c1a584a347c16e32e9b9a0fa9aa70f7b3c75",
+      "reused_strict_object": true,
+      "imports": [
+        "PathTranscript",
+        "Relabel"
+      ]
+    },
+    "PromisedFamily": {
+      "source": "formal/lean/PromisedFamily.lean",
+      "source_sha256": "bba4e3c1fc792ac6a435749c54d77237151111c1e2de8b8f339aa1eec425aac4",
+      "olean_sha256": "656e8547c08bf286410eb5ba6f32e7ad34da52ba60172b089e5145dfd4c2446e",
+      "reused_strict_object": true,
+      "imports": [
+        "PathCollision",
+        "PathValueBridge"
+      ]
+    },
+    "EstimatorBound": {
+      "source": "formal/lean/EstimatorBound.lean",
+      "source_sha256": "b8f097f5d73389393e1625a2afc6779c057e1b5e85381458438c41e38d35ef1f",
+      "olean_sha256": "2cf4382f08c817994aa7e387e850239350d3ec8c60de20860c0e845831a3b300",
+      "reused_strict_object": true,
+      "imports": [
+        "PathCollision"
+      ]
+    },
+    "CoinAveraging": {
+      "source": "formal/lean/CoinAveraging.lean",
+      "source_sha256": "164975890fd5fd2d29ff160a1ed59b12f700d51d27ddaab5426ef7bd3949c975",
+      "olean_sha256": "95a1488d5efb68318240be45a5f9c6538e03230cb8891b12d6b98b61b8c73d36",
+      "reused_strict_object": true,
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.Bochner.Set"
+      ]
+    },
+    "Truncation": {
+      "source": "formal/lean/Truncation.lean",
+      "source_sha256": "5151717fb1bf0ad96f95a43260e1955d5282ad70f6c190170597b689a872886a",
+      "olean_sha256": "439bec7005f62508bb3f9221bc1730694fcf55de01f520f476817492bbce3ec6",
+      "reused_strict_object": true,
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+        "Mathlib.Analysis.Real.Sqrt",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    "RandomTransfer": {
+      "source": "formal/lean/RandomTransfer.lean",
+      "source_sha256": "c34ed9fe69f2e0abe632f73b6e7a6d5f2be66978212b320e54edca0dbc79ac78",
+      "olean_sha256": "18302f566ed516407db3da0d5277eb5d828d38de100b6eb1ebb9fb980f394cdf",
+      "reused_strict_object": true,
+      "imports": [
+        "AdaptiveTranscript",
+        "CoinAveraging",
+        "Truncation"
+      ]
+    },
+    "EstimatorLower": {
+      "source": "formal/lean/EstimatorLower.lean",
+      "source_sha256": "9a1ec617c2c716c29ebff293df3364f3eb17719d4eecf1028a47102e0b6fa80b",
+      "olean_sha256": "654b3b0ca3513e357c490d34514eab41dc17af5a17f22f47810b0dc49fb4a836",
+      "reused_strict_object": true,
+      "imports": [
+        "EstimatorBound",
+        "RandomTransfer"
+      ]
+    },
+    "RoundBound": {
+      "source": "formal/lean/RoundBound.lean",
+      "source_sha256": "2afa364977195d5fb3ee1c6f5ecc3b5f2c6d8bcf3255548e9718a8ddb77d3f6c",
+      "olean_sha256": "1112f6deb7af1ee4fecca82c68aafef3bee848ed72a4ed6cca3ad8dce7cf1566",
+      "reused_strict_object": true,
+      "imports": [
+        "Truncation"
+      ]
+    },
+    "ValueQueryModel": {
+      "source": "formal/lean/ValueQueryModel.lean",
+      "source_sha256": "364cddb4e9e10e66ae5b182594768a22754ca969f23a11c277adc824207056d6",
+      "olean_sha256": "d4362f96ea3276deaa07291488050ca1a599d3190794d5c483a55280197a0b67",
+      "reused_strict_object": true,
+      "imports": [
+        "PromisedFamily",
+        "EstimatorLower",
+        "RoundBound"
+      ]
+    },
+    "SearchWitness": {
+      "source": "formal/lean/SearchWitness.lean",
+      "source_sha256": "0d955275828ba466813f77d56f86fa02079102eb1b0f51a7c19db2b03233fbb0",
+      "olean_sha256": "47f7cdf663cd522a84714c304636dcbea3417b400e3faa9851b60e2536b35382",
+      "reused_strict_object": true,
+      "imports": [
+        "Relabel",
+        "Mathlib.Data.Real.Basic"
+      ]
+    },
+    "TerminalCompletion": {
+      "source": "formal/lean/TerminalCompletion.lean",
+      "source_sha256": "1bc03b37634e8650e976089b3f06b7637a30d4ebc38155ad812395e07a8de562",
+      "olean_sha256": "9b5ceb9cc6300029c44ded74c0bdfd9eff4a1ef059e99342723c51c63472e89b",
+      "reused_strict_object": true,
+      "imports": [
+        "SearchWitness",
+        "UniformCompletion"
+      ]
+    },
+    "SearchAggregation": {
+      "source": "formal/lean/SearchAggregation.lean",
+      "source_sha256": "6e44f39d5d89693a56f401b810fb27f949cfc20cbc8d2156f0c2d67d0560f776",
+      "olean_sha256": "59604994fb307032e533ceeba67bd7419b56bf03b71cdbc0a86973130664fac6",
+      "reused_strict_object": true,
+      "imports": [
+        "PathCollision",
+        "TerminalCompletion"
+      ]
+    },
+    "SearchOracle": {
+      "source": "formal/lean/SearchOracle.lean",
+      "source_sha256": "b26f9c5e33eb625ac4d8520a60b189ecaa5ba15e3dd6deea64dd831986a10a17",
+      "olean_sha256": "5b745d308a123789e96f44740a98db09ec04a95360f4b1b82842d3ba935c0afb",
+      "reused_strict_object": true,
+      "imports": [
+        "SearchWitness",
+        "PathValueBridge",
+        "PathCollision"
+      ]
+    },
+    "SearchBound": {
+      "source": "formal/lean/SearchBound.lean",
+      "source_sha256": "a60534684f61aeb150cc4705a46b39ea4af64969b3180accb456e078fd267428",
+      "olean_sha256": "227bb57094ba1500a80bedfe89ec1cadd75a0687e5fc0244c104e899dad825e2",
+      "reused_strict_object": true,
+      "imports": [
+        "SearchAggregation",
+        "SearchOracle"
+      ]
+    },
+    "SearchLower": {
+      "source": "formal/lean/SearchLower.lean",
+      "source_sha256": "1f829a89b37e057fdf1ae8c72b0021201c0b873021289b2e838d8627917835e6",
+      "olean_sha256": "85419432eb478a7c574ff9b2df812f0af1dfd8cd6be530e20579f7794c82f2e9",
+      "reused_strict_object": true,
+      "imports": [
+        "SearchBound",
+        "RandomTransfer",
+        "Mathlib.Tactic.FieldSimp"
+      ]
+    },
+    "SearchQueryModel": {
+      "source": "formal/lean/SearchQueryModel.lean",
+      "source_sha256": "4151729c84d9ad838c33bb8b522863227ed22cb5ee30b1fc142b1b7c57fc825b",
+      "olean_sha256": "5afba5841e6be1125f748648ebac001cafca54ab3498cd08305373415cc23af1",
+      "reused_strict_object": true,
+      "imports": [
+        "ValueQueryModel",
+        "RoundBound",
+        "SearchLower"
+      ]
+    },
+    "BudgetMatch": {
+      "source": "formal/lean/BudgetMatch.lean",
+      "source_sha256": "9d9b45414db7e52f27f798836173b63766d288dc30409f109539df8ae6750604",
+      "olean_sha256": "b89d2f2da16a72d40e96589a3e4e94b74dd018296bea47bb4df633145276367b",
+      "reused_strict_object": true,
+      "imports": [
+        "SearchQueryModel",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+        "Mathlib.Tactic"
+      ]
+    },
+    "SparseRates": {
+      "source": "formal/lean/SparseRates.lean",
+      "source_sha256": "9a8e4b7f53a4c5bafc288a6f6c9f853cc7855ce130625ca713f279bed30ade16",
+      "olean_sha256": "41643b7d86ec177b3d8a6978ae9a6e73a54954b628ceaba8dc6ce6b3c6e1d3cf",
+      "reused_strict_object": true,
+      "imports": [
+        "SparseOuter",
+        "BudgetMatch"
+      ]
+    },
+    "HardClass": {
+      "source": "formal/lean/HardClass.lean",
+      "source_sha256": "00fe5748464c5ce7c7dcb68db38e4cf3788505d1d438bed7c7eecee385856624",
+      "olean_sha256": "43ccd9f1288422b4dd7e9cc10c66ec7d5de73cc9561e7768d36523410bddbb22",
+      "reused_strict_object": true,
+      "imports": [
+        "RealPromise",
+        "ValueQueryModel"
+      ]
+    },
+    "OutputMatch": {
+      "source": "formal/lean/OutputMatch.lean",
+      "source_sha256": "a9b2c799afc3f725fd223a6155ce829a709dd325974117db68fbe24ad4822d04",
+      "olean_sha256": "c8d8a0c091a481919531c5d738ae614d807ae944ae5ff9334b8afaeaa5245382",
+      "reused_strict_object": true,
+      "imports": [
+        "IntervalSolver",
+        "SearchQueryModel"
+      ]
+    },
+    "SparseMatching": {
+      "source": "formal/lean/SparseMatching.lean",
+      "source_sha256": "936d863c14f43c43d1ec4a85565fb2b3f0ca4c99681979445d9e94c22c021c7f",
+      "olean_sha256": "65ee1611f119a09ab1c9fa283f5a77302c27652eb889ccd686c056c63edfab25",
+      "reused_strict_object": true,
+      "imports": [
+        "OriginalQueryUpper",
+        "SparseRates",
+        "HardClass",
+        "OutputMatch"
+      ]
+    },
+    "DegreeOneCounting": {
+      "source": "formal/project/DegreeOneCounting.lean",
+      "source_sha256": "80e69a2a0bc540b0d1d7a8bc87e21bee9f88fd08b6f58a36813c9438bf9324f5",
+      "olean_sha256": "ec8d6513e399ed5aad7932584953029d995218912edf7b2bd4df8057003d5275",
+      "reused_strict_object": true,
+      "imports": [
+        "SparseMatching",
+        "CoinAveraging"
+      ]
+    },
+    "OneBatchRank": {
+      "source": "extensions/RankLean/bridges/OneBatchRank.lean",
+      "source_sha256": "9b76f2cd42d3c855ec54208bf60ff1096e86c8f95ac7a2020cefc34e4a8180f5",
+      "olean_sha256": "55b4adbbbfbba43d394fd92925fc725ae12f4530fcd8b202881f7f5e8f29645e",
+      "reused_strict_object": false,
+      "imports": [
+        "DegreeOneCounting",
+        "OutputMatch",
+        "Mathlib.LinearAlgebra.Matrix.Rank"
+      ]
+    },
+    "RankCheck.Minimax": {
+      "source": "extensions/RankLean/RankCheck/Minimax.lean",
+      "source_sha256": "bcdd253888f4de749c5e70405ca226552f017023d293c145a8d212ecd7d18dae",
+      "olean_sha256": "5ebdf05c3416fef71be8891abae92d4434f13ae32a7025345d56f137be44d19b",
+      "reused_strict_object": false,
+      "imports": [
+        "Mathlib.Topology.Sion",
+        "Mathlib.Topology.Algebra.Module.Basic",
+        "Mathlib.Analysis.Convex.StdSimplex",
+        "Mathlib.Analysis.Convex.Quasiconvex",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    "RankCheck.Pivot": {
+      "source": "extensions/RankLean/RankCheck/Pivot.lean",
+      "source_sha256": "120c849cadcf1450e105f2165c601fb7fa0b36586c83c90450d94cf52b249c95",
+      "olean_sha256": "cb8619f56388fd19abf900086b80c8924d536ccbbcc8a82c0c78246a05d6537a",
+      "reused_strict_object": false,
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.SchurComplement",
+        "Mathlib.LinearAlgebra.Matrix.Rank"
+      ]
+    },
+    "RankCheck.PivotScan": {
+      "source": "extensions/RankLean/RankCheck/PivotScan.lean",
+      "source_sha256": "6ee1169b1f95c86054db41bf8391152b4ae4b465df2c17d12f2b591bbfd44576",
+      "olean_sha256": "6f866a2a066adfd1814654bace886860b4e7573cf90dcc2f3c8867876d549328",
+      "reused_strict_object": false,
+      "imports": [
+        "RankCheck.Pivot"
+      ]
+    },
+    "RankCheck.PivotStep": {
+      "source": "extensions/RankLean/RankCheck/PivotStep.lean",
+      "source_sha256": "81dff60ed2a6bea7c7f96a862779093b421f9b846afdecfcd3c7e38ab377df99",
+      "olean_sha256": "c98b96221ac8d13fc886c69778687f8cabd3d7487f6c66934f9a5eb1b5347fb7",
+      "reused_strict_object": false,
+      "imports": [
+        "RankCheck.Minimax",
+        "RankCheck.PivotScan"
+      ]
+    },
+    "RankCheck.PivotAlgorithm": {
+      "source": "extensions/RankLean/RankCheck/PivotAlgorithm.lean",
+      "source_sha256": "e5b67d7e66ad9ef658c7c3e04a1b9d857d29584a7885a0beb6fe1d07c10e169e",
+      "olean_sha256": "6708939ce712977613394f1a8f94295155015230d9f8b2c1bf7a04c788e8d8d8",
+      "reused_strict_object": false,
+      "imports": [
+        "RankCheck.PivotStep",
+        "Mathlib.Data.Fintype.EquivFin"
+      ]
+    },
+    "RankCheck.PivotMinimax": {
+      "source": "extensions/RankLean/RankCheck/PivotMinimax.lean",
+      "source_sha256": "6d19693c42030cd5fd6033ae62096bd82e3736523c9f2da5dbbe80b681dfd504",
+      "olean_sha256": "b5d8dc775bebc10b4e804bb4bcc21face6358593cf12480296873a598929dc84",
+      "reused_strict_object": false,
+      "imports": [
+        "RankCheck.PivotAlgorithm",
+        "Mathlib.Analysis.Convex.Caratheodory",
+        "Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional"
+      ]
+    },
+    "RankCheck.PivotResources": {
+      "source": "extensions/RankLean/RankCheck/PivotResources.lean",
+      "source_sha256": "65f6245e31f6b8fa9610abdb0ce49070282382e45afdd6ff5628b8ae4946a2ab",
+      "olean_sha256": "4ed661f0675e5c1016ae26d8c878cadc87a1bb1e3a8ac423fd4ffd2bab635864",
+      "reused_strict_object": false,
+      "imports": [
+        "RankCheck.PivotAlgorithm"
+      ]
+    },
+    "RankCheck.PivotEnd": {
+      "source": "extensions/RankLean/RankCheck/PivotEnd.lean",
+      "source_sha256": "3279ef9b0d9ffb2cbc61617978121e2744d58e960488f41ed42009f3e77c1f3e",
+      "olean_sha256": "4c3e25800e6303375fecdf359e552c06d8b8e43e900fb8dc1e56dd45211711b8",
+      "reused_strict_object": false,
+      "imports": [
+        "RankCheck.PivotMinimax",
+        "RankCheck.PivotResources"
+      ]
+    }
+  },
+  "kernel_replay": [
+    "Controller",
+    "JointTwoLine",
+    "OneBatchRank",
+    "RankCheck.Minimax",
+    "RankCheck.OnePayoff",
+    "RankCheck.Pivot",
+    "RankCheck.PivotAlgorithm",
+    "RankCheck.PivotEnd",
+    "RankCheck.PivotMinimax",
+    "RankCheck.PivotResources",
+    "RankCheck.PivotScan",
+    "RankCheck.PivotStep",
+    "RankCheck.RankOne",
+    "TwoLinesOriginal"
+  ],
+  "theorems": {
+    "Controller": {
+      "RankCheck.OriginalBatch.convert_state": [
+        "propext"
+      ],
+      "_private.Controller.0.RankCheck.OriginalBatch.state.match_1.eq_1": [],
+      "RankCheck.OriginalBatch.Controller.mk.inj": [],
+      "RankCheck.OriginalBatch.queryCount_run": [
+        "propext"
+      ],
+      "RankCheck.OriginalBatch.Controller.mk.sizeOf_spec": [],
+      "RankCheck.OriginalBatch.work.eq_1": [],
+      "RankCheck.OriginalBatch.decoder.eq_1": [],
+      "_private.Controller.0.RankCheck.OriginalBatch.replay.match_1.eq_1": [],
+      "RankCheck.OriginalBatch.state.eq_def": [],
+      "RankCheck.OriginalBatch.replay_run": [
+        "propext"
+      ],
+      "_private.Controller.0.RankCheck.OriginalBatch.state.match_1.eq_2": [],
+      "RankCheck.OriginalBatch.replay.eq_def": [],
+      "RankCheck.OriginalBatch.decoder_run": [
+        "propext"
+      ],
+      "RankCheck.OriginalBatch.convert_work": [
+        "propext"
+      ],
+      "RankCheck.OriginalBatch.convertAnswers.eq_1": [],
+      "RankCheck.OriginalBatch.rule.eq_1": [],
+      "RankCheck.OriginalBatch.work.eq_def": [],
+      "RankCheck.OriginalBatch.state.eq_1": [],
+      "_private.Controller.0.RankCheck.OriginalBatch.replay.match_1.eq_2": [],
+      "RankCheck.OriginalBatch.work.eq_2": [],
+      "RankCheck.OriginalBatch.state.eq_2": [],
+      "RankCheck.OriginalBatch.replay.eq_2": [],
+      "RankCheck.OriginalBatch.Controller.mk.injEq": [
+        "propext"
+      ],
+      "RankCheck.OriginalBatch.replay.eq_1": []
+    },
+    "JointTwoLine": {
+      "RankCheck.TwoLines.pureAction._proof_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.complete": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.pureAction.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.mean_action": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "OneBatchRank": {
+      "RankCheck.OneBatch.base_independent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.OneBatch.allowed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.OneBatch.board.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.OneBatch.absent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.OneBatch.heavy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.OneBatch.strategy_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.OneBatch.cert": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.OneBatch.value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.OneBatch.lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.OneBatch.asReal.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RankCheck.Minimax": {
+      "RankCheck.Minimax.restricted_saddle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.Minimax.dot_apply": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.Minimax.pay_swap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.Minimax.pay.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.Minimax.dot._proof_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.Minimax.dot.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.Minimax.exists_certificate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RankCheck.OnePayoff": {
+      "RankCheck.OnePayoff.pure_exact_on_grid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.OnePayoff.width_gap_of_rank": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.OnePayoff.pure_exact_on_grid._proof_1_1": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RankCheck.Pivot": {
+      "RankCheck.Pivot.witness_grows_minor_reindex": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.Pivot.agrees_on_cross": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.Pivot.prediction_observable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.Pivot.fresh_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.Pivot.prediction_factorization": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.Pivot.det_append": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.Pivot.prediction.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.Pivot.exact_at_rank": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.Pivot.rank_prediction_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.Pivot.rank_grows": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.Pivot.witness_grows_minor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.Pivot.empty_start": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RankCheck.PivotAlgorithm": {
+      "RankCheck.PivotAlgorithm.build_correct._proof_1_8": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.cross.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.Plan.batch.inj": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.execute.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.RankCheck.PivotAlgorithm.0.RankCheck.PivotAlgorithm.execute.match_1.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.execute.eq_def": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.execute.eq_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.Solver.mk.inj": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.Plan.batch.injEq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.Plan.brecOn.eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.Solver.mk.sizeOf_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.nextLabels._proof_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.Solver.mk.injEq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.build_correct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.Output.mk.sizeOf_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.mask.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.Plan.batch.sizeOf_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.Plan.done.inj": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.Solver.certificate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.RankCheck.PivotAlgorithm.0.RankCheck.PivotAlgorithm.execute.match_1.eq_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.RankCheck.PivotAlgorithm.0.RankCheck.PivotAlgorithm.build.match_1.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.Plan.done.sizeOf_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.cross_card": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.Plan.done.injEq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.RankCheck.PivotAlgorithm.0.RankCheck.PivotAlgorithm.build.match_1.eq_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.Solver.rowSize": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.Execution.mk.inj": [],
+      "RankCheck.PivotAlgorithm.cross_card._simp_1_2": [
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.build.eq_def": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.Solver.colSize": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.Output.mk.inj": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.Execution.mk.sizeOf_spec": [],
+      "RankCheck.PivotAlgorithm.Execution.mk.injEq": [
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.Output.mk.injEq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.build.eq_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.build.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RankCheck.PivotEnd": {
+      "RankCheck.PivotAlgorithm.sparseSolver.congr_simp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.joint_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.queryPlan.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RankCheck.PivotMinimax": {
+      "RankCheck.PivotAlgorithm.exists_sparse_certificate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.compress": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.compress_rows": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.sparseSolver._proof_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.sparseSolver._proof_3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.sparseSolver._proof_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RankCheck.PivotResources": {
+      "RankCheck.PivotAlgorithm.build_resources._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.RankCheck.PivotResources.0.RankCheck.PivotAlgorithm.scan_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.build_resources": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.build_resources._proof_1_4": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.build_resources._proof_1_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.PivotAlgorithm.build_resources._proof_1_3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RankCheck.PivotScan": {
+      "RankCheck.Pivot.disagreements.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.Pivot.disagreements_invariant": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.Pivot.insertCross_reads": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.Pivot.disagreements_invariant._simp_1_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.Pivot.disagreement_grows": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.Pivot.prediction.congr_simp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RankCheck.PivotStep": {
+      "RankCheck.Pivot.supportScan.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.Pivot.supportScan_card": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.Pivot.verify_or_grow": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RankCheck.RankOne": {
+      "RankCheck.RankOne.rectangle_identity._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.RankOne.rectangle_identity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.RankOne.solve_correct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "TwoLinesOriginal": {
+      "_private.TwoLinesOriginal.0.RankCheck.TwoLines.known": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.run_certified": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.TwoLinesOriginal.0.RankCheck.TwoLines.consistent._simp_1_3": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.ask.eq_3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.argmin.congr_simp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.TwoLinesOriginal.0.RankCheck.TwoLines.ask.match_1.eq_3": [],
+      "RankCheck.TwoLines.col_second": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.decoder._proof_1": [
+        "propext"
+      ],
+      "RankCheck.TwoLines.other.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.TwoLinesOriginal.0.RankCheck.TwoLines.consistent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.ids.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.TwoLinesOriginal.0.RankCheck.TwoLines.first_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.oracleResult.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.ask.eq_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.argmax._proof_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.ask.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.decoded._simp_1_3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.TwoLinesOriginal.0.RankCheck.TwoLines.consistent._simp_1_2": [
+        "propext"
+      ],
+      "RankCheck.TwoLines.argmin_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.argmax.congr_simp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.ask.congr_simp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.le_argmax": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.Output.mk.injEq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.argmin.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.TwoLinesOriginal.0.RankCheck.TwoLines.old": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.decoded": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.readEntry.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.TwoLinesOriginal.0.RankCheck.TwoLines.first_final": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.row_second": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.count._proof_1_10": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.bestRow.congr_simp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.Output.mk.inj": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.demo.congr_simp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.decoder.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.demo.eq_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RankCheck.TwoLines.Output.mk.sizeOf_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.TwoLinesOriginal.0.RankCheck.TwoLines.ask.match_1.eq_1": [],
+      "RankCheck.TwoLines.first_is": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.TwoLinesOriginal.0.RankCheck.TwoLines.ask.match_1.eq_2": []
+    }
+  },
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

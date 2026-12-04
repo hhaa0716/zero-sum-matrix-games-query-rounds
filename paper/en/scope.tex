@@ -1,0 +1,30 @@
+\subsection*{Entry budgets at a given dimension and accuracy}
+Write $\lambda=\log(2n)$. The table gives bounds for the joint task of estimating the value to error $s/2$ and finding a strategy pair with full saddle-point gap at most $s$. In each row the entry bound may be capped at $n^2$.
+
+{\small\renewcommand{\arraystretch}{1.24}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xll@{}}
+\toprule
+Input and algorithm & Entries per run & Rounds\\
+\midrule
+General, \hyperlink{near-cumulative-log}{Theorem B} & $O(ns^{-4}\lambda)$ & $2\lceil1/s\rceil+3$\\
+General, fixed $0<\gamma\le1$, \hyperlink{near-cumulative-log}{Theorem B} & $O_\gamma(ns^{-2}\lambda)$ & $2\lceil(1+\gamma)/s\rceil+1$\\
+General, basic algorithm of \hyperlink{fixedbudget}{Appendix A} & $O_s(n^{3/2}\lambda)$ & $O(s^{-1/2})$\\
+General, fixed $0<a<1$, \hyperlink{fixedbudget}{Appendix A} & $O_a(n^{1+a}s^{-7/2}\log^2(2n/s))$ & $O_a(s^{-1/2})$\\
+Sparse deviations, \hyperlink{sparse-theorem}{Theorem S} & $O(nd^2s^{-3/2})$ & $O(s^{-1/2})$\\
+Entrywise $s/20$-approximate rank at most $r$, \hyperlink{j-approx-rank}{Appendix J.4} & $O(77^r n)$ & $O(11^r)$\\
+Same promise, given $r\ge1$, \hyperlink{j-grid-rank}{Appendix J.6} & $O(nr\log(2/s)/s)$ & $O(1/s)$\\
+Same promise, binary payoffs, \hyperlink{j-grid-rank}{Appendix J.6} & $O(nr^2)$ & $O(r)$\\
+Entrywise $s/20$-approximate rank at most two, \hyperlink{j-approx-rank-two}{Appendix J.5} & $57n$ & $5$\\
+\bottomrule
+\end{tabularx}}
+
+Theorem B first bounds the entry budget as $n$ grows at each fixed $s$, then takes $s\downarrow0$ to obtain the leading coefficient $2$ in the round bound. For general matrices, $O_s(n\log(2n))$ entries suffice. With a budget of $O_s(n)$, the number of rounds required even for value estimation grows without bound with $n$ for every fixed $s<1$ (end of \hyperlink{near-linear-lower}{Appendix A.6}). Between these two budgets, the optimal cost for a fixed number of rounds remains open.
+
+At $s=1/\log n$, the block simulation of \hyperlink{joint-var}{Appendix F.5} solves the joint task in $O(\log n)$ rounds using $O(n\log^3 n)$ queries. \hyperlink{log-theorem}{Theorem C} gives the round savings attainable with larger budgets, and \hyperlink{strict-entropy}{Appendix H} gives the error attainable for value estimation alone at this budget. All these models allow subgames and linear programs to be solved between rounds. Computation time is accounted for separately.
+
+\textbf{How does confidence affect the cost of value estimation with unrestricted rounds?}
+Fix $0<s<1/2$ and consider estimation of the value to error $s/2$. The inputs have rational payoffs and admit an entrywise approximation of error at most $s/20$ and rank at most $r$, where $1\le r\le n$ is known. Require failure probability at most $0\le\delta\le1/3$ on every input. The optimal worst-input expected query count is
+\[
+ \Theta_s\!\left(n\min\{r,\log(2n),1+\log(1/\delta)\}\right),
+\]
+where $\log(1/0)=+\infty$. Setting $r=n$ recovers the general-input bound. For the upper bound, choose the cheapest of three rules. The fixed-accuracy, linear-cost value estimator admits independent repetition followed by a median, and Appendices A.6 and J.6 each give an expected query bound for a zero-error rule. For the lower bound, replace the set of ones in one column of a binary reference table by a hidden proper subset. If the queries reveal too few positive types, the same transcript remains consistent with another table whose value differs by more than $s$. The accompanying verification materials give complete proofs of the linear-cost estimator and the confidence lower bound. This corollary concerns total cost. The end of \hyperlink{near-linear-lower}{Appendix A.6} treats the additional constraint of a fixed round bound.

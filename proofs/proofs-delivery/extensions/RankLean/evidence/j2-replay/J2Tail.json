@@ -1,0 +1,40 @@
+{
+  "module": "RankCheck.J2Tail",
+  "source": "RankCheck/J2Tail.lean",
+  "source_sha256": "d69b66353d1aeb1be945a9606fffe34178fec4c0bebb2dee9f923dfbcd8812a7",
+  "object_sha256": "385bef538e6f9dabe47fd93d66e6cc7a38ec910d38f6a8227b4faafa63301e6c",
+  "toolchain": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "manifest_sha256": "06cafabfb7455d625791646bfbd9176aea71be026a3026108fd2cc1dfa81e6cc",
+  "public_theorems": {
+    "lower_tilted_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "gain_at_optimizer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "tail_coefficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "tail_slope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "recover_tail_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "strict_compile": "'RankCheck.J2Tail.recover_tail_gain' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "kernel": "replaying RankCheck.J2Tail\n",
+  "checked_prerequisites": {
+    "RankCheck.J2Strong": "ccb1dd775d6226747c3d1a80232fc29ef96514bb3939c6715191d06d55348c71"
+  }
+}

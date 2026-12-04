@@ -1,0 +1,50 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "jobs": 1,
+  "modules": {
+    "CurveBudgetStitch": {
+      "source_sha256": "f6e8e687ad62023b3f749cca584b3f202fc325adff83e93aa6834ee8692ef5fc",
+      "object_sha256": "d4969b7e4ebe383075d71c6157f27b3eff9ecf12277eda9afb8ca82b67d96873",
+      "output": "'Paper01.CurveBudgetStitch.lower_interval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveBudgetStitch.upper_curve' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveFineReliable": {
+      "source_sha256": "6f4365ef7226197926194850bf71db909f0f73bbabcc2817ecd64c285af12cae",
+      "object_sha256": "de3a85568ded5a99fc5b1cb1a05c9280146f9e1090cd8b302f32433bcc1e315f",
+      "output": "'Paper01.CurveFineReliable.actual' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveFineWindow": {
+      "source_sha256": "93ce44df56d5c0625ec6a64b660ea61bbb4e3a8b2cc33e14693d8710aed98844",
+      "object_sha256": "981db7257e52661743fc99ebee7b561c65cb9620aee66131b506c1ec400ad1ff",
+      "output": "'Paper01.CurveFineWindow.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveHighUpperBill": {
+      "source_sha256": "9fdafeabc384a9a2515c42574dd4535b1dbdd013b3b3ee5912ad0cefe3e02228",
+      "object_sha256": "f678dbb309328460fa37ad8d87d59d7218897dbe6bfa15d523552725546919a4",
+      "output": "'Paper01.CurveHighUpperBill.raw' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveHighUpperBill.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveHighUpperSchedule": {
+      "source_sha256": "49bfea52a3f8e6db861d13aae3529410df98082e3c60698dbf61d3ec599e36a9",
+      "object_sha256": "2236ed2f642b47919dfc218da264fd0d1999b3489312e0268c7033b9a1a6e9c8",
+      "output": "'Paper01.CurveHighUpperSchedule.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveLocalizedReport": {
+      "source_sha256": "56249ed4338f6815b91ac4544930e9fe02dba79b63847a1602a84b2b44c978d3",
+      "object_sha256": "1245ca31e8a94793f2a21fec509b06722a0364c6dacf7df446c663a99f6009ba",
+      "output": "'Paper01.CurveLocalizedReport.correct' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveHighUpperCost": {
+      "source_sha256": "93ce349c3cb442ff0e8dd9b625a5ac4824f3caff763ea8cd79725fb5378f763f",
+      "object_sha256": "3ec1fd1a27f6fb4399e5246027de9be29f06cf05b82bd8f4a2e04c2927fd7818",
+      "output": "'Paper01.CurveHighUpperCost.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  },
+  "kernel": [
+    "checked CurveBudgetStitch",
+    "checked CurveFineReliable",
+    "checked CurveFineWindow",
+    "checked CurveHighUpperBill",
+    "checked CurveHighUpperSchedule",
+    "checked CurveLocalizedReport",
+    "checked CurveHighUpperCost"
+  ]
+}

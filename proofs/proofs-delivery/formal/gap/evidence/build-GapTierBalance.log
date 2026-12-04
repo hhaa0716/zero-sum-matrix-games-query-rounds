@@ -1,0 +1,2 @@
+'Paper01.GapTierCost.unknown_payoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapTierCost.heavy_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

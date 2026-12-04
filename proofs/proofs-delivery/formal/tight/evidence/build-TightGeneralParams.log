@@ -1,0 +1,2 @@
+'Paper01.TightGeneralParams.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.TightGeneralParams.resources' depends on axioms: [propext, Classical.choice, Quot.sound]

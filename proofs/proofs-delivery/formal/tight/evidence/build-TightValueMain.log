@@ -1,0 +1,4 @@
+'Paper01.TightValueMain.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.TightValueMain.inverse_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.TightValueMain.explicit_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.TightBudgetLower.classical_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

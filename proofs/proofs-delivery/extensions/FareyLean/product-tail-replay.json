@@ -1,0 +1,20 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "jobs": 1,
+  "modules": {
+    "FareyDyadic": {
+      "source_sha256": "87e12a43ba1ebccab11716878496edce304d9894b12127914de995ce9b1fb8c9",
+      "object_sha256": "5ba18383220903812208e4243ff3b780c6282d937d79a6a63ee811de0638459e",
+      "output": ""
+    },
+    "FareyProductTail": {
+      "source_sha256": "0655124aa7554a33621bfc793c3d12695591faf8c948b0c3be8dc9a1ca27ceb7",
+      "object_sha256": "61535f585716558b5a5d69fdf59a35fb1e66712eadfcd8cd28426549f2aee5af",
+      "output": ""
+    }
+  },
+  "kernel": [
+    "checked FareyDyadic",
+    "checked FareyProductTail"
+  ]
+}

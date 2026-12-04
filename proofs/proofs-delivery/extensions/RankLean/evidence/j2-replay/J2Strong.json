@@ -1,0 +1,28 @@
+{
+  "module": "RankCheck.J2Strong",
+  "source": "RankCheck/J2Strong.lean",
+  "source_sha256": "ccb1dd775d6226747c3d1a80232fc29ef96514bb3939c6715191d06d55348c71",
+  "object_sha256": "1c1a417379e4d1655f4db321f1c7c4bea73e47d13b2f611dc9c41d6c5d95783d",
+  "toolchain": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "manifest_sha256": "06cafabfb7455d625791646bfbd9176aea71be026a3026108fd2cc1dfa81e6cc",
+  "public_theorems": {
+    "max_affine_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "minimizer_growth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "maximized_head_growth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "strict_compile": "'RankCheck.J2Strong.maximized_head_growth' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "kernel": "replaying RankCheck.J2Strong\n",
+  "checked_prerequisites": {}
+}

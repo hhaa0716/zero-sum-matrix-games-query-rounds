@@ -1,0 +1,77 @@
+\noindent Write $x=\ln n$ and $y=\ln x$. Fix any budget coefficient $C>0$ and take $n$ sufficiently large.
+
+\par\Needspace{5\baselineskip}
+\pdfbookmark[2]{Optimal value error for general matrices}{strict-direct-bookmark}
+\hypertarget{strict-direct}{}\paragraph{Optimal value error for general matrices.}
+Give the algorithm a worst-case expected query budget of $Cnx^3$. For every integer $1\le b\le x/(128y)$, the infimum absolute error radius attainable in at most $b$ rounds with success probability at least $2/3$ on each input is $\Theta(1/b)$. The upper bound respects the budget on every path for general rational square matrices. The lower bound uses only binary square matrices.
+
+\emph{Upper bound.} \hyperlink{joint-var}{Appendix F.5} obtains an interval of width at most $w$ containing the value in $2\lceil1024/w\rceil$ rounds and $O(nx/w^2)$ queries on each path, for $1/x\le w\le1$. For $b>4096$, take $w=4096/b$ and return the midpoint within $b$ rounds. For smaller $b$, the constant estimate $1/2$ also has error $O(1/b)$. The cost is uniformly $O(nxb^2)=O(nx^3/y^2)$ throughout the range, eventually less than $Cnx^3$.
+
+\emph{Lower bound.} In \hyperlink{proof-lower}{Appendix A.5.2}, take $h=1$, $L=b$, and $m=\lfloor(n/[2(b+1)])^{1/b}\rfloor$. The expanded binary matrix has order $2(b+1)m^b$. Duplicating actions to reach order $n$ preserves the separation of at least $1/[2(b+1)]$ between the strong and weak values. Since $b\le x/(128y)$, for sufficiently large $n$ we have $m\ge x^{120}$ and $(1+1/m)^b\le2$ uniformly. The rounding bound $n<2(b+1)(m+1)^b$ then gives $m^{b+1}>nm/[4(b+1)]$.
+Set $B=\lceil12Cnx^3\rceil$ and stop before issuing any round that would exceed $B$. On each input the original algorithm succeeds and costs at most $B$ with probability at least $7/12$, in which case its output is preserved. Counting along the common transcript as in Appendix A.5.2 bounds the probability of a first discrepancy by $B/m^{b+1}=o(1)$. Under an equal mixture of the strong and weak matrices, the truncated rule thus distinguishes them with average success probability at most $1/2+o(1)$. At error strictly below $1/[4(b+1)]$, every preserved successful output distinguishes the two values, a contradiction.\hfill$\square$
+
+When $b\to\infty$ and $b^2=o(x)$, the sharp absolute error is $(1+o(1))/b$. The proof tracks, for each action, its accumulated excess payoff over the local values, charging the errors jointly across rounds. See \hyperlink{error-coefficient}{Appendix I.4}.
+
+If both players can approach the value with more diffuse strategies, how much more accuracy can the same budget buy?
+
+\paragraph{Promise and task.}
+Write $U=(1/n,\ldots,1/n)$ and $\tau=1/(16x)$. Set
+$F(p)=\sum_i p_i\ln(np_i)$, with $0\ln0=0$. For a given radius $0\le D\le x$, assume there exist $p,q\in\Delta_n$ such that
+\[
+ F(p),F(q)\le D,\qquad
+ \min_j p^\top A e_j\ge v-\tau,\qquad
+ \max_i e_i^\top A q\le v+\tau,\qquad v=\val(A).
+\]
+For instance, a strategy uniform on $k$ actions has $F=\ln(n/k)$. The radius $D=x$ covers all matrices. The algorithm needs to know only $D$. Under the stated budget, let $E_b(D)$ be the infimum absolute error radius attainable in at most $b$ rounds with success probability at least $2/3$ on each input. Let $R(D,\alpha)$ be the minimum worst-case number of rounds needed for error $\alpha/(2x)$.
+
+\par\Needspace{4\baselineskip}
+\pdfbookmark[2]{Theorem D: Estimation under a strict query budget}{main-D}
+\hypertarget{strict-theorem}{}\paragraph{Theorem D (estimation under a strict query budget).}
+The upper bounds apply to every promised rational square matrix with entries in $[0,1]$, with the budget enforced on every random path. The lower bounds hold for binary square matrices even under a worst-case expected query budget.
+\begin{enumerate}
+ \item For every $0\le D\le x$, the optimal one-round error is
+ \[
+ E_1(D)=\Theta\!\left(\frac{1+D\min\{1,D/y\}}{x}\right).
+ \]
+ If $128y\le D\le x$ and $1\le b\le D/(128y)$, then $E_b(D)=\Theta(D/(xb))$.
+ \item For each fixed $0<\gamma<1$, uniformly for $0\le D\le x^{1-\gamma}$ and $1\le\alpha\le x/2$, the optimal round count is
+ \[
+ R(D,\alpha)=
+ \Theta_\gamma\!\left(1+\frac{D}{\max\{\alpha,\sqrt{\alpha y}\}}\right).
+ \]
+ The lower bound holds for all $D\le x$. At coarser accuracy $y\le\alpha\le x/2$, we have $R(D,\alpha)=\Theta(1+D/\alpha)$ for all $D\le x$.
+\end{enumerate}
+At $D=x$ the multiround formula in part 1 recovers the general-matrix corollary at the start of this section. In one round, the error remains $\Theta(1/x)$ as $D$ increases from $0$ to $\sqrt y$. It then grows as $D^2/(xy)$ up to $D=y$, and as $D/x$ beyond that point. Even at $D=0$, the uniform strategies need only be $\tau$-optimal, a fact essential to the lower bound in the first regime. At $\alpha=1$, part 2 gives $\Theta_\gamma(1+D/\sqrt y)$ rounds.
+
+\paragraph{How can one round attain this accuracy?}
+Decompose a true near-optimal strategy into layers according to its density relative to the uniform distribution. Capping the density at $e^t$ leaves a tail of mass at most $O(D/t)$. The algorithm draws samples on both sides in advance, reads the full lines of the first-layer samples, and reads the rectangles between samples from all layers. An unread entry must avoid the first layer on both sides and all samples on at least one side. Thus the payoff error from unread entries is controlled by the product of \emph{two} tail masses. On the observed entries only two fixed near-optimal strategies need to be represented, but the representation must approximate payoffs uniformly against every local opponent that might be selected. Independent sampling on the opposite side gives the uniform bound. Conversely, hiding a row label and a column label in a base matrix and modifying only their intersection yields a value separation of the same order. See \hyperlink{strict-one-proof}{Appendix H.1}.
+
+\paragraph{When do additional rounds help?}
+Blocked multiplicative weights first locates a coarse interval containing the value. Subsequent threshold tests take place only in that interval. Whenever the cuts on both sides permit a test to continue, a strategy center on at least one side must move appreciably or that iteration must incur appreciable sampling error. The total relative entropy budget $D$ pays for the former, and a bound on the accumulated error controls the latter. When the first-layer full lines are affordable, all thresholds can be tested in parallel. At larger radii, successively shrinking the interval saves queries. For the lower bound, we embed the hidden prefix of Appendix A.5.2 in a four-block game in which a small mass on the special row group suffices for a detectable value separation. The bounds match in order throughout the ranges of Theorem D. See \hyperlink{strict-rate-proof}{Appendix H.2} for parameters and proofs.
+
+\paragraph{What gap remains at high accuracy?}
+Take $D=x/y$, which eventually exceeds $x^{1-\gamma}$ for every fixed $\gamma>0$. For $1\le\alpha\le y$ the present bounds are
+\[
+ \Omega\!\left(\frac{D}{\sqrt{\alpha y}}\right)
+ \ \le\ R(D,\alpha)\ \le\
+ O\!\left(\frac{D}{\max\{\alpha,\sqrt{\alpha\ln y}\}}\right).
+\]
+At the original accuracy $\alpha=1$, the table compares three classes of inputs under an $O(nx^3)$ budget. The lower bounds hold for any fixed budget coefficient and use only binary matrices. The $O(x)$ upper bound in the last row uses a sufficiently large fixed coefficient. For the constant in that row's lower bound, see \hyperlink{endpoint-general}{Appendix I.1}.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Input condition & Necessary rounds & Sufficient rounds\\
+\midrule
+$D\le x^{1-\gamma}$, fixed $0<\gamma<1$ &
+$\Omega_\gamma(1+D/\sqrt y)$ & $O_\gamma(1+D/\sqrt y)$\\
+$D=x/y$ & $\Omega(x/y^{3/2})$ & $O(x/(y\sqrt{\ln y}))$\\
+General matrices ($D=x$) & $(\sqrt2-o(1))x/\sqrt y$ & $O(x)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{How strong a lower bound can the current hard instances give?}
+For $D=x/y$ and $D=x$, the lower-bound construction asks the algorithm to distinguish two known game values. Expand each rational payoff $z$ into any $e\times e$ binary block having exactly $ez$ ones in each row and column. Duplicate columns and pad the dimension as prescribed, keeping the same encoding in each copy, and arbitrarily permute the physical rows and columns. Throughout this family, for $1\le\alpha\le y$, an algorithm distinguishes the two values in $O(D/\sqrt{\alpha y})$ rounds and $o(nx^3)$ queries on every path. Averaging over a group of phases recovers a base-matrix coefficient, allowing the algorithm to recover the prefix segment by segment. Consequently, changing these encodings or permutations within this family cannot improve the order of the round lower bound. \hyperlink{strict-lift-proof}{Appendix H.3} gives the public parameters and decoding procedure.
+
+\smallskip\noindent The few-round estimation radius for general matrices has an original-model formal proof on both binary and rational inputs. The entropy-promise extension is proved on paper.

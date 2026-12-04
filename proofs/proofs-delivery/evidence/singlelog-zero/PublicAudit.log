@@ -1,0 +1,8 @@
+'Paper01.SingleLog.GuardedMain.protocol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.ZeroBranchPublic.full_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.ZeroBranchPublic.of_protocol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.ZeroBranchPublic.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.ZeroBranchPublic.tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.ZeroBranchPublic.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.ZeroBranchPublic.classical_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.ZeroBranchPublic.classical_all_margins' depends on axioms: [propext, Classical.choice, Quot.sound]

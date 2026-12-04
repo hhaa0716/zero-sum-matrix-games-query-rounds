@@ -1,0 +1,148 @@
+{
+  "receipts": {
+    "lasvegas-main-replay.json": "5d3948be0a0a986bbc19a0a235be3f82c8e3b92625a8f9e5066fa0d267565538",
+    "hard-lower-replay.json": "4c41e2aebf21cf7fce49246b5c13980a72ee9c130e310f4bee1aa173fd9153f6",
+    "hard-cached-replay.json": "e6b08ecb9b4c7bcce29a73c7737cc56c7b033036369853dd71ec6ac7e2c1f704",
+    "per-input-upper-replay.json": "04f5bca4a71ea08991bc07e95b32256f6dd585ed43f661b12b885cce6b9c16e8",
+    "class-lower-replay.json": "4021dd1cd7011b5c8ebf1ca966c712c7a4a134d2e1aeaa6232b34a702b827064"
+  },
+  "roots": {
+    "lasvegas-main-replay.json": "FareyLasVegasMain",
+    "hard-lower-replay.json": "FareyHardEndToEnd",
+    "hard-cached-replay.json": "FareyHardCached",
+    "per-input-upper-replay.json": "FareyPerInputUpper",
+    "class-lower-replay.json": "FareyClassLower"
+  },
+  "modules": {
+    "FareyClassLower": {
+      "source_sha256": "5bc8208e9edc1e6474950e6d0dec5cb89660f9cc9d393af9a21337efe2950a4d",
+      "olean_sha256": "136499c2a0848b2580299ba967ac7597e4a2bf8b22a09510388cf23a2868337d",
+      "identical_in_base": []
+    },
+    "FareyCutoff": {
+      "source_sha256": "e46b7c57d313d94eec51486bf23f667b581d493121a4e8383605fbc4af313bd2",
+      "olean_sha256": "213ebc08db5eabb09f248e632c617f90818392ac96bcd17a9ef8b155d219cfd5",
+      "identical_in_base": []
+    },
+    "FareyDyadic": {
+      "source_sha256": "87e12a43ba1ebccab11716878496edce304d9894b12127914de995ce9b1fb8c9",
+      "olean_sha256": "5ba18383220903812208e4243ff3b780c6282d937d79a6a63ee811de0638459e",
+      "identical_in_base": [
+        "extensions/FareyLean/FareyDyadic.lean"
+      ]
+    },
+    "FareyGridProtocol": {
+      "source_sha256": "b7e53eb486f5ff28c13985e1087871e4d952f4cf4df4bf5743e5a76aeb96fd91",
+      "olean_sha256": "2ef5975e71f06ad1c2801629ca1608d76fb90f28a61888218dc9b1900ba1137d",
+      "identical_in_base": []
+    },
+    "FareyHardBoard": {
+      "source_sha256": "ece7c664d1e043c816ec40f0a1dcf47e3bab27dbf74fb360452f9b684ccbd4cf",
+      "olean_sha256": "eb375aa77f595d7292777129e6620820debb69a94da0e77ca7f7ef504a05013b",
+      "identical_in_base": []
+    },
+    "FareyHardCached": {
+      "source_sha256": "126f59eda7234cc701e23a7af1422bf691b286b140eeb9e16f62e033303e7a8b",
+      "olean_sha256": "b514c17a0efab1f8c0e179136872e2361c871c1d44e69dc6e90efbbf8675c6c5",
+      "identical_in_base": []
+    },
+    "FareyHardEndToEnd": {
+      "source_sha256": "837a03fd500dd93f46730edaa31bd12a80fe58be355c859d5a0571102dda7b58",
+      "olean_sha256": "ae0058a420e62f392b51163f7c975e3104ee04f2890187436f93fb274946f46b",
+      "identical_in_base": []
+    },
+    "FareyHardParameters": {
+      "source_sha256": "212e798193cc8ed170a84a5bea576b9de629b3f755206e7e59f7b696fc07f59e",
+      "olean_sha256": "6aec5c04f15e2f28aec326630f40d1b2343028af543c10ccde5dc9a3edc2ac37",
+      "identical_in_base": []
+    },
+    "FareyHardRisk": {
+      "source_sha256": "a76b10a2b6c72994c7ddd1627d4fa617c07c49755591520260f311cdf4945d07",
+      "olean_sha256": "c2636e0c1cf2245df67586d532953057e1ca9f81af9e525b54046e989815aab0",
+      "identical_in_base": []
+    },
+    "FareyLasVegas": {
+      "source_sha256": "469707bab68c1c4d9871e74950f5cd2c13d7c80e0d458e9157f6375f9fa6cedc",
+      "olean_sha256": "c6a8190d56d1f56a088f762e162b63d28d7ab34be5ddab85a369cd861c66b5ab",
+      "identical_in_base": [
+        "extensions/FareyLean/FareyLasVegas.lean"
+      ]
+    },
+    "FareyLasVegasLimits": {
+      "source_sha256": "9a18418745e2bff0390a08d2a289470b1884a0ed6620f67a0f9d3eae53551d98",
+      "olean_sha256": "270e8f9a7f7afaede11cc538b99a7ee0ce54a0f23d37998c55499d6aed400e36",
+      "identical_in_base": []
+    },
+    "FareyLasVegasMain": {
+      "source_sha256": "485620cf0765b82c0a12fa6189c00c30134eb765f695427e86077791b41bb35a",
+      "olean_sha256": "e2b444f0a3758ac0b638faedeaa039884cbd62d2290032b6b0ac3c119fd4cb1b",
+      "identical_in_base": []
+    },
+    "FareyLowerRate": {
+      "source_sha256": "ac2d2aafb3ea8d2edc1dc0da2d9546fad7408bc6fee7a583da277c5282b7c18b",
+      "olean_sha256": "c600931ac9ed87aa68de8920b37b1041601cbcd3ffe3e3e2ec36c45daf79b725",
+      "identical_in_base": [
+        "extensions/FareyLean/FareyLowerRate.lean"
+      ]
+    },
+    "FareyPerInputUpper": {
+      "source_sha256": "3e502ab6861a6c3ef9ed41c81389589baafa8821c1e9bac347deaef9cc5363c5",
+      "olean_sha256": "635a34210596992ccddd114b10ef1b34f01febaaff81f9b56e2dca74cf9eecc2",
+      "identical_in_base": []
+    },
+    "FareyPointGap": {
+      "source_sha256": "a02f5b93452e4b236cb77446ad5030962cc5f71f2085337922d40040c71376ad",
+      "olean_sha256": "317e5aff14f0e41ca672234a9f5e7816c094d82eeaa59c7ce9b9b65007d0d28e",
+      "identical_in_base": []
+    },
+    "FareySeparation": {
+      "source_sha256": "98d2825b49e0bfcb9021ee084e3a30a06c2f8d8007d041260ad7c9467e6983a2",
+      "olean_sha256": "2aecfb52c9b741350f44272fb8b12c8c7aa72d5208d273c25ca2e5828aa071e7",
+      "identical_in_base": [
+        "extensions/FareyLean/FareySeparation.lean"
+      ]
+    },
+    "FareyStageExpectation": {
+      "source_sha256": "e89199409600a360e453562c05b45a1e646d0786dc8ff25bd9c6c250fa5efa48",
+      "olean_sha256": "14431e3a58e1bb6f946bf96eeaa118d98f255bb75f55b92ce508c78f6227553c",
+      "identical_in_base": []
+    },
+    "FareyStageFinite": {
+      "source_sha256": "a0f57382d251fc9c5be6b6154f40ab2856ab8612f810bfe4a24ed3a2b6e98514",
+      "olean_sha256": "794b32ebc4225aafc825c2dc7da035b170b9953f4592982f3a30dce72b3541d5",
+      "identical_in_base": []
+    },
+    "FareyStageRun": {
+      "source_sha256": "30abb155cc186e11b62e5f475062e0be03f0b8502a5a2c53286a2b4160b0369e",
+      "olean_sha256": "6af4bd78b459328353844ce6002ff4c92a21c7350891100549983f72f6b04fa4",
+      "identical_in_base": [
+        "extensions/FareyLean/FareyStageRun.lean"
+      ]
+    },
+    "FareyStopping": {
+      "source_sha256": "9c5b5dc8efd9acdf104f9332ed0be4feab6e704f0d36a413716f6ba1a2dbeaa1",
+      "olean_sha256": "78fd28c52f774040c1937e8ef5f358115b4efc3390caa73552c7a7675e87b4b1",
+      "identical_in_base": [
+        "extensions/FareyLean/FareyStopping.lean"
+      ]
+    },
+    "FareyTightStage": {
+      "source_sha256": "70b5dd2ef3f123e04f52eeb11535afe4ff02c03d273ad41974c04b010a340645",
+      "olean_sha256": "5d286e65ebc4392bfa8e29f4f1314a0e1cc8673e1b1d8f235a702988adfe5535",
+      "identical_in_base": [
+        "extensions/FareyLean/FareyTightStage.lean"
+      ]
+    },
+    "FirstReadNormalForm": {
+      "source_sha256": "69cac14ed2ead2d505ef2d82f4304ae6a837b4b426ab598b563670dc169d0664",
+      "olean_sha256": "65e0b6a761aa1b691c7c562baa711a3167700bd7ad1df62fd4e9e87618a0e937",
+      "identical_in_base": [
+        "formal-audit/FirstReadNormalForm.lean"
+      ]
+    }
+  },
+  "original_replay_sha256": "f33b1f405a41713c7d850391158fe3a022e52e2ee6362edb10f8d6c723289fa0",
+  "base_verifier_sha256": "274e1dcb0c4ddd790afd4ecbd515d2ac02137850f61f2bbf3a697b33ffb8db36",
+  "base_inventory_sha256": "6024f4fd420b65d4940c9640bd3cef62e7eafaade60dcd1e8d0c91064a7f4d49",
+  "base_lock_sha256": "b303154dba1b7f5f81643540e0eee81b1abaa6641f6ac6b849afe4292d85e357"
+}

@@ -1,0 +1,3 @@
+'Paper01.Graph.ExceptionFiniteLaw.isProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.Graph.ExceptionFiniteLaw.integral_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.Graph.ExceptionFiniteLaw.measureReal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

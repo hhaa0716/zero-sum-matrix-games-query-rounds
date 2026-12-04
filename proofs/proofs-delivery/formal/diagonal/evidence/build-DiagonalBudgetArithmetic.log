@@ -1,0 +1,1 @@
+'Paper01.DiagonalBudgetArithmetic.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'Paper01.SingleLog.SpecialistRates.rate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.SingleLog.SpecialistRates.regret_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

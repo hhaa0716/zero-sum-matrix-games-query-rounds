@@ -1,0 +1,4 @@
+'Paper01.GapCut.cut_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapCut.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapCut.recorded_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.GapCut.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]

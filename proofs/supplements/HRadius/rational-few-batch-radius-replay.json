@@ -1,0 +1,24 @@
+{
+  "method": "Lean.replayFromImports; two new modules, one process per module",
+  "toolchain": "Lean 4.33.1 windows 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "flags": [
+    "-j1",
+    "-DwarningAsError=true"
+  ],
+  "modules": {
+    "CurveRationalValueUniform": {
+      "module": "CurveRationalValueUniform",
+      "source_sha256": "d58f4575f5e9b13eb678f50462b058477518c66c3a7914cf40e8ddbfe7c64652",
+      "olean_sha256": "bd4646dbe4f2cdd747177b1fb8a2fefb11ebe34537067fcf6a5458c055a98153",
+      "kernel_output": "checked CurveRationalValueUniform",
+      "elaboration_output": "'Paper01.CurveRationalValue.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "CurveRationalFewBatch": {
+      "module": "CurveRationalFewBatch",
+      "source_sha256": "48db1de50ecd6289b48637c19a26e7a65936e5eee5a906f5a125971e830a57cc",
+      "olean_sha256": "f7ba48f6c18bee0f2a37fbc21327f9d678658ec67afb17f310625e8960e0525d",
+      "kernel_output": "checked CurveRationalFewBatch",
+      "elaboration_output": "'Paper01.CurveRationalFewBatch.value_upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveRationalFewBatch.radius_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Paper01.CurveRationalFewBatch.radius_order' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  }
+}
