@@ -1,6 +1,6 @@
 # Optimal Query Rounds for Zero-Sum Matrix Games
 
-This directory contains the English edition of paper 01. The four main sections introduce the query model, the upper bound at the classical query budget, the binary value-estimation lower bound, and the rank-dependent results at logarithmic accuracy. Appendices A through L contain the proofs and supplementary results. Section and theorem identifiers are shared with the Chinese edition.
+This directory contains the English edition of paper 01. The opening gives the full fixed-accuracy tradeoff between queries and adaptive rounds. It explains the transition at budget exponent $a=s$, then gives the round count at the classical query budget and the binary value-estimation lower bound that fixes its leading constant. The final main section identifies the rank ranges with matching bounds at logarithmic accuracy. Appendices A through L contain the proofs and supplementary results. Section and theorem identifiers are shared with the Chinese edition.
 
 ## Build
 

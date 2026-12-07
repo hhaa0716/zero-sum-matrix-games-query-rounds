@@ -1,14 +1,18 @@
-# Near-Optimal Query Rounds for Zero-Sum Matrix Games at the Classical Payoff-Query Budget
+# Optimal Query Rounds for Zero-Sum Matrix Games
 
-[Read the English paper](paper/en/paper.pdf) · [中文论文](paper/zh/paper.pdf) · [中文导读](README.zh-CN.md) · [Lean proof guide](proofs/README.md) · [Download the release](https://github.com/hhaa0716/zero-sum-matrix-games-query-rounds/releases/tag/v1.0)
+*The tradeoff between entry queries and adaptive rounds*
 
-How often must an algorithm wait for answers before choosing its next queries? In a zero-sum matrix game, it can estimate the value and find near-optimal strategies for both players using the classical number of payoff queries, in a number of rounds independent of the matrix size at each fixed accuracy. Even estimating the value of a binary matrix forces nearly as many rounds.
+[Read the English paper](paper/en/paper.pdf) · [中文论文](paper/zh/paper.pdf) · [中文导读](README.zh-CN.md) · [Lean proof guide](proofs/README.md) · [Download the v1.1 release](https://github.com/hhaa0716/zero-sum-matrix-games-query-rounds/releases/tag/v1.1)
+
+When can reading more payoff entries in parallel reduce the number of times a solver must wait for answers? For fixed accuracy, the paper determines the optimal round count up to constant factors across the full range of subquadratic query exponents. At the near-linear end it identifies the leading constant. Even estimating the value alone on binary games incurs the same round order as finding both players’ strategies and the value on rational games.
 
 The bilingual preprint is titled *Optimal Query Rounds for Zero-Sum Matrix Games*. The first six pages present the main results. The proofs start on page 7.
 
 ## What the bounds say
 
 The unknown input is an $n\times n$ rational payoff matrix with entries in $[0,1]$. In each round, the algorithm fixes every address before seeing any of that round’s answers. Each distinct entry costs one query. Computation between rounds is unrestricted. At accuracy $s$, the joint task requires both a value estimate within $s/2$ and strategies with full saddle-point gap at most $s$, on the same run with probability at least $2/3$ on each input.
+
+At fixed accuracy $0<s<1$ and exponent $0\le a<1$, allow $n^{1+a+o(1)}$ worst-input expected queries as $n$ grows. For value estimation alone, strategies alone, and the joint task, the optimal number of rounds is $\Theta(1/\sqrt{s\max\{a,s\}})$, with absolute constants. For $a>s$ the count is $\Theta(1/\sqrt{as})$. Along parameter pairs with $s$ tending to zero, the gain over $1/s$ grows without bound only if $a/s$ tends to infinity, taking $n$ large at each pair. In this regime of $a>s$, the algorithm uses two sampling scales. A matching binary construction hides successive words whose length limits what can be learned in advance. [Proof of the budget curve](paper/en/frontier.tex)
 
 | Result | Payoff queries | Adaptive rounds |
 | --- | --- | --- |
@@ -26,7 +30,7 @@ At improving accuracy $s=1/\ln n$, a full tradeoff is proved on an interval of b
 
 - **Typeset either edition.** With Python 3 and XeLaTeX installed, run `python paper/en/build.py` or `python paper/zh/build.py` from the repository root. The script writes `build/paper.pdf` inside that edition’s directory. The published PDFs are the reviewed desktop editions.
 - **Check the formal statements.** Start with [the proof guide](proofs/README.md) and [the statement-to-evidence index](proofs/proofs-delivery/evidence/registry.md). The declarations for the [two query budgets](proofs/proofs-delivery/extensions/SingleLog/SingleLog/ScannerMain.lean), the [five-round window](proofs/proofs-delivery/extensions/TightWindowLean/TightWholeWindow.lean), and the [variable-budget curve](proofs/proofs-delivery/extensions/CurveLean/CurveBudgetOptimalMain.lean) can be read directly on GitHub. Appendix D gives the scope of formal verification. Some appendix arguments remain paper proofs.
-- **Download a versioned copy.** The [v1.0 release](https://github.com/hhaa0716/zero-sum-matrix-games-query-rounds/releases/tag/v1.0) includes both PDFs, the Lean bundle, the supplementary computations, and checksums.
+- **Download a versioned copy.** The [v1.1 release](https://github.com/hhaa0716/zero-sum-matrix-games-query-rounds/releases/tag/v1.1) includes the revised PDFs, the Lean bundle, the supplementary computations, and checksums. The [v1.0 archive](https://github.com/hhaa0716/zero-sum-matrix-games-query-rounds/releases/tag/v1.0) preserves the original typesetting.
 
 ## Research provenance
 

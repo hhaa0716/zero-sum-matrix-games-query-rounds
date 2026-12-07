@@ -1,33 +1,33 @@
 \noindent\textbf{Abstract}\quad
-How many rounds of queries does it take to solve a zero-sum matrix game with a given budget of payoff entries? For square matrices with rational payoffs in $[0,1]$, accuracy $0<s\le1$, and any fixed $0<\gamma\le1$, the classical budget of $O_\gamma(ns^{-2}\log(2n))$ entries suffices to achieve value error at most $s/2$ and full saddle-point gap at most $s$ simultaneously in $(2+2\gamma)/s+O(1)$ rounds. For fixed $0<s<1/4$, even estimating the value of a binary square matrix with a near-linear budget requires at least $2\lceil1/s\rceil-2$ rounds. Our upper bound accumulates payoff deviations across stages and reconstructs each choice from a small set of retained samples to bound the expected area of the queried rectangle. For $s=1/\ln n$, we determine the optimal round complexity over a range of hidden approximate ranks for binary payoffs and, more generally, for payoffs on a fixed-denominator grid. The optimal round complexity for unrestricted binary matrices under the strict query budget remains open.
+How many times must an algorithm wait for answers if it can read many payoff entries in parallel? For zero-sum $n\times n$ matrix games, fix $0<s<1$ and $0\le a<1$ and allow $n^{1+a+o(1)}$ queries in worst-input expectation as $n$ grows. The optimal number of rounds is $\Theta(1/\sqrt{s\max\{s,a\}})$ for estimating the value to error $s/2$, finding strategies of full saddle-point gap at most $s$, or doing both. The upper bound solves both tasks on rational inputs in $[0,1]$. Even value estimation on binary inputs incurs the lower bound. At the near-linear endpoint, our algorithm retains the classical $O_\gamma(ns^{-2}\log(2n))$ query bound and uses at most $2\lceil(1+\gamma)/s\rceil+1$ rounds for each fixed $0<\gamma\le1$. Together with the companion paper's near-linear lower bound for binary value estimation, this gives leading coefficient $2$ as $s$ tends to zero after $n$ grows. The proof reconstructs both players' adaptive choices after deleting most initial samples, which controls the area of the submatrix they read. At $s=1/\ln n$ we also obtain matching round bounds under the classical budget for a range of hidden approximate ranks on fixed payoff grids.
 
-\papersection{1\quad How many rounds suffice at the classical query budget?}{Classical query budgets and rounds}{reader-model}
-A batch of queries to a thousand distinct entries takes one round and costs a thousand queries. Grigoriadis and Khachiyan gave a randomized approximation algorithm for matrix games~\pr{2}. In Goldberg and Roth's entry-query implementation, each step reads a row and a column and then updates the sampling distributions. It achieves accuracy $s$ in $O(s^{-2}\log(2n))$ rounds using $O(ns^{-2}\log(2n))$ queries~\pr{1}.
+\papersection{1\quad How many queries buy a reduction in rounds?}{The query budget and its round cost}{reader-model}
+A batch of a thousand distinct entries costs a thousand queries and takes one round. The next batch can use the answers to the first. Classical approximation algorithms use nearly linear work at fixed accuracy~\pr{2}. In Goldberg and Roth's payoff-query algorithm~\pr{1}, each step reads a row and a column and updates the sampling distributions. Its $O(s^{-2}\log(2n))$ steps use $O(ns^{-2}\log(2n))$ entries. Can the same number of entries be read in fewer rounds? How much more must we read to reduce the wait further?
 
 \noindent\textbf{Model and tasks}\quad
-Let $A$ be an unknown $n\times n$ matrix with rational entries in $[0,1]$. In each round the algorithm selects a batch of entries before seeing any reply from that round, using earlier replies and private randomness independent of the input. Each entry costs one query on its first read. Computation between rounds is unrestricted. The row player maximizes and the column player minimizes. Write $\Dlt$ for the probability simplex and $v=\val(A)=\max_{p\in\Dlt}\min_j(p^\top A)_j$. The joint task requires that, on each input, with probability at least $2/3$ the same run return an estimate $z$ and strategies $p,q\in\Dlt$ satisfying both inequalities
+$A$ is an unknown $n\times n$ rational matrix in $[0,1]$. Each batch is fixed using earlier replies and input-independent private randomness. Only first reads are charged. Computation between batches is unrestricted. The row player maximizes, the column player minimizes, and the value is $v=\max_{p\in\Dlt}\min_j(p^\top A)_j$, where $\Dlt$ is the probability simplex. The joint task must return an estimate $z$ and strategies $p,q\in\Dlt$ on the same run with probability at least $2/3$ on each input, satisfying
 \[
- \underbrace{|z-v|\le s/2}_{\text{value error}}
- \qquad\qquad
- \underbrace{\gap_A(p,q)=\max_i(Aq)_i-\min_j(p^\top A)_j\le s}_{\text{highest payoff allowed by }q\text{ minus the payoff guaranteed by }p} .
+ |z-v|\le s/2,\qquad
+ \gap_A(p,q)=\underbrace{\max_i(Aq)_i}_{\text{payoff allowed by }q}
+                -\underbrace{\min_j(p^\top A)_j}_{\text{payoff guaranteed by }p}\le s .
 \]
 
 \pdfbookmark[2]{Theorem A. Query budget and optimal round complexity}{reader-overview-A}
-\readtheorem{A}{Round complexity changes scale near $a=s$}{\hyperlink{mainclaim}{Appendix A.5}}
-Fix $0<s<1$ and $0\le a<1$. The budget $n^{1+a+o(1)}$ bounds the worst-case expected query count in all sufficiently large dimensions. The round bound applies in every positive dimension. For each of value estimation, strategy computation, and the joint task, on both general rational and binary square matrices, the following bounds hold with constants uniform in $a,s$:
+\readtheorem{A}{A transition in the value of additional queries}{\hyperlink{mainclaim}{Appendix A.5}}
+Fix $0<s<1$ and $0\le a<1$. Allow $n^{1+a+o(1)}$ queries in worst-input expectation as $n$ grows. The least round bound valid in every dimension and on every random tape, for each of the three tasks and either input class, is
 \[
- \text{optimal round complexity} =
  \begin{cases}
    \Theta(1/s),           & 0\le a\le s,\\[2pt]
    \Theta(1/\sqrt{sa}),   & s<a<1 .
  \end{cases}
+ \qquad\text{The comparison constants are uniform in }a,s.
 \]
 
 \pdfbookmark[2]{Theorem B. The leading coefficient at a near-linear budget}{reader-overview-B}
-\readtheorem{B}{At the near-linear endpoint $a=0$, the leading term is $2/s$}{\hyperlink{nearlinearproof}{Appendix A.6}}
-Theorem A gives $\Theta(1/s)$ rounds here. To identify the leading coefficient, we first let the dimension grow at fixed $s$ and then let $s$ tend to zero. Both joint algorithms apply to general rational square matrices and bound the queries and rounds on every random path. The lower bound for value estimation alone is from the companion paper~\pr{14}.
+\readtheorem{B}{At the near-linear endpoint, the leading coefficient is two}{\hyperlink{nearlinearproof}{Appendix A.6}}
+First let $n$ grow at fixed $s$, then let $s$ decrease to zero. For both joint algorithms, the query and round caps hold on every random tape, for every $n\ge1$ and $0<s\le1$. The scalar lower bound is from the companion paper~\pr{14} and applies at fixed $0<s<1/4$.
 \par\smallskip
-{\renewcommand{\arraystretch}{1.24}
+{\renewcommand{\arraystretch}{1.18}
 \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
 \toprule
 \textbf{Task} & \textbf{Entry-query budget} & \textbf{Rounds}\\
@@ -38,4 +38,34 @@ Theorem A gives $\Theta(1/s)$ rounds here. To identify the leading coefficient, 
 \hyperlink{hidden-last-column}{Binary matrices, value estimation alone} & $n^{1+o(1)}$ & $\ge 2\lceil1/s\rceil-2$\\
 \bottomrule
 \end{tabular*}}\par\smallskip
-\noindent Both upper bounds hold for $0<s\le1$. For the \textbf{classical budget}, fix any $0<\gamma\le1$ in advance. The query constant may depend on $\gamma$. The \textbf{five-round window} compares the second and third rows for $0<s<1/4$, the range of the lower bound. At $s=1/100$, \hyperlink{percentproof}{Appendix C} narrows the window under a near-linear budget to $[201,203]$ rounds. All logarithms are natural.
+\noindent Fix $0<\gamma\le1$ in advance in the first row. The last two rows give the five-round window. At $s=1/100$, on either input class the optimal near-linear round count for each of the three tasks lies in $[201,203]$. These counts may differ (\hyperlink{percentproof}{Appendix C}). All logarithms are natural.
+
+\clearpage
+\pdfbookmark[2]{Why the round bound changes at the accuracy scale}{reader-transition}
+\subsection*{Why do the upper and lower bounds change at the same scale?}
+The extra exponent $a$ controls how extensively a single batch can explore the matrix. The accuracy $s$ controls how much undiscovered payoff can change the answer. These restrictions enter the algorithm and the hard instance in different ways.
+
+\readhead{Upper bound \enspace Two sample sizes limit the payoff left unread}
+Consider $s<a\le1/8$. Test thresholds $w$ in parallel on a grid from $0$ to $1$ of spacing at most $s/2$. At $w$, seek a row strategy guaranteeing $w-e$ or a column strategy allowing at most $w+e$, with $e=s/4$. Use a row certificate at $0$ and a column certificate at $1$. The first column certificate and its preceding row certificate give an interval of width at most $s/2+2e=s$. Its midpoint estimates the value, and the two strategies meet the gap bound.
+
+Each test samples rows and columns at two sizes. Up to logarithmic factors, it reads complete lines for a sample of size $n^a$ and intersections for a larger sample of size $\sqrt n$, costing $n^{1+a+o(1)}$ entries.
+
+\begin{center}\querymask\end{center}
+
+A local strategy can put mass at most $b_S$ outside its small sample and mass at most $b_L$ outside the union. Every unread entry is outside the small samples on both sides and outside the union on at least one. The total probability on unread entries is therefore at most $2b_Sb_L$. This also bounds their contribution to the expected payoff.
+
+After solving the local game, a second batch checks its strategies and shrinks the sets of strategies still consistent with the threshold. The new centers of those sets may depend on both batches. At each scale, the sampling guarantee covers every distribution component dominated by the sampling density times a prescribed factor. It therefore covers the dominated part of a center chosen after seeing the sample. The mass beyond the density bound is charged separately. If both sets survive, at least one center has excess mass above one of the two density bounds. A potential on the shrinking sets bounds the sum of this excess over the run, with weight $a$ on the small scale and unit weight on the large scale. Set
+\[
+ b_S b_L\asymp s,\qquad a b_S=b_L.
+\]
+The first choice keeps the missing payoff within the error tolerance. The second makes a violation at either scale consume $\Omega(\sqrt{as})$ of a constant total. Thus $O(1/\sqrt{as})$ steps suffice. Compared with $\Theta(1/s)$ rounds, the saving grows in order only when $a/s$ grows without bound across fixed-parameter problems. For $a\ge1/8$, a fixed exponent suffices up to an absolute factor. \hyperlink{proof-upper}{Appendix A.5.1 gives the potential and the simultaneous sampling estimate}.
+
+\readhead{Lower bound \enspace The last symbol must still change the value}
+The companion paper's hidden-column example~\pr{14} gives the small-$a$ scalar lower bound. For the full curve, we concatenate $h$ secret strings of length $L$. A simulator can answer $hL$ batches on two different games unless a query guesses both a hidden row and an unrevealed symbol. With the simulator's earlier information fixed, these guesses are independent, even for an adaptive algorithm. Distinguishing the two games this early with probability at least $2/3$ on each input costs $\Omega_{h,L}(n^{1+1/L})$ queries in worst-input expectation. The game values differ by at least $1/[2h(hL+1)]$. The construction must meet both requirements
+\[
+                  1/L>a,\qquad 2sh(hL+1)<1 .
+\]
+The first keeps guessing beyond budget, the second makes the two intervals of acceptable estimates disjoint. Choose $L$ of order $1/\max\{a,s\}$ and $h$ of order $1/\sqrt{sL}$, rounding as in \hyperlink{proof-lower}{Appendix A.5.2}. The delay $hL$ then matches both branches of Theorem A. For example, with $s=1/k^2$ and $a=1/k$ fixed before $n$ grows, the extra exponent reduces the optimal wait from $\Theta(k^2)$ to $\Theta(k^{3/2})$ rounds. Binary block encoding preserves the value. For strategies alone, the proof separately forces mass onto a hidden row.
+
+\readout{To achieve $K/\sqrt{s}$ rounds for all sufficiently small fixed $s$ with a fixed $K\ge1$, even a scalar estimator on binary matrices needs $\Omega_{K,s}(n^{1+\delta_K})$ expected queries on some input in every sufficiently large dimension, for some $\delta_K>0$ independent of $s$. See \hyperlink{inverse-budget}{Appendix A.5.3}.}
+

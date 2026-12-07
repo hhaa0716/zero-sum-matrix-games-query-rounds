@@ -9,7 +9,7 @@
 \usepackage{hyperref}
 \pdfstringdefDisableCommands{\def\quad{ }}
 \definecolor{ink}{HTML}{183440}\definecolor{teal}{HTML}{16686D}
-\hypersetup{unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Optimal Query Rounds for Zero-Sum Matrix Games},pdfsubject={Round complexity with classical query budgets and hidden approximate rank},bookmarksnumbered=true}
+\hypersetup{unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Optimal Query Rounds for Zero-Sum Matrix Games},pdfsubject={The tradeoff between entry queries and adaptive rounds},bookmarksnumbered=true}
 \pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{teal}Zero-Sum Matrix Games}\fancyhead[R]{\small\color{teal}\nouppercase{\leftmark}}\fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{.3pt}
 \titleformat{\section}{\Large\bfseries\color{teal}}{}{0pt}{}\titlespacing*{\section}{0pt}{9pt}{5pt}\setlength{\parindent}{1.2em}
@@ -75,7 +75,7 @@
 \begin{document}\color{ink}\markboth{The query model and main results}{}
 \thispagestyle{plain}
 \noindent{\Large\sffamily\bfseries Optimal Query Rounds for Zero-Sum Matrix Games}\par
-\noindent{\large Classical query budgets and hidden approximate rank}\par\medskip
+\noindent{\large The tradeoff between entry queries and adaptive rounds}\par\medskip
 
 \input{introduction}
 
@@ -138,7 +138,7 @@ Appendix K.3 also has original-model theorems for the leading one-round cost on 
 The full F.7 curve has been verified. For $nx^4\le Q\le n^2/(1000x^2)$, each of the three tasks on each input class has optimal round count $\Theta(x/\sqrt{\ln(Q/n)})$, with constants uniform over the interval. The arbitrarily slowly diverging budget multiplier in F.8, the randomized upper bound for general hidden approximate rank in J, and the full aspect-ratio tradeoffs in K.1--K.2 still have steps proved on paper. The finite examples below give numerical checks.
 
 \subsection*{The two-scale upper bound and the hidden-prefix lower bound}
-\textbf{A round lower bound at a specified budget.} In the construction of Appendix A.5.3 take $s=10^{-4}$, $a=0.01$, $h=7$ and $L=99$. Then $2hs(hL+1)=0.9716<1$ and $1/L>a$. Under a budget of $n^{1.01+o(1)}$ queries, any dimension-independent bound on the number of rounds must therefore be at least $694$ for each of the three tasks.
+\textbf{A round lower bound at a specified budget.} In the construction of Appendix A.5.2 take $s=10^{-4}$, $a=0.01$, $h=7$ and $L=99$. Then $2hs(hL+1)=0.9716<1$ and $1/L>a$. Under a budget of $n^{1.01+o(1)}$ queries, any dimension-independent bound on the number of rounds must therefore be at least $694$ for each of the three tasks.
 
 \input{check_frontier}
 \subsection*{Value estimation at logarithmic accuracy}

@@ -7,7 +7,7 @@
 \usepackage{hyperref}
 \pdfstringdefDisableCommands{\def\quad{ }}
 \definecolor{ink}{HTML}{183440}\definecolor{teal}{HTML}{16686D}
-\hypersetup{unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={01 零和矩阵博弈的最优查询批数},pdfsubject={经典查询量下的等待批数与隐藏近似秩},bookmarksnumbered=true}
+\hypersetup{unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={01 零和矩阵博弈的最优查询批数},pdfsubject={条目查询量与自适应批数的权衡},bookmarksnumbered=true}
 \pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{teal}零和矩阵博弈的最优查询批数}\fancyhead[R]{\small\color{teal}\nouppercase{\leftmark}}\fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{.3pt}
 \ctexset{section={format=\large\bfseries\color{teal},beforeskip=8pt,afterskip=4pt}}
@@ -71,7 +71,7 @@
 \begin{document}\color{ink}\markboth{查询模型与主要结论}{}
 \thispagestyle{plain}
 \noindent{\LARGE\bfseries 01 零和矩阵博弈的最优查询批数}\par
-\noindent{\large 经典查询量下的等待批数与隐藏近似秩}\par\medskip
+\noindent{\large 条目查询量与自适应批数的权衡}\par\medskip
 
 \input{introduction}
 
@@ -135,7 +135,7 @@
 F.7 的连续预算曲线已完整核验。令 $nx^4\le Q\le n^2/(1000x^2)$，对两类输入和三种任务，最优批数均为 $\Theta(x/\sqrt{\ln(Q/n)})$，常数对整个区间统一。F.8 对任意缓慢发散倍率的证明、J 中一般隐藏近似秩的随机上界，以及 K.1--K.2 的完整长宽比权衡仍含书面环节。以下算例仅作数值复核。
 
 \subsection*{两尺度上界与隐藏前缀下界}
-\textbf{给定预算时的批数下界。} 在附录 A.5.3的构造中取 $s=10^{-4}$、$a=0.01$、$h=7$、$L=99$，则 $2hs(hL+1)=0.9716<1$ 且 $1/L>a$。因此，在预算 $n^{1.01+o(1)}$ 下，三项任务各自的维数无关批数上限均至少为 $694$。
+\textbf{给定预算时的批数下界。} 在附录 A.5.2 的构造中取 $s=10^{-4}$、$a=0.01$、$h=7$、$L=99$，则 $2hs(hL+1)=0.9716<1$ 且 $1/L>a$。因此，在预算 $n^{1.01+o(1)}$ 下，三项任务各自的维数无关批数上限均至少为 $694$。
 
 \input{check_frontier}
 \subsection*{对数精度下的估值}
