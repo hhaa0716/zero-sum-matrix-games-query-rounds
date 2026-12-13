@@ -21,7 +21,7 @@ For any fixed $0<s<1/2$, the optimal costs are
 Uniformly for $0<s\le s_0<1/2$, the strategy and joint costs are both of order
 
 $$
-\Theta_{s_0}\left(\frac{n}{s^2}\log\left(1+\min\left\{ns^2,s^{-2}\log n\right\}\right)\right).
+\Theta_{s_0}\left(\frac{n}{s^2}\log\left(1+\min\left\lbrace ns^2,s^{-2}\log n\right\rbrace\right)\right).
 $$
 
 The largest strategy-to-value cost ratio over $0<s<1$ has order $\log n$. Every fixed polynomial tolerance $s=n^{-\alpha}$ with $0<\alpha<1/2$ attains that order. Confidence matters too. At fixed $0<s<1/2$, reducing the allowed failure probability to $1/\log n$ makes both costs order $n\log\log n$.

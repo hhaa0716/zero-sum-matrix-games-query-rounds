@@ -21,7 +21,7 @@
 在 $0<s\le s_0<1/2$ 上，求策略和联合输出的统一查询界均为
 
 $$
-\Theta_{s_0}\left(\frac{n}{s^2}\log\left(1+\min\left\{ns^2,s^{-2}\log n\right\}\right)\right).
+\Theta_{s_0}\left(\frac{n}{s^2}\log\left(1+\min\left\lbrace ns^2,s^{-2}\log n\right\rbrace\right)\right).
 $$
 
 - **分离能有多大？** 第 9.3 节证明最大比值为对数阶。对每个固定的 $0<\alpha<1/2$，精度 $s=n^{-\alpha}$ 都达到这一量级。
