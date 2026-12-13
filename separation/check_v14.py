@@ -8,6 +8,7 @@ from collections import Counter
 root=Path(__file__).resolve().parent
 
 source=root/'source'
+statements=root/'tests'/'statements'
 def need(ok,label):
     if not ok: raise ValueError(label)
 def read(p):return p.read_text(encoding='utf-8-sig')
@@ -180,30 +181,30 @@ def compare():
     print('The unnumbered ratio and online results enter the per-file comparisons only.')
     def snapshot(folder):
         return {k:hashlib.sha256(json.dumps(dict(sorted(cnt.items())),sort_keys=True).encode()).hexdigest() for f in folder.glob('*-en.tex') for k,cnt in claims(read(f)).items()}
-    prev=json.loads(read(root/'v6_statement_formulas.json'))
+    prev=json.loads(read(statements/'v6_statement_formulas.json'))
     curr=snapshot(source)
-    v13=json.loads(read(root/'v13_statement_formulas.json'))
+    v13=json.loads(read(statements/'v13_statement_formulas.json'))
     need(curr==v13,('edition 13 formulas changed',sorted(k for k in curr.keys()|v13.keys() if curr.get(k)!=v13.get(k))))
     print('PASS vs edition 13: all 40 numbered statement formula multisets retained.')
-    v12=json.loads(read(root/'v12_statement_formulas.json'))
+    v12=json.loads(read(statements/'v12_statement_formulas.json'))
     need(curr==v12,('edition 12 statement formulas changed',
                      sorted(k for k in curr.keys()|v12.keys() if curr.get(k)!=v12.get(k))))
     print('PASS vs edition 12: all 40 previous statement formula multisets retained.')
-    need(curr==json.loads(read(root/'v11_statement_formulas.json')),'edition 11 statements changed')
+    need(curr==json.loads(read(statements/'v11_statement_formulas.json')),'edition 11 statements changed')
     print('PASS vs edition 11: all 40 previous statement formula multisets retained.')
-    prev10=json.loads(read(root/"v10_statement_formulas.json"))
+    prev10=json.loads(read(statements/"v10_statement_formulas.json"))
     need(all(curr.get(k)==h for k,h in prev10.items()) and len(prev10)==33,"retained edition 10 claims")
     print("PASS vs edition 10: all 33 previous statement formula multisets retained.")
     curr={k:h for k,h in curr.items() if k in prev10}
     for k in ("thm:ten","thm:hide-rows","thm:flat","thm:equalize"):need(curr.pop(k,None) is not None,k)
-    need(curr==json.loads(read(root/"v9_statement_formulas.json")),"retained edition 9 claims")
+    need(curr==json.loads(read(statements/"v9_statement_formulas.json")),"retained edition 9 claims")
     print("PASS vs edition 9: 29 previous statement formula multisets retained. Added four theorems.")
-    prev8=json.loads(read(root/'v8_statement_formulas.json'))
+    prev8=json.loads(read(statements/'v8_statement_formulas.json'))
     need(curr.keys()==prev8.keys() and [k for k in curr if curr[k]!=prev8[k]]==['thm:grow'],'edition 8 changes')
     print('PASS vs edition 8: only Theorem 26 has revised formula content among 29 numbered statements.')
     need(curr.pop('thm:gaussian',None) is not None,'missing Theorem 25')
     need(curr.pop('thm:grow',None) is not None,'missing Theorem 26')
-    need(curr==json.loads(read(root/'v7_statement_formulas.json')),'edition 7 formulas')
+    need(curr==json.loads(read(statements/'v7_statement_formulas.json')),'edition 7 formulas')
     print('PASS vs edition 7: all 27 previous statement formula multisets retained. Added Theorems 25 and 26 on fixed and growing chains.')
     need(prev.keys()==curr.keys(), 'numbered statement set changed')
     changed=sorted(k for k in curr if curr[k]!=prev[k])

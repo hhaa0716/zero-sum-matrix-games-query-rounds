@@ -8,10 +8,10 @@ $$c\beta\log n\le Q_t(n,s)/Q_{\mathrm{val}}(n,s)\le C\log n.$$
 
 ## 重现
 
-先按第十三版 Lean 增补的说明构建其全部依赖和 29 个模块。以下命令使用同一组路径变量，`$old` 为第十三版 52 模块的构建目录，`$new` 为随后 29 模块的构建目录，最后一个工作路径须尚不存在。在本目录运行下列命令。
+完整的环境准备与构建顺序见[本版 Lean 复核指南](../README.md)。如果已有 52 个初始模块、具体模型和 29 个增补模块的构建目录，可沿用指南中的路径变量，从当前目录只运行最后一步。`$band` 应指向尚未创建的目录。
 
 ```powershell
-python -X utf8 -B .\recheck_band.py --bin $bin --packages $packages --objects $objects --base-build $built --prior-build $old --add-build $new --work 'E:\review\band14'
+python -X utf8 -B .\recheck_band.py --bin $bin --packages $packages --objects $objects --base-build $built --prior-build $prior --add-build $add --work $band
 ```
 
 脚本比较 Lean 版本及 52+1 和 29 个依赖对象与上一轮本地构建记录，调用 Lean 严格编译，再独立调用 LeanChecker 回放新增模块。依赖版本和更早基线的校验由先前的构建脚本承担。结果见 [声明和公理](RatioBand.log)、[回放记录](ReplayBand.log) 和 [文件摘要](band.json)。摘要中的对象指编译生成的 .olean 文件。

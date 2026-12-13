@@ -1,8 +1,14 @@
-# Lean guide · Manuscript 14
+# Lean proofs · v2.0
 
-[Statement and page index in Chinese](index.zh-CN.md) · [Printed declarations](lean-add13/evidence/Claims.log) · [Interval theorem](lean-band/RatioBand.log) · [Release files](https://github.com/hhaa0716/zero-sum-matrix-games-query-rounds/releases/tag/v2.0)
+[Theorem index](index.md) · [中文命题索引](index.zh-CN.md) · [Main paper](../paper-en.pdf) · [中文主文](../paper-zh.pdf) · [Reproduction guide](../README.md)
 
-The principal results have Lean proofs under explicit definitions of the query model. Section 11 describes their scope. Read the definitions and quantifier order before applying a formal statement to the paper. Formal coverage is partial for the applications and does not extend to the whole companion.
+**To check a theorem**, open the index, select the page number for its paper statement and follow the Lean links for its formal type and axiom record. **To rerun the checks**, start with the two commands below the table. The Windows object archives are needed only for the rebuild.
+
+**中文复核入口**　[对照表](index.zh-CN.md)覆盖主文 27 个编号命题，另列最大分离比、精度区间和附录 G 的应用。页码链接到双语源码，声明名称链接到日志。前两条 Python 命令只核对已有记录。重建时请从本目录运行下方完整命令，统一使用 `$prior` 与 `$add` 路径。旧版子目录保留了当时的说明。
+
+## Scope of verification
+
+Read Section 11 for the formal model. The confidence-ratio argument in Appendix G.3 and parts of G.4 remain paper proofs. The companion is outside the scope of the Lean index.
 
 | Claim | What to inspect |
 |---|---|
@@ -21,9 +27,11 @@ python -X utf8 -B check_records.py
 python -X utf8 -B lean-add13/verify.py
 ```
 
-The scripts compare saved hashes, logs and declaration records. They do not run Lean. The three directories beginning with `lean` retain earlier release names, logs and documentation. Use the page numbers in [the current index](index.zh-CN.md). The older `lean-add13/verify_release.py` is specific to an archived desktop layout and is not part of this procedure.
+The scripts compare saved hashes, logs and declaration records. They do not run Lean. The three directories beginning with `lean` retain earlier release names, logs and documentation. Use [the current index](index.md) for page numbers. The older `lean-add13/verify_release.py` is specific to an archived desktop layout and is not part of this procedure.
 
 ## Rebuild the added proofs
+
+Run the complete sequence from this directory. In the older `lean-band` notes, `$old` corresponds to `$prior` here and `$new` to `$add`.
 
 Use Windows x64 and Lean 4.33.1 with Git and compiled Lake packages at the [recorded revisions](lean-add13/evidence/result.json). The external packages and Lean toolchain are separate dependencies. The two Windows archives on the [release page](https://github.com/hhaa0716/zero-sum-matrix-games-query-rounds/releases/tag/v2.0) contain the 826 historical objects and the 526 baseline objects. Check their SHA-256 sums before using them. Choose fresh short paths and adjust the first three variables. Run PowerShell from the directory containing this guide.
 
@@ -53,7 +61,3 @@ if ($LASTEXITCODE -ne 0) { throw 'Interval theorem failed' }
 ```
 
 This procedure checks the saved dependencies and rebuilds 52 modules, the concrete specialization, 29 further modules and the interval theorem. The historical replay is recorded in [AllReplay.log](notes/replay-v6/AllReplay.log) and [Supplements.json](notes/replay-v6/Supplements.json). To inspect the 826 historical dependencies use the [v1.1 proof bundle](https://github.com/hhaa0716/zero-sum-matrix-games-query-rounds/releases/download/v1.1/proof-bundle.zip) and its [binding](baseline/archive-audit/evidence/binding.json). For the optional 526-module rebuild, place that download at `baseline/proof-bundle-v1.1.zip` and see `python baseline/verify.py --help`. The [third-party fixed-point source record](baseline/Brouwer-source.json) identifies the upstream revision and MIT license. Copyright notices remain in the adapted files.
-
-## 中文说明
-
-[命题与页码](index.zh-CN.md)列出主文 27 个编号命题以及 6 处未编号结果。主文第 11 节说明形式化边界。先运行第一组命令校验证据，需要重建时再下载两份 Windows 对象压缩包。新版精度区间见 [RatioBand.lean](lean-band/RatioBand.lean)。附录 G.3 的置信度比值、G.4 的部分参数范围和配套稿仍须阅读纸面证明。

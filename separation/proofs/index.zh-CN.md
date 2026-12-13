@@ -1,53 +1,69 @@
-# 第十四版主文与 Lean 入口
+# 主文命题与 Lean 陈述对照
 
-页码来自本版中英文主文的 LaTeX 交叉引用，顺序为中文、英文。表中按定理 1、轮数定理 A 至 C 和编号 2 至 24 排列。相同编号下可能需要把几个声明连用。可在 [Claims.log](lean-add13/evidence/Claims.log) 搜索主表最后一列中的全名，查看量词和公理。这个索引只做定位。
+[English index](index.md) · [中文主文](../paper-zh.pdf) · [双语目录](../source/README.md) · [Lean 复核指南](README.md)
 
-| 编号 | 中 / 英 | 论文内容 | 第十三版日志中的声明 |
-|---|---:|---|---|
-| 1 | 3 / 3 | 查询分离和统一策略界 | `Review.Manuscript.theoremOne` |
-| A | 28 / 29 | 查询指数与自适应轮数 | `Review.Manuscript.theoremA`<br>`PublicRounds.theoremA_balanced` |
-| B | 28 / 29 | 最优轮数的窄区间 | `Review.Manuscript.theoremB`<br>`Review.Manuscript.uniform_limit` |
-| C | 29 / 30 | 指定预算下的统一轮数界 | `Review.Manuscript.theoremC`<br>`RoundBudget.theoremC` |
-| 2 | 10 / 10 | 全精度单侧策略下界 | `RangeProof.precise` |
-| 3 | 10 / 10 | 互补行的值与拟合 | `Edge2.Exact.lemma3` |
-| 4 | 11 / 11 | 列质量不能集中 | `Edge2.Exact.lemma4` |
-| 5 | 13 / 13 | 逐阶段模拟和区间后悔 | `Review.Engine.Paired.Controller.lemma5`<br>`Review.Engine.Paired.Controller.finish` |
-| 6 | 15 / 15 | 联合筛查上界 | `Review.Scan.theorem6`<br>`Review.Scan.vanishing` |
-| 7 | 15 / 15 | 指定标签的逐前缀保证 | `Review.Scan.OpenRule.lemma7_open`<br>`Review.Scan.OpenRule.bills`<br>`Review.Scan.lemma7`<br>`Review.Scan.fraction_zero`<br>`Review.Scan.OpenRule.failure_zero` |
-| 8 | 17 / 17 | 直接联合算法与有理随机带 | `Review.Manuscript.Direct.theorem8`<br>`Review.Manuscript.FiniteLaw.theorem8`<br>`Review.PaperOnline.LP.feasible`<br>`Review.PaperOnline.LP.works`<br>`Review.PaperOnline.LP.dimensions` |
-| 9 | 17 / 18 | 在线比较与一般滤过 | `Review.PaperOnline.lemma9`<br>`Review.PaperOnline.lemma9_conditional` |
-| 10 | 20 / 20 | 自适应估值下界 | `Matched.value_lower`<br>`Matched.paper_lower` |
-| 11 | 23 / 23 | 变精度估值的批数 | `Review.Fine.theorem11` |
-| 12 | 25 / 25 | 指定集合与少量例外 | `Review.rational12` |
-| 13 | 27 / 28 | 固定精度的预算权衡 | `Review.Manuscript.theorem13`<br>`RoundBudget.theorem13` |
-| 14 | 36 / 37 | 粗精度阶梯 | `RoundBudget.theorem14_complete`<br>`Review.Stair.theorem14`<br>`Review.Stair.theorem14_boundary` |
-| 15 | 39 / 40 | 跳点下界 | `Edge2.Coarse.Stair.Boundary.critical` |
-| 16 | 42 / 42 | 附录 A 的批处理 | `Review.theorem16`<br>`Complexity.appendixA` |
-| 17 | 46 / 46 | 实数矩阵的估值上界 | `Bandit.RealInput.proposition17` |
-| 18 | 48 / 48 | 估值的统一下界 | `Complexity.exceptional`<br>`J5Hard.stopping` |
-| 19 | 50 / 51 | 固定重量抽样的凸包 | `J5Hull.hull` |
-| 20 | 51 / 52 | 一次对数比的估值下界 | `Review.Manuscript.Printed.theorem20` |
-| 21 | 58 / 59 | 在线比较下界 | `Review.PaperOnline.proposition21` |
-| 22 | 60 / 61 | 受支配向量的抽样表示 | `Review.lemma22_sampling` |
-| 23 | 61 / 62 | 嵌套集合的累计截断 | `Review.lemma23_centers`<br>`PaperChecks.lemma23` |
-| 24 | 68 / 71 | 初始抽样槽的删除重放 | `Review.lemma24_slots`<br>`Paper01.SingleLog.PaperSlots.lemma24` |
+**点击页码**可跳转到对应语言的 TeX 原文。点击 Lean 名称可查看完整形式陈述和所依赖的公理。同一行的多个声明可能需要合并使用。页码以第十四版（v2.0）PDF 为准。
 
-## 读表时的四个注意点
+## 主要结果与证明方法
 
-- 定理 1 的统一查询上界沿用 `Thin.full_range`。批数、共同记录以及所公开的最优策略分别有额外条件。定理 8 的新入口只处理有限随机带的有理概率。
-- 引理 7 的公开视图、每个前缀的约束及查询计费，请连同第六版补充模块 `PaperExternalPublic` 中的 `Review.Scan.OpenRule.lemma7_public` 核查。程序能看到的历史由 `PublicView` 和 `PublicRule` 限定。
-- 引理 22 需要先选样本量，再量化矩阵和抽样分布。上表入口只给出较弱的量词顺序。完整顺序由第六版补充模块 `PaperSample` 中的 `Review.lemma22_uniform` 给出，且显式指定 sampleSize。引理 23 的任意中心版本另见同文件的 `Review.lemma23_any_centers`。这些补充证明属于既有核验记录。
-- 第六版的定理 20 只有七次幂，已从当前入口表换成 [Printed20](lean-add13/src/Printed20.lean)。主文第 9 节的最大分离比入口为 `Review.Manuscript.Printed.maximum_separation`，核对时还应读 `MaximumSeparation` 中上下确界、见证精度和两种输出任务的量词。
+| 编号 | 结论 | 中文 | EN | Lean 陈述 |
+|:---|:---|---:|---:|:---|
+| 1 | 查询分离和统一策略界 | [3](../source/intro-zh.tex#L60) | [3](../source/intro-en.tex#L61) | [theoremOne](lean-add13/evidence/Claims.log#L22-L84) · [sameRun](notes/replay-v6/PaperMain.log#L8-L10) · [uniform](notes/replay-v6/PaperMain.log#L16-L26) |
+| 2 | 全精度单侧策略下界 | [10](../source/edge-zh.tex#L10) | [10](../source/edge-en.tex#L13) | [precise](lean-add13/evidence/Claims.log#L134-L144) |
+| 3 | 互补行的值与拟合 | [10](../source/edge-zh.tex#L42) | [10](../source/edge-en.tex#L48) | [lemma3](lean-add13/evidence/Claims.log#L145-L154) |
+| 4 | 列质量不能集中 | [11](../source/edge-zh.tex#L105) | [11](../source/edge-en.tex#L122) | [lemma4](lean-add13/evidence/Claims.log#L155-L168) |
+| 5 | 逐阶段模拟和区间后悔 | [13](../source/engine-zh.tex#L30) | [13](../source/engine-en.tex#L36) | [lemma5](lean-add13/evidence/Claims.log#L169-L190) · [finish](lean-add13/evidence/Claims.log#L191-L213) |
+| 6 | 联合筛查上界 | [15](../source/screen-zh.tex#L3) | [15](../source/screen-en.tex#L3) | [theorem6](lean-add13/evidence/Claims.log#L214-L225) · [vanishing](lean-add13/evidence/Claims.log#L226-L227) |
+| 7 | 指定标签的逐前缀保证 | [15](../source/screen-zh.tex#L33) | [15](../source/screen-en.tex#L39) | [lemma7_open](lean-add13/evidence/Claims.log#L228-L254) · [bills](lean-add13/evidence/Claims.log#L255-L260) · [lemma7](lean-add13/evidence/Claims.log#L261-L275) · [fraction_zero](lean-add13/evidence/Claims.log#L276-L277) · [failure_zero](lean-add13/evidence/Claims.log#L278-L279) · [lemma7_public](notes/replay-v6/PaperExternalPublic.log#L16-L53) |
+| 8 | 直接联合算法与有理随机带 | [17](../source/critical-zh.tex#L9) | [17](../source/critical-en.tex#L11) | [Direct.theorem8](lean-add13/evidence/Claims.log#L280-L283) · [FiniteLaw.theorem8](lean-add13/evidence/Claims.log#L284-L289) · [feasible](lean-add13/evidence/Claims.log#L290-L291) · [works](lean-add13/evidence/Claims.log#L292-L300) · [dimensions](lean-add13/evidence/Claims.log#L301-L304) |
+| 9 | 在线比较与一般滤过 | [17](../source/critical-zh.tex#L22) | [18](../source/critical-en.tex#L26) | [lemma9](lean-add13/evidence/Claims.log#L305-L311) · [lemma9_conditional](lean-add13/evidence/Claims.log#L312-L322) |
+| 10 | 自适应估值下界 | [20](../source/value-match-zh.tex#L9) | [20](../source/value-match-en.tex#L10) | [value_lower](lean-add13/evidence/Claims.log#L323-L332) · [paper_lower](lean-add13/evidence/Claims.log#L333-L344) |
+| 11 | 变精度估值的批数 | [23](../source/value-zh.tex#L9) | [23](../source/value-en.tex#L9) | [theorem11](lean-add13/evidence/Claims.log#L345-L362) |
+| 12 | 指定集合与少量例外 | [25](../source/value-zh.tex#L144) | [25](../source/value-en.tex#L170) | [rational12](lean-add13/evidence/Claims.log#L363-L371) |
+| 13 | 固定精度的预算权衡 | [27](../source/rounds-zh.tex#L9) | [28](../source/rounds-en.tex#L10) | [Manuscript.theorem13](lean-add13/evidence/Claims.log#L372-L382) · [RoundBudget.theorem13](lean-add13/evidence/Claims.log#L383-L384) |
+| 14 | 粗精度阶梯 | [36](../source/stairs-zh.tex#L10) | [37](../source/stairs-en.tex#L15) | [theorem14_complete](lean-add13/evidence/Claims.log#L385-L403) · [theorem14](lean-add13/evidence/Claims.log#L404-L405) · [theorem14_boundary](lean-add13/evidence/Claims.log#L406-L407) |
+| 15 | 跳点下界 | [39](../source/stairs-zh.tex#L157) | [40](../source/stairs-en.tex#L185) | [critical](lean-add13/evidence/Claims.log#L408-L418) |
 
-## 未编号结果
+## 查询预算与自适应轮数
 
-| 位置 | 中 / 英 | 覆盖范围 |
-|---|---:|---|
-| G.1 | 72 / 75 | 分数支配归约未纳入既有增补 |
-| G.2 | 73 / 76 | [线性阈值](lean-add13/src/G2Threshold.lean) 的有理双收益查询模型。两种正松弛算法另需证明 |
-| G.3 | 75 / 78 | 精确查询的置信度权衡未纳入既有增补 |
-| G.4 | 77 / 80 | [单一目标轮](lean-add13/src/G4Result.lean) 的全域单侧界和两组匹配区间，见 [范围说明](lean-add13/README.md) |
-| 9.3 | 36 / 37 | [最大比值的精度区间](lean-band/RatioBand.log) 已由 Lean 重新编译及回放 |
-| G.3b | 76 / 79 | 失败概率与分离比的推论由纸面证明，沿用作者早稿的估值构造 |
+| 编号 | 结论 | 中文 | EN | Lean 陈述 |
+|:---|:---|---:|---:|:---|
+| A | 查询指数与自适应轮数 | [28](../source/trade-zh.tex#L16) | [29](../source/trade-en.tex#L19) | [theoremA](lean-add13/evidence/Claims.log#L85-L89) · [theoremA_balanced](lean-add13/evidence/Claims.log#L90-L107) |
+| B | 最优轮数的窄区间 | [28](../source/trade-zh.tex#L32) | [29](../source/trade-en.tex#L41) | [theoremB](lean-add13/evidence/Claims.log#L108-L112) · [uniform_limit](lean-add13/evidence/Claims.log#L113-L117) |
+| C | 指定预算下的统一轮数界 | [29](../source/trade-zh.tex#L47) | [30](../source/trade-en.tex#L62) | [Manuscript.theoremC](lean-add13/evidence/Claims.log#L118-L131) · [RoundBudget.theoremC](lean-add13/evidence/Claims.log#L132-L133) |
 
-G.3b 表示 G.3 的后半部分。表内页码指命题或段落的起始页。定理 1 的附加信息版本限定为构造中指定的最优行策略及其支撑行。第 9.3 节的正式声明是 `Review.Manuscript.Printed.ratio_band`，量词详见 [形式化范围](README.md)。配套卷的编号 25 至 37 只参加双语公式和引用检查。
+## 附录 A 至 F
+
+| 编号 | 结论 | 中文 | EN | Lean 陈述 |
+|:---|:---|---:|---:|:---|
+| 16 | 附录 A 的批处理 | [42](../source/batch-zh.tex#L3) | [42](../source/batch-en.tex#L3) | [theorem16](lean-add13/evidence/Claims.log#L419-L430) · [appendixA](lean-add13/evidence/Claims.log#L431-L439) |
+| 17 | 实数矩阵的估值上界 | [46](../source/general-zh.tex#L6) | [46](../source/general-en.tex#L5) | [proposition17](lean-add13/evidence/Claims.log#L440-L442) |
+| 18 | 估值的统一下界 | [48](../source/value-lb-zh.tex#L5) | [48](../source/value-lb-en.tex#L6) | [exceptional](lean-add13/evidence/Claims.log#L443-L447) · [stopping](lean-add13/evidence/Claims.log#L448-L451) |
+| 19 | 固定重量抽样的凸包 | [50](../source/value-lb-zh.tex#L112) | [51](../source/value-lb-en.tex#L113) | [hull](lean-add13/evidence/Claims.log#L452-L454) |
+| 20 | 一次对数比的估值下界 | [51](../source/centered-zh.tex#L9) | [52](../source/centered-en.tex#L11) | [theorem20](lean-add13/evidence/Claims.log#L455-L464) |
+| 21 | 在线比较下界 | [58](../source/maxlower-zh.tex#L7) | [59](../source/maxlower-en.tex#L8) | [proposition21](lean-add13/evidence/Claims.log#L465-L474) |
+| 22 | 受支配向量的抽样表示 | [60](../source/curve-zh.tex#L15) | [61](../source/curve-en.tex#L14) | [lemma22_sampling](lean-add13/evidence/Claims.log#L475-L482) · [lemma22_uniform](notes/replay-v6/PaperSample.log#L1-L11) |
+| 23 | 嵌套集合的累计截断 | [61](../source/curve-zh.tex#L47) | [62](../source/curve-en.tex#L48) | [lemma23_centers](lean-add13/evidence/Claims.log#L483-L495) · [lemma23](lean-add13/evidence/Claims.log#L496-L508) · [lemma23_any_centers](notes/replay-v6/PaperSample.log#L12-L22) |
+| 24 | 初始抽样槽的删除重放 | [68](../source/endpoint-zh.tex#L52) | [71](../source/endpoint-en.tex#L54) | [lemma24_slots](lean-add13/evidence/Claims.log#L509-L533) · [lemma24](lean-add13/evidence/Claims.log#L534-L558) |
+
+## 分离比与应用
+
+| 编号 | 结论 | 中文 | EN | Lean 陈述 |
+|:---|:---|---:|---:|:---|
+| 9.3 | 最大分离比 | [36](../source/ratio-zh.tex#L2) | [37](../source/ratio-en.tex#L2) | [maximum_separation](lean-add13/evidence/Claims.log#L680-L681) |
+| 9.3 | 达到最大量级的精度区间 | [36](../source/ratio-zh.tex#L31) | [37](../source/ratio-en.tex#L34) | [ratio_band](lean-band/RatioBand.log#L1-L19) |
+| G.1 | 分数支配归约 | [72](../source/transfer-zh.tex#L4) | [75](../source/transfer-en.tex#L4) | 纸面证明 |
+| G.2 | 有理双矩阵收益的线性阈值 | [73](../source/transfer-zh.tex#L93) | [76](../source/transfer-en.tex#L118) | [threshold](lean-add13/evidence/Claims.log#L704-L709) |
+| G.3 | 提高置信度的查询代价 | [75](../source/transfer-zh.tex#L193) | [78](../source/transfer-en.tex#L254) | 纸面证明 |
+| G.3 | 置信度与分离比 | [76](../source/transfer-zh.tex#L251) | [79](../source/transfer-en.tex#L331) | 纸面证明 |
+| G.4 | 可观测行动下的两组匹配界 | [77](../source/online-zh.tex#L2) | [80](../source/online-en.tex#L2) | [polynomial](lean-add13/evidence/Claims.log#L815-L830) · [high_confidence](lean-add13/evidence/Claims.log#L831-L835) |
+
+## 核对时需要保留的条件
+
+- **定理 1** 公开的是构造中指定的最优行策略。联合输出需在同一次运行中同时成功。查询上界与批数保证需一起核对。
+- **引理 7** 的外接规则只能看到[指定的公开信息](notes/semantic-lean/PaperExternalPublic.lean)及自身记录。概率保证对每条预先固定的规则分别成立。
+- **定理 8 与 20** 的核查要分开。有理随机带的存在性不保证运行时间。定理 20 使用 [Printed20](lean-add13/src/Printed20.lean) 的新版分区证明，早期七次幂结论较弱。
+- **引理 22、23** 需对照 [PaperSample](notes/semantic-lean/PaperSample.lean)。引理 22 先选样本量，再量化矩阵和抽样分布。引理 23 使用任意中心版本。
+- **附录 G** 中，G.2 的两种附加算法、G.3 的置信度权衡、G.4 的部分范围仍依靠纸面论证。详见[主文第 11 节](../source/closing-zh.tex#L2)和 [Lean 指南](README.md)。
+
+[配套稿](../companion-zh.pdf)的编号为 25 至 37，不在本索引的形式核验范围内。

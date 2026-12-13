@@ -1,40 +1,50 @@
 # Separating Value Estimation from Strategy Computation in Zero-Sum Matrix Games
 
-[English paper](separation/paper-en.pdf) · [中文论文](separation/paper-zh.pdf) · [中文导读](separation/overview-zh.pdf) · [中文项目说明](README.zh-CN.md) · [Lean guide](separation/proofs/README.md) · [Release v2.0](https://github.com/hhaa0716/zero-sum-matrix-games-query-rounds/releases/tag/v2.0)
+[中文首页](README.zh-CN.md) · [一页导读](separation/overview-zh.pdf) · [Download v2.0](https://github.com/hhaa0716/zero-sum-matrix-games-query-rounds/releases/tag/v2.0) · [Reproduce the papers](separation/README.md) · [Theorem index](separation/proofs/index.md)
 
-**How much more information does a safe strategy require than the value of a game?** Suppose the value, one optimal row strategy and all rows in its support are available for free. Even then, on a family of binary games, finding a column strategy safe against every row requires more queries than estimating the value from scratch on arbitrary rational games.
+**How much more must you read to find a safe strategy than to estimate the value?** For fixed $0<s<1/2$, estimating the value takes a linear number of queries. A strategy must withstand every pure deviation. Finding one costs an extra factor of $\log\log n$, even with unrestricted adaptivity.
 
-This repository contains the bilingual preprint, its companion on critical accuracy, the TeX sources, finite checks and Lean developments. The PDFs carry manuscript version 14. The release tag is v2.0.
+| Read the preprints | English | 中文 |
+|:---|:---|:---|
+| **Main paper** · Separation and uniform query bound | [PDF · 86 pages](separation/paper-en.pdf) | [主文 · 83 页](separation/paper-zh.pdf) |
+| Companion · Value estimation at critical accuracy | [PDF · 94 pages](separation/companion-en.pdf) | [配套稿 · 87 页](separation/companion-zh.pdf) |
 
-## The separation
+**Start on pages 2–5 of the main paper.** Page 3 gives Theorem 1 and Table 1. Page 9 links to the proofs. The main paper is self-contained.
 
-The row player maximizes and the column player minimizes the payoff on an unknown $n\times n$ matrix with rational entries in $[0,1]$. Each query reveals one entry exactly. Algorithms may adapt after every query. We minimize the worst-input expected number of distinct addresses read, with success probability at least $2/3$ per input. Computation is free.
+## Main result
 
-For any fixed $0<s<1/2$, the optimal costs are
+Each query reveals one entry of an unknown $n\times n$ matrix with rational payoffs in $[0,1]$. Computation is free. We count the worst-input expected number of distinct entries read and require success with probability at least $2/3$ on each input.
 
-| Output | Required guarantee | Queries |
-|---|---|---|
-| Value estimate $z$ | Absolute error at most $s/2$ | $\Theta_s(n)$ |
-| Mixed strategies $(x,y)$ | $\max_i(Ay)_i-\min_j(x^\top A)_j\le s$ | $\Theta_s(n\log\log n)$ |
-| Both on the same run | Both guarantees hold together | $\Theta_s(n\log\log n)$ |
+For fixed $0<s<1/2$, the optimal costs are
 
-Uniformly for $0<s\le s_0<1/2$, the strategy and joint costs are both of order
+| Task | Required output | Queries |
+|:---|:---|:---|
+| Estimate the value | Absolute error at most $s/2$ | $\Theta_s(n)$ |
+| Find strategies | Saddle-point gap at most $s$ | $\Theta_s(n\log\log n)$ |
+| Do both | Both guarantees on the same run | $\Theta_s(n\log\log n)$ |
+
+The strategy lower bound holds on a family of **binary games** even when the algorithm receives the exact value, a designated optimal row strategy and all its support rows for free, and only a safe column strategy is required.
+
+For $0<s\le s_0<1/2$, the strategy and joint tasks share the uniform bound
 
 $$
 \Theta_{s_0}\left(\frac{n}{s^2}\log\left(1+\min\left\lbrace ns^2,s^{-2}\log n\right\rbrace\right)\right).
 $$
 
-The largest strategy-to-value cost ratio over $0<s<1$ has order $\log n$. Every fixed polynomial tolerance $s=n^{-\alpha}$ with $0<\alpha<1/2$ attains that order. Confidence matters too. At fixed $0<s<1/2$, reducing the allowed failure probability to $1/\log n$ makes both costs order $n\log\log n$.
+- **Largest separation (§9.3).** The ratio has order $\log n$ at every $s=n^{-\alpha}$ with fixed $0<\alpha<1/2$. No accuracy gives a larger order.
+- **Confidence (Appendix G.3).** At fixed $0<s<1/2$, reducing the allowed failure probability to $1/\log n$ makes both costs order $n\log\log n$.
+- **Open problem (companion).** At $s=n^{-1/2}$, strategies require quadratic cost. Can one estimate the value of a general matrix with $o(n^2)$ queries?
 
-## Reading and reproduction
+## Check a result
 
-- **Main paper.** Start with pages 2–5. Theorem 1 and Table 1 are on page 3, the proof guide on page 9. Sections 2 and 9.1 prove the lower bound with public information. Section 9.3 bounds the largest separation. Appendix G.3 studies confidence.
-- **Critical accuracy.** [English companion](separation/companion-en.pdf) · [中文配套稿](separation/companion-zh.pdf). At $s=n^{-1/2}$, strategies require quadratic cost. Whether the value of a general matrix can be estimated with $o(n^2)$ queries remains open. The main results are independent of this companion.
-- **Reproduce the paper.** The [source and check instructions](separation/README.md) cover the four PDFs, the one-page overview and the 80 finite tests. The [release](https://github.com/hhaa0716/zero-sum-matrix-games-query-rounds/releases/tag/v2.0) includes standalone downloads and SHA-256 digests.
-- **Check the mathematical scope.** See Section 11 and the [Lean guide](separation/proofs/README.md). Useful starting points include [the main theorem](separation/proofs/baseline/src/M5TheoremOne.lean), [the current value lower bound](separation/proofs/lean-add13/src/Printed20.lean) and [the interval of witnesses](separation/proofs/lean-band/RatioBand.lean). Some applications and the companion remain paper proofs.
+| Goal | Start here |
+|:---|:---|
+| Follow a proof | [Sections and appendices](separation/source/README.md) · [Theorems and Lean statements](separation/proofs/index.md) |
+| Rebuild the PDFs or run 80 finite checks | [Commands and downloads](separation/README.md) |
+| Inspect the formal model or replay proofs | [Lean guide](separation/proofs/README.md) · Section 11 explains the limits of formal coverage |
 
-## Earlier work and research provenance
+## Versions and provenance
 
-The paper incorporates and extends [Optimal Query Rounds for Zero-Sum Matrix Games, v1.1](https://github.com/hhaa0716/zero-sum-matrix-games-query-rounds/tree/v1.1). The original [paper](paper/) and [proofs](proofs/) directories retain the earlier query-rounds work. The current files are in [separation](separation/).
+**[v2.0](separation/) is manuscript 14.** It incorporates and extends [Optimal Query Rounds for Zero-Sum Matrix Games (v1.1)](https://github.com/hhaa0716/zero-sum-matrix-games-query-rounds/releases/tag/v1.1). The top-level `paper/` and `proofs/` directories preserve that earlier work. See the [version guide](paper/README.md) for both editions.
 
-The human contributor posed the questions and directed the investigation. OpenAI’s ChatGPT, including Codex agents, carried out most of the mathematical investigation, drafting, implementation, and Lean formalization. The manuscripts are distributed without an author byline as preprints. See the AI methodology statements in both volumes.
+The human contributor posed the questions and directed the investigation. OpenAI’s ChatGPT, including Codex agents, carried out most of the mathematical investigation, drafting, implementation and Lean formalization. Both volumes are unsigned preprints and include AI methodology statements.
