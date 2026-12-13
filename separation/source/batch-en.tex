@@ -1,0 +1,363 @@
+\section{Batching the minimum-payoff comparison}\label{sec:batch}
+
+\begin{theorem}\label{thm:batch}
+Fix $\beta>0$. There is a constant $C_\beta$ such that for all $n\ge2$
+and $0<s\le n^{-\beta}$ one algorithm for the joint task on either input
+class succeeds with probability at least $3/4$ on each input. On every
+path it uses at most
+\[
+ C_\beta nD\quad\text{queries and}\quad
+ C_\beta\min\{s^{-2/3}\log n,1/s\}\quad\text{batches},
+ \qquad D=s^{-2}\log(1+ns^2).
+\]
+\end{theorem}
+
+For $n=1$ one read suffices. We exclude it from the logarithmic
+batch bound since $\log 1=0$.
+
+The online rule in Section~\ref{sec:critical} can change after
+each observation. To read a whole block in advance, we return to the
+posterior means used in the proof of Lemma~\ref{lem:critical-online}.
+Their expected relative entropies between successive block endpoints
+sum to at most $\log n$ per player. Two proposals per step suffice to
+turn this entropy bound into a bound on the number of corrections.
+A corrected play reveals its line at block end. We must also bound
+the reward lost while that line is hidden.
+
+\paragraph{Finite guarantee.}
+Fix positive integers $T,B,K,J$ with $T\le n$. Write
+$L=\log(\mathrm e n/T)$ and take $U\ge\sqrt{TL}$. Assume
+\[
+ 3B\le T,\qquad 20B^2\log n\le KT,\qquad
+ BK\log^2 n\le U^2,\qquad 2^{15}U/T+2/J\le s .
+\]
+For $m=32\lceil T/B\rceil$ there is a finite dyadic mixture of
+query trees for the joint task with success probability at least $3/4$
+on every rational input in $[0,1]$. Each tree uses $2m$ batches and at
+most $\min\{n^2,6nBm\}$ first reads. This guarantee includes $B=K=1$
+and imposes no relation between precision and dimension beyond the
+displayed conditions.
+
+\begin{proof}[Proof of the finite guarantee]
+Round each entry down to a multiple of $1/J$ when it is first queried.
+Call the resulting grid matrix $A$ and fix an arbitrary prior on this
+finite set of matrices. At each of $T$ steps the
+players draw $I_t,J_t$. Write
+$v_t^{\rm r}=A_{\cdot J_t}$ and
+$v_t^{\rm c}=\mathbf1-A_{I_t\cdot}^{\top}$.
+On either side define the hindsight comparator by
+\[
+ w=\max_{x\in\Delta_n}\min_t x^\top v_t,\qquad
+ X\in\arg\max_{x\in\Delta_n}\min_t x^\top v_t
+\]
+with fixed tie breaking. We construct a protocol playing
+$z_t=\E[X\mid\mathcal F_{t-1}]$ on each side, independently
+conditional on $A$ and the public history $\mathcal F_{t-1}$ defined below.
+
+\paragraph{Two proposals.}
+Selection followed by residual correction also occurs in multi-draft
+sampling \cite[Theorems 1 and 3]{Khisti}. Here we need continuous
+label and flag probabilities and a divergence bound, so we give a
+direct rule.
+For a block's starting distribution $p$ and current target $z$ put
+\[
+ d_i=\max\{-p_i/4,\min\{p_i/4,z_i-p_i\}\},\quad
+ a_i=d_i/p_i\ (0/0=0),\quad q_i=p_i+d_i-p_i\sum_j d_j .
+\]
+From two independent proposals $i,j$ drawn from $p$, take the first
+with probability $(1+a_i-a_j)/2$ and the second otherwise. Summing
+over the other proposal gives law $q$. Accept the selected label $i$
+as ordinary with probability $\min(1,z_i/q_i)$ when $q_i>0$. Upon
+rejection play a delayed label drawn from the normalized positive part
+of $z-q$ (irrelevant if this part vanishes). The masses of ordinary and delayed outcomes at label $i$ are
+$\min(q_i,z_i)$ and $(z_i-q_i)_+$. Both are continuous in $p,z$, even
+at zero coordinates, and their sum equals $z_i$. The delayed probability is
+\[
+ r=\tfrac12\|z-q\|_1
+ \le\sum_i|z_i-p_i-d_i|\le5\KL(z\|p).
+\]
+Indeed $|\sum_i d_i|\le\sum_i|z_i-p_i-d_i|$. For $x=z_i$, $y=p_i$,
+the corresponding term satisfies
+\[
+ (|x-y|-y/4)_+\le5(\sqrt x-\sqrt y)^2
+ \le5\bigl(x\log(x/y)-x+y\bigr).
+\]
+The first bound follows by completing the square on the two tails.
+The second follows from $\log u\le u-1$ at $u=\sqrt{y/x}$,
+with the term taken as zero for $x=y=0$, its limiting value at $x=0<y$, and infinite for $x>0=y$.
+Summing gives the claimed bound and also
+$\|z-p\|_1^2\le4\KL(z\|p)$ by Cauchy--Schwarz on the differences
+and sums of square roots. Below we apply these divergence bounds
+only when $p_i=0$ implies $z_i=0$.
+
+At the start of a block put $p=z_t$ separately on each side.
+Independently draw two proposals per side for each of the next $B$
+steps and read all proposed rows and columns in one batch. Use the rule
+above at each step with the current targets. The public history records
+only the played labels and flags, and the full lines of ordinary labels.
+The block ends at $B$ steps, at the horizon, or once $K$ steps in the
+block have had at least one delayed label. Then a second batch reveals
+all delayed lines and adds them to the history. Discard unused proposals.
+In particular, future proposals and speculative reads never enter a
+policy's observations. The history $\mathcal F_t$ includes block-end
+observations if a block ends at $t$. A played row reveals $v_t^{\rm c}$
+and a played column reveals $v_t^{\rm r}$, immediately or after the delay. This logical reveal rule also covers
+cache hits and intersections. The posterior is always taken with
+respect to the public history. The internal cache, identities of
+unused proposals and physical query log are outside this filtration
+and never influence the next target. Given the marked prefix,
+recording the compatible grid matrices carries exactly the same
+information as recording the revealed lines. The lines determine this
+set, and every member gives the same revealed entries.
+
+\paragraph{Existence of the posterior policies.}
+The comparator depends on future play, which itself depends on
+the targets. To resolve this circularity, treat the two targets at each
+public pre-step history as variables in a finite product of simplices. For any assignment the label and flag
+kernels are products of the continuous masses above. At each step $p$ is the target
+at the corresponding block's starting history. The kernels are independent
+of $A$ given the history, since unused proposals have their original
+independent laws conditional on that starting history and the past
+observations in the block. For every history and every matrix agreeing
+with its revealed lines the likelihood of the recorded labels and flags
+is the same product of these kernels. Thus the posterior on matrices at every reached history
+is the prior restricted to matrices agreeing with these lines,
+normalized. This restriction does not depend on the policy.
+
+At each history, start with this restricted prior and simulate the
+continuation under the policy variables. Map the variables to the two
+expected comparators $X$ at each history. The past played labels
+are part of the history, so the matrix and continuation determine both
+comparators. Even when the history has zero probability under the
+policy, use the same restricted prior if it has positive normalizing
+mass. If the mass is zero, the history has prior probability zero for every policy.
+On this coordinate the map may simply return the uniform pair. The
+map is continuous by finite sums and products of transition probabilities.
+A Brouwer fixed point gives the required posterior means at every
+reached history. Explicitly, let $\xi$ denote a policy table, $\mu$ the prior,
+and $C(h)$ the matrices compatible with the revealed lines. The
+probability of a public prefix $h$ on any matrix $A$ satisfies
+\[
+ \Pr_\xi(h\mid A)=\ind\{A\in C(h)\}\,c_\xi(h).
+\]
+Here $c_\xi(h)$ is the product of joint label and flag probabilities.
+The extension divides only by $\mu(C(h))>0$, never by
+the possibly vanishing $c_\xi(h)$. The final algorithm need not
+compute this fixed point.
+
+\paragraph{Counting delayed lines.}
+Analyze all $T$ steps before truncation. Restrict the joint law to
+positive-mass outcomes for this calculation, so a zero posterior
+coordinate stays zero on every continuation under consideration.
+On either side let
+$Z_u=\E[X\mid\mathcal F_u]$, so $Z_{t-1}=z_t$. Write $P_b,Q_b$ for
+this martingale at the start and end of block $b$. These times are
+bounded stopping times for the public filtration. Append empty blocks
+at time $T$ until there are $T$ blocks, counting only the nonempty
+ones toward the cost. For Shannon entropy $\mathcal H$,
+\[
+ \sum_b\E\KL(Q_b\|P_b)
+ =\sum_b\E[\mathcal H(P_b)-\mathcal H(Q_b)]\le\log n .
+\]
+Indeed the expected divergence on each block is the expected entropy
+drop by conditioning on its start. Within a block starting at time $a$ and ending at time $d$,
+use the stopped sequence $Z_{(a+j)\wedge d}$ for $0\le j\le B$.
+It is a martingale ending at $Q_b$, by bounded optional sampling.
+Every actual pre-step posterior occurs among its first $B$ terms.
+By convexity and nonnegativity the expected sum of the pre-step
+divergences from $P_b$ in this block is at most
+$B\E\KL(Q_b\|P_b)$. The expected delayed count per side is therefore
+at most $5B\log n$. Each nonfinal block either uses all $B$ steps
+or accounts for at least $K$ delays across the two sides. The expected
+number of nonempty blocks is at most
+\[
+ 1+T/B+10B\log n/K
+ \le1+T/B+T/(2B)\le2T/B .
+\]
+
+\paragraph{Ordinary steps.}
+Fix a side and let $O_t$ indicate that its opponent played an ordinary
+label. Thus $O_t v_t$ is $\mathcal F_t$-measurable. Set
+\[
+ M_t(S)=\Pr(O_t=1,\ v_t\in S\mid\mathcal F_{t-1}),\qquad
+ p_t=\E[O_t\mid\mathcal F_{t-1}],\qquad \mu_t=\int v\,dM_t(v).
+\]
+The kernel $M_t$ has mass $p_t$. Orthogonality gives
+$\E|\sum_t(O_t-p_t)|\le\sqrt T$. Since $0\le w\le1$ and
+$z_t=\E[X\mid\mathcal F_{t-1}]$,
+\[
+ \begin{aligned}
+ \E\sum_t O_t(w-z_t^\top v_t)
+ &\le\sqrt T+\E\sum_t(p_t w-X^\top\mu_t)\\
+ &\le\sqrt T+\E\sum_t\int(w-X^\top v)_+\,dM_t(v)
+ \le\sqrt T+962\sqrt{TL}.
+ \end{aligned}
+\]
+The first step bounds $w\sum_t(O_t-p_t)$ using $|w|\le1$ before
+taking expectations, then uses $\E z_t^\top\mu_t=\E X^\top\mu_t$
+since $\mu_t$ is predictable. For the last step apply \eqref{eq:kernel}
+to $v'_t=O_t v_t+(1-O_t)\mathbf1$. It is $\mathcal F_t$-measurable
+and satisfies $X^\top v'_t\ge w$. Its conditional law adds mass
+$1-p_t$ at $\mathbf1$ to $M_t$, contributing zero to the integral.
+
+\paragraph{Delayed steps.}
+Write $\mathcal I_b$ for the steps of block $b$. The delayed vectors are known at its end. Since
+$w\le X^\top v_t$, conditioning at each such endpoint gives
+\[
+ \E\sum_t (1-O_t)(w-z_t^\top v_t)
+ \le \E\sum_b\sum_{t\in\mathcal I_b}(1-O_t)(Q_b-z_t)^\top v_t .
+\]
+Indeed, if block $b$ ends at $d$, the vector
+$\ind\{t\in\mathcal I_b\}(1-O_t)v_t$ is $\mathcal F_d$-measurable.
+This permits replacing $X$ by $Q_b$ in expectation. The same
+replacement at time $t$ need not be valid. For instance, suppose
+$v_t=(1/4,Y)$ with $Y$ equally likely to be $0$ or $1/2$ and still
+hidden, and all other vectors equal $(3/4,3/4)$. The witness picks
+the better coordinate. Its conditional mean is uniform both before
+and immediately after the step, yet its conditional expected gain over
+uniform play is $1/8$. Immediate substitution would give zero.
+
+\paragraph{Charging drift only on delayed steps.}
+In block $b$ write $W_j=Z_{(a+j)\wedge d}$ for the stopped posterior,
+so $W_0=P_b$ and $W_B=Q_b$. For $0\le j<B$ let $D_j$ be the
+opponent's delay indicator at step $a+j+1$, zero on padding.
+It is known at slot $j+1$ but need not be known at slot $j$.
+This one-slot difference matters because conditioning on a delay
+can bias the next posterior. For $i=0,j$, conditioning at slot $j+1$ gives
+\[
+ \E[D_j\KL(Q_b\|W_i)]
+ =\E[D_j\KL(Q_b\|W_{j+1})]+\E[D_j\KL(W_{j+1}\|W_i)] .
+\]
+Indeed the difference of the first two terms is linear in $Q_b$
+for fixed $W_i,W_{j+1}$, and its conditional mean uses $W_{j+1}$
+in place of $Q_b$. The support property above avoids singularities.
+Subtract the identity for $i=0$ from that for $i=j$ to obtain
+\[
+ \E[D_j\KL(Q_b\|W_j)]
+ \le \E[D_j\KL(Q_b\|P_b)]+\E\KL(W_{j+1}\|W_j).
+\]
+Sum over slots. The first term is charged at most $K$ times per
+block, and the second telescopes in expectation by the entropy
+identity. Restoring the block index and using the distance bound gives
+\[
+ \E\sum_{b,j}D_{b,j}\|Q_b-W_{b,j}\|_1^2\le4(K+1)\log n .
+\]
+Together with the opponent's expected delay count, Cauchy--Schwarz
+bounds the delayed shortfall by
+\[
+ \sqrt{(5B\log n)\,4(K+1)\log n}\le\sqrt{40}\,U\le7U .
+\]
+
+\paragraph{Decoding.}
+The expected sum of $w-z_t^\top v_t$ on each side is at most $970U$. Given the
+matrix and public past, the two conditional mean rewards are
+$(z_t^{\rm r})^\top A z_t^{\rm c}$ and $1-(z_t^{\rm r})^\top A z_t^{\rm c}$.
+Only the two marginal action laws are needed for this identity. With $v_C=w^{\rm r}$ and $v_R=1-w^{\rm c}$ we obtain
+$\E(v_C-v_R)\le1940 U/T$. On every completed play the dual weights
+of Section~\ref{sec:one-step} certify the interval $[v_R,v_C]$ for
+the grid matrix. Only the played lines enter this decoder.
+
+\paragraph{Truncation and removal of the prior.}
+The random choices can be sampled on a finite tape in advance. For
+each time, side and block-start history, sample one proposal pair and,
+conditional on it, a correction for each possible current history.
+Use independent pairs and conditionally independent corrections. Fix the policy and
+a tape of positive probability. To implement a block,
+retain any grid completion of the public history. After reading the
+proposals, choose a completion also matching the proposed lines. Replay
+on this matrix with the same tape. Inductively the marked plays agree
+with those on the true grid input until the block ends. Indeed each
+ordinary line was proposed, and a delayed play adds no new payoff
+information before that boundary. Thus the second batch can request all played
+lines in the block. Updating the completion with these answers restores
+the invariant. The true grid matrix witnesses existence at each update.
+
+Let $N$ count nonempty blocks in the untruncated play. Run at most $m$
+blocks and allow arbitrary output on truncation. Count a failure
+if the capped tree does not return a valid grid certificate of width
+at most $2^{15}U/T$. On every path
+\[
+ \ind\{\text{failure}\}\le
+ \frac{T(v_C-v_R)}{2^{15}U}+\frac{N}{32T/B}.
+\]
+Indeed, if both terms are at most one, the simulated play finishes
+within the cap and the certificate meets the width threshold.
+Otherwise the bound is automatic. The two batches cost at most
+$4nB$ and $2nB$ entries per block, including padding to fixed list sizes.
+
+Record the success bit of each capped deterministic tree on each
+grid matrix. Validity means that the returned row
+secures the lower endpoint against all columns and the returned column
+secures the upper endpoint against all rows. There are only finitely
+many bit patterns. For each prior, averaging over tapes gives a tree
+with prior-averaged failure at most $1940/2^{15}+1/16<1/8$.
+The caps apply even off the support. Finite minimax on these patterns
+gives one mixture with failure at most $1/8$ on every grid input.
+With $d$ patterns, round their weights down to multiples of $2^{-k}$
+where $2^k>16d$, assigning the remainder to one pattern. The increase
+in failure on any input is at most $d/2^k<1/16$, so success exceeds $3/4$.
+
+Use one representative tree per pattern. In each batch request only
+distinct addresses absent from the cache. Feed the tree the rounded
+answers, including cache hits. Induction over batches gives exactly
+the same output as on the grid matrix. Expanding both endpoints by
+$1/J$ gives a valid interval of width at most $s$ on the input whenever
+the grid certificate succeeds. The midpoint is unchanged. All $2m$
+batches, including padding, together charge at most $\min\{n^2,6nBm\}$
+entries, one per distinct address in the actual transcript.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:batch}]
+Let $T=\lceil10^{11}D\rceil$ and $\ell=\log n$.
+Since $D\ge\log(1+n)$, we have $T\le(10^{11}+2)D$.
+Thus one full read fits the bounds if $T\ge n$.
+Otherwise put $L=\log(\mathrm e n/T)$, $x=ns^2$ and $y=\log(1+x)$.
+We have $x>1$ since $\log(1+u)\ge u/2$ for $0\le u\le1$.
+Thus $10^{11}y\le Ts^2\le(10^{11}+2)y$ and $L\le3y$.
+Conversely $1+x\le2(n/T)(10^{11}+2)y$.
+Taking logarithms and using $\log y\le y/2$ gives $y\le100L$.
+Choose $U=\sqrt{TL}$ and an integer $J>4/s$, so $2^{15}U/T+2/J\le s$.
+
+For all sufficiently large $n$ depending only on $\beta$, we have
+$\ell\ge1$ and $s^{1/3}\ell\le1$. Put $r=s^{2/3}$ and set
+\[
+ B=\left\lfloor\frac{Tr}{10^5\ell}\right\rfloor,\qquad
+ K=\left\lceil\frac{20B^2\ell}{T}\right\rceil .
+\]
+Since $Tr^3=Ts^2\ge5\cdot10^{10}$ and $r\ell\le1$,
+the expression inside the floor is at least two. Thus
+$3B\le T$, $T/B\le2\cdot10^5\ell/r$ and $20B^2\ell\le KT$.
+Finally $Ts^2\le100(10^{11}+2)L$ implies
+\[
+ BK\ell^2
+ \le \frac{20(B\ell)^3}{T}+B\ell^2
+ \le \frac{20T^2s^2}{10^{15}}+\frac{T}{10^5}
+ \le TL .
+\]
+The finite guarantee gives $O(nT)=O(nD)$ queries and
+$O(T/B)=O(s^{-2/3}\log n)=O(1/s)$ batches. Below the dimension
+threshold, a full read fits both caps after increasing $C_\beta$.
+\end{proof}
+
+\paragraph{Effective choices for rational accuracy.}
+For completeness, rational arithmetic suffices for a finite search
+version of the batched construction. Use a full read when $T\ge n$.
+For the other branch, keep the tests $\ell>1$ and $s^{1/3}\ell<1$,
+searching in parallel for a full-read fallback if $\ell<2$ or
+$s^{1/3}\ell>1/2$. The fallback affects only bounded dimensions.
+Use the first certified branch and choose integers in the order
+\[
+ 10^{11}D<T<(10^{11}+2)D,\quad
+ \frac{Tr}{2\cdot10^5\ell}<B<\frac{Tr}{10^5\ell},\quad
+ \frac{20B^2\ell}{T}<K<\frac{20B^2\ell}{T}+2.
+\]
+The horizon is chosen before the branch tests. The intervals
+have length greater than one whenever needed. These choices only
+double the additive $T/10^5$ term in the product bound. A rational
+$\sqrt{TL}<U<2\sqrt{TL}$ still satisfies $2^{15}U/T<s/2$.
+Thus strict inequalities can be certified by interval refinement.
+On the finite grid, break ties among optimal vertices of the
+restricted games lexicographically. Enumerate capped trees with the
+resulting finite menu of outputs plus a default. Their success bits
+are rationally decidable, and a linear program finds a mixture.
+No efficient running time is asserted.

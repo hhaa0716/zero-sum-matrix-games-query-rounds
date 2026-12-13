@@ -1,0 +1,27 @@
+{
+  "group": [
+    "J5Compute",
+    "J5Costs",
+    "J5Interactive",
+    "J5Lemma",
+    "J5Memory",
+    "J5Playback",
+    "J5Send",
+    "M5OCascade",
+    "M5OCharge",
+    "M5OSeed"
+  ],
+  "keys": {
+    "J5Compute": "88fd02dde6c0a540067ba37e002eff7fc2a2263a83304413dedea8e4b1f5a01d",
+    "J5Costs": "82fbbca7340766cc27b6accc37625ae400f2b54b24c5852d6fc74df05485838d",
+    "J5Interactive": "36469621d5a7097e36c3471405867cca8ad0bc2126e4530a5b4c86cd273641c6",
+    "J5Lemma": "0017b0e34ba707808c1dfbd08dd71539e575a21b99cc28629a8aed6492ddbb13",
+    "J5Memory": "5c47d003667531e6394690dff47199fd463580cbee4a39a104449ca596070899",
+    "J5Playback": "02b26e0b06b26e03da0fc3b18e4e6a7ada310e7e19454c7c22fb8749c2b10278",
+    "J5Send": "969dfb188bfb65065ef7f5926dfae1605c2bc84db38169230dc8b89d306a3f51",
+    "M5OCascade": "6855b8a5db208eb55a3c941d422606887eca84b2b43990ba080b83c4c0a1f195",
+    "M5OCharge": "6b119ec32a90bf4dfa0edd9834522d4acc261c46d14a2dd50af1cc2220e3ddda",
+    "M5OSeed": "ed07e90ddb85fbfad04c65181b3768582f3e605d64e2d7191fcc7c3874ba6ca2"
+  },
+  "log": "8bc5936ddaa8aa0bc4266b5c01f6e13c8a6581bfd187541ee8adf349bab587d8"
+}

@@ -1,0 +1,2 @@
+'Edge2.Exact.lemma3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.Exact.lemma4' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,25 @@
+{
+  "source_sha256": "eed161166efc7c24abec12ea94f21106bf316b2e938d96e4f91b86d76e1ba14d",
+  "imports": {
+    "J5Ready": "4efd48073bef6adeec611584e61c8c520da6ef60459e8ae1a60aa52a5c2a4f4a"
+  },
+  "object_sha256": "758c3ea5f038323fefc57b8b2546e5ca118c23b06e00e8af320fb8563746c62a",
+  "log_sha256": "871508326530427e1da8a3cd813d71a9501cd4f92bdd9dc505e0ccdb89dd366b",
+  "axioms": {
+    "Review.Engine.Paired.draws": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.supply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

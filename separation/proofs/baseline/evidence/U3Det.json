@@ -1,0 +1,20 @@
+{
+  "source_sha256": "95915e2ce6eb10423de0d715885af237db835bba2149e8d4e06725e545b04e13",
+  "imports": {
+    "U3Trace": "9698a2825edf50cfccc263059b2a55a17826bb1502c7b085855d1f305f1882cc"
+  },
+  "object_sha256": "f04f701b4a042aecbe39a99534708c15a87875e2afcb6b898ccb956917f698fb",
+  "log_sha256": "bc5d2c1a39132bfab50f4096c8838d879a254983bb6abb00169de509990b205e",
+  "axioms": {
+    "Thin.initial_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.gain_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

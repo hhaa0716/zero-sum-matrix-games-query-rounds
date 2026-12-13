@@ -1,0 +1,20 @@
+{
+  "source_sha256": "55342679bbedc44386deb46916e95e2872f2e6539335542a48bc71a54d7b85d5",
+  "imports": {
+    "Edge2Column": "791604c2fac6ead2faa3b9444fa55e38c8bcbe9da03420cc57e92d3d828a4f59"
+  },
+  "object_sha256": "d7fa96edff1776de49c67230d885546bfc4058020602986663ea995233c3e01a",
+  "log_sha256": "c6436d2da58170f341cd77c13d40fb8659677c2df480b097fc2ca727fe0c4aad",
+  "axioms": {
+    "Edge2.smoothExp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.mgf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "Paper01.FrontAllPrecision.optimal_bounds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Paper01.FrontBitRates.optimal_window": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Paper01.FrontPointwise.every_dimension": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Paper01.FrontBitDeadlineCost.every_dimension": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "BinaryReduction.WholeWindow.five_batch_window": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "BinaryReduction.WholeWindow.optimal_coefficient_two": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Paper01.SingleLog.ScannerMain.classical_budget": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Paper01.SingleLog.ScannerMain.window": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Paper01.SingleLog.ZeroBranchPublic.classical_budget": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Paper01.SingleLog.ZeroBranchPublic.window": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "BinaryReduction.TightWholeWindow.five_batch_window": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "BinaryReduction.TightWholeWindow.optimal_coefficient_two": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Paper01.FirstReadNormalForm.normalize": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Paper01.FirstReadNormalForm.expected_count_and_success": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Paper01.FirstReadNormalForm.firstRead_to_original": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

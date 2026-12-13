@@ -1,0 +1,15 @@
+{
+  "source_sha256": "60dff7912de79e50c8251a5730be489e4b7f31e212bdcacde57825bb36e48e23",
+  "imports": {
+    "Q5Resolve": "ea6c65cd961e5196a90a0fa746bca8fe4d1a6f783848e6785a698aa83643cdbf"
+  },
+  "object_sha256": "38e52d00086f363a8de70b0c9b138eea67085f5dd0ff4b88e2599e5aa3a1c000",
+  "log_sha256": "63e6074f5d5dfe0217999da6df52a8bba842c40a57cc3a0b6338171df313a24a",
+  "axioms": {
+    "Review.Timed.boundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+'Matched.interp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matched.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matched.polyMoment' depends on axioms: [propext, Classical.choice, Quot.sound]

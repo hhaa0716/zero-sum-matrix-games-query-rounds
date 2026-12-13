@@ -1,0 +1,27 @@
+{
+  "group": [
+    "S4Append",
+    "S4Fibre",
+    "S4Start",
+    "W4Accept",
+    "W4BlockSize",
+    "W4Choice",
+    "W4Frame",
+    "W4Growth",
+    "W4Loss",
+    "W4See"
+  ],
+  "keys": {
+    "S4Append": "5eac656c460df4096365359f23018df846bdb59164701904b48ac1b8b69007ad",
+    "S4Fibre": "df70ad1a95784f0301f9c4977bd736109a2ba9e0ee1b0fe310a639f75709c9b5",
+    "S4Start": "c1307e8630dc07785898f739d059742e472bca0643d09dc0396073207ac81f52",
+    "W4Accept": "ebd15408ba88970682a257ebdce110c5d2111e14e3e37137e3c3b68e4c9fe32c",
+    "W4BlockSize": "696076a2235b44a2936f570f25c463b1be51bd9cb818c3f96f1803558231023d",
+    "W4Choice": "c10dec27c2414906b38dd831f7267b1e816aa208c67f57248a721a317d711f15",
+    "W4Frame": "e80e9125a0dce4bc501c48548ee59bbcc7b97fbc5bda689e007732f74234d0d8",
+    "W4Growth": "b80bd09e995df969d83fb906315852e88d4fc2ef20e6d573cf1608ec895419f9",
+    "W4Loss": "a025c88dfdd8b613b6b2d05297225ac75ec238e0a5ce2fa230a87d80f1205a4a",
+    "W4See": "d46552e36fc0f3d4c03658462cc26209f06837016a20056eb6947b5c0891483e"
+  },
+  "log": "18d5022f0d5cbfb96d96c8aa1a520df6a336dde36795d240f4baee0b1e49b0fe"
+}

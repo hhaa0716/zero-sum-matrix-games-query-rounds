@@ -1,0 +1,3 @@
+'J5Hard.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'J5Hard.stopping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]

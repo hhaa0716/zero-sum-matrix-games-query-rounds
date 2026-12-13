@@ -1,0 +1,2 @@
+'Complexity.nearQuadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.nearOpt' depends on axioms: [propext, Classical.choice, Quot.sound]

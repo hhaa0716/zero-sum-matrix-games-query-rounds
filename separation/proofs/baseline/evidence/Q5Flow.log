@@ -1,0 +1,2 @@
+'Review.Channel.move2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Channel.move1' depends on axioms: [propext, Classical.choice, Quot.sound]

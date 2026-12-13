@@ -1,0 +1,11 @@
+Review.Scan.OpenRule.perform_checked {n K : ℕ} (N : ℕ) {T r : ℕ} {W : ℝ} {Y : Type} (R : Program Y n T K W r)
+  (D : Team n) (A : Board n) (t : ℕ) (x : Page n K) (y : Memory Y n T K W) (b : Draw T K W) (g : Ticket T K t N x.I) :
+  (perform N R D A t x y (tool g) b).checked N r D
+Review.Scan.OpenRule.perform_visible {n K : ℕ} (N : ℕ) {T r : ℕ} {W : ℝ} {Y : Type} (R : Program Y n T K W r)
+  (D : Team n) (A B : Board n) (t : ℕ) (x : Page n K) (y : Memory Y n T K W) (P : Model n T K) (b : Draw T K W)
+  (h : ∀ q ∈ (perform N R D A t x y P b).raw D, ∀ i ∈ q.1, A i = B i) :
+  perform N R D A t x y P b = perform N R D B t x y P b
+'Review.Scan.OpenRule.perform_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.perform_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.perform_post' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.observe_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]

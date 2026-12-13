@@ -1,0 +1,97 @@
+Paper01.FrontAllPrecision.optimal_bounds (t : BinaryReduction.WholeWindow.Task) {a s : ℝ} (ha : 0 ≤ a) (ha1 : a < 1)
+  (hs : 0 < s) (hs1 : s < 1) :
+  Paper01.FrontRates.Feasible t a s (Paper01.FrontBatchOpt.batches t a s) ∧
+    1 / (24 * √(s * max a s)) < ↑(Paper01.FrontBatchOpt.batches t a s) ∧
+      ↑(Paper01.FrontBatchOpt.batches t a s) ≤ 2322 / √(s * max a s)
+'Paper01.FrontAllPrecision.optimal_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper01.FrontBitRates.optimal_window (t : BinaryReduction.WholeWindow.Task) {a s : ℝ} (ha : 0 ≤ a) (ha1 : a < 1)
+  (hs : 0 < s) (hs1 : s < 1) :
+  ∃ R,
+    IsLeast {b | Paper01.FrontBitRateCore.Feasible t a s b} R ∧
+      1 / (24 * √(s * max a s)) < ↑R ∧ ↑R ≤ 2322 / √(s * max a s)
+'Paper01.FrontBitRates.optimal_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper01.FrontPointwise.every_dimension.{u} (h L : ℕ) (hh : 0 < h) (hL : 0 < L) (s : ℝ)
+  (hs : s < 1 / (2 * ↑h * (↑h * ↑L + 1))) :
+  ∃ c,
+    0 < c ∧
+      ∃ N,
+        ∀ n ≥ N,
+          ∀ [inst : NeZero n],
+            ∀ R ≤ h * L,
+              ∀ (t : BinaryReduction.WholeWindow.Task) {Ω : Type u} [inst_1 : MeasurableSpace Ω]
+                (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (q : ℝ),
+                BinaryReduction.WholeWindow.HasAlgorithm μ BinaryReduction.WholeWindow.InputClass.rational t s R q →
+                  c * ↑n ^ (1 + 1 / ↑L) ≤ q
+'Paper01.FrontPointwise.every_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper01.FrontBitDeadlineCost.every_dimension.{u} (K s : ℝ) (hK : 1 ≤ K) (hs : 0 < s) (fine : s < 1 / (144 * K ^ 2)) :
+  ∃ ε,
+    1 / (144 * K ^ 2) < ε ∧
+      ∃ c,
+        0 < c ∧
+          ∃ N,
+            ∀ n ≥ N,
+              ∀ [inst : NeZero n] (R : ℕ),
+                ↑R ≤ K / √s →
+                  ∀ (t : BinaryReduction.WholeWindow.Task) {Ω : Type u} [inst_1 : MeasurableSpace Ω]
+                    (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (q : ℝ),
+                    BinaryReduction.WholeWindow.HasAlgorithm μ BinaryReduction.WholeWindow.InputClass.binary t s R q →
+                      c * ↑n ^ (1 + ε) ≤ q
+'Paper01.FrontBitDeadlineCost.every_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryReduction.WholeWindow.five_batch_window (D : BinaryReduction.WholeWindow.InputClass)
+  (t : BinaryReduction.WholeWindow.Task) (s : ℝ) (hs : 0 < s) (hs4 : s < 1 / 4) :
+  2 * ⌈1 / s⌉₊ - 2 ≤ BinaryReduction.WholeWindow.optimal D t s ∧
+    BinaryReduction.WholeWindow.optimal D t s ≤ 2 * ⌈1 / s⌉₊ + 3
+'BinaryReduction.WholeWindow.five_batch_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryReduction.WholeWindow.optimal_coefficient_two (D : BinaryReduction.WholeWindow.InputClass)
+  (t : BinaryReduction.WholeWindow.Task) :
+  Filter.Tendsto (fun s => s * ↑(BinaryReduction.WholeWindow.optimal D t s)) (nhdsWithin 0 (Set.Ioi 0)) (nhds 2)
+'BinaryReduction.WholeWindow.optimal_coefficient_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper01.SingleLog.ScannerMain.classical_budget (n : ℕ) [NeZero n] {s γ : ℝ} (hs : 0 < s) (hs1 : s ≤ 1) (hγ : 0 < γ)
+  (hγ1 : γ ≤ 1) :
+  Paper01.SingleLog.ScannerMain.HasJointAlgorithm n s (2 * ⌈(1 + γ) / s⌉₊ + 1)
+    (426240 * ↑n * Real.log (2 * ↑n) / (γ ^ 2 * s ^ 2))
+'Paper01.SingleLog.ScannerMain.classical_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper01.SingleLog.ScannerMain.window (n : ℕ) [NeZero n] {s : ℝ} (hs : 0 < s) (hs1 : s ≤ 1) :
+  Paper01.SingleLog.ScannerMain.HasJointAlgorithm n s (2 * ⌈1 / s⌉₊ + 3) (426240 * ↑n * Real.log (2 * ↑n) / s ^ 4)
+'Paper01.SingleLog.ScannerMain.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper01.SingleLog.ZeroBranchPublic.classical_budget (n : ℕ) [NeZero n] {s γ : ℝ} (hs : 0 < s) (hs1 : s ≤ 1) (hγ : 0 < γ)
+  (hγ1 : γ ≤ 1) :
+  Paper01.SingleLog.ZeroBranchPublic.HasJointAlgorithm n s (2 * ⌈(1 + γ) / s⌉₊ + 1)
+    (426240 * ↑n * Real.log (2 * ↑n) / (γ ^ 2 * s ^ 2))
+'Paper01.SingleLog.ZeroBranchPublic.classical_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper01.SingleLog.ZeroBranchPublic.window (n : ℕ) [NeZero n] {s : ℝ} (hs : 0 < s) (hs1 : s ≤ 1) :
+  Paper01.SingleLog.ZeroBranchPublic.HasJointAlgorithm n s (2 * ⌈1 / s⌉₊ + 3) (426240 * ↑n * Real.log (2 * ↑n) / s ^ 4)
+'Paper01.SingleLog.ZeroBranchPublic.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryReduction.TightWholeWindow.five_batch_window (D : BinaryReduction.WholeWindow.InputClass)
+  (t : BinaryReduction.WholeWindow.Task) (s : ℝ) (hs : 0 < s) (hs4 : s < 1 / 4) :
+  2 * ⌈1 / s⌉₊ - 2 ≤ BinaryReduction.TightWholeWindow.optimal D t s ∧
+    BinaryReduction.TightWholeWindow.optimal D t s ≤ 2 * ⌈1 / s⌉₊ + 3
+'BinaryReduction.TightWholeWindow.five_batch_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryReduction.TightWholeWindow.optimal_coefficient_two (D : BinaryReduction.WholeWindow.InputClass)
+  (t : BinaryReduction.WholeWindow.Task) :
+  Filter.Tendsto (fun s => s * ↑(BinaryReduction.TightWholeWindow.optimal D t s)) (nhdsWithin 0 (Set.Ioi 0)) (nhds 2)
+'BinaryReduction.TightWholeWindow.optimal_coefficient_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper01.FirstReadNormalForm.normalize.{u_1} {Cell Entry Result : Type} [DecidableEq Cell] {Tape : Type u_1}
+  (ask : Tape → Paper01.Adaptive.Rule Cell Entry) (decode : Tape → Paper01.Adaptive.Transcript Cell Entry → Result)
+  (T : ℕ) :
+  ∃ pay read,
+    ∀ (t : Tape) (A : Cell → Entry),
+      have raw := Paper01.Adaptive.run (ask t) (fun x => A) T;
+      have paid := Paper01.Adaptive.run (pay t) (fun x => A) T;
+      read t paid = decode t raw ∧ Paper01.Adaptive.queryCount paid = (Paper01.FirstReadNormalForm.addresses raw).card
+'Paper01.FirstReadNormalForm.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper01.FirstReadNormalForm.expected_count_and_success.{u_1} {Cell Entry Result : Type} [DecidableEq Cell]
+  {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (ask : Ω → Paper01.Adaptive.Rule Cell Entry)
+  (out : Ω → Paper01.Adaptive.Transcript Cell Entry → Result) (T : ℕ) :
+  ∃ pay read,
+    ∀ (A : Paper01.Upper.CausalCompiler.Board Cell Entry) (wins : Result → Prop),
+      ∫ (w : Ω), ↑(Paper01.Adaptive.queryCount (Paper01.Adaptive.run (pay w) (fun x => A) T)) ∂μ =
+          ∫ (w : Ω), ↑(Paper01.FirstReadNormalForm.addresses (Paper01.Adaptive.run (ask w) (fun x => A) T)).card ∂μ ∧
+        {w | wins (read w (Paper01.Adaptive.run (pay w) (fun x => A) T))} =
+          {w | wins (out w (Paper01.Adaptive.run (ask w) (fun x => A) T))}
+'Paper01.FirstReadNormalForm.expected_count_and_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper01.FirstReadNormalForm.firstRead_to_original.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+  {n : ℕ} [NeZero n] {D : BinaryReduction.WholeWindow.InputClass} {task : BinaryReduction.WholeWindow.Task} {s : ℝ}
+  {T : ℕ} {q : ℝ} (h : Paper01.FirstReadNormalForm.FirstReadAlgorithm μ D task s T q) :
+  BinaryReduction.WholeWindow.HasAlgorithm μ D task s T q
+'Paper01.FirstReadNormalForm.firstRead_to_original' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,21 @@
+{
+  "source_sha256": "5cbc8790099f3a7874f2377a4c2d8c85b56c4b82543127bf4a5d16b0a7257146",
+  "imports": {
+    "C5Separation": "36e76b520a926876ce73c1ee47e88cd402f1e5cd72dc8901e31564ef532f1e69",
+    "U3Unified": "4a3b553b87bbf0ba249e3d1b326ff1d3a69df9b23224926b8d6967b6f87d505e"
+  },
+  "object_sha256": "485360584cfad30be28bdac20515b4c3d58a8d558301edf1be6320ae9011bab2",
+  "log_sha256": "599b0748896db608d362708b0d0d8842737e28d57beeba0b8e3c3da50c513486",
+  "axioms": {
+    "Thin.matched_ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.fixed_separation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

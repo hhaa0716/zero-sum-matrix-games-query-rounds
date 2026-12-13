@@ -1,0 +1,2 @@
+'Batch2.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]

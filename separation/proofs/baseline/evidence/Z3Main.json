@@ -1,0 +1,49 @@
+{
+  "source_sha256": "35f6858dbd8532795d2f2f691c39f9bcc75ddfd7fdde6ea950e8c1b83964ef4a",
+  "imports": {
+    "S3End": "832704660dcfcded6187c9591e351ee0972c7bc322c3b9a91d8158b975178565",
+    "U3Ratio": "485360584cfad30be28bdac20515b4c3d58a8d558301edf1be6320ae9011bab2",
+    "Z3Progress": "e7767dbd0f31a2b921c54ccecec52433cad09037519bc3df212c1006627089bb",
+    "Z3Start": "2c784b8d3cdb7fb6fa91b81afae496558e1ab95b9ac858d13d89fbae73c3610c",
+    "Z3Terminal": "f7e4bac3543406439f21b75d295b46f31ecdd08d202944a34d15b9916a36d9f5"
+  },
+  "object_sha256": "13ba33827683c408e1852d2567870e58a442d5325f1e1695dfee9312f31f48b6",
+  "log_sha256": "178cea02956e965bb0edce10ab948d752ea20d661d45e19beeb15dee82c5609c",
+  "axioms": {
+    "Thin.algorithm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.joint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.uniform_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.uniform_complexity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.fixed_complexity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.uniform_ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.fixed_ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source_sha256": "fb77a6a5eb2aa3da418e6806ce9dcd5062f8b46335f500f1c897a96711da2e1d",
+  "imports": {
+    "Batch2FPSperner": "109f9bcb4b96bbf19c3fb90fdc8db0dc9c44f92c0cb4c1f3179184aec0d5f4d8"
+  },
+  "object_sha256": "67effb30debde3f9f1117546b1dd29148dc4f1e8f3aabd006747b158d8fde2bd",
+  "log_sha256": "2ec0dbee6006bd13aefceba1423622c38770b60a88757d311a08e0c48c69e6f2",
+  "axioms": {
+    "Batch2FP.fixed_point_unit_cube": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "group": [
+    "Batch2Minimax",
+    "Batch2Observe",
+    "Batch2Ordinary",
+    "Batch2Orthogonal",
+    "Batch2Packet",
+    "Batch2Pair",
+    "Batch2Play",
+    "Batch2Policy",
+    "Batch2Posterior",
+    "Batch2Predictable"
+  ],
+  "keys": {
+    "Batch2Minimax": "060ec079146ab433f6bf68ecd0c8d2cbd6bdd840ad8166057efb809baac345f7",
+    "Batch2Observe": "78db0fa65637bfb38103c8388c37439e91449e5b7798096da56adb8e2207bd1c",
+    "Batch2Ordinary": "41d1105a58a579ac84077e1b4bdda9fdf432e93aa484b109bdcc282eb328da6d",
+    "Batch2Orthogonal": "e33d79bf6fb9b301086dd842c6dde3d7b9ea835df618c7c21762dbf7edaa43c5",
+    "Batch2Packet": "5b56413618f35772fabec057ee331622555beba4b0393f54ec7133ec63b4383b",
+    "Batch2Pair": "565a07f846bd0408c3fa9da6d1a0bec958af072291ec3692ee5439f6a0e4224d",
+    "Batch2Play": "92fbdb39ba9106eb4e0bec28f59b643421bf13ec89f8277629bea7964ef39c73",
+    "Batch2Policy": "8ccbc6a1f09d2dc64ca8b65a794849ecde15113dae3eeadbc279f3e54bd08bc8",
+    "Batch2Posterior": "c2c88410ee87b0d0785f1636ab589e78230d6d8d4e2766e970a91ce1f70f9274",
+    "Batch2Predictable": "2ca12c77810bed0b693eb936cd759b9b3211afd34b26d73f5b96b215e317b6d8"
+  },
+  "log": "027019e53eb271a88ce1ee1ff8a12f63243d332dd84703939973c69bdc3e8301"
+}

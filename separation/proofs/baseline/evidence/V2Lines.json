@@ -1,0 +1,25 @@
+{
+  "source_sha256": "1923c7dc63215d3a627ac0a09ceb9eef51dd53ffa87e1617b4e1a2eaec6304ca",
+  "imports": {
+    "V2Tail": "35adc2797dacee4b4164091bd96a7b0df5a4f3b8a721bfe907f129c3c84375eb"
+  },
+  "object_sha256": "8cd7cdc1ceedc398d8888ce98c00891a2a77a7e9b24c0f9fcf8514f6bcaa48a4",
+  "log_sha256": "48b6695a4dbe6fe6635bb5b7962c0615cdfef750f1c3ad3f6cbbb70dfc72dd45",
+  "axioms": {
+    "Matched.threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.weakLine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.strongLine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

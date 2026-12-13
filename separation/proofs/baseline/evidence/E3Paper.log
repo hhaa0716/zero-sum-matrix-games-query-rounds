@@ -1,0 +1,3 @@
+'RangeProof.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeProof.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeProof.coarseSize' depends on axioms: [propext, Classical.choice, Quot.sound]

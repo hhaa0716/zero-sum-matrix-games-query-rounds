@@ -1,0 +1,25 @@
+{
+  "source_sha256": "d277d117a21386bbf0aa0416c1467815bf4da153ce0ab76061ef95de76e3e4fc",
+  "imports": {
+    "V2Linear": "ebf8e80b3922f882013b9855973aadd5877be87ffb90288fbf78be91df4dd270"
+  },
+  "object_sha256": "1bebe14cd5ba01e8bce09ed9efd2698c7ea2f0cb02bb5a0db8eb285962a930fb",
+  "log_sha256": "b3b9286500f5689c4d922e0a63306eacd7797c0a6c59cd84a20c5204cc04f0be",
+  "axioms": {
+    "Matched.Rare.avoid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Rare.strong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Rare.mild": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

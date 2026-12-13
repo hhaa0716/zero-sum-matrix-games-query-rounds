@@ -1,0 +1,27 @@
+{
+  "group": [
+    "W4Data",
+    "W4Lottery",
+    "W4Span",
+    "Z3Bill",
+    "Z3Cap",
+    "Z3Data",
+    "Z3Facts",
+    "Z3Main",
+    "Z3Moment",
+    "Z3Play"
+  ],
+  "keys": {
+    "W4Data": "36f06572110840941eccd8ca9df536ab827393cdbd4b235ae971bc18189a6d53",
+    "W4Lottery": "cd3df03ccd374cf46c500d46d0f6ca21f5745ef2c952b0a35c62d58dc3eae54a",
+    "W4Span": "c3541c18df7e09895b90b46d4d0449fb4355fe51b1d2440476c4576048b4a3f8",
+    "Z3Bill": "10aa1edf7e19ff3496102a8abd8f0f3772568b60e4dadf382eff6d693e169035",
+    "Z3Cap": "04f9aa80aa07d0c1c8de5ebd829ca4598403e9e3a0aaccff0ec4422ec1c37df6",
+    "Z3Data": "334437564ffe0597a6f2ae1efd4c65c7097736cc892474f1e7d1b4f81a40228c",
+    "Z3Facts": "6a651983196bb4fcd665ccf9311f918a9c621e68e38d2616026fbc98d8cf42af",
+    "Z3Main": "a6be05ec3bc7bfeac2a91c4cf60e525ffd750101301c4baf4c66b1ec94241c6d",
+    "Z3Moment": "e9065683a9a39a61fb987747d0a95432ec59f3e12a42b665958703ff1fd1c72c",
+    "Z3Play": "f4e398a936495b884672e08b1de51a4f61fdc2e8b72359c2e934602247a31a0b"
+  },
+  "log": "09026be26cdcb9fa252c65230f702081c31637eb4ea47d2f3aa221cf90ec185d"
+}

@@ -1,0 +1,27 @@
+{
+  "group": [
+    "R5Outer",
+    "R5Param",
+    "R5Path",
+    "R5Plant",
+    "R5PriceSq",
+    "R5Product",
+    "R5Public",
+    "R5PublicA",
+    "R5PublicLower",
+    "R5PublicModel"
+  ],
+  "keys": {
+    "R5Outer": "f2c26cfc393e79d1ef742e6ff057633a1e6d8ea05e17d60f69c32794584c6cca",
+    "R5Param": "d597f62ed5c0023cebd0f90d0b38176f4fa4a11eae87bebff7b47d6cbf1c1dd5",
+    "R5Path": "d70dfd4616dd9ac929d13b5ad482a4b6c60c2f16bfef74afd6181289bae348db",
+    "R5Plant": "bdedad332c15764a926759709cd95339daa38c4956dc1ba6b1049a2b3e62f766",
+    "R5PriceSq": "90bf4a1a8b875b21439a2ffeaae2c288546a02681c6bde79c516e2bd69694a25",
+    "R5Product": "5034efb3bb3470059d0c242a8f7e661f7d0214d0d1b31d2a28590c5fffd9c19c",
+    "R5Public": "8cede3ef2fc431d02c4c96a82d57e50265b08b5756f750b649dd1f9772850d95",
+    "R5PublicA": "405532e73ee65f39bf97de09daa2cf34490481aa3d4225bfb7887f152f4a8479",
+    "R5PublicLower": "7a66f2b76d4a217182085555206b634c5c0171c20f1be14a55908a19474224cc",
+    "R5PublicModel": "fb8fed48bcca9c1ab6c39dd8fb77450d9cab650930fce18a0d4d7018cdce9b86"
+  },
+  "log": "2dc5cf0b24d732acfe4c464fa378e3c2a50056457e2e4d41e4fba043e950dee7"
+}

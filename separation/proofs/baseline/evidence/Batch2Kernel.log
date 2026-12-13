@@ -1,0 +1,2 @@
+'Batch2.deficit_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.kernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

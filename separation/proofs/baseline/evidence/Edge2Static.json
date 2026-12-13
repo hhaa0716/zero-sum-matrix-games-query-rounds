@@ -1,0 +1,16 @@
+{
+  "source_sha256": "f4989fb88354e807a8d6db03513edbbe8b05997fa397d6fc7964d3dd56b0c6d5",
+  "imports": {
+    "Edge2Game": "370f76d71de42871af3bac51cdf92a8859caa3421dfaeeffb5fc45770fd2c9dd",
+    "Edge2Spread": "894e872b389308ec0288606f1008a2a9a574d0049d68b38c7e6d53c800b29cb9"
+  },
+  "object_sha256": "3867b31977969eaf4dc44ab22daa9463f9be049c2c5947537b8568e2915cb451",
+  "log_sha256": "58b18d98924f60dd68b3440c8266b0e38c7654b96f24daa9230794e63f918845",
+  "axioms": {
+    "Edge2.staticLower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

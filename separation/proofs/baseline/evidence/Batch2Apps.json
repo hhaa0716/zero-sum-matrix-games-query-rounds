@@ -1,0 +1,25 @@
+{
+  "source_sha256": "0c27d408550a5d73332c6e2d29ddcf9e751096adaba71aca190c70091ae13a13",
+  "imports": {
+    "Batch2Prefix": "dcea8568560abf748f4a6390ec4bdd9087e419e980ef72911df639141971b7b8"
+  },
+  "object_sha256": "bb02da532941ff9f8e24fcdc9506e38f83ea982c8e8d911caf49f42210b26f21",
+  "log_sha256": "8dc50775b5d127985d2967ea29cd7dd97d9ca96432a0ba09dcb02b0abf6caf58",
+  "axioms": {
+    "Batch2.Apps.learner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Apps.margins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Apps.optimization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

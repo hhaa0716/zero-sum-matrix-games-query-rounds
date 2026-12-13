@@ -1,0 +1,26 @@
+{
+  "source_sha256": "dd6f83186322e507d010e3c95e92df33a91fae2839e694ba751c04ac6dd7eedd",
+  "imports": {
+    "H8End": "4ae0b32db027779c261a6b8c38451e421b771a1407d5e5f339a6957137f74d71",
+    "J5Wide": "798d48be369fa76a5552bb956a247f0c2b73c431bc6722a5f19a52c465b4ea4f"
+  },
+  "object_sha256": "5b3aa7a8b582d73951c57e3dd0b2ae5c9baa847010a9a46a248c85870f3ce93a",
+  "log_sha256": "41647c1b7f92a24ea55835cfa69c450641f68cc9f66c40118ed37a7ec869e7f1",
+  "axioms": {
+    "J5Hard.value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.stopping": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.exceptional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

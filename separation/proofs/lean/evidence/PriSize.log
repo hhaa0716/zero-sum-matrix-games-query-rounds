@@ -1,0 +1,2 @@
+'Pri.radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pri.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]

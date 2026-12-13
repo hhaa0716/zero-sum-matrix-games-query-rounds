@@ -1,0 +1,1 @@
+'Thin.Block.fuse' depends on axioms: [propext, Classical.choice, Quot.sound]

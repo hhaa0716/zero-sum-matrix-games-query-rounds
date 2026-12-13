@@ -1,0 +1,2 @@
+'Edge2.Coarse.Stair.Boundary.scaleLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.Coarse.Stair.Boundary.rateBound' depends on axioms: [propext, Classical.choice, Quot.sound]

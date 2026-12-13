@@ -1,0 +1,26 @@
+{
+  "source_sha256": "39e664329682714288589a77ce74c452454c8635bc5a3b67b2be91f2250b5081",
+  "imports": {
+    "J5Finite": "29540f8ff280b1bdbc81b9564f5d1b232ce4eaf8cfa6e9d0b3c04cb8b70ce041",
+    "J5Scale": "b884095dea455e170e5aa8e5fc50b097ef6f31131c5bd3d1a11434cd22461506"
+  },
+  "object_sha256": "7c854c3a4d5b85b406950ffb123a230da0c9b00053e7713b6d5b11aba6d2cd53",
+  "log_sha256": "10a37afaffad6230b1648d4be91079c4de10b906ecfcf6228753783049792a2c",
+  "axioms": {
+    "Matched.Center.coarse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.value_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

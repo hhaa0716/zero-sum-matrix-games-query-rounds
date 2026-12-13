@@ -1,0 +1,848 @@
+def Review.Manuscript.FiniteLaw.RationalTape : (n : ℕ) →
+  [NeZero n] → BinaryReduction.WholeWindow.InputClass → ℝ → ℕ → ℝ → Prop :=
+fun n [NeZero n] D s R q =>
+  ∃ Ω x p,
+    (∀ (w : Ω), 0 ≤ p w) ∧
+      ∑ w, p w = 1 ∧
+        ∃ ask out,
+          ∀ (A : Paper01.ValueQueryModel.MatrixInput n),
+            BinaryReduction.WholeWindow.Allowed D A →
+              (∀ (w : Ω),
+                  have tr := Paper01.ValueQueryModel.observe ask R A w;
+                  (Paper01.FirstReadNormalForm.addresses tr).card = Paper01.Adaptive.queryCount tr ∧
+                    ↑(Paper01.Adaptive.queryCount tr) ≤ q) ∧
+                3 / 4 ≤
+                  ∑ w with
+                    BinaryReduction.WholeWindow.Good A s BinaryReduction.WholeWindow.Task.both
+                      (out w (Paper01.ValueQueryModel.observe ask R A w)),
+                    p w
+Review.Manuscript.FiniteLaw.preserve {Ω : Type} [Fintype Ω] (p : Ω → ℝ) (hp : ∀ (i : Ω), 0 ≤ p i) (hs : ∑ i, p i = 1)
+  (a : ℚ) : ∃ q, (∀ (i : Ω), 0 ≤ q i) ∧ ∑ i, q i = 1 ∧ ∀ (S : Finset Ω), ↑a ≤ ∑ i ∈ S, p i → a ≤ ∑ i ∈ S, q i
+'Review.Manuscript.FiniteLaw.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.theoremOne {s0 α : ℝ} (h0 : 0 < s0) (h1 : s0 < 1 / 2) (ha : α < 1 / 2) :
+  (∃ c,
+      0 < c ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (s : ℝ),
+            0 < s →
+              s ≤ s0 →
+                (∀ (t : BinaryReduction.WholeWindow.Task),
+                    t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                      c * (↑n * Thin.paperF n s) ≤ Review.Manuscript.Q n D t s ∧
+                        Review.Manuscript.Q n D t s ≤ 10 ^ 17 * (↑n * Thin.paperF n s)) ∧
+                  ∃ R, Complexity.Exact n D s R (10 ^ 17 * (↑n * Thin.paperF n s)) ∧ ↑R ≤ 10 ^ 10 / s) ∧
+    (∀ {K H : ℕ} (hk : 0 < K),
+        K = 2 * H →
+          1 / ↑K + s0 < 1 / 2 →
+            ∃ c,
+              0 < c ∧
+                ∀ᶠ (n : ℕ) in Filter.atTop,
+                  ∀ (h : K ≤ n) (s : ℝ),
+                    0 < s →
+                      s ≤ s0 →
+                        ∀ {Ω : Type} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                          [MeasureTheory.IsProbabilityMeasure μ] {q : ℝ},
+                          Edge2.Advice.Almost (Edge2.Advice.Promised (Edge2.Advice.standard hk h)) μ s q →
+                            c * (↑n * Thin.paperF n s) ≤ q) ∧
+      (∃ c,
+          0 < c ∧
+            ∀ᶠ (n : ℕ) in Filter.atTop,
+              ∀ (D : BinaryReduction.WholeWindow.InputClass) (s : ℝ),
+                ↑n ^ (-α) ≤ s →
+                  s < 1 →
+                    c * (↑n / s ^ 2) ≤ Review.Manuscript.Q n D BinaryReduction.WholeWindow.Task.value s ∧
+                      Review.Manuscript.Q n D BinaryReduction.WholeWindow.Task.value s ≤ 3000003 * (↑n / s ^ 2)) ∧
+        (∀ (s : ℝ),
+            0 < s →
+              s < 1 →
+                ∀ (D : BinaryReduction.WholeWindow.InputClass),
+                  (∀ (n : ℕ) [NeZero n],
+                      ↑n / 3 ≤ Review.Manuscript.Q n D BinaryReduction.WholeWindow.Task.value s ∧
+                        Review.Manuscript.Q n D BinaryReduction.WholeWindow.Task.value s ≤
+                          3000003 * min (↑n ^ 2) (↑n / s ^ 2)) ∧
+                    ∀ (t : BinaryReduction.WholeWindow.Task),
+                      t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                        Filter.Tendsto
+                          (fun n =>
+                            Review.Manuscript.Q n D t s /
+                              Review.Manuscript.Q n D BinaryReduction.WholeWindow.Task.value s)
+                          Filter.atTop Filter.atTop) ∧
+          ∀ (s : ℝ),
+            0 < s →
+              s < 1 / 2 →
+                ∃ c,
+                  0 < c ∧
+                    ∀ᶠ (n : ℕ) in Filter.atTop,
+                      ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass),
+                        (∀ (t : BinaryReduction.WholeWindow.Task),
+                            t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                              c * (↑n * Real.log (Real.log ↑n)) ≤ Review.Manuscript.Q n D t s ∧
+                                Review.Manuscript.Q n D t s ≤ 2 * 10 ^ 17 / s ^ 2 * (↑n * Real.log (Real.log ↑n))) ∧
+                          ∃ R,
+                            Complexity.Exact n D s R (2 * 10 ^ 17 / s ^ 2 * (↑n * Real.log (Real.log ↑n))) ∧
+                              ↑R ≤ 10 ^ 10 / s
+'Review.Manuscript.theoremOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.theoremA {s a : ℝ} (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task)
+  (ha : 0 ≤ a) (ha1 : a < 1) (hs : 0 < s) (hs1 : s < 1) :
+  have B := Unified.opt (Review.Manuscript.priced D t a s);
+  IsLeast {R | Review.Manuscript.priced D t a s R} B ∧ 1 / (24 * √(s * max a s)) < ↑B ∧ ↑B ≤ 2322 / √(s * max a s)
+'Review.Manuscript.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+PublicRounds.theoremA_balanced {s₀ : ℝ} (_hs₀ : 0 < s₀) (hs₁ : s₀ < 1 / 2) :
+  ∃ K,
+    IsLeast {K | PublicRounds.eligible s₀ K} K ∧
+      ∀ (F : PublicRounds.Partition K),
+        PublicRounds.Balanced F →
+          ∀ (a s : ℝ),
+            0 ≤ a →
+              a < 1 →
+                0 < s →
+                  s ≤ s₀ →
+                    ∀ (P : ℕ → Prop),
+                      (∀ (R : ℕ), PublicRounds.Every F a s R → P R) →
+                        (∀ (R : ℕ), P R → PublicRounds.Loose F a s R) →
+                          have b := Unified.opt P;
+                          IsLeast {R | P R} b ∧
+                            1 / (24 * ↑K * √(s * max a s)) < ↑b ∧
+                              ↑b ≤ 2322 / √(s * max a s) ∧ ∃ R, PublicRounds.Every F a s R ∧ ↑R ≤ 2322 / √(s * max a s)
+'PublicRounds.theoremA_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.theoremB {s a : ℝ} (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task)
+  (hs : 0 < s) (hs1 : s < 1) (ha : 0 ≤ a) (ha1 : a < 1 / ↑(Unified.depth s)) :
+  Review.Manuscript.window s (Review.Manuscript.priced D t a s) ∧
+    Review.Manuscript.window s (Review.Manuscript.single D t s)
+'Review.Manuscript.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.uniform_limit (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task)
+  (f : ℝ → ℝ) (h : ∀ (x : ℝ), 0 < x → x < 1 → 0 ≤ f x ∧ f x ≤ x) :
+  Filter.Tendsto (fun x => x * ↑(Unified.opt (Review.Manuscript.priced D t (f x) x))) (nhdsWithin 0 (Set.Ioi 0))
+    (nhds 2)
+'Review.Manuscript.uniform_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.theoremC :
+  ∃ C,
+    1 ≤ C ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task)
+          (s q : ℝ),
+          2 * Real.log (Real.log ↑n) / Real.log ↑n ≤ s →
+            s < 1 / 2 →
+              C * RoundBudget.threshold n t s ≤ q →
+                q ≤ ↑n * s ^ 2 / 1000 →
+                  have r := Review.Manuscript.rounds n D t s (↑n * q);
+                  IsLeast {i | Review.Manuscript.capped n D t s (↑n * q) i} r ∧
+                    RoundBudget.timeBound n s q ≤ 24576 * ↑r ∧ ↑r ≤ C * RoundBudget.timeBound n s q
+'Review.Manuscript.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoundBudget.theoremC : ∃ C, 1 ≤ C ∧ RoundBudget.productSpec C
+'RoundBudget.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+RangeProof.precise.{u} :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (s : ℝ),
+          0 < s →
+            s ≤ 1 / 48 →
+              ∀ {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                [MeasureTheory.IsProbabilityMeasure μ] {Q : ℝ},
+                RangeProof.HaltingColumn n μ s Q ∨ RangeProof.Finds n μ s Q → c * RangeProof.F n s ≤ Q
+'RangeProof.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Edge2.Exact.lemma3 (ε : ℝ) (p : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (s : ℝ),
+      0 < s →
+        s ≤ 1 / 200 →
+          1 ≤ ↑n * s ^ 2 →
+            ∀ (r : Fin n → Fin (Edge2.Exact.count n) × Bool),
+              Function.Surjective r →
+                (Edge2.E (Edge2.Exact.distribution n s) fun B => Edge2.flag ¬Edge2.Exact.event r s B) ≤ ε
+'Edge2.Exact.lemma3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Edge2.Exact.lemma4 :
+  ∃ T,
+    1 ≤ T ∧
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            ∀ (s : ℝ),
+              0 < s →
+                s ≤ 1 / 200 →
+                  T ≤ ↑n * s ^ 2 →
+                    (Edge2.E (Edge2.Exact.distribution n s) fun B =>
+                        Edge2.flag ¬Edge2.diffuse s (Edge2.Exact.depth n s) B) ≤
+                      ε
+'Edge2.Exact.lemma4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Engine.Paired.Controller.lemma5 {α ε : ℝ} (ha : 0 < α) (ha' : α < 1 / 2) (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero n] (s : ℝ),
+      ↑n ^ (-(1 / 2)) ≤ s →
+        s < 1 →
+          have T := Review.Engine.time s;
+          have K := Review.Engine.size n T;
+          have ν := (1 / 2 - α) / 2;
+          have H := ↑n ^ (1 - ν);
+          (∀ (N : ℕ),
+              0 < N →
+                ∀ (u : Review.Engine.Team n),
+                  Review.Engine.Paired.guarded u →
+                    Review.Engine.Paired.Controller.Interactive N T K (fun x => u) (fun x => 1) (2 * ↑n)
+                      (4 * ↑N * ↑T * ↑K + ε * ↑n * ↑T ^ 2) ε) ∧
+            (↑n ^ (-α) ≤ s →
+              (∀ (f : Review.Path n ⌈H⌉₊),
+                  Review.Engine.Paired.guarded (Review.Engine.Paired.team f) ∧
+                    Review.Engine.Paired.fit (Review.Engine.Paired.limit n) (Review.Engine.Paired.team f)) ∧
+                Review.Engine.Paired.Controller.Interactive (Review.Engine.Paired.limit n) T K Review.Engine.Paired.team
+                  (Batch2.tuple ⌈H⌉₊ (Review.Engine.Paired.pairProb n)) H (12048 * ↑n * ↑T ^ 2) ε)
+'Review.Engine.Paired.Controller.lemma5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Engine.Paired.Controller.finish {n K N T : ℕ} {e q H : ℝ} [NeZero n] {σ β Γ : Type} [Fintype β] [Fintype Γ]
+  {U : β → Review.Engine.Team n} {prior : β → ℝ} (μ : Γ → ℝ)
+  (h : Review.Engine.Paired.Controller.Interactive N T K U prior H q e) (hμ : Batch2.Prob μ)
+  (S : β → Γ → Review.Engine.Paired.Controller n T K σ) :
+  let Ω := Review.Engine.Paired.Controller.Coin T K N U Γ;
+  ∃ ν,
+    MeasureTheory.IsProbabilityMeasure ν ∧
+      ∃ Q out,
+        ∀ (A : BinaryReduction.FrontTwoBatch.Board n),
+          have ctrl := fun g => S g.fst g.snd.1;
+          have tr := fun g => Paper01.Adaptive.run (Q g) (fun x => A) ((ctrl g).window 0 T);
+          have v := fun g => out g (tr g);
+          (∀ (g : Ω),
+              (Paper01.FirstReadNormalForm.addresses (tr g)).card = Paper01.Adaptive.queryCount (tr g) ∧
+                ↑(Paper01.Adaptive.queryCount (tr g)) ≤ q + ↑((ctrl g).spent A (v g).1) ∧
+                  (Review.Engine.Paired.Controller.overflow N (v g).1 →
+                      Review.Engine.Paired.Controller.deliver N (v g) = none) ∧
+                    (¬Review.Engine.Paired.Controller.overflow N (v g).1 →
+                      Review.Engine.Paired.Controller.deliver N (v g) =
+                        some (Review.Engine.Paired.Controller.publicLog (v g)))) ∧
+            ((∀ (c : BinaryReduction.FrontTwoBatch.Cell n), A c ∈ Set.Icc 0 1) →
+              1 - e ≤ ν.real {g | (ctrl g).Certified N (U g.fst) H A (v g)})
+'Review.Engine.Paired.Controller.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Scan.theorem6 {α : ℝ} (_ha : 0 < α) (hu : α < 1 / 2) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero n] (s : ℝ),
+      ↑n ^ (-(1 / 2)) ≤ s →
+        s < 1 →
+          have T := Review.Engine.time s;
+          ↑(T * 4097) ≤ 270000 / s ∧
+            ∀ (D : BinaryReduction.WholeWindow.InputClass),
+              Review.Solves n D (T * 4097)
+                (if ↑n ^ (-α) ≤ s then 40000000 * ↑n / s ^ 2 * Real.log (Review.Fine.W n T) else Review.Scan.dense n T)
+                (Review.Scan.error n) (Batch2.success s)
+'Review.Scan.theorem6' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Scan.vanishing : Filter.Tendsto Review.Scan.error Filter.atTop (nhds 0)
+'Review.Scan.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Scan.OpenRule.lemma7_open {α : ℝ} (hu : α < 1 / 2) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero n] (s : ℝ),
+      ↑n ^ (-α) ≤ s →
+        s < 1 →
+          let T := Review.Engine.time s;
+          have W := Review.Fine.W n T;
+          let K := Review.Engine.size n T;
+          have H := Review.Scan.threshold n T α;
+          have m := ⌈Review.Scan.quota n⌉₊;
+          ∃ C,
+            ∀ (D init : Review.Engine.Team n),
+              ↑T * (↑(Review.Scan.samples W T) * ↑(Finset.card D)) ≤ 257 * ↑(Finset.card D) * ↑T ^ 2 * Real.log W ∧
+                (∀ (Y : Type) (R : Review.Scan.OpenRule.External Y n T K W) (A : BinaryReduction.FrontTwoBatch.Board n),
+                    (∀ (c : BinaryReduction.FrontTwoBatch.Cell n), A c ∈ Set.Icc 0 1) →
+                      ∀ (y : (Fin m → Thin.Label n) → Y),
+                        (Batch2.E (Batch2.tuple m (Thin.lawLabel n)) fun b =>
+                            Review.Scan.OpenRule.fail C R H D (Review.Scan.OpenRule.addSeed init b) A T 0
+                              (Review.Scan.fresh (Review.Scan.OpenRule.addSeed init b) K) (y b)) ≤
+                          Review.Scan.OpenRule.failure n) ∧
+                  (Finset.card init ≤ 2 * ⌈↑n ^ (1 - (1 / 2 - α) / 2)⌉₊ →
+                    ∀ (b : Fin m → Thin.Label n) (x : Review.Scan.Page n K) (A : BinaryReduction.FrontTwoBatch.Board n)
+                      (t : ℕ),
+                      Review.Scan.OpenRule.passed T t W H D (Review.Scan.OpenRule.addSeed init b) A x →
+                        ↑(Finset.card (Review.Scan.OpenRule.addSeed init b)) + ↑(Finset.card (Review.Scan.tagged D x)) ≤
+                          Review.Scan.fraction n * ↑(Review.Scan.limit n))
+'Review.Scan.OpenRule.lemma7_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Scan.OpenRule.bills {n K N T t : ℕ} {W : ℝ} (D : Review.Engine.Team n) {I : Review.Engine.Input n}
+  (g : Review.Scan.OpenRule.Ticket T K t N I) (b : Review.Scan.OpenRule.Draw T K W) (a : Batch2.Grid n T) :
+  Review.Scan.OpenRule.cost (Review.Scan.OpenRule.tool g) N ∧
+    Thin.paid (Review.Scan.read D ((Review.Scan.OpenRule.tool g).out a) b).ask a 1 ≤
+      Review.Scan.samples W T * Finset.card D
+'Review.Scan.OpenRule.bills' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Scan.lemma7 {α : ℝ} (hu : α < 1 / 2) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero n] (s : ℝ),
+      ↑n ^ (-α) ≤ s →
+        s < 1 →
+          let T := Review.Engine.time s;
+          have W := Review.Fine.W n T;
+          ∀ (P : Review.Scan.Policy n T (Review.Engine.size n T)) (N : ℕ) (D init : Review.Engine.Team n),
+            ↑T * (↑(Review.Scan.samples W T) * ↑(Finset.card D)) ≤ 257 * ↑(Finset.card D) * ↑T ^ 2 * Real.log W ∧
+              (Finset.card init ≤ 2 * ⌈↑n ^ (1 - (1 / 2 - α) / 2)⌉₊ →
+                  ↑(Finset.card init) + 4 * Review.Scan.quota n ≤ Review.Scan.fraction n * ↑(Review.Scan.limit n)) ∧
+                ∀ (kind : BinaryReduction.WholeWindow.InputClass),
+                  Review.Solves n kind (T * Review.Scan.rounds P) (↑T * Review.Scan.per P T N W D) (Review.Scan.error n)
+                    (Review.Scan.screened P N (Review.Scan.threshold n T α) D init)
+'Review.Scan.lemma7' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Scan.fraction_zero : Filter.Tendsto Review.Scan.fraction Filter.atTop (nhds 0)
+'Review.Scan.fraction_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Scan.OpenRule.failure_zero : Filter.Tendsto Review.Scan.OpenRule.failure Filter.atTop (nhds 0)
+'Review.Scan.OpenRule.failure_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.Direct.theorem8 {s : ℝ} (n : ℕ) [NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (hs : 0 < s)
+  (hu : s < 1) :
+  ∃ R, ↑R ≤ 100000000002 * Complexity.Dcost n s ∧ Complexity.Exact n D s R (200000000004 * ↑n * Complexity.Dcost n s)
+'Review.Manuscript.Direct.theorem8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.FiniteLaw.theorem8 {s : ℝ} (n : ℕ) [NeZero n] (D : BinaryReduction.WholeWindow.InputClass)
+  (hs : 0 < s) (hu : s < 1) :
+  ∃ R ≤ Complexity.duration n s,
+    ↑R ≤ 100000000002 * Complexity.Dcost n s ∧
+      Review.Manuscript.FiniteLaw.RationalTape n D s R ↑(min (n ^ 2) (2 * n * Complexity.duration n s))
+'Review.Manuscript.FiniteLaw.theorem8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.PaperOnline.LP.feasible {n T : ℕ} [NeZero n] [NeZero T] (h : T ≤ n) : ∃ p, Review.PaperOnline.LP.Feasible p
+'Review.PaperOnline.LP.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.PaperOnline.LP.works {n T : ℕ} [NeZero n] [NeZero T] (h : T ≤ n) (p : Review.PaperOnline.LP.Table n T)
+  (l : Review.PaperOnline.LP.Feasible p) :
+  (∀ (t : Fin T) (x y : Review.PaperOnline.Streams (Fin n) T),
+      (∀ j < t, x j = y j) → p t (Review.PaperOnline.LP.down x) = p t (Review.PaperOnline.LP.down y)) ∧
+    ∀ (x : Review.PaperOnline.Streams (Fin n) T),
+      (∀ (t : Fin T) (i : Fin n), x t i ∈ Set.Icc 0 1) →
+        ↑T * Review.PaperOnline.benchmark x - 964 * Review.PaperOnline.scale n T ≤
+          ∑ t, Batch2.E (p t (Review.PaperOnline.LP.down x)) (x t)
+'Review.PaperOnline.LP.works' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.PaperOnline.LP.dimensions {n T : ℕ} :
+  Fintype.card (Fin T × Review.PaperOnline.LP.Seq n T × Fin n) = T * ((T + 1) ^ (n * T) * n) ∧
+    Fintype.card (Review.PaperOnline.LP.Seq n T) = (T + 1) ^ (n * T)
+'Review.PaperOnline.LP.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.PaperOnline.lemma9 {I : Type} [Fintype I] [Nonempty I] {T : ℕ} [NeZero T] (ht : T ≤ Fintype.card I) :
+  ∃ p,
+    ∀ (V : Review.PaperOnline.Streams I T),
+      (∀ (t : Fin T) (i : I), V t i ∈ Set.Icc 0 1) →
+        ↑T * Review.PaperOnline.benchmark V - 1000 * Review.PaperOnline.scale (Fintype.card I) T ≤
+          Review.PaperOnline.reward p V
+'Review.PaperOnline.lemma9' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.PaperOnline.lemma9_conditional {I : Type} [Fintype I] [Nonempty I] {T : ℕ} {Ω : Type} [Fintype Ω] {μ : Ω → ℝ}
+  {F : ℕ → MeasurableSpace Ω} (p : Batch2.Prob μ) (hf : Monotone F) (ht : 0 < T) (hn : T ≤ Fintype.card I)
+  (v : ℕ → Ω → I → ℝ) (b : ∀ t < T, ∀ (y : Ω) (i : I), v t y i ∈ Set.Icc 0 1)
+  (adapt : ∀ t < T, ∀ (z : I → ℝ), MeasurableSet {x | v t x = z}) (X : Ω → I → ℝ) (w : Ω → ℝ)
+  (hp : ∀ (x : Ω), Batch2.Prob (X x)) (hw : ∀ (x : Ω), w x ∈ Set.Icc 0 1)
+  (fit : ∀ t < T, ∀ (x : Ω), w x ≤ Batch2.E (X x) (v t x)) :
+  (∃ Q, ∀ t < T, Review.PaperOnline.Conditional μ F t (v t) (Q t)) ∧
+    ∀ (Q : ℕ → Ω → (I → ℝ) → ℝ),
+      (∀ t < T, Review.PaperOnline.Conditional μ F t (v t) (Q t)) →
+        Batch2.E μ (Review.PaperOnline.conditionalRisk Q v T X w) ≤ 962 * Review.PaperOnline.scale (Fintype.card I) T
+'Review.PaperOnline.lemma9_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Matched.value_lower.{u} {α : ℝ} (hα : α < 1 / 2) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (s : ℝ),
+          ↑n ^ (-α) ≤ s →
+            s < 1 →
+              ∀ {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                [MeasureTheory.IsProbabilityMeasure μ] {Q : ℝ}, Matched.Halting n μ s Q → c * (↑n / s ^ 2) ≤ Q
+'Matched.value_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Matched.paper_lower.{u} {α : ℝ} (hα : α < 1 / 2) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (s : ℝ),
+          ↑n ^ (-α) ≤ s →
+            s < 1 →
+              ∀ {Ω : Type u} [inst_1 : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                [MeasureTheory.IsProbabilityMeasure μ] {D : BinaryReduction.WholeWindow.InputClass} {R : ℕ} {Q : ℝ},
+                Paper01.FirstReadNormalForm.FirstReadAlgorithm μ D BinaryReduction.WholeWindow.Task.value s R Q →
+                  c * (↑n / s ^ 2) ≤ Q
+'Matched.paper_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Fine.theorem11 {ρ α : ℝ} (ha : 0 < α) (ha' : α < 1 / 2) (hr : 0 < ρ) (hr' : ρ < 1) :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (s g : ℝ),
+          ↑n ^ (-α) ≤ s →
+            s < 1 →
+              1 ≤ g →
+                g ≤ Review.Fine.height n (Review.Engine.time s) →
+                  ∃ R,
+                    ↑R ≤
+                        300000 *
+                            (1 + ↑(RoundBudget.star (Review.Fine.W n (Review.Engine.time s))) - ↑(RoundBudget.star g)) /
+                          s ∧
+                      ∀ (D : BinaryReduction.WholeWindow.InputClass),
+                        Review.Solves n D R (C * ↑n / s ^ 2 * g) ρ fun A x =>
+                          |x - Paper01.Upper.IntervalSolver.gameValue (Batch2.realGame A)| ≤ s / 2
+'Review.Fine.theorem11' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.rational12 {δ ρ : ℝ} (hd : 0 < δ) (hd1 : δ < 1 / 4) (hr : 0 < ρ) (hr1 : ρ < 1) {j : ℕ} (hj : 2 ≤ j) :
+  ∃ r C,
+    0 < C ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (rows cols : Finset (Fin n)),
+          j = 2 ∨ ↑rows.card ≤ ↑n / Real.log (Real.log ↑n) ^ 2 ∧ ↑cols.card ≤ ↑n / Real.log (Real.log ↑n) ^ 2 →
+            Review.Solves n D r (C * ↑n * Edge2.Coarse.Stair.logN j ↑n) ρ fun A x =>
+              Review.Hybrid δ rows cols (Batch2.realGame A) x
+'Review.rational12' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.theorem13 {s : ℝ} (hs : 0 < s) (hs1 : s < 1) :
+  ∃ C,
+    1 ≤ C ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (Q : ℝ),
+          C * ↑n ≤ Q →
+            Q ≤ ↑n ^ 2 →
+              have r := Review.Manuscript.rounds n D BinaryReduction.WholeWindow.Task.value s Q;
+              IsLeast {i | Review.Manuscript.capped n D BinaryReduction.WholeWindow.Task.value s Q i} r ∧
+                ↑(RoundBudget.depth n (Q / ↑n)) / 22 ≤ ↑r ∧ ↑r ≤ C * ↑(RoundBudget.depth n (Q / ↑n))
+'Review.Manuscript.theorem13' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoundBudget.theorem13 {s : ℝ} (hs : 0 < s) (hs1 : s < 1) : ∃ C, 1 ≤ C ∧ RoundBudget.exactSpec s C
+'RoundBudget.theorem13' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoundBudget.theorem14_complete {s : ℝ} (hs : 0 < s) (hs' : s < 1) :
+  have L := Edge2.Coarse.Stair.level s;
+  0 < L ∧
+    1 - 1 / ↑L ≤ s ∧
+      s < 1 - 1 / (↑L + 1) ∧
+        (1 - 1 / ↑L < s → RoundBudget.stairCosts s L (L + 1)) ∧
+          (s = 1 - 1 / ↑L →
+            2 ≤ L ∧
+              RoundBudget.stairCosts s L L ∧
+                ∃ c,
+                  0 < c ∧
+                    ∀ᶠ (n : ℕ) in Filter.atTop,
+                      ∀ (P : Complexity.Family),
+                        Complexity.Between P →
+                          ∀ (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task),
+                            t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                              c * ↑n * √(Edge2.Coarse.Stair.logN L ↑n / Edge2.Coarse.Stair.logN (L + 1) ↑n) ≤
+                                Complexity.optimum P n D t s)
+'RoundBudget.theorem14_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Stair.theorem14 {L : ℕ} (hL : 0 < L) {s : ℝ} (hs : 1 - 1 / ↑L < s) : Review.Stair.Upper s (L + 1)
+'Review.Stair.theorem14' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Stair.theorem14_boundary {L : ℕ} (hL : 2 ≤ L) : Review.Stair.Upper (1 - 1 / ↑L) L
+'Review.Stair.theorem14_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Edge2.Coarse.Stair.Boundary.critical (L : ℕ) (hL : 2 ≤ L) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (P : Complexity.Family),
+          Complexity.Between P →
+            ∀ (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task),
+              t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                c * ↑n * √(Edge2.Coarse.Stair.logN L ↑n / Edge2.Coarse.Stair.logN (L + 1) ↑n) ≤
+                  Complexity.optimum P n D t (1 - 1 / ↑L)
+'Edge2.Coarse.Stair.Boundary.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.theorem16 {β : ℝ} (hb : 0 < β) :
+  ∃ C,
+    0 < C ∧
+      ∀ (n : ℕ) [inst : NeZero n],
+        2 ≤ n →
+          ∀ (D : BinaryReduction.WholeWindow.InputClass) (s : ℝ),
+            0 < s →
+              s ≤ ↑n ^ (-β) →
+                ∃ R,
+                  Complexity.Exact n D s R (C * ↑n * Complexity.Dcost n s) ∧
+                    ↑R ≤ C * s ^ (-2 / 3) * Real.log ↑n ∧ ↑R ≤ C / s
+'Review.theorem16' depends on axioms: [propext, Classical.choice, Quot.sound]
+Complexity.appendixA {β : ℝ} (hb : 0 < β) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (s : ℝ),
+      0 < s →
+        s ≤ ↑n ^ (-β) →
+          ∃ R,
+            Complexity.Exact n D s R (40000000000000 * ↑n * Complexity.Dcost n s) ∧
+              ↑R ≤ 25600000 * s ^ (-2 / 3) * Real.log ↑n ∧ ↑R ≤ 25600000 / s
+'Complexity.appendixA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bandit.RealInput.proposition17 (n : ℕ) [NeZero n] {s : ℝ} (hs : 0 < s) (hs1 : s < 1) :
+  Bandit.RealInput.Estimates n s (Bandit.steps n s) (3000003 * min (↑n ^ 2) (↑n / s ^ 2))
+'Bandit.RealInput.proposition17' depends on axioms: [propext, Classical.choice, Quot.sound]
+Complexity.exceptional {P : Complexity.Family} (h : Complexity.Between P) (D : BinaryReduction.WholeWindow.InputClass)
+  (n : ℕ) [NeZero n] {s : ℝ} (hs : 0 < s) (hu : s < 1) :
+  ↑n * min (↑n) (min (1 / s ^ 2) (√(Real.log (2 + ↑n * s)) / s)) / 10 ^ 23 ≤
+    Complexity.optimum P n D BinaryReduction.WholeWindow.Task.value s
+'Complexity.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+J5Hard.stopping.{u_1} {n : ℕ} {s Q : ℝ} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] [NeZero n] (hs : 0 < s) (hu : s < 1) (alg : Matched.Halting n μ s Q) :
+  ↑n * J5Hard.D n s / 10 ^ 23 ≤ Q
+'J5Hard.stopping' depends on axioms: [propext, Classical.choice, Quot.sound]
+J5Hull.hull {m t M : ℕ} (hm : 4 ≤ m) (lo : m ≤ 3 * t) (hi : 3 * t ≤ 2 * m) (big : 10 ^ 12 * m ≤ M) :
+  1 - 1 / 1000 ≤ (J5Hull.trial M m t hi).E fun A => Matched.flag (J5Hull.balanced A)
+'J5Hull.hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.Printed.theorem20 :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (s : ℝ),
+          0 < s →
+            s < 1 →
+              c * (min (↑n ^ 2) (↑n / s ^ 2) * (Real.log (2 + ↑n * s ^ 2) / Real.log ↑n)) ≤
+                Review.Manuscript.Q n D BinaryReduction.WholeWindow.Task.value s
+'Review.Manuscript.Printed.theorem20' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.PaperOnline.proposition21.{u_1} {I : Type} [Fintype I] [Nonempty I] {T : ℕ} [NeZero T] {Ω : Type u_1}
+  [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+  (p : Ω → Review.PaperOnline.Policy I T)
+  (hm : ∀ (t : Fin T) (x : Fin ↑t → I → ℝ) (i : I), MeasureTheory.AEStronglyMeasurable (fun ω => ↑(p ω t x) i) μ)
+  (hn : 2 ≤ Fintype.card I) (ht : T ≤ Fintype.card I) :
+  ∃ V,
+    (∀ (t : Fin T) (i : I), V t i ∈ Set.Icc 0 1) ∧
+      min (↑T) (Review.PaperOnline.scale (Fintype.card I) T) / 512 ≤
+        ↑T * Review.PaperOnline.benchmark V - ∫ (ω : Ω), Review.PaperOnline.reward (p ω) V ∂μ
+'Review.PaperOnline.proposition21' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.lemma22_sampling {n : ℕ} [NeZero n] (A : Fin n → Fin n → ℝ) (hA : ∀ (i j : Fin n), A i j ∈ Set.Icc 0 1)
+  (p : Fin n → ℝ) (hp : ∀ (j : Fin n), 0 ≤ p j) (ht : ∑ j, p j = 1) {D δ ξ : ℝ} (hD : 1 ≤ D) (hd : 0 < δ) (hd1 : δ < 1)
+  (hf : 0 < ξ) (hf1 : ξ < 1) :
+  ∃ N,
+    0 < N ∧
+      ↑N ≤ 2100 * (D / δ) * (δ⁻¹ ^ 2 * Real.log (2 * ↑n) ^ 2 + Real.log (2 / (δ * ξ))) ∧
+        1 - ξ ≤ ∑ w, if Paper01.ColumnSampling.Covers A p D δ w then ∏ i, p (w i) else 0
+'Review.lemma22_sampling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.lemma23_centers {n T : ℕ} [NeZero n] (K : ℕ → Set (Fin n → ℝ)) (nested : ∀ t < T, K (t + 1) ⊆ K t)
+  (nonempty : ∀ t ≤ T, (K t).Nonempty) (compact : ∀ t ≤ T, IsCompact (K t)) (convex : ∀ t ≤ T, Convex ℝ (K t))
+  (prob : ∀ t ≤ T, ∀ v ∈ K t, (∀ (j : Fin n), 0 ≤ v j) ∧ ∑ j, v j = 1) :
+  have L := Paper01.Upper.potentialDepth n;
+  ∃ p,
+    (∀ t ≤ T, p t ∈ K t ∧ IsMinOn (Paper01.DensePotential.potential L) (K t) (p t)) ∧
+      ∀ (θ : ℝ),
+        0 < θ →
+          have D := 2 ^ Paper01.Upper.clippingExponent n θ;
+          have r := fun t j => (p t j + 1 / ↑n) / 2;
+          ∑ t ∈ Finset.range T, ∑ j, max (p (t + 1) j - D * r t j) 0 ≤ 2 * (↑L + 1) / (Real.logb 2 D - 4) ∧
+            2 * (↑L + 1) / (Real.logb 2 D - 4) ≤ 8 / θ
+'Review.lemma23_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperChecks.lemma23 {n T : ℕ} [NeZero n] {θ : ℝ} (hθ : 0 < θ) (K : ℕ → Set (Fin n → ℝ))
+  (nested : ∀ t < T, K (t + 1) ⊆ K t) (convex : ∀ t < T, Convex ℝ (K t))
+  (prob : ∀ t ≤ T, ∀ v ∈ K t, (∀ (j : Fin n), 0 ≤ v j) ∧ ∑ j, v j = 1) (p : ℕ → Fin n → ℝ) (member : ∀ t ≤ T, p t ∈ K t)
+  (center :
+    ∀ t < T,
+      ∀ q ∈ K t,
+        Paper01.DensePotential.potential (Paper01.Upper.potentialDepth n) (p t) ≤
+          Paper01.DensePotential.potential (Paper01.Upper.potentialDepth n) q) :
+  have L := Paper01.Upper.potentialDepth n;
+  have m := Paper01.Upper.clippingExponent n θ;
+  have total := ∑ t ∈ Finset.range T, Paper01.DensePotential.clipped m (1 / ↑n) (p t) (p (t + 1));
+  total ≤ 2 * (↑L + 1) / (↑m - 4) ∧ 2 * (↑L + 1) / (↑m - 4) ≤ 8 / θ
+'PaperChecks.lemma23' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.lemma24_slots {n T K H M r c : ℕ} [NeZero n] (P : Paper01.SingleLog.ScannerDeletion.Setting n T K H M)
+  (A : Paper01.SingleLog.RectangleRun.Table n) (hη : 0 ≤ P.rate ∧ P.rate ≤ 1 / 2) (horizon : T * K ≤ M)
+  (x : Fin r → Fin n) (y : Fin c → Fin n) (hr : 0 < r) (hc : 0 < c) :
+  have B := Review.sample x y Finset.univ Finset.univ;
+  ∃ U V,
+    U.card ≤ T * (K + 1) ∧
+      V.card ≤ T * (K + 1) ∧
+        ∀ (R : Finset (Fin r)) (C : Finset (Fin c)),
+          U ⊆ R →
+            V ⊆ C →
+              R.Nonempty →
+                C.Nonempty →
+                  have S := Review.sample x y R C;
+                  (∀ b < T, Paper01.SingleLog.PaperSlots.selectedAt (P.machine S) (P.machine B) A b) ∧
+                    (∀ a ≤ T, Paper01.SingleLog.PaperSlots.sameViol (P.machine S) (P.machine B) A a) ∧
+                      ∀ a < T,
+                        (∃ u,
+                            Review.Attained (Finset.image x R) (P.state S A (a + 1)).rowScore u ∧
+                              Review.Attained (Paper01.SingleLog.CumulativeScan.support x)
+                                (P.state B A (a + 1)).rowScore u) ∧
+                          ∃ u,
+                            Review.Attained (Finset.image y C) (P.state S A (a + 1)).colScore u ∧
+                              Review.Attained (Paper01.SingleLog.CumulativeScan.support y)
+                                (P.state B A (a + 1)).colScore u
+'Review.lemma24_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper01.SingleLog.PaperSlots.lemma24 {n T K H M : ℕ} (P : Paper01.SingleLog.ScannerDeletion.Setting n T K H M)
+  (B : Paper01.SingleLog.ScannerDeletion.Seeds n) (A : Paper01.SingleLog.RectangleRun.Table n) (t : ℕ)
+  (hη : 0 ≤ P.rate ∧ P.rate ≤ 1 / 2) (horizon : t * K ≤ M) :
+  ∃ Pr Pc,
+    Pr.card ≤ t * (K + 1) ∧
+      Pc.card ≤ t * (K + 1) ∧
+        ∀ (R C : Finset (Fin B.size)),
+          Pr ⊆ R →
+            Pc ⊆ C →
+              ∀ (S : Paper01.SingleLog.ScannerDeletion.Seeds n),
+                Paper01.SingleLog.CumulativeScan.support S.rows = Finset.image B.rows R →
+                  Paper01.SingleLog.CumulativeScan.support S.cols = Finset.image B.cols C →
+                    (∀ b < t, Paper01.SingleLog.PaperSlots.selectedAt (P.machine S) (P.machine B) A b) ∧
+                      (∀ a ≤ t, Paper01.SingleLog.PaperSlots.sameViol (P.machine S) (P.machine B) A a) ∧
+                        ∀ a < t,
+                          ∀ (u : ℚ),
+                            (Paper01.SingleLog.PaperSlots.upper (Paper01.SingleLog.CumulativeScan.support S.rows)
+                                  (P.state S A (a + 1)).rowScore u ↔
+                                Paper01.SingleLog.PaperSlots.upper (Paper01.SingleLog.CumulativeScan.support B.rows)
+                                  (P.state B A (a + 1)).rowScore u) ∧
+                              (Paper01.SingleLog.PaperSlots.upper (Paper01.SingleLog.CumulativeScan.support S.cols)
+                                  (P.state S A (a + 1)).colScore u ↔
+                                Paper01.SingleLog.PaperSlots.upper (Paper01.SingleLog.CumulativeScan.support B.cols)
+                                  (P.state B A (a + 1)).colScore u)
+'Paper01.SingleLog.PaperSlots.lemma24' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Complexity.BiQuery.feasible : ℕ → Complexity.BiQuery.Goal → ℝ → ℝ → Prop :=
+fun n g s q =>
+  ∃ Ω m,
+    have this := m;
+    ∃ μ,
+      MeasureTheory.IsProbabilityMeasure μ ∧
+        ∃ ask stop out,
+          (∀ (j : ℕ) (r : Paper01.Adaptive.Transcript (Paper01.PathCollision.Cell n) (ℚ × ℚ))
+              (p : List (Paper01.PathCollision.Cell n) → Prop), MeasurableSet {w | p (ask w j r)}) ∧
+            (∀ (r : Complexity.Report n), MeasurableSet {w | stop w r = true}) ∧
+              (∀ (r : Complexity.Report n), Complexity.BiQuery.readable g fun w => out w r) ∧
+                ∃ time,
+                  ∀ (A : Complexity.Bi n),
+                    Complexity.bounded A →
+                      have tr := fun w => Paper01.Adaptive.run (ask w) (fun x => A) (time A w);
+                      have c := fun w => ↑(Paper01.FirstReadNormalForm.addresses (tr w)).card;
+                      have success := {w | Complexity.BiQuery.valid A s g (out w (tr w))};
+                      (∀ (w : Ω),
+                          (∀ j < time A w, stop w (Paper01.Adaptive.run (ask w) (fun x => A) j) = false) ∧
+                            stop w (tr w) = true) ∧
+                        Measurable (time A) ∧
+                          Measurable c ∧
+                            MeasureTheory.Integrable c μ ∧
+                              ∫ (w : Ω), c w ∂μ ≤ q ∧ MeasurableSet success ∧ 2 / 3 ≤ μ.real success
+def Complexity.BiQuery.complexity : ℕ → Complexity.BiQuery.Goal → ℝ → ℝ :=
+fun n g s => sInf {q | Complexity.BiQuery.feasible n g s q}
+def Complexity.BiQuery.LinearRate : Complexity.BiQuery.Goal → ℝ → Prop :=
+fun g s =>
+  ∃ c C,
+    0 < c ∧
+      0 < C ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          c * ↑n ≤ Complexity.BiQuery.complexity n g s ∧ Complexity.BiQuery.complexity n g s ≤ C * ↑n
+def Review.Manuscript.Observed.Public : {n : ℕ} → Review.Manuscript.Observed.Strategy n → Prop :=
+fun {n} alg =>
+  ∀ {X : Type} [inst : MeasurableSpace X] {h : X → Review.Manuscript.Observed.Past n},
+    Review.Manuscript.Observed.Hist h →
+      ∀ (i : Fin n), (Measurable fun x => ↑(alg (h x)).1 i) ∧ Measurable fun x => ↑(alg (h x)).2 i
+def Review.Manuscript.Observed.KernelOK : {n : ℕ} →
+  (Review.Manuscript.Observed.Past n → Paper01.PathCollision.Cell n → MeasureTheory.Measure ℝ) → Prop :=
+fun {n} K =>
+  ∀ {X : Type} [inst : MeasurableSpace X] {h : X → Review.Manuscript.Observed.Past n},
+    Review.Manuscript.Observed.Hist h →
+      ∀ (c : Paper01.PathCollision.Cell n) (S : Set ℝ), MeasurableSet S → Measurable fun x => (K (h x) c) S
+def Review.Manuscript.Observed.Valid : {n : ℕ} →
+  Review.Manuscript.Observed.Loss n →
+    (Review.Manuscript.Observed.Past n → Paper01.PathCollision.Cell n → MeasureTheory.Measure ℝ) → Prop :=
+fun {n} M K =>
+  ∀ (h : Review.Manuscript.Observed.Past n) (c : Paper01.PathCollision.Cell n),
+    MeasureTheory.IsProbabilityMeasure (K h c) ∧
+      (∀ᵐ (r : ℝ) ∂K h c, |r| ≤ 1) ∧ MeasureTheory.Integrable (fun r => r) (K h c) ∧ ∫ (r : ℝ), r ∂K h c = M c.1 c.2
+def Review.Manuscript.Observed.achieves : (n : ℕ) → [NeZero n] → ℝ → ℝ → ℕ → Prop :=
+fun n [NeZero n] s ρ b =>
+  ∃ alg,
+    Review.Manuscript.Observed.Public alg ∧
+      ∀ (M : Review.Manuscript.Observed.Loss n),
+        (∀ (i j : Fin n), |M i j| ≤ 1) →
+          ∀ (K : Review.Manuscript.Observed.Past n → Paper01.PathCollision.Cell n → MeasureTheory.Measure ℝ),
+            Review.Manuscript.Observed.KernelOK K →
+              Review.Manuscript.Observed.Valid M K → 1 - ρ ≤ Review.Manuscript.Observed.rawScore alg M s K b []
+def Review.Manuscript.Observed.rounds : (n : ℕ) → [NeZero n] → ℝ → ℝ → ℕ :=
+fun n [NeZero n] s ρ => sInf {b | Review.Manuscript.Observed.achieves n s ρ b}
+def Review.Manuscript.Observed.target : ℕ → ℝ → ℝ → ℝ :=
+fun n s ρ => ↑n / s ^ 2 * (min (Real.log ↑n) (Real.log (1 + Real.log ↑n / s ^ 2)) + Real.log (1 / ρ))
+def Review.Manuscript.Ratio.MaximumSeparation : Prop :=
+∃ c C,
+  0 < c ∧
+    0 < C ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task),
+          t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+            have s := ↑n ^ (-(1 / 4));
+            0 < s ∧
+              s < 1 ∧
+                c * Real.log ↑n ≤
+                    Review.Manuscript.Q n D t s / Review.Manuscript.Q n D BinaryReduction.WholeWindow.Task.value s ∧
+                  Review.Manuscript.Q n D t s / Review.Manuscript.Q n D BinaryReduction.WholeWindow.Task.value s ≤
+                      sSup (Review.Manuscript.Ratio.ratios n D t) ∧
+                    sSup (Review.Manuscript.Ratio.ratios n D t) ≤ C * Real.log ↑n ∧
+                      ∀ (r : ℝ),
+                        0 < r →
+                          r < 1 →
+                            Review.Manuscript.Q n D t r /
+                                Review.Manuscript.Q n D BinaryReduction.WholeWindow.Task.value r ≤
+                              C * Real.log ↑n
+def Matched.Center.sharpRate : ℕ → ℝ → ℝ :=
+fun n s => min (↑n ^ 2) (↑n / s ^ 2) * (Real.log (2 + ↑n * s ^ 2) / Real.log ↑n)
+Review.Manuscript.theorem20 :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (s : ℝ),
+          0 < s →
+            s < 1 →
+              c * (min (↑n ^ 2) (↑n / s ^ 2) * (Real.log (2 + ↑n * s ^ 2) / Real.log ↑n)) ≤
+                Review.Manuscript.Q n D BinaryReduction.WholeWindow.Task.value s
+'Review.Manuscript.theorem20' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.Ratio.maximum_separation : Review.Manuscript.Ratio.MaximumSeparation
+'Review.Manuscript.Ratio.maximum_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Matched.Center.paperSplit {n : ℕ} {s Q B c d : ℝ} (b : 1 ≤ B) (hc : 0 < c) (hd : 0 < d) (hB : B ^ 2 ≤ ↑n)
+  (hn : 10 ^ 17 ≤ ↑n) (hl : 1 ≤ Real.log ↑n) (hs : 0 < s) (hs1 : s < 1)
+  (coarse : ↑n ^ (-(1 / 4)) ≤ s → d * (↑n / s ^ 2) ≤ Q)
+  (mid :
+    ∀ (y : ℝ),
+      s ≤ y →
+        0 < y →
+          y < 1 →
+            B ≤ ↑n * y ^ 2 → (↑n * y ^ 2) ^ 2 ≤ ↑n → c * (↑n / y ^ 2) * (Real.log (2 + ↑n * y ^ 2) / Real.log ↑n) ≤ Q) :
+  min (c / B) (d / 2) * Matched.Center.sharpRate n s ≤ Q
+'Matched.Center.paperSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Matched.Center.by_theorem10.{u} :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (s : ℝ),
+          0 < s →
+            s < 1 →
+              ∀ {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                [MeasureTheory.IsProbabilityMeasure μ] {Q : ℝ},
+                Matched.Estimator n μ s Q → c * Matched.Center.sharpRate n s ≤ Q
+'Matched.Center.by_theorem10' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.Printed.maximum_separation : Review.Manuscript.Ratio.MaximumSeparation
+'Review.Manuscript.Printed.maximum_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Complexity.g2Upper (n : ℕ) [NeZero n] :
+  ∃ ask out,
+    ∀ (A : Complexity.Bi n),
+      Complexity.bounded A →
+        ∀ (k : ℕ),
+          2 ≤ k →
+            have h := Paper01.Adaptive.run ask (fun x => A) k;
+            (Paper01.FirstReadNormalForm.addresses h).card ≤ 2 * n - 1 ∧
+              Complexity.Nash A (1 / 2) (out h) ∧
+                Paper01.FirstReadNormalForm.addresses h =
+                    Paper01.FirstReadNormalForm.addresses (Paper01.Adaptive.run ask (fun x => A) 2) ∧
+                  out h = out (Paper01.Adaptive.run ask (fun x => A) 2)
+'Complexity.g2Upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Complexity.BiQuery.full {n : ℕ} {ε : ℝ} [NeZero n] (g : Complexity.BiQuery.Goal) (h : 0 ≤ ε) :
+  Complexity.BiQuery.feasible n g ε (↑n ^ 2)
+'Complexity.BiQuery.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Complexity.BiQuery.linear_lower {n : ℕ} {ε : ℝ} [NeZero n] (g : Complexity.BiQuery.Goal) (h : 0 ≤ ε) (hu : ε < 1) :
+  2 * ↑n / 3 - 1 / (1 - ε) ≤ Complexity.BiQuery.complexity n g ε
+'Complexity.BiQuery.linear_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Complexity.BiQuery.linear_upper {n : ℕ} {ε : ℝ} [NeZero n] (g : Complexity.BiQuery.Goal) (h : 1 / 2 ≤ ε) (hu : ε < 1) :
+  Complexity.BiQuery.complexity n g ε ≤ ↑(2 * n - 1)
+'Complexity.BiQuery.linear_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Complexity.BiQuery.threshold {ε : ℝ} (g : Complexity.BiQuery.Goal) (h : 0 < ε) (hu : ε < 1) :
+  (Complexity.BiQuery.LinearRate g ε ↔ 1 / 2 ≤ ε) ∧
+    (ε < 1 / 2 → Filter.Tendsto (fun n => Complexity.BiQuery.complexity n g ε / ↑n) Filter.atTop Filter.atTop) ∧
+      (ε < 1 / 4 →
+        ∃ c, 0 < c ∧ ∀ᶠ (n : ℕ) in Filter.atTop, c * ↑n * Real.log (Real.log ↑n) ≤ Complexity.BiQuery.complexity n g ε)
+'Complexity.BiQuery.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.Observed.exact_algorithm {n b : ℕ} [NeZero n] {s : ℝ} (π : Review.Manuscript.Observed.Strategy n)
+  (ok :
+    ∀ (A : Paper01.ValueQueryModel.MatrixInput n),
+      BinaryReduction.WholeWindow.Allowed BinaryReduction.WholeWindow.InputClass.binary A →
+        2 / 3 ≤ Review.Manuscript.Observed.score π (fun i j => -↑(A i j)) s b []) :
+  Bandit.Limited n BinaryReduction.WholeWindow.InputClass.binary BinaryReduction.WholeWindow.Task.gap s b ↑b
+'Review.Manuscript.Observed.exact_algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.Observed.exact_lower {s0 : ℝ} (h0 : 0 < s0) (h1 : s0 < 1 / 2) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (s : ℝ) (b : ℕ) (π : Review.Manuscript.Observed.Strategy n),
+          0 < s →
+            s ≤ s0 →
+              (∀ (A : Paper01.ValueQueryModel.MatrixInput n),
+                  BinaryReduction.WholeWindow.Allowed BinaryReduction.WholeWindow.InputClass.binary A →
+                    2 / 3 ≤ Review.Manuscript.Observed.score π (fun i j => -↑(A i j)) s b []) →
+                c * (↑n * Thin.paperF n s) ≤ ↑b
+'Review.Manuscript.Observed.exact_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.Observed.sign_conf {n b : ℕ} [NeZero n] {s ρ : ℝ} (hn : 100 ≤ n) (hs : 0 < s) (hu : s < 1 / 2)
+  (hp : 0 < ρ) (hr : ρ ≤ 1 / 3) (r : Review.Manuscript.Observed.reaches n s ρ b) :
+  ↑n / s ^ 2 * Real.log (1 / ρ) ≤ 15 * ↑b
+'Review.Manuscript.Observed.sign_conf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.Observed.pot_step {n : ℕ} {η : ℝ} {p : Complexity.Actions n} {ι : Type} [Fintype ι] (P : ι → ℝ)
+  (hP : Batch2.Prob P) (M : Review.Manuscript.Observed.Loss n) (l : List (Complexity.Actions n)) (u v : ι → Fin n → ℝ)
+  (hp : Review.Manuscript.Observed.Interior p) (he : 0 < η) (hs : η ≤ 1 / 16) (hu : ∀ (a : ι) (i : Fin n), |u a i| ≤ 1)
+  (hv : ∀ (a : ι) (j : Fin n), |v a j| ≤ 1) (eu : ∀ (i : Fin n), (Batch2.E P fun a => u a i) = Batch2.E (↑p.2) (M i))
+  (ev : ∀ (j : Fin n), (Batch2.E P fun a => v a j) = Batch2.E ↑p.1 fun i => M i j) (s : ℝ) (t : ℕ) (i j : Fin n) :
+  (Batch2.E P fun a =>
+      Review.Manuscript.Observed.pot M (Review.Manuscript.Observed.update p η (u a) (v a)) (p :: l) s η t i j) ≤
+    Review.Manuscript.Observed.pot M p l s η (t + 1) i j
+'Review.Manuscript.Observed.pot_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.Observed.block_run {n : ℕ} [NeZero n] (p : Complexity.Actions n)
+  (k : (Fin n → ℝ) → (Fin n → ℝ) → Review.Manuscript.Observed.Strategy n) (b : ℕ) :
+  ∃ π,
+    ∀ (M : Review.Manuscript.Observed.Loss n),
+      (∀ (i j : Fin n), |M i j| ≤ 1) →
+        ∀ (s : ℝ),
+          ∃ ι x P u v,
+            Batch2.Prob P ∧
+              (∀ (a : ι) (i : Fin n), |u a i| ≤ 1) ∧
+                (∀ (a : ι) (j : Fin n), |v a j| ≤ 1) ∧
+                  (∀ (i : Fin n), (Batch2.E P fun a => u a i) = Batch2.E (↑p.2) (M i)) ∧
+                    (∀ (j : Fin n), (Batch2.E P fun a => v a j) = Batch2.E ↑p.1 fun i => M i j) ∧
+                      Review.Manuscript.Observed.scoreSign π M s (2 * n + b) [] =
+                        Batch2.E P fun a => Review.Manuscript.Observed.scoreSign (k (u a) (v a)) M s b []
+'Review.Manuscript.Observed.block_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.Observed.sign_upper {n : ℕ} [NeZero n] {s ρ : ℝ} (hn : 3 ≤ n) (hs : 0 < s) (hu : s < 1 / 2)
+  (hp : 0 < ρ) (hr : ρ ≤ 1 / 3) :
+  ∃ b, Review.Manuscript.Observed.reaches n s ρ b ∧ ↑b ≤ 3000 * ↑n / s ^ 2 * (Real.log ↑n + Real.log (1 / ρ))
+'Review.Manuscript.Observed.sign_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.Observed.expanded {n : ℕ} [NeZero n] (hn : 2 ≤ n) (alg : Review.Manuscript.Observed.Strategy n) :
+  ∃ altAlg,
+    ∀ (M : Review.Manuscript.Observed.Loss n) (s : ℝ)
+      (K : Review.Manuscript.Observed.Past n → Paper01.PathCollision.Cell n → MeasureTheory.Measure ℝ),
+      Review.Manuscript.Observed.Valid M K →
+        ∀ (b : ℕ),
+          Review.Manuscript.Observed.rawScore altAlg M s K (2 * b) [] =
+            Review.Manuscript.Observed.scoreSign alg M s b []
+'Review.Manuscript.Observed.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.Observed.public_expansion {n : ℕ} (hn : 2 ≤ n) (alg : Review.Manuscript.Observed.Strategy n) :
+  Review.Manuscript.Observed.Public (Review.Manuscript.Observed.expandedAlg hn alg)
+'Review.Manuscript.Observed.public_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.Observed.diracBridge {n : ℕ} [NeZero n] (M : Review.Manuscript.Observed.Loss n)
+  (hm : ∀ (i j : Fin n), |M i j| ≤ 1) :
+  ∃ K,
+    Review.Manuscript.Observed.Valid M K ∧
+      ∀ (alg : Review.Manuscript.Observed.Strategy n) (s : ℝ) (b : ℕ) (h : Review.Manuscript.Observed.Past n),
+        Review.Manuscript.Observed.rawScore alg M s K b h = Review.Manuscript.Observed.scoreSign alg M s b h
+'Review.Manuscript.Observed.diracBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.Observed.restrict_sign {n b : ℕ} [NeZero n] {s ρ : ℝ}
+  (good : Review.Manuscript.Observed.achieves n s ρ b) : Review.Manuscript.Observed.reaches n s ρ b
+'Review.Manuscript.Observed.restrict_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.Observed.from_sign {n b : ℕ} [NeZero n] {s ρ : ℝ} (hn : 2 ≤ n)
+  (good : Review.Manuscript.Observed.reaches n s ρ b) : Review.Manuscript.Observed.achieves n s ρ (2 * b)
+'Review.Manuscript.Observed.from_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.Observed.attainable {n : ℕ} [NeZero n] {s ρ : ℝ} (hn : 3 ≤ n) (hs : 0 < s) (hu : s < 1 / 2)
+  (hp : 0 < ρ) (hr : ρ ≤ 1 / 3) :
+  Review.Manuscript.Observed.achieves n s ρ (Review.Manuscript.Observed.rounds n s ρ) ∧
+    ↑(Review.Manuscript.Observed.rounds n s ρ) ≤ 6000 * ↑n / s ^ 2 * (Real.log ↑n + Real.log (1 / ρ))
+'Review.Manuscript.Observed.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.Observed.all_lower {s0 : ℝ} (h0 : 0 < s0) (h1 : s0 < 1 / 2) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (s ρ : ℝ),
+          0 < s →
+            s ≤ s0 →
+              0 < ρ →
+                ρ ≤ 1 / 3 →
+                  c * (↑n * Thin.paperF n s + ↑n / s ^ 2 * Real.log (1 / ρ)) ≤
+                    ↑(Review.Manuscript.Observed.rounds n s ρ)
+'Review.Manuscript.Observed.all_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.Observed.window_lower {s0 α : ℝ} (h0 : 0 < s0) (h1 : s0 < 1 / 2) (ha : 0 < α) (hu : α < 1 / 2) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (s ρ : ℝ) (b : ℕ),
+          0 < s →
+            s ≤ s0 →
+              0 < ρ →
+                ρ ≤ 1 / 3 →
+                  ↑n ^ (-α) / 2 ≤ s →
+                    Review.Manuscript.Observed.reaches n s ρ b → c * Review.Manuscript.Observed.target n s ρ ≤ ↑b
+'Review.Manuscript.Observed.window_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.Observed.polynomial {s0 α β : ℝ} (h0 : 0 < s0) (h1 : s0 < 1 / 2) (hb : 0 < β) (hba : β ≤ α)
+  (hu : α < 1 / 2) :
+  ∃ c C,
+    0 < c ∧
+      0 < C ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          ∀ [inst : NeZero n] (s ρ : ℝ),
+            0 < s →
+              s ≤ s0 →
+                0 < ρ →
+                  ρ ≤ 1 / 3 →
+                    ↑n ^ (-α) / 2 ≤ s →
+                      s ≤ ↑n ^ (-β) →
+                        c * Review.Manuscript.Observed.target n s ρ ≤ ↑(Review.Manuscript.Observed.rounds n s ρ) ∧
+                          ↑(Review.Manuscript.Observed.rounds n s ρ) ≤ C * Review.Manuscript.Observed.target n s ρ
+'Review.Manuscript.Observed.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.Observed.high_confidence {n : ℕ} [NeZero n] {s ρ : ℝ} (hn : 100 ≤ n) (hs : 0 < s) (hu : s < 1 / 2)
+  (hp : 0 < ρ) (hr : ρ ≤ 1 / 3) (tiny : ρ ≤ 1 / ↑n) :
+  1 / 30 * Review.Manuscript.Observed.target n s ρ ≤ ↑(Review.Manuscript.Observed.rounds n s ρ) ∧
+    ↑(Review.Manuscript.Observed.rounds n s ρ) ≤ 12000 * Review.Manuscript.Observed.target n s ρ
+'Review.Manuscript.Observed.high_confidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+REACHED Review.Manuscript.Direct.theorem8
+REACHED Matched.core
+REACHED Matched.Center.by_theorem10
+REACHED Matched.Center.paperSplit
+REACHED Matched.Center.weighted_hybrid
+REACHED Matched.Center.charge_main
+REACHED Matched.Center.priors
+EXCLUDED Matched.Center.sharpExtend
+EXCLUDED Matched.Center.sharpEstimator
+EXCLUDED Matched.Center.uniform
+EXCLUDED Complexity.centered_value
+EXCLUDED Complexity.sharp_centered_value
+PASS printed proof dependency test

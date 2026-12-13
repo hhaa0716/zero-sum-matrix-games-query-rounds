@@ -1,0 +1,274 @@
+\Needspace{8\baselineskip}
+\subsection{A uniform budget and accuracy tradeoff}\label{sec:diagonal}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bridge}]
+Write $N_0=\log n$, $\ell_0=\log N_0$, $a=\log q/N_0$ and
+$d_* = 1+\log^*n-\log^* q$. In this proof
+$2\ell_0/N_0\le s<1/2$. Then $s^{-1}\le N_0$,
+$W=O(N_0^2)$, and $F(n,s)=\Theta(s^{-2}\ell_0)$ uniformly.
+Indeed $ns^2$ dominates $s^{-2}\log n$ here and the latter lies
+between $N_0$ and $N_0^3$. If $q\ge n^s$ then $q\ge N_0^2$
+and $d_*\le2$. If $q\ge C F(n,s)$ then $q\ge\ell_0$ and $d_*\le3$.
+We work at the actual budget $nq$. We use the upper bound of
+Theorem~\ref{thm:screen} and prove the round lower bound directly.
+Neither step needs the fixed margin between $s$ and $1/2$ in the strategy
+\emph{query} lower bound. A feasible cap exists by the algorithms
+below, so the least cap exists by well-ordering.
+
+\paragraph{Small budgets, upper bound.}
+Suppose $q\le n^s$. For strategies and joint output,
+Theorem~\ref{thm:screen} at $\alpha=1/4$ suffices, since
+$\log W=O(\ell_0)$ and $q\ge CF(n,s)$ for these tasks. For
+estimation we must pay only $O(d_*)$ batches per stage, even when
+$q$ is just a constant multiple of $s^{-2}$. We modify the reviews
+in Theorem~\ref{thm:pilot}, retaining its notation $T,W,H,m$ and taking
+a fixed review constant $C_0\ge1024$ in place of its $C$.
+Use an internal multiplier $T^2\le b_0\le n$. We will spend $O(nb_0)$
+queries. Put
+\[
+ U=4+\log^*n-\log^* b_0,\qquad D=2+\log^* b_0,\qquad
+ g_f=\min\{H,\lceil b_0^{1/4}\rceil\}.
+\]
+At a trigger perform the first $U$ levels of a review with $g=1$,
+or stop sooner if resolved. If still pending, freeze its interval
+and pause this label's pilot. Run one more level per subsequent stage.
+At each such waiting stage also run a full review with $g=g_f$
+on the prefix of stages \emph{after} the trigger through the present
+stage. Either acceptance admits the label permanently for the next
+stage. If the long review rejects and the short one does not accept,
+reset the pilot for the next stage. Otherwise continue waiting.
+The horizon ends all unfinished tests. Each review uses fresh samples,
+and a long review can be assigned its entire independent sample stream
+at the trigger, reading only the levels reached.
+
+The long review has at most $2+\log^*W$ levels, leaving at most $D$
+waiting stages. Each short review uses at most $U$ levels, by
+$\log^*b_0\le\log^*(b_0^{1/4})+2$ and the eventual bound $W\le n$.
+When $g_f=H$ there is just one level. All labels share batches at
+each level. Including the engine gives $O(TU)$ rounds.
+
+For intervals of true gain at most $1/4$, the expected total review
+cost is
+\[
+ O(nT^2+nTD^2g_f)=O(nb_0).
+\]
+The long intervals are disjoint for each label, and there is at most
+one short review per label per stage, of length at most $D$.
+Use $T\le\sqrt{b_0}$ and $D^2=O(b_0^{1/4})$. Higher-gain intervals involve
+at most $n^{1-\nu}$ labels per side on the event of
+Lemma~\ref{lem:engine}, part 2, with $\alpha=1/4$. Their total cost
+is $O(n^{1-\nu}(T^2+TD^2)H)=o(nb_0)$. Each low-gain acceptance still
+has conditional probability at most $W^{-12}$ at its trigger.
+The retained-set argument of Theorem~\ref{thm:pilot} therefore applies
+with at most $4nT$ tests. Truncate before exceeding a sufficiently
+large absolute multiple of $nb_0$ to add at most $1/12+o(1)$ failure
+by Markov's inequality. We analyze errors before this truncation.
+
+For one label use $E_I,F_1,F_2$ on pilot intervals as in
+Theorem~\ref{thm:pilot}, counting in $F_2$ only actual rejections
+of high-gain long reviews. Pausing the pilot adds zero to its running
+error. An interrupted long review is terminal for this label, so
+at most $1+F_2$ long reviews with gain above $3/4$ can start.
+An actual rejection implies rejection of the assigned full stream.
+Thus the same unconditioned bounds give
+\[
+ \E\sum_I E_I^2\le1/(4C_0),\qquad
+ \E F_1\le4/C_0,\qquad \E F_2\le1/C_0 .
+\]
+Let $B_i$ denote any rejection of a short test with gain above $3/4$
+for this label. Since $g_f\ge\log T$ and the integer levels satisfy
+$a_j\ge g_f+j$, the conditional review bound gives
+$T\Pr(B_i)\le2T^2 e^{-C_0g_f/8}\le1/C_0$.
+Off $B_i$, each waiting period gains at most $7/4$. The prefix before
+its last stage has gain at most $3/4$, or else it would have led to
+admission, and the last stage adds at most one. This also covers an
+unfinished wait. Each pilot interval and its wait thus gain at most
+$9/4+E_I^2+7/4$. There are at most $1+F_1+F_2$ such intervals.
+On a completed run with the engine guarantee the total gain is at most
+\[
+ 33/8+Z_i,\qquad Z_i=4(F_1+F_2)+\sum_I E_I^2+T\ind_{B_i},
+ \qquad \E Z_i\le22/C_0 .
+\]
+The extra $1/8$ covers the retained suffix. On $B_i$ the trivial bound
+$T$ suffices. Using the two fixed comparators gives error at most
+$41/(8T)<s/2$ except with probability $44/C_0$ plus the earlier
+failure charges, totaling less than $1/3$. Choose $b_0=q/C_1$ with
+$C_1$ large enough to meet the query budget. Increasing the constant
+in $q\ge Cs^{-2}$ ensures $b_0\ge T^2$. Here $C_1$ is fixed before the budget threshold
+$C$. Since $\log^*q-\log^*(q/C_1)=O(1)$, we have $U=O(d_*)$.
+
+\paragraph{Small budgets, lower bound.}
+Continue to assume $q\le n^s$. We combine the hidden row of
+Theorem~\ref{thm:rounds} with the nested sets of
+Appendix~\ref{app:last-column}. Let
+\[
+ r=\lfloor1/(2s)\rfloor,\quad p=s/2,\quad z=n^{3/(4r)},\quad
+ t_j=\lceil n z^{-j}\rceil \quad(0\le j\le r).
+\]
+Then $1/(4s)\le r\le1/(2s)$, $z\ge n^{3s/2}\ge N_0^3$ and
+$q/z\le N_0^{-1}$. Choose $r$ uniform distinct rows $i_0,\ldots,i_{r-1}$
+and independently nested uniform column sets $T_0=[n]\supset\cdots
+\supset T_r$ of sizes $t_j$. Start with independent $\Bern(p)$ entries.
+Overwrite row $i_j$ by ones on $T_j\setminus T_{j+1}$.
+Only the strong input further overwrites $i_{r-1}$ on $T_r$.
+Its value is at least $1/r\ge2s$. In the weak input, uniform play on
+$T_r$ gives value at most $3s/4$ except with probability
+$n\exp(-t_rs^2/8)=o(1)$, since $t_r\ge n^{1/4}$.
+The valid estimation intervals are disjoint on this event.
+
+Suppose there are $r k$ rounds or fewer, grouped after padding into
+$r$ blocks of $k$ rounds. We specify $k$ below. Cache repeated
+addresses, reconstructing each batch with its original order and
+multiplicities. Abort before a batch would exceed the cumulative cap
+$B=\lceil24nq\rceil$ of distinct reads, even on simulated histories.
+On each actual input this costs at most $1/24$ in success probability
+by Markov's inequality. Fix the private tape. In block $j$ the common
+simulator answers fresh addresses on earlier marked rows truthfully,
+overwrites $i_j$ on the whole of $T_j$ by ones, and uses background
+bits elsewhere. It retains every previous answer in the cache.
+It can choose $i_j$ at block start and $T_{j+1}$ at block end,
+revealing neither to the algorithm. In particular a read of $i_j$
+in an earlier block was a background read and stays so.
+
+At block start, given the simulated history, the previous marked
+identities and sets through $T_j$, the remaining identities are
+uniform without replacement and independent of deeper sets.
+This follows by deferred sampling of those variables. These laws
+continue to hold during the block for the future identities and
+sets after exposing $i_j$. A discrepancy on a later marked row
+requires the queried column to belong to $T_{j+1}$ and the query
+to hit its unique later owner, if any. The probability per fresh
+address is at most $2/((n-r)z)$. We never condition on earlier
+agreement. If $k=1$, before exposing $i_j$ we can charge the current
+row the same bound, for total discrepancy at most
+$4B/((n-r)z)=o(1)$.
+
+For longer blocks define
+\[
+ D_0=10^4r(q+1),\qquad u_0=0,\quad
+ d_v=\lceil D_0 p^{-u_{v-1}}\rceil,\quad u_v=u_{v-1}+d_v .
+\]
+At a fixed block start compare with a reference block omitting only
+the current override. Its law is independent of $i_j$. With candidate
+$i_j=i$, the likelihood ratio of any within-block prefix with at most
+$u_{v-1}$ new reads in row $i$ is at most $p^{-u_{v-1}}$. Only new
+bits on $i\times T_j$ contribute. The block-start cache is identical.
+A first crossing above $u_v$ at batch $v$ requires more than $d_v$
+new addresses in that row. For a reference batch of size $Q_v$ there
+are at most $Q_v/d_v$ such candidates. Averaging over the $n-j$ possible
+rows and summing over $v$ gives crossing probability at most
+\[
+ \sum_v\frac{p^{-u_{v-1}}\E_{\rm ref}Q_v}{(n-j)d_v}
+ \le\frac{B}{(n-r)D_0}\le\frac1{200r}.
+\]
+The simulated block uses no information from $T_{j+1}$. Thus outside
+a crossing, the probability of any fresh current-row read in
+$T_{j+1}$ is at most $2u_k/z$ by a union bound on the block's list.
+
+Take $K_0=2(1+\log(1/p))$ and $Z_v=K_0(u_v+D_0)$.
+Then $Z_{v+1}\le3Z_v e^{Z_v/2}\le e^{Z_v}$ and
+$Z_0=O((q+1)^2)$ since $q\ge s^{-2}$. Choose an absolute integer
+$A_0$ with $\log^* Z_0\le\log^*q+A_0$. Set
+$k=\max\{1,\log^* n-\log^*q-A_0-2\}=\Theta(d_*)$.
+For $k>1$, $\log^*Z_k\le\log^*n-2$, so $u_k\le N_0$.
+The total discrepancy probability on either input law is at most
+\[
+ 4B/((n-r)z)+1/200+2rN_0/z\le1/200+o(1).
+\]
+This also covers the separate $k=1$ analysis.
+
+For estimation or joint output, weight the two types equally.
+A common simulated estimate is correct with probability at most
+$1/2+o(1)$. For strategies, use the weak law alone. When its value
+bound holds, a successful column strategy must put mass at least
+$1-7rs/4\ge1/8$ on $T_r$, since
+each difference set carries at most $7s/4$. Before conditioning on either the value bound or agreement,
+the simulated output is independent of the last uniform subset given
+its parent and the earlier simulated history. Its expected mass on
+$T_r$ is at most $2/z$,
+so the probability of that much mass is at most $16/z$.
+Adding the exceptional events, discrepancy and truncation still gives
+success below $2/3$ in either test. Hence each task requires more
+than $rk=\Omega(d_*/s)$ rounds.
+
+\paragraph{Larger budgets.}
+Let $a\ge s$. We need order $1/\sqrt{as}$ rounds. For
+$a<16\ell_0/N_0$, use the joint algorithm of Theorem~\ref{thm:screen}.
+Indeed $a/s\le8$, and $s^{-2}\ell_0=O(N_0^2/\ell_0)=o(q)$.
+Otherwise use Appendix~\ref{app:curve-upper} at exponent
+$b=\min\{a/2,1/8\}\ge a/8$. There are $O(N_0)$ steps and thresholds
+each. The error parameter has inverse $O(N_0)$ and the individual
+failure probability can be chosen with inverse $O(N_0^2)$.
+Lemma~\ref{app:sample} gives sample sizes $O(n^bN_0^5)$ and
+$O(\sqrt n N_0^5)$, and empirical supports have size $O(N_0^3)$.
+The total query count is
+$O(n^{1+b}N_0^7+nN_0^{12})=o(nq)$, since $q\ge N_0^{16}$ and
+$n^{a-b}\ge N_0^8$. The round bound has the claimed order.
+
+For the converse, when $s>1/8$ the target is bounded by an
+absolute constant. A zero-round estimator cannot attain the required
+success rate on both constant matrices. Against a single uniformly located all-one row
+in an otherwise zero matrix, a successful pair needs row mass at least
+$1-s>1/2$ on that row, an event of probability at most $1/n$.
+For $s\le1/8$ choose $h,L,P=hL+1$ as in Appendix~\ref{app:curve-lower}, using $L=1$ at $a=1/8$.
+Then $hL\ge1/(24\sqrt{sa})$, $P_0=2hP\le1/s$ and
+$\gamma=1/P-2hs\ge1/(4P)$. Let $m_0=(n/P_0)^{1/L}$ and
+$m=\lfloor m_0\rfloor$. The proof there, truncated at $B=\lceil12nq\rceil$,
+bounds value success by $1/2+B/m^{L+1}$ and strategy success by
+$B/m^{L+1}+1/(m^L\gamma)$ on their respective input laws.
+Each would have to be at least $7/12$.
+
+If $a<1/8$, then $1/L\ge4a$, $m_0\ge q^4/P_0\ge N_0^7$ and
+$L\le N_0$. Use $m^L\ge(1-L/m_0)n/P_0$, avoiding a loss exponential
+in $L$ from padding. Thus $m^{L+1}/(nq)\ge(1-o(1))q^3/P_0^2\to\infty$.
+If $a\ge1/8$, then $L=1$, $P_0=2h(h+1)\le1/(2s)$, and $m\ge ns$.
+Now $B/m^2\le12/1000+o(1)$ by the budget ceiling.
+In both cases $m^L\gamma\to\infty$. The success bounds contradict
+$7/12$, completing the proof of \eqref{eq:frontier}.
+\end{proof}
+
+\paragraph{The constants when accuracy varies.}
+At either budget following Theorem~\ref{thm:bridge}, we have
+$q=O(s^{-2}\ell_0)$, so $q=O(N_0^2/\ell_0)\le n^s$ and
+$q\le ns^2/1000$ eventually. Also $q\ge\log^{(j)}n$ gives $d_*\le j+1$.
+The uniform estimate for $F(n,s)$ at the start of this proof puts
+both budgets above their respective thresholds for sufficiently large
+fixed coefficients. Thus \eqref{eq:frontier} gives the stated orders
+even for $s<1/2$ approaching $1/2$. To exclude strategies we again
+impose $s\le s_0<1/2$.
+As $\log^{(j)}n=o(\ell_0)$, Theorem~\ref{thm:main} excludes even a
+single column strategy at the smaller budget. For the sharper lower bound suppose
+$s\to0$, $q\to\infty$ and $\log q=o(N_0)$. Set
+\[
+ \lambda=\max\{s,\log q/N_0\},\qquad
+ \varepsilon=(\log q)^{-1/2},\qquad
+ r=\lfloor(1-\varepsilon)/\lambda\rfloor,\qquad z=n^{1/r}.
+\]
+Then $1-rs\ge\varepsilon$, $q/z\le e^{-\sqrt{\log q}}$ and
+$\varepsilon z\to\infty$. Eventually $n\ge\max\{2r,96\}$ since $r\le N_0/\log q$, and
+$(1-rs)z\ge2$. If $2r-1$ rounds sufficed, the finite bound from
+\eqref{eq:nested} in Appendix~\ref{app:last-column} would give
+$nq\ge nz/2304$, contradicting $q/z\to0$.
+Thus the round count $R$ satisfies $R\ge2r$ and
+$R\lambda>2-2\varepsilon-2\lambda$, giving the lower bound
+$(2-o(1))/\lambda$. At the two budgets
+just analyzed, $q\le n^s$ gives $\lambda=s$.
+For $sN_0\ge3\ell_0$ and $q=C's^{-2}N_0\ell_0$ with fixed $C'\ge1$,
+we again have $\lambda=s$ since $q=O(N_0^3/\ell_0)$. Choose
+$\gamma=\ell_0^{-1/4}$ in Appendix~\ref{app:single-log}.
+The query cost is $O(ns^{-2}N_0\sqrt{\ell_0})=o(nq)$ and
+$s(2\lceil(1+\gamma)/s\rceil+1)=2+o(1)$.
+This conclusion holds along the specified sequences, whereas
+Theorem~\ref{thm:window} first fixes the accuracy and exponent.
+
+\paragraph{Formal proof of the round bounds.}
+The Lean proofs of Theorems~\ref{thm:rounds} and~\ref{thm:bridge}
+use the same budgets and success criterion. For the former both lower bounds truncate the likelihood ratio
+at the final read threshold. In the latter, the formal proof at small
+budgets uses a different review schedule for estimation. Its lower
+bound for rare-row search uses column codes and hidden rows sampled
+with replacement. For the budget consequences, each lower bound holds for a class
+containing the measurable rules of the paper, and each upper bound
+supplies a measurable rule with a pathwise cap. These inclusions
+transfer the bounds without identifying the two optima.
+

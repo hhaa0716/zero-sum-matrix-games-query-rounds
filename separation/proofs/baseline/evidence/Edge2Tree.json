@@ -1,0 +1,20 @@
+{
+  "source_sha256": "2c96d5596f29f51edc21ea156f8cb1b659e6202f1bfd2b89a460a6f26d2231de",
+  "imports": {
+    "Edge2Terminal": "41e327dfb31d90812f4a6bf7830e0e5019dce25377d7235f7451c3467e1fbd79"
+  },
+  "object_sha256": "179724a8e273c51eb0ee191f6af57ba5c83c134ee7d03fb14c7294a064fa402e",
+  "log_sha256": "c2e10f60cfda92d33b4eb808ad3810971bf553bbaca12cd60d3454932d7e1b0e",
+  "axioms": {
+    "Edge2.adaptive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.expectedCost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

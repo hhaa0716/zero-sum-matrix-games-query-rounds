@@ -1,0 +1,6 @@
+'Thin.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.full_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.full_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.strategies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.fixed_batches' depends on axioms: [propext, Classical.choice, Quot.sound]

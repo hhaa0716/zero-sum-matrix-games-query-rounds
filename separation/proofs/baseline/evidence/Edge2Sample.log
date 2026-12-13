@@ -1,0 +1,2 @@
+'Edge2.cheb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.empirical' depends on axioms: [propext, Classical.choice, Quot.sound]

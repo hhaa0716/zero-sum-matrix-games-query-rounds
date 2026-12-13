@@ -1,0 +1,26 @@
+{
+  "source_sha256": "3aec43f8a9c193737a8fd952682b495ec04437327c724eb78beff59542dcb8f7",
+  "imports": {
+    "M5Interface": "03278a1db101848ff89db102aac1f91f2f3ce0e6b09b0c46821480917116b280",
+    "Q5Comparator": "a6ae1e482b5ab407b116b630c6e05f4f1727deb76370d9a64a2e53f6da4d4124"
+  },
+  "object_sha256": "be23b52bd792258bf935ea4f45f3d0d9d8ac7e1701094b40668623f8b1143fcc",
+  "log_sha256": "f85abe47276430c3c9d00aadaa4620fa818ed495e72f63a3c93c2eaf6e859670",
+  "axioms": {
+    "Review.backup_kept": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.backup_final": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.reset_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

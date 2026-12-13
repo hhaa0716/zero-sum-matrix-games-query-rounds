@@ -1,0 +1,20 @@
+{
+  "source_sha256": "e4e9e206256f913142f5c83166af4e1873546e8627150852d9a9b751061a8c16",
+  "imports": {
+    "J5Walsh": "782a4aae9696176fc4e2a6f6a8f80a4014a69b9f52e2302324f6d47f3dba5dc9"
+  },
+  "object_sha256": "7fcc18f6f3d9944ce5f05868265bdb7c95b34c68e41345955721ef56f589661e",
+  "log_sha256": "9c7df9556508308cef082c1c5c1e3714875f9d4498a2eeaf94e106c969071f93",
+  "axioms": {
+    "J5Hard.enough": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.inflate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

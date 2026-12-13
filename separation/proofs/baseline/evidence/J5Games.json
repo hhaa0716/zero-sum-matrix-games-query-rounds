@@ -1,0 +1,20 @@
+{
+  "source_sha256": "727d6bee4e14627e8007debb63a105a13a3399185018e0bbf5f83a5bc1038aa1",
+  "imports": {
+    "J5Orient": "2a1325340927a95754ee723190d3ab7c5b39c1e61dab2faa1e8dbab3f5685be5"
+  },
+  "object_sha256": "024541fe6952ce5cb999feed5f7a6e3f4caa9cdf70433461812cf24b5f814519",
+  "log_sha256": "9edc4cfbc3ce0b13ce32885b642ea314739219352e00f748cb5de96264320fc4",
+  "axioms": {
+    "Matched.Center.weakProb": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.strongProb": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

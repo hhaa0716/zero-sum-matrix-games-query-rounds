@@ -1,0 +1,4 @@
+'Posterior.removeRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Posterior.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Posterior.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Posterior.endpointCap' depends on axioms: [propext, Classical.choice, Quot.sound]

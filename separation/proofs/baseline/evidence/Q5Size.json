@@ -1,0 +1,21 @@
+{
+  "source_sha256": "7e0c16de4fbd4bbbf2af881ec506bcce50614f22836ab683f2f8f41cbae3a043",
+  "imports": {
+    "Q5Decode": "9d52226f974d697364268ed09bb719561d4d69f13bcd57ca3e6ebc6415c6ded9",
+    "V2Scale": "9efdbc05c0b9bc6f0e2b5f86e2c7bb9b4bf34656d7316e15d8d2735337128c1e"
+  },
+  "object_sha256": "ac0aa05ff70ae00c0dd0e6956eb35bb65b8bdf99d4632febf13922032b8ae4f6",
+  "log_sha256": "d0cb882dc38a8e3a70fd8736b1c2a5fb024beb76d2d69c21a8563b12550f3b83",
+  "axioms": {
+    "Review.oracle_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.slots_lim": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

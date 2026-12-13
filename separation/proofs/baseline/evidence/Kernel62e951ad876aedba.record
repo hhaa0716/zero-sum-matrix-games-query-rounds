@@ -1,0 +1,27 @@
+{
+  "group": [
+    "J5Net",
+    "J5Node",
+    "J5Orient",
+    "J5Paired",
+    "J5Phase",
+    "J5Potential",
+    "J5Rad",
+    "J5Scale",
+    "J5Separate",
+    "J5Size"
+  ],
+  "keys": {
+    "J5Net": "9b097c06f16c34fcc768a499ec57e5946cc4924e34f00f607fcd5ec9bcd3c142",
+    "J5Node": "c7f6afe0f3adff885f8d76d6534676bbb9304e6faf5a17899b12407c6a5a0b5d",
+    "J5Orient": "ea99c260b2af7a7112d626cf8c621f1d393a5a777b7545ecd4ac3572c90a310e",
+    "J5Paired": "054217bf785996ad6eda40ecb05495647a93a7162651be558e04ded997d6de59",
+    "J5Phase": "74fe38020c556f68bfdaa1ceaeabe10003d759cf31bcef50663446bdd076fcd9",
+    "J5Potential": "5056d4ff6b56c202e8f115ed08e78376e9e1e5c9092b8ee6eb041625b45330d2",
+    "J5Rad": "9190517c23fc383a57b00aef646f5a49434a72b6660554b386bb3e3c3e9d7e72",
+    "J5Scale": "8ed6dde6119c452193849791c591193a60f373e7f893968cddcb187a02941505",
+    "J5Separate": "967ba6a161eacb0fe96788c6c424ee6f9bfd3d38a147ac1bb91d264f207af4d0",
+    "J5Size": "dee0150b750552a1ffa4a6dee0a019832c175bbd5abcb89bbf69a9d1bf4c5507"
+  },
+  "log": "826faec46c245abe63d71977345ad3033331e35ff54b2365da178a40c207a3a3"
+}

@@ -1,0 +1,2 @@
+'RoundBudget.cross_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.cross_total' depends on axioms: [propext, Classical.choice, Quot.sound]

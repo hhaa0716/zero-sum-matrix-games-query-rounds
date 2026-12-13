@@ -1,0 +1,308 @@
+{\paperheader{随机查询复杂度}{零和矩阵博弈中估值与求策略的\\查询复杂度分离}{摘要}
+为了找到能抵御所有对手的策略，必须读取零和博弈中的多少个收益条目？只估计博弈值又需要多少？
+我们研究未知的 $n\times n$ 收益矩阵，条目取 $[0,1]$ 内的有理数。每次查询返回一个条目的精确值，算法可根据此前的应答选择下一个地址。我们要求每个输入上的成功率至少为 $2/3$，比较最坏输入上读取的不同条目数的期望。
+
+对任意固定的 $0<s<1/2$，将博弈值 $v$ 估计到误差 $s/2$，与求出鞍点间隙至多为 $s$ 的策略对，所需查询量分别为
+\[
+ \QV=\Theta_s(n),\qquad \QS=\Theta_s(n\log\log n).
+\]
+即使矩阵只含零和一，且精确博弈值、一个最优行策略及其支撑上的全部行均已公开，仅要求输出满足 $\max_i(Ay)_i\le v+s$ 的列策略 $y$，求策略的下界仍然成立。
+
+在整个 $0<s\le s_0<1/2$ 区间，无论是否还要求同时给出估值，求策略的最优查询量均为
+\[
+ \Theta_{s_0}\!\left(\frac{n}{s^2}
+ \log\!\left(1+\min\{ns^2,s^{-2}\log n\}\right)\right).
+\]
+在所有 $0<s<1$ 中，求策略与估值的最大代价比为 $\Theta(\log n)$。对每个固定的 $0<\alpha<1/2$，取 $s=n^{-\alpha}$ 都能达到这一量级。
+
+策略下界把输出分配在未读位置上的概率质量与自适应查询后仍有的不确定性联系起来。两种算法分别达到公式的两个分支。一种用共享样本同时筛查大量偏离，另一种以同一混合策略在已读行列上的最低收益为学习基准。要证明分离比不能更大，我们对加权查询记录作矩匹配比较，排除代价过低的估值算法。
+\artnote{\hyperref[thm:main]{主定理与表~\ref*{tab:regimes}\quad 第~\pageref*{thm:main} 页}\hfill\hyperref[sec:lastlog]{在线学习\quad 第~\pageref*{sec:lastlog} 页}\hfill\hyperref[sec:guide]{证明索引\quad 第~\pageref*{sec:guide} 页}}
+\clearpage}
+
+\section{知道博弈值后，求策略还需要哪些信息}\label{sec:intro}
+考虑下面两个博弈。行方希望收益尽量高，列方希望收益尽量低。
+\[
+ A=\begin{pmatrix}0&0\\1&0\end{pmatrix},
+ \qquad
+ A'=\begin{pmatrix}0&0\\0&1\end{pmatrix}.
+\]
+两者的博弈值都是零，第一行在两个博弈中都是最优选择。即使公开第一行和精确博弈值，列方仍须作出选择。若要把每一行的收益都压到 $s$ 以内，列策略 $y$ 在第一个博弈中须满足 $y_1\le s$，在第二个博弈中须满足 $y_2\le s$。当 $s<1/2$ 时，两者不能兼得。查询一个条目就能区分这两个矩阵。维数增至 $n$ 时，作出同样的选择需要多少信息？
+
+\paragraph{两种同等宽度的保证。}
+记双方的概率向量为 $x,y\in\Delta_n$，博弈值为
+$v=\val(A)=\max_x\min_y x^\top A y=\min_y\max_x x^\top A y$。
+给定 $0<s<1$，比较以下两种输出要求。
+\[
+ \underbrace{|z-v|\le s/2}_{\text{估值}},\qquad
+ \underbrace{\gap_A(x,y):=\max_i(Ay)_i-\min_j(x^\top A)_j\le s}_{\text{求策略}} .
+\]
+成功的估值给出一个包含 $v$、宽度为 $s$ 的区间。成功的策略对确定一个宽度至多为 $s$ 的区间，双方各自保证一个端点，对手采取任何纯行动都无法突破。两个端点依赖未知矩阵，仅凭策略未必能算出区间中点。联合任务要求在同一次运行中同时满足两项条件。
+
+\paragraph{查询代价。}
+固定而未知的收益矩阵有两类，条目分别属于 $\{0,1\}$ 或 $\mathbb Q\cap[0,1]$。每次查询返回一个条目的精确值。记 $C(A)$ 为停机前读取的不同地址数。估值、求策略和联合任务的查询量 $\QV,\QS,\QJ$ 分别是相应随机算法的 $\sup_A\E C(A)$ 的下确界。算法必须在每个输入上以至少 $2/3$ 的概率成功。计算免费，自适应批数不限。
+
+\paragraph{公开最优信息后仍有严格分离。}
+固定 $0<s<1/2$，估值的线性上界见早期预印本 \cite{QR}，也可由固定比较策略的遗憾界 \cite{TS} 推出。求策略方面，Goldberg 与 Roth \cite[推论 2.2]{GR} 给出 $O_s(n\log n)$ 的上界。这两种预算的指数都是一。若允许算法读完每个条目再选下一个，能否省掉整个对数因子？我们证明两类输入均满足
+\leadbound{\[
+ \QV=\Theta_s(n),\qquad
+ \QS=\Theta_s(n\log\log n),\qquad
+ \QJ=\Theta_s(n\log\log n).
+\]}
+\noindent 仅仅寻找一个可行点，就足以看出差别。即使公开精确值、一个最优行策略及其支撑上的全部行，仅求满足 $Ay\le(v+s)\mathbf1$ 的 $y$ 也要付出这个额外因子。已知最优值和对偶证书后，搜索的困难依然存在。
+
+\paragraph{模型约定。}
+先固定 $n\ge1$、输入类、任务和 $s$，再选算法。每一批是一份有限地址表，须在看到该批任何应答前确定。私有随机带的分布任意，与输入独立。对每个固定历史，下一批地址、停机决定及输出各坐标均为随机带的可测函数。算法在第一次决定停机时结束，在每个输入和每条随机带上都只运行有限批。除另有说明外，上界在每条执行路径上均限制查询量和批数。对数取自然底。
+
+\clearpage
+
+\subsection{统一查询界与最大分离}
+
+\begin{theorem}[估值与求策略的查询复杂度]\label{thm:main}
+对两类输入，固定 $0<s_0<1/2$。当 $n$ 充分大时，对所有 $0<s\le s_0$，记
+\[
+ F(n,s)=s^{-2}\log\!\left(1+\min\{ns^2,s^{-2}\log n\}\right).
+\]
+\noindent\textbf{策略与联合任务。}一致地有 $\QS=\Theta_{s_0}(nF(n,s))$ 且 $\QJ=\Theta_{s_0}(nF(n,s))$。
+对该范围内的每个 $n,s$，有联合算法在达到查询上界的同时只用 $O(1/s)$ 批。
+
+
+\noindent\textbf{单侧下界。}对每个 $s_0$，存在一族二元博弈，即使只要求给出满足 $\max_i(Ay)_i\le v+s$ 的列策略 $y$，下界在同一区间内仍然成立。
+博弈值 $v$、一个指定的最优行策略及其支撑上的全部行均已公开，且该族中同维数的实例共享这些信息。
+
+\noindent\textbf{估值与固定精度。}对每个固定的 $0<\alpha<1/2$，在 $n^{-\alpha}\le s<1$ 上一致地有
+$\QV=\Theta_\alpha(n/s^2)$。对每个固定的 $0<s<1$，
+$\QV=\Theta_s(n)$ 且 $\QS=\omega_s(n)$。
+对固定的 $0<s<1/2$，策略及联合任务的查询量均为 $\Theta_s(n\log\log n)$，用 $O_s(1)$ 批即可达到。
+\end{theorem}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\captionsetup{type=table}
+\centering
+\renewcommand{\arraystretch}{1.32}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+\textbf{容许误差} & \textbf{单独估值} & \textbf{策略或联合任务} & \textbf{足够的批数}\\
+\midrule
+固定 $0<s<1/2$ & $\Theta_s(n)$ & $\Theta_s(n\log\log n)$ & $O_s(1)$\\
+$s=1/\log n$ & $\Theta(n\log^2 n)$ & $\Theta(n\log^2 n\log\log n)$ & $O(\log n)$\\
+$s=n^{-\alpha}$ & $\Theta_\alpha(n^{1+2\alpha})$ & $\Theta_\alpha(n^{1+2\alpha}\log n)$ & $O_\alpha(n^{2\alpha/3}\log n)$\\
+\addlinespace[2pt]\midrule
+$s=\sqrt{\log n/n}$ & $O(n^2/\log n)$ & $\Theta(n^2\log\log n/\log n)$ & $O(n^{1/3}\log^{2/3} n)$\\
+$0<s\le C/\sqrt n$ & $O(n^2)$ & $\Theta_C(n^2)$ & $1$\\
+\bottomrule
+\end{tabular*}
+\caption{五种精度下的查询量。固定 $0<\alpha<1/2$ 和 $C>0$。末两行的估值栏仅列上界。最后一列给出达到联合查询界所需批数的上界。}\label{tab:regimes}
+\end{minipage}\par\medskip
+
+\paragraph{公式在何处切换。}
+最小值中的两项在 $s=(\log n/n)^{1/4}$ 处相等。容许误差高于该值时，取较小的 $\log(1+s^{-2}\log n)$。低于该值时，取 $\log(1+ns^2)$。当 $ns^2\le1$ 时，后者与 $ns^2$ 同阶，恰好抵消 $s^{-2}$，总查询量达到二次量级。
+
+\paragraph{最大分离比。}
+在表中第三行取 $s=n^{-1/4}$，估值与求策略分别需要 $\Theta(n^{3/2})$ 和 $\Theta(n^{3/2}\log n)$ 次查询。这已达到所有精度下最大代价比的量级。两类输入均满足
+\leadbound{\[
+ \sup_{0<s<1}\frac{\QS}{\QV}=\Theta(\log n),\qquad
+ \sup_{0<s<1}\frac{\QJ}{\QV}=\Theta(\log n).
+\]}
+\noindent \hyperref[sec:ratio-proof]{比值上界}由定理~\ref{thm:critical} 和~\ref{thm:centered} 推出。更一般地，若 $s\le s_0$ 且 $ns^2\to\infty$，则由命题~\ref{prop:general} 和定理~\ref{thm:main} 得 $\QS/\QV\to\infty$。
+\clearpage
+\subsection{求策略为何更难，怎样达到统一界}
+
+\paragraph{查询记录还留下哪些不确定性。}
+仅靠支撑大小无法推出查询下界。算法无需读取任何条目就能给出均匀分布。
+我们把\textbf{算法读过的位置}与输出分配的概率质量联系起来。
+以较小的 $s$ 为例，取充分小的常数 $c>0$，令
+\[
+ d=\left\lfloor c\,s^{-2}\log(1+\min\{ns^2,s^{-2}\log n\})\right\rfloor .
+\]
+第~\ref{sec:edge} 节的困难分布为每条随机行配一条互补行。
+大多数行的条目是公平硬币，少数隐藏行有 $8s$ 的偏置。当 $ns^2$ 充分大时，这个构造有两个性质。
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.7em,itemsep=4pt]
+\item \textbf{任何小列集都承载不了一半的概率质量。}
+以高概率，不存在能承载某个成功策略一半概率质量的 $d$ 元列集。
+为使结论同时覆盖所有输出，我们从候选策略抽样，再按多重集合计数。
+若按有序样本计数，接近二次查询量时就会丢掉所需的界。
+
+\item \textbf{再看一行中哪些条目没有被查询。}
+固定随机带与查询记录，合并对各副本和互补行的观测。若某一底层随机行只读了至多 $d$ 个比特，符合上述条件的策略就有超过一半的概率质量落在该行尚未读取的条目上。
+该行两种类型下的条件期望收益相差超过 $4s$。
+有了互补行，任一方向的误差都可能让某个偏离有利可图。
+对各个读取前缀统一控制似然比，就能证明仍有足够多的行可能带偏，算法难以同时通过检验。
+\end{enumerate}
+
+只以随机带和记录为条件，底层随机行仍然相互独立。
+对这条记录的确定输出检验质量条件，最后才加回矩阵不满足分散性质的概率。
+为使博弈值公开，我们增加指示行，给出一个固定的最优性证书。
+将配对列类上的约束求和，即可恢复隐藏实例所需的策略（第~\ref{sec:advice} 节）。
+
+\paragraph{如何控制所有偏离。}
+定理~\ref{thm:main} 的两个分支分别由两种算法达到。两个对数项在 $s=(\log n/n)^{1/4}$ 处相等。为简化证明，我们在 $s=n^{-1/4}$ 处切换算法。此时两项只相差常数因子。
+
+\noindent
+当 $s\ge n^{-1/4}$ 时，算法让权重跨阶段延续。
+每个阶段只抽一份随机位置列表，所有指定行动共用它。
+两个势函数分别控制误纳入和漏掉有利偏离的风险。
+第二个势函数只需对累计增益已经很大的行动计费，由此得到
+$\log(1+s^{-2}\log n)$ 这一尺度（第~\ref{sec:engine}--\ref{sec:screen} 节）。
+
+当 $s\le n^{-1/4}$ 时，将网格矩阵分别限制在已读行和已读列上。两局的值夹住网格矩阵的值，
+相应的对偶策略保证区间界对所有纯策略偏离成立。将两端各向外扩一个网格单位，就得到原矩阵上的保证。在线学习器只需与同一混合策略在所有已读向量上的\emph{最低}收益比较。
+当 $1\le T\le n$ 时，累计误差为 $O(\sqrt{T\log(\mathrm e n/T)})$，
+得到 $\log(1+ns^2)$ 这一尺度。附录~\ref{sec:batch} 在每步为双方各预读两个候选行动，
+再用相对熵控制延迟观测的代价。第~\ref{sec:unify} 节合并两种上界。
+
+
+
+\paragraph{只需估计一个数。}
+估值时，只要按照双方各自固定的最优策略加权，控制对弈中的平均误差即可。
+算法可以不去逐一排除所有有利偏离。相应的下界要应对一种自适应策略，即算法先读一行，
+然后才找出信息量大的列，再回头补读这一行。第~\ref{sec:vm} 节对两种行偏置分布进行矩匹配 \cite{WY}，
+逼近\emph{完整查询记录}的似然。定义在列后验概率上的势函数控制补读带来的信息增量。
+\clearpage
+\subsection{最大分离为何止于一个对数因子}\label{sec:ceiling}
+
+达到最大分离量级的精度远不止 $s=n^{-1/4}$。固定 $0<\beta\le 1/4$，取
+\[
+ n^{-1/2+\beta}\le s\le n^{-\beta}.
+\]
+$F$ 中参与取最小值的两项均至少为 $n^{2\beta}$。因此当 $n$ 充分大时，在整个区间上，求策略的代价都至少是估值的 $c\beta\log n$ 倍，其中 $c>0$ 为绝对常数（见\hyperref[sec:ratio-band]{区间证明}）。当精度逼近求策略需要二次查询的临界点时，两者的比值是否还会继续增大？
+
+记 $x=ns^2$、$B=\min\{n^2,n/s^2\}$。定理~\ref{thm:critical} 与~\ref{thm:centered} 分别给出
+\[
+ \QJ=O\!\left(B\log(2+x)\right),\qquad
+ \QV=\Omega\!\left(B\,\frac{\log(2+x)}{\log n}\right).
+\]
+约去公共因子就得到对所有 $0<s<1$ 成立的 $O(\log n)$ 上界（第~\ref{sec:ratio-proof} 节）。这一证明无需先求出 $x=1$ 时估值代价的精确阶。
+
+\paragraph{估值下界的障碍。}
+设隐藏的行偏差为 $b_i$，列乘子为 $u_j$。给定二者，格子 $(i,j)$ 的二元收益均值为 $1/2+b_i u_j$。将列乘子中心化后，识别哪些列有信息也要付出代价。匹配行偏差的前 $L$ 阶矩能让短的单行观测难以区分。但算法可以先读别处，找出有用的列，再回头检查先前读过的行。如果每次都按可能的最大偏差计费，就会损失多个对数因子。
+
+\paragraph{控制读过的偏差平方和。}
+对一条路径上读取的不同格子集合 $S$，记 $h=\sum_{(i,j)\in S}b_i^2$。只需在两种原始输入分布下控制这个量。分析第 $i$ 行时，按其余各行累计的代价截停实验。比较该行偏差 $b_i$ 两种取值下的叶子概率时，借助偏差取二者中点时的叶子概率，限制算法对罕见行的偏好。普通行的每次读取只需计入 $s^2$ 量级的代价。
+
+\paragraph{先在加权记录上比较，再去掉权重。}
+选取合适的 $H$，给每个叶子的检验值乘以 $(1-h/H)_+^4$。每次只改变一行偏差 $z$，此时累计量为 $h_0+mz^2$，其中 $m$ 是该行的读数。若 $h_0\ge H$，这个叶子的贡献恒为零。否则，在 $|z|\le r$ 上以四次幂代替正部的四次幂，误差至多为 $(nr^2/H)^4$。替换后得到解析表达式，可以用矩匹配控制。即使将误差沿全部 $n$ 次换行求和，总量仍很小。最后仅在两个端点各去掉一次权重。完整证明见附录~\ref{sec:centered}。
+
+\paragraph{最后一个对数因子从哪里来。}
+在构造适用的区间内，取 $D=\log(2+x)$、$L=\lceil40\log n\rceil$，每列独立地以概率 $\theta=\Theta(D/x)$ 被标记。内层插值节点压低大偏差的出现概率，外层节点则让我们在 $r=\Theta(sL/D)$ 的半径内匹配 $L$ 阶矩。要将似然比较中的指数控制在 $\log n$ 以内，允许的偏差平方和量级为
+\[
+ H\asymp\frac{\log n}{r^2\theta}\asymp\frac{nD}{\log n}.
+\]
+普通行由此可读 $H/s^2$ 量级的条目。中点比较保证罕见行也不会消耗过多预算。当 $x\le\sqrt n$ 时，沿所有行累加的多项式替代误差 $n(nr^2/H)^4=O(\log^{12}n/n)$ 趋于零。这就解释了即使需要逐行替换全部 $n$ 行，取四次幂仍已足够。
+\clearpage
+\subsection{每轮只观察一个带噪收益，结论怎样变化？}\label{sec:lastlog}
+
+设两名学习者每轮只能观察彼此的行动和一个带噪收益。重复同一行动对还要花一轮，即使读遍所有位置，也未必能判断该如何出牌。这时，精确查询模型中的哪些结论仍然成立？
+
+\paragraph{衡量实际出牌所用的策略。}
+采用 Zhang~\cite{Zhang} 的可观测行动模型。面对固定的未知矩阵 $M\in[-1,1]^{n\times n}$，行方最小化，列方最大化。双方都能看到本轮抽到的行动对，并观察同一个有界随机收益，其条件均值等于所选条目。记 $N(n,s,\rho)$ 为双方在指定轮次使用间隙至多为 $s$ 的混合策略、成功概率至少为 $1-\rho$ 时，事先所需的最少观测轮数。目标和启用策略的时刻均预先指定。此后双方可以一直沿用这对策略。
+
+\paragraph{单个预定目标的紧界。}
+固定 $0<s_0<1/2$。附录~\ref{sec:observed} 证明，对所有 $0<s\le s_0$ 和 $0<\rho\le1/3$，一致地有
+\leadbound{\[
+ N(n,s,\rho)=\Theta_{s_0}\!\left(
+ \frac n{s^2}\left[\min\{\log n,\log(1+s^{-2}\log n)\}
+                      +\log(1/\rho)\right]\right).
+\]}
+在常数置信度下，固定 $s$ 时仍需 $\Theta_s(n\log\log n)$ 轮，与精确查询同阶。而在 $s=n^{-1/2}$ 处则需要 $\Theta(n^2\log n)$ 轮。若预算为 $b=\lceil n^{1+\beta}\rceil$，其中 $\beta>0$ 固定，最优间隙的量级为 $\sqrt{n\log n/b}$。
+
+\paragraph{为何不能只把困难实例的信号缩小。}
+学习者可以自适应地集中反复观测少数位置，还能根据结果决定何时转向。我们必须控制最终有多少个隐藏比特变得容易辨认。每个比特的后验均值都是鞅，累加其增量平方的期望，就能控制这类比特的总数。再用第~\ref{sec:edge} 节的概率质量分散论证，便知对许多行而言，仍有很大一部分策略概率落在难以辨认的比特上。
+
+\paragraph{为何带噪时仍能筛查。}
+双方利用公开行动探测偏离增益。直接对所有标签取并集界，会多付一个完整的对数因子。我们只在某个标签的真实累计增益首次越过阈值时，将它列入分析名单。能越过阈值的标签很少。给定越过时的历史，后续的新观测可以控制漏检概率。这一上界允许目标轮次之前自由探索。如何在同一次运行中，对所有时刻给出持续下降的最优保证，仍是另一个问题。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{目标间隙} & \textbf{精确条目查询次数} & \textbf{带噪观测轮数}\\
+\midrule
+固定 $0<s<1/2$ & $\Theta_s(n\log\log n)$ & $\Theta_s(n\log\log n)$\\
+$s=n^{-1/4}$ & $\Theta(n^{3/2}\log n)$ & $\Theta(n^{3/2}\log n)$\\
+$s=\sqrt{\log n/n}$ & $\Theta(n^2\log\log n/\log n)$ & $\Theta(n^2)$\\
+$s=n^{-1/2}$ & $\Theta(n^2)$ & $\Theta(n^2\log n)$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent 两列均要求以概率 $2/3$ 得到达标的策略对。最后两行显示了两种观测方式的代价差异。
+\clearpage
+\subsection{查询界还能解决哪些问题}
+
+\paragraph{线性预算在什么条件下足够。}
+Fearnley 与 Savani \cite[第 8 节]{FS} 提出固定精度纳什均衡的随机查询下界问题，
+并询问其两种具体算法的近似保证是否需要 $n\log n$ 量级的查询。
+对收益位于 $[0,1]$ 的一般双矩阵博弈，在每个输入上的成功率至少为 $2/3$ 时，
+这两个问题分别得到如下回答。
+
+\begin{itemize}[leftmargin=1.5em,itemsep=4pt]
+\item 固定 $0<\varepsilon<1$，求 $\varepsilon$-纳什均衡或
+$\varepsilon$-粗相关均衡的查询量恰在 $\varepsilon\ge1/2$ 时为 $\Theta_\varepsilon(n)$。
+低于 $1/2$ 时为 $\omega_\varepsilon(n)$，低于 $1/4$ 时至少为 $\Omega_\varepsilon(n\log\log n)$。
+\item 固定 $0<\xi<1/2$，求 $((3-\sqrt5)/2+\xi)$-纳什均衡或
+$(1/2+\xi)$-良支撑纳什均衡都只需 $O_\xi(n\log\log n)$ 次查询。
+在文献 \cite[第 6--7 节]{FS} 中，良支撑保证对一般博弈为 $2/3+\xi$，对二元博弈为 $1/2+\xi$。故在固定正余量和常数成功率下，这两个保证都不可能有 $n\log n$ 量级的匹配下界。
+\end{itemize}
+
+下界利用了常和子类 $(A,1-A)$ 中的恒等式。双方各自改成最佳固定行动的收益增量之和，
+恰等于两个边缘策略的鞍点间隙。上界把求策略算法作为子程序，
+其中一次求解把少量候选行与\emph{全部}列组成受限博弈。
+这就省去了把抽样支撑与对手所有行动逐项交叉查询的开销。
+附录~\ref{sec:bimatrix} 给出证明及与文献 \cite{FGGS,DFM,Liu} 的比较。更小近似误差下的一般最优阶仍待确定。
+
+\paragraph{公开一个最优解，搜索是否还会很难。}
+考虑通过邻接查询给出的图，已知顶点划分为一个团和一个独立集。
+给顶点赋非负权，使每个闭邻域的总权重至少为一。
+固定 $0<\varepsilon<1$，即使图的直径为二且已给出最小支配点对，两种任务的查询代价仍有差异
+\[
+\begin{array}{ll}
+ \text{按因子 }1+\varepsilon\text{ 估计最小总权重}
+    & \Theta_\varepsilon(n),\\
+ \text{按因子 }1+\varepsilon\text{ 构造可行赋权}
+    & \Theta_\varepsilon(n\log\log n).
+\end{array}
+\]
+即使公开精确的分数最优值、最优对偶打包及其支撑点的所有邻域，构造下界仍成立。
+附录~\ref{sec:graph} 还给出了构造任务的全精度查询曲线。
+归约为每条约束设置四个副本，即使解在辅助顶点上分配了权重，也能在不探查新边的情况下解码。
+在 $0<\varepsilon\le\varepsilon_0<1$ 上，最大代价比同样为 $\Theta_{\varepsilon_0}(\log n)$。
+
+\paragraph{提高置信度需要多少查询。}
+固定 $0<s<1/2$，若将容许的失败概率从 $1/3$ 降至 $\delta=1/\log n$，估值和求策略的代价就\emph{都}达到 $\Theta_s(n\log\log n)$。当失败概率为多项式的倒数时，两者均升至 $\Theta_s(n\log n)$。附录~\ref{sec:confidence} 给出\hyperref[sec:confidence-ratio]{完整比值公式}。对前述两种一般博弈算法，若要求达到文献 \cite[第 6--7 节]{FS} 原有的失败率，相应比较仍然开放。
+\clearpage
+\subsection{增加查询预算能节省多少轮}
+固定 $0<s<1/2$，取充分大的常数 $C_s$。表~\ref{tab:budgets} 比较三种预算。
+\par\medskip\noindent\begin{minipage}{\linewidth}\captionsetup{type=table}\centering
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{查询预算} & \textbf{估值所需批数} & \textbf{求策略所需批数}\\
+\midrule
+$C_s n$ & $\Theta_s(\log^* n)$ & 预算不足\\
+$C_s n\log\log\log n$ & $\Theta_s(1)$ & 预算不足\\
+$C_s n\log\log n$ & $\Theta_s(1)$ & $\Theta_s(1)$\\
+\bottomrule
+\end{tabular*}
+\caption{固定精度下，三种查询预算对应的批数。}\label{tab:budgets}
+\end{minipage}\par\medskip
+\noindent 这三种预算都属于 $n^{1+o(1)}$，但定理~\ref{thm:rounds} 和定理~\ref{thm:main} 能将它们区分开。定理~\ref{thm:bridge} 还刻画对精度的依赖。定理~\ref{thm:curve} 与~\ref{thm:window} 给出按预算指数衡量的结果。
+
+\paragraph{粗精度下的策略。}
+$\log^{(j)}$ 表示迭代 $j$ 次对数，$\log^*$ 表示迭代取对数直至结果不超过一所需的次数。 固定整数 $L\ge1$，当 $1-1/L<s<1-1/(L+1)$ 且精度固定时，
+策略和联合任务的代价为 $\Theta_s(n\log^{(L+1)} n)$。第~\ref{sec:stairs} 节单独处理跳点。
+
+\subsection{与已有工作的关系}
+
+\paragraph{从轮数到条目数。}
+我们的预印本 \cite{QR} 给出了固定精度的轮数曲线、近线性端点和线性估值算法（附录 A，第 7 页）。端点的估值算法来自早期稿 \cite[第 4.2 节]{companion}。仅凭预算指数分不清表~\ref{tab:budgets} 中的三种代价。本文确定不限批数时的策略代价、它对精度的依赖以及相对估值的最大分离。
+
+\paragraph{条目查询下界要排除哪些可能。}
+经典上界为 $O(ns^{-2}\log n)$ \cite{GK,GR}。仅有支撑大小下界 \cite{KY} 无法排除直接猜测大支撑的算法。Ben Daniel \cite[定理 A.1 和 A.3]{BD} 分别研究竞赛图博弈中的自适应查询和与输入无关的安全策略候选。前者的界在线性预算下失去约束力。后者的构造中，给出的最优策略所用两行在隐藏列上和为一，在其余列上和为二。公开这两行就能找出应当均匀混合的最优列集。本文的公开行在整个困难族中完全相同。相关分批检验见文献 \cite{GS,AA}。
+
+\paragraph{其他反馈模型。}
+Maiti、Jamieson 与 Ratliff \cite{MJR} 的较弱带噪任务仍须返回收益接近博弈值的策略对，本文估值仅输出一个数。均值策略的间隙保证 \cite[式 (2)]{Ito} 也有别于实际输出的保证。取 $A=I_2$，两组同编号纯策略对的间隙都为一，但等概率选一组时，边缘策略的间隙为零。Zhang \cite{Zhang} 给出同时覆盖所有时刻的保证，附录~\ref{sec:observed} 固定一个目标。
+
+矩阵向量乘法查询 \cite{KOS,Tsu,WF} 的计费方式不同。在二元矩阵上取 $x_j\propto 3^{-j}$，只需一次精确乘积 $Ax$ 就能用三进制展开恢复每个条目。
+
+\paragraph{在线学习。}
+取损失 $\mathbf1-v_t$，引理~\ref{lem:critical-online} 使用文献 \cite[式 (1) 和命题 4]{BGM} 的 max-regret 比较基准和极小极大表述。我们给出单纯形上显含 $n/T$ 的紧界。离线稀疏化 \cite{Boost} 也出现类似的对数项，但 SparsiBoost 先训练 $T\lceil\log n/\log(2+n/T)\rceil$ 个分类器再压缩到 $T$ 个。本文计入获取过的每个向量。

@@ -1,0 +1,42 @@
+\clearpage
+\subsection{有公开信息时的轮数下界}\label{sec:public-rounds}
+
+下面证明定理~\ref{thm:curve} 的最后一项。取第~\ref{sec:advice} 节相同的 $K$ 和公开列类。
+忽略这些信息即得上界。对下界，令 $\sigma=Ks$。若 $\sigma>1/8$，
+所求表达式至多为 $8K$，而第~\ref{sec:advice} 节已经排除了零查询。
+否则在附录~\ref{app:curve-lower} 中取精度 $\sigma$ 和指数 $a$ 对应的 $h,L$。
+记 $P=hL+1$、$\delta=1/(2hP)>\sigma$。取该处的有理\emph{强实例} $A$，令
+\[
+ G=\bigl((3/2+\delta)\mathbf1\mathbf1^\top-A^\top\bigr)/K .
+\]
+元素都在 $[0,1]$ 中，且 $\val(G)=(3/2+\delta-\val(A))/K\le1/K$。
+使用附录~\ref{app:curve-lower} 的二元展开，分母取 $d=2hPK$。
+在 $K$ 个类中重复展开后的列集，并加上公开的指示行。将极小化混合均分到各类即可证明值为 $1/K$。
+底层维数为 $Pm^L$，取满足 $(K+1)dPm^L\le n$ 的最大 $m$，再按第~\ref{sec:advice} 节补齐。这样就为新增行留出了空间。
+
+\paragraph{解码要求隐藏行具有正质量。}
+将成功输出的各副本合并，再投影二元块，得到 $A$ 上的行策略 $x$。
+面对 $G$ 每条原行的均匀提升，收益至多为 $1/K+s$。
+故 $x^\top A\ge(1/2+\delta-Ks)\mathbf1^\top$。
+在 $A$ 中，终端列的均匀混合面对 $x$ 的收益为 $1/2+x(z_h)/(2h)$，
+故 $x(z_h)\ge\gamma$，其中 $\gamma=2h(\delta-Ks)>0$。
+
+\paragraph{模拟。}
+设最坏输入期望预算为 $Q$。缓存重复查询，若某批会使不同地址总数超过 $B=\lceil12Q\rceil$，在该批前中止。
+固定随机带。若当前历史已无满足承诺的补全，则以固定输出停止。停机后用空批次补至 $hL$ 轮。
+每个二元地址至多需要一个底层有理条目。即使所问的比特恰好掩盖了分歧，
+仍按底层条目首次分歧计数。
+在 $hL$ 轮内，附录~\ref{app:curve-lower} 的模拟器产生分歧的概率至多为
+$B/m^{L+1}$。终端位置均匀且独立于模拟输出，而模拟输出至多在
+$1/\gamma$ 个位置上放置至少 $\gamma$ 的质量。不以未发生分歧为条件，对随机带平均得到
+\[
+ \frac{7}{12}\le\frac{B}{m^{L+1}}+\frac{1}{\gamma m^L}.
+\]
+由马尔可夫不等式，在每个困难输入上，成功且原费用至多为 $B$ 的概率至少为 $7/12$（若 $Q=0$ 则显然）。
+由 $n=\Theta_{h,L,K}(m^L)$，对充分大的 $n$ 得到 $Q=\Omega_{h,L,s,K}(n^{1+1/L})$。
+由于 $1/L>a$，给定的预算指数要求轮数严格超过 $hL$。附录中的选参满足
+\[
+ hL\ge\frac{1}{24\sqrt{\sigma\max\{\sigma,a\}}}
+     \ge\frac{1}{24K\sqrt{s\max\{s,a\}}}.
+\]
+结论得证。

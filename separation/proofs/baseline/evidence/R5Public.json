@@ -1,0 +1,24 @@
+{
+  "source_sha256": "1a67a38c295d3ce4279204ee6f5d0e66b1c84097c48472c02ac36eef8c70b593",
+  "imports": {
+    "Edge2AdviceCoarse": "957d71d450f527b8203fdfc13ddb8380e050ad5e20f5da58343ef82a11c0728e"
+  },
+  "object_sha256": "dd7cf770cf07b5c100994b5813c32bfac1176703e8e0f6f5f2c62f4b8275e482",
+  "log_sha256": "946a11bbc73f9da33695a03153e2e38ccbcb4437cd2fcc39f3d571d6e0dff209",
+  "axioms": {
+    "PublicRounds.cost_map": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.promise_copy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.security_copy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

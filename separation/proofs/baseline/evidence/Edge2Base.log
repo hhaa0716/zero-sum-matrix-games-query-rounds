@@ -1,0 +1,2 @@
+'Edge2.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.productE' depends on axioms: [propext, Classical.choice, Quot.sound]

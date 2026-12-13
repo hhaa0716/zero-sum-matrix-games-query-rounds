@@ -1,0 +1,3 @@
+'Unified.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]

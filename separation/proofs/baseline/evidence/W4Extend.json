@@ -1,0 +1,25 @@
+{
+  "source_sha256": "b5ca0c1ac22ed61a0edbed3be37d8a2e6f5caae0ea388ae67306fe0bedc3a4d0",
+  "imports": {
+    "W4Frame": "12096ddc24cc5406a99f90058d139f1f26e10df2af69bdde2bd927cd9a5acb34"
+  },
+  "object_sha256": "12921b6b6123566004213b33bafc319f05c0e2e0893cb4b70a27d54602bfd044",
+  "log_sha256": "d831b2f0428f0f1c30f73ce53c91c1303660a23fa0e060a44ce9f5923fb81831",
+  "axioms": {
+    "Thin.Frame.grow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Frame.causal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Frame.paid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

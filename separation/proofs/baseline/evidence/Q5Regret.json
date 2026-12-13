@@ -1,0 +1,25 @@
+{
+  "source_sha256": "6acb349e2521add03336a06f95d02ddd70de05921c4acafe4facaf9de9171ea8",
+  "imports": {
+    "Batch2Randomized": "ef0ea5490583ba3b34db2d6009013f77a05181e640d2473ebe13936bbb095fdf"
+  },
+  "object_sha256": "0caa71afbd32479798fef08682ac2ded8150018878a589eea261a178c082576a",
+  "log_sha256": "98b9f594cf619acce9f599012b5d1b54310b14788b15bfc5ba69749c366dff6a",
+  "axioms": {
+    "Review.PaperOnline.benchmark_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.PaperOnline.lemma9": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.PaperOnline.proposition21": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

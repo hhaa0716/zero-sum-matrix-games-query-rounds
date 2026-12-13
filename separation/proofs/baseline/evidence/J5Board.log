@@ -1,0 +1,3 @@
+'J5Hard.maxrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'J5Hard.mincol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'J5Hard.localize' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,17 @@
+{
+  "group": [
+    "R5EvenLower",
+    "R5EvenZero",
+    "R5Every",
+    "R5Models",
+    "R5Stairs"
+  ],
+  "keys": {
+    "R5EvenLower": "c1b5934fb5691040ea126943af9e8242caabb25a04e47817c4c38fc8313cec34",
+    "R5EvenZero": "518cdd862e171b871d34cc9178c683aae7e19d948a73332ce5ffb410d7701dae",
+    "R5Every": "00d96097ec266af7b6f20a6b12a25b67082393ee34f91fcc2cae3f57193cef36",
+    "R5Models": "46ec41242911ee7e5f79da893e77fb4e96d97a9d33f5e3f1dd7e470212e7dab7",
+    "R5Stairs": "e36fc53bf66daa796287e12ac8026d2c372bae07570626e40048d7c6c66c137c"
+  },
+  "log": "6b6f5a24ba891c0e6219e973efe40c6d0edcb24293a1b03633794808fce4d464"
+}

@@ -1,0 +1,2 @@
+'Batch2.Lot.correction_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.Lot.ordinary_mem' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+'Complexity.nash_to_cce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.cce_spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.general_to_cce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.cce_sumGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.cce_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.cce_superlinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.cce_loglog' depends on axioms: [propext, Classical.choice, Quot.sound]

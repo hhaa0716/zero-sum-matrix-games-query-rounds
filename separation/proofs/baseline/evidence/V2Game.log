@@ -1,0 +1,4 @@
+'Matched.lowValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matched.highValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matched.weakFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matched.strongFixed' depends on axioms: [propext, Classical.choice, Quot.sound]

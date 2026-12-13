@@ -1,0 +1,20 @@
+{
+  "source_sha256": "6a7cb336f29d16f2ac62eaa7451199434c31f906610c6f6e3e319dd04b2b265f",
+  "imports": {
+    "Edge2Potential": "d490026744b50a7b0c78b38a0a283bfa184119523ee3738eaab1857549083381"
+  },
+  "object_sha256": "5fb5f0a3853f1927fa9e6e0d77a12cac48382e28dc3159da3850a0ba982e152d",
+  "log_sha256": "b7a4b0be7ad537f0ce2306bd6d8c612cc77d8dd0706bdb5fcbe42598ca42b593",
+  "axioms": {
+    "Edge2.tiltedChance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.rowChance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+'PaperChecks.lemma22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperChecks.lemma23' depends on axioms: [propext, Classical.choice, Quot.sound]

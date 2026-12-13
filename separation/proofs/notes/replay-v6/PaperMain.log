@@ -1,0 +1,66 @@
+PaperFifth.ratio {s0 : ℝ} (h0 : 0 < s0) (h1 : s0 < 1 / 2) {σ : ℕ → ℝ} (good : ∀ᶠ (n : ℕ) in atTop, 0 < σ n ∧ σ n ≤ s0)
+  (speed : Tendsto (fun n => ↑n * σ n ^ 2) atTop atTop) (D : InputClass) (t : BinaryReduction.WholeWindow.Task)
+  (ht : t = Task.gap ∨ t = Task.both) : Tendsto (fun n => Q n D t (σ n) / Q n D Task.value (σ n)) atTop atTop
+'PaperFifth.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperFifth.interval {n : ℕ} [NeZero n] (A : MatrixInput n) (x y : HiddenPath.Search.Mixed (Fin n)) :
+  (low A x ≤ gameValue fun i j => ↑(A i j)) ∧ (gameValue fun i j => ↑(A i j)) ≤ high A y
+'PaperFifth.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperFifth.sameRun {n : ℕ} [NeZero n] (A : MatrixInput n) (s z : ℝ) (x y : HiddenPath.Search.Mixed (Fin n)) :
+  Good A s Task.both (z, x, y) ↔ |z - gameValue fun i j => ↑(A i j)| ≤ s / 2 ∧ high A y - low A x ≤ s
+'PaperFifth.sameRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperFifth.exportJoint {n : ℕ} [NeZero n] {D : InputClass} {s q : ℝ} {R : ℕ} (h : Complexity.Exact n D s R q) :
+  delivered n D s R q
+'PaperFifth.exportJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperFifth.normalize (n : ℕ) (s : ℝ) : ↑n * Thin.paperF n s = price n s
+'PaperFifth.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperFifth.uniform {s0 : ℝ} (a : 0 < s0) (b : s0 < 1 / 2) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in atTop,
+        ∀ [inst : NeZero n] (D : InputClass) (s : ℝ),
+          0 < s →
+            s ≤ s0 →
+              (∀ (t : BinaryReduction.WholeWindow.Task),
+                  t = Task.gap ∨ t = Task.both → ∀ (q : ℝ), terminates n D t s q → c * price n s ≤ q) ∧
+                ∃ R, ↑R ≤ 10 ^ 10 / s ∧ delivered n D s R (10 ^ 17 * price n s)
+'PaperFifth.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperFifth.realValues (n : ℕ) [NeZero n] {s : ℝ} (hs : 0 < s) (ht : s < 1) :
+  Bandit.RealInput.Estimates n s ⌈1000000 * ↑n / s ^ 2⌉₊ (3000003 * min (↑n ^ 2) (↑n / s ^ 2))
+'PaperFifth.realValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PaperFifth.low : {n : ℕ} → [NeZero n] → MatrixInput n → HiddenPath.Search.Mixed (Fin n) → ℝ :=
+fun {n} [NeZero n] A x => univ.inf' ⋯ fun j => ∑ i, x.weight i * ↑(A i j)
+def PaperFifth.high : {n : ℕ} → [NeZero n] → MatrixInput n → HiddenPath.Search.Mixed (Fin n) → ℝ :=
+fun {n} [NeZero n] A y => univ.sup' ⋯ fun i => ∑ j, y.weight j * ↑(A i j)
+def PaperFifth.delivered : (n : ℕ) → [NeZero n] → InputClass → ℝ → ℕ → ℝ → Prop :=
+fun n [NeZero n] D s R q =>
+  ∃ Ω x m μ,
+    IsProbabilityMeasure μ ∧
+      MeasurableSingletonClass Ω ∧
+        ∃ ask out,
+          ∀ (A : MatrixInput n),
+            Allowed D A →
+              (∀ (w : Ω), ↑(#(addresses (observe ask R A w))) ≤ q) ∧
+                3 / 4 ≤
+                  μ.real
+                    {w |
+                      have o := out w (observe ask R A w);
+                      |o.1 - gameValue fun i j => ↑(A i j)| ≤ s / 2 ∧ high A o.2.2 - low A o.2.1 ≤ s}
+def PaperFifth.price : ℕ → ℝ → ℝ :=
+fun n s => ↑n / s ^ 2 * log (1 + min (↑n * s ^ 2) (log ↑n / s ^ 2))
+def Paper01.NearModel.Good : {n : ℕ} →
+  [NeZero n] → MatrixInput n → ℝ → (t : NearModel.Task) → NearModel.Output t n → Prop :=
+fun {n} [NeZero n] A ε x x_1 =>
+  match x, x_1 with
+  | NearModel.Task.gap, (x, y) =>
+    fullGap (fun i j => ↑(A i j)) (Upper.OutputMatch.upperModelStrategy x) (Upper.OutputMatch.upperModelStrategy y) ≤ ε
+  | NearModel.Task.ordinary, (x, y) => HiddenPath.Search.OrdinaryNash (fun i j => ↑(A i j)) x y ε
+  | NearModel.Task.value, v =>
+    |(have this := v;
+          this) -
+          gameValue fun i j => ↑(A i j)| ≤
+      ε
+def Paper01.Upper.IntervalSolver.gameValue.{u_1, u_2} : {I : Type u_1} →
+  {J : Type u_2} → [Fintype I] → (I → J → ℝ) → ℝ :=
+fun {I} {J} [Fintype I] A => sSup {l | ∃ x, Upper.IntervalSolver.lower A x l}
+def Bandit.steps : ℕ → ℝ → ℕ :=
+fun n s => ⌈1000000 * ↑n / s ^ 2⌉₊

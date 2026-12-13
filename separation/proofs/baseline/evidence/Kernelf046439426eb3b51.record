@@ -1,0 +1,27 @@
+{
+  "group": [
+    "Batch2Program",
+    "Batch2Proposal",
+    "Batch2Raw",
+    "Batch2Realize",
+    "Batch2Replay",
+    "Batch2Reward",
+    "Batch2Route",
+    "Batch2Samples",
+    "Batch2Scale",
+    "Batch2Scene"
+  ],
+  "keys": {
+    "Batch2Program": "3b20f24ac85da631d3e4764bc6afb9ec6dda36cd78b5d077ce3a4458dee03953",
+    "Batch2Proposal": "073480db693cc45ae20f930f309c832ed0e5393078798bafddc306e697e25818",
+    "Batch2Raw": "f33bc907e9835d8afda9f0f72d85fa3bbfa23577236c85bd0543954285abf542",
+    "Batch2Realize": "c8ee3ed716bd15bf306d3d81714ae0518b07493b5c9335c95d29aece575279ca",
+    "Batch2Replay": "a5d5df551a5ba375407b5dcd208abb356168a4dabdf62f48e97279bde2a293a1",
+    "Batch2Reward": "69eac29260fc87d93e86346055e0ddb9f92d69724897e6352d98d3f2993f9745",
+    "Batch2Route": "b9c11447a45f2f598fd7397aa2737fb51994858dfe4fe43e043eaca2464897d9",
+    "Batch2Samples": "d51088ff280d2c32e5b0ae9aee151e146d90efcbe393e1bac99dd6c982965dc9",
+    "Batch2Scale": "382c99636930078881c29e42407c3e558d08c47f59ceaff2c79ff4ae5aed48de",
+    "Batch2Scene": "c7c176a7f4b9a47c3d6baa6b93cc813211db69420126df2dcf79ffc98c21b74a"
+  },
+  "log": "002d5e5b6a9d60c4733a2817fd062c1a68abfe72fe078f23b1a0f1f323ea5bec"
+}

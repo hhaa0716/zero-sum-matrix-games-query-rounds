@@ -1,0 +1,3 @@
+'Edge2.Advice.sendE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.Advice.sendDist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.Advice.bothDist' depends on axioms: [propext, Classical.choice, Quot.sound]

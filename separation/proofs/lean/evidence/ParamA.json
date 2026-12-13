@@ -1,0 +1,9 @@
+{
+  "source": "d6c34336557cca98b1397571190af65fb6a13e6ba56c441737bc79fdd8063cd5",
+  "imports": {
+    "PriSize": "3379bc6059b636ede4940f1a7dbda947b938bb0483cc7a7d84815c385120f35d",
+    "RateScaleBase": "07e73187aff111c8af1f621a7d237ccdbdfccd5e1aea58f178e9a44b5765b44d"
+  },
+  "object": "69fa55d2beeb4838257eaf4ca3b60d82aed4e55b511ea24ee043a747b54c95bf",
+  "output": "9c9a4ba7194e057dbf190f4bbaed9c5f483d08d3640af31c040cc049d4932a4e"
+}

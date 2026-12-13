@@ -2,3 +2,4 @@
 /paper/zh/build/
 __pycache__/
 .lake/
+/separation/source/build/

@@ -1,0 +1,21 @@
+{
+  "source_sha256": "918f19c5910ad73b2e20a67af5e6cb2e21dd68c0bb27c88add8e0add4ec16820",
+  "imports": {
+    "B6Polynomial": "b9a72b57ae3d930e2d84ce7a3360afd0329e1b93a4c929881405c6b6b4bea9a8",
+    "W4Choice": "d1b71c714457e4199f71bf4d1a475768a3cda2c8e18e0dab700205b309d2f617"
+  },
+  "object_sha256": "00c235c1a33d5e3a49d7ceac2fd842387b2280de15d6f66cca8905c2e90b89ff",
+  "log_sha256": "e5e2b4631dff4df6eba4dbf314cd6d73ab539d4c2c9a94cb28b38be66b5264bc",
+  "axioms": {
+    "Thin.batched_pathwise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.batched": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "source_sha256": "2992e20e53be19f0a77c2bd61f34cf9f8e8db95ac2d7800f0bb09de0ecd472cd",
+  "imports": {
+    "R5Charges": "9ad098bfff725fc14cbd6f9bd532e2096f85717dcd1ffd3259eb19f6fe891397",
+    "R5Supply": "016c1173bc9163e9680e6e6699dad92628ba6fd4c3e04b9bdca707f0161fe668"
+  },
+  "object_sha256": "aad0984203329b78e49109640e15725ee00e0ae7158fbeabd16cd25969760ef4",
+  "log_sha256": "4a8d25b2cf0e127d55329d947c01760ff7aa34635472b3fac15e6572f7ec584f",
+  "axioms": {
+    "Review.Fine.Settings.assembled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.parametersC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "source_sha256": "d8d77f9e35a4db55ab1d915a88bdc1f3d9535b2e655fdcba7d8ba5e15484f4dc",
+  "imports": {
+    "W4Base": "0e22c6100508a35663977ac5eeb786bdeb02f34af07efa608d439d138366baef",
+    "Z3Progress": "e7767dbd0f31a2b921c54ccecec52433cad09037519bc3df212c1006627089bb"
+  },
+  "object_sha256": "faddfe55ba7ba0ffb773711aa52460c6801d9ddfdc328069cfb990d78f90eb45",
+  "log_sha256": "2228da04dcc5db854ed3e1340e90231256969ddceda09459c4e962360d29c45a",
+  "axioms": {
+    "Thin.Reach.average": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.back": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "source_sha256": "093d71f6675a961293c8aa737bb3fdbe9823f36d77f292346adbbf209f87cc1b",
+  "imports": {},
+  "object_sha256": "44f9aff0531b6a539c908b793340f60e949ff6dad0050001788b18debd867721",
+  "log_sha256": "20844195971cda4dd3df83cd07ba007245a2f4e2b13ddb7ade27c58cd0576dcc",
+  "axioms": {
+    "Edge2.independent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.productE": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

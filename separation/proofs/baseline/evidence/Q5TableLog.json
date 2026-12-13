@@ -1,0 +1,20 @@
+{
+  "source_sha256": "546351922cf58e560b275e6a110dda3c8a8acc56854de23af7370e6d4aa01eda",
+  "imports": {
+    "Q5Table": "fa63d54d900506026e17f6d12c542a0df7b2c7c91e5a74ccf4cea1c73eeda283"
+  },
+  "object_sha256": "81253c7cd64c6819b4f868883fcce19bddd76541aa5a762e36954418fff5d6d9",
+  "log_sha256": "e9b4fc404a0c4b94d662ded75955656ac8236bb40adb4bb6357cfe893a2cf401",
+  "axioms": {
+    "Review.Rows.logarithmic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Rows.quadratic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

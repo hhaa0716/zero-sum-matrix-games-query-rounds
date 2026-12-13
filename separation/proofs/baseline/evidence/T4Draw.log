@@ -1,0 +1,4 @@
+'Bandit.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandit.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandit.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandit.penalty' depends on axioms: [propext, Classical.choice, Quot.sound]

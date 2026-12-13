@@ -1,0 +1,49 @@
+\Needspace{18\baselineskip}
+\subsection{The largest possible separation}\label{sec:ratio-proof}
+\phantomsection\label{cor:maximum}
+\paragraph{Corollary.}
+On each of the two input classes,
+\[
+ \sup_{0<s<1}\frac{\QS}{\QV}=\Theta(\log n),\qquad
+ \sup_{0<s<1}\frac{\QJ}{\QV}=\Theta(\log n).
+\]
+Both ratios attain this order at $s=n^{-1/4}$.
+
+\begin{proof}
+The joint algorithm of Theorem~\ref{thm:critical} works on either class.
+Theorem~\ref{thm:centered} gives a positive value-query lower bound
+on both, since any algorithm for rational games also handles binary games.
+Put $x=ns^2$. For $0<x\le1$ use $\log(1+x)\le x$ and $\log 2>1/2$.
+For $x>1$ use monotonicity. Thus for every $x>0$,
+\[
+ \frac n{s^2}\log(1+x)
+ \le 2\min\{n^2,n/s^2\}\log(2+x).
+\]
+The left side bounds $\QJ$ from above up to a constant factor.
+Dividing by the value lower bound gives $O(\log n)$ uniformly in $s$,
+so the same bound holds for the supremum.
+
+Conversely, at $s=n^{-1/4}$, Theorem~\ref{thm:edge} gives
+$\QS=\Omega(n^{3/2}\log n)$, since a pair with gap at most $s$
+necessarily satisfies $\max_i(Ay)_i\le\val(A)+s$.
+Proposition~\ref{prop:general} gives $\QV=O(n^{3/2})$.
+Since $\QS\le\QJ$, both claims follow.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\phantomsection\label{sec:ratio-band}
+\paragraph{A full interval of witnesses.}
+There are absolute constants $c,C>0$ with the following property.
+For each fixed $0<\beta\le1/4$ and all sufficiently large $n$
+depending on $\beta$, both input classes satisfy
+\[
+ n^{-1/2+\beta}\le s\le n^{-\beta}
+ \quad\Longrightarrow\quad
+ c\beta\log n\le \frac{Q_t}{\QV}\le C\log n
+ \quad(t\in\{\mathrm{str},\mathrm{joint}\}).
+\]
+The interval is nonempty since $\beta\le1/4$. Throughout it,
+$s\le1/4$ and $\log(1+\min\{ns^2,s^{-2}\log n\})\ge 2\beta\log n$.
+Apply Theorem~\ref{thm:main} at $s_0=1/4$ to the numerator and
+Proposition~\ref{prop:general} to the denominator. The upper bound
+holds for every precision by the comparison above.

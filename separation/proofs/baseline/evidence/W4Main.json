@@ -1,0 +1,44 @@
+{
+  "source_sha256": "17f22092ac0d41d84784f8737b71aac7590a83276f96df833c5e6d904f6fd8c8",
+  "imports": {
+    "S4End": "feaf34a4e16ac3aabd4280c97d301c2110e00e11e5bd2cf4bdb35f61bcd22711",
+    "W4Extract": "6cab1004cc1d6a5438536107c6bda2cf59294c4fc25bf0ac03b66589d55c30d7",
+    "W4Select": "019f64df7ae8701167568c0d8605fa57adc815b82353425552421a74db2ae262",
+    "W4Unified": "00c235c1a33d5e3a49d7ceac2fd842387b2280de15d6f66cca8905c2e90b89ff",
+    "Z3Main": "13ba33827683c408e1852d2567870e58a442d5325f1e1695dfee9312f31f48b6"
+  },
+  "object_sha256": "77a03dc63ede22c0c26ff5edcdd0b4cab0010761d399655f42ced5aeacebab26",
+  "log_sha256": "4bca266982f34092ce1be4eb53242b8db6c8de79ecb6ffc69fd8ffe2dd189b59",
+  "axioms": {
+    "Thin.blocks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.machine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.full_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.full_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.strategies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.fixed_batches": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

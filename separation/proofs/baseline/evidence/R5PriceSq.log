@@ -1,0 +1,3 @@
+'RoundBudget.low_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.price_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.high_cap' depends on axioms: [propext, Classical.choice, Quot.sound]

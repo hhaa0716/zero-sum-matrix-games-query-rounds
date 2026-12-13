@@ -1,0 +1,2 @@
+'Review.Scan.OpenRule.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.tip' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,21 @@
+{
+  "source_sha256": "aea8b7f841678fc8b69f5c820cc3f4449222bde0dcad2365952c31d8378a1f38",
+  "imports": {
+    "Edge2AdviceGroups": "2bc7a0116cc0a8d596dc96f287e18f34677e7bdd26412fee2607c8ce10c1d56b",
+    "Edge2AdviceNumber": "778b86171652c9a1be929d6e5fc5a8b203ed51199fc65f93c4882dfb3d8d343a"
+  },
+  "object_sha256": "ff444ac17beeeea0445d46c78affa6354aadeda520f275e87193678181a06b9d",
+  "log_sha256": "23f89ab182d6c1aac8731a19c415b96c2c09e3242555631092268fac5230c78f",
+  "axioms": {
+    "Edge2.Advice.geometry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.fullBlocks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

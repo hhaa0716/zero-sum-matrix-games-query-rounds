@@ -1,0 +1,38 @@
+\clearpage
+\section{开放问题与核验范围}\label{sec:limits}
+
+\paragraph{临界精度下，估值能节省多少查询？}
+求策略与估值的代价比在 $s=n^{-1/4}$ 处已达最大量级。
+在 $s=n^{-1/2}$ 处，求策略需要 $\Theta(n^2)$ 次查询，定理~\ref{thm:centered} 给出估值下界 $\Omega(n^2/\log n)$。另册《临界精度下的零和矩阵博弈估值》对每个固定的 $\varepsilon>0$ 将下界提高到 $\Omega_\varepsilon(n^2/(\log\log n)^{5+\varepsilon})$，并考察具有特殊结构的输入。本文的证明均不依赖另册的附录 H--R。对一般矩阵，能否只用 $o(n^2)$ 次查询估值？
+
+\paragraph{将结论推广到哪些情形时还能保持原有代价？}
+定理~\ref{thm:critical} 的查询上界能否在关于维数和输入比特长度的多项式时间内达到？固定 $L\ge2$ 时，阶梯跳点 $s=1-1/L$ 上求策略的查询量是什么？在带噪模型中，若要求在一次运行中给出随时刻递减的误差保证，相对单个目标时刻需额外付出多少代价？
+
+\paragraph{形式化陈述的含义。}
+定理~\ref{thm:main} 的 Lean 模型使用可测私有随机带、第一次停机决定及读取不同地址数的期望。两项输出必须在同一份记录上同时成功。下界对每一个可行预算成立。形式化查询上界使用 \texttt{Thin.full\_range}。第~\ref{sec:unify} 节另给批数证明。
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{结论} & \textbf{位置} & \textbf{Lean 模块}\\
+\midrule
+统一查询界 & 定理~\ref{thm:main} & \texttt{M5TheoremOne}\\
+分散性与拟合 & 第~\ref{sec:edge} 节 & \texttt{J5Edge}\\
+公开历史 & 引理~\ref{lem:designated} & \texttt{PaperExternalPublic}\\
+直接查询上界 & 定理~\ref{thm:critical} & \texttt{RatioTheorem8}、\texttt{Rational8}\\
+自适应估值下界 & 定理~\ref{thm:vm} & \texttt{V2Theorem}\\
+批处理 & 定理~\ref{thm:batch} & \texttt{Q5Sixteen}\\
+加权查询记录 & 附录~\ref{sec:centered} & \texttt{HybFinal}、\texttt{ChargeMain}\\
+全精度估值下界 & 定理~\ref{thm:centered} & \texttt{Printed20}\\
+最大分离比与精度区间 & 第~\ref{sec:ratio-proof} 节 & \texttt{Printed20}、\texttt{RatioBand}\\
+线性查询阈值 & 附录~\ref{sec:bimatrix} & \texttt{G2Threshold}\\
+部分带噪界 & 附录~\ref{sec:observed} & \texttt{G4Result}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\paragraph{核验的边界。}
+定理~\ref{thm:critical} 的有限随机带可以使用有理概率。形式证明通过有理线性映射使原本达到 $3/4$ 阈值的每个成功事件仍达到该阈值，未给出位复杂度上界。当 $ns^2>\sqrt n$ 时，定理~\ref{thm:centered} 的新版形式证明调用定理~\ref{thm:vm} 中指数为 $1/4$ 的情形。
+
+双矩阵博弈的阈值核验覆盖有理收益。可观测行动模型的上下界在两组参数中已形式化匹配。一组对固定的 $0<\beta\le\alpha<1/2$ 取 $n^{-\alpha}/2\le s\le n^{-\beta}$，另一组取 $\rho\le1/n$ 并覆盖所述全部精度。常数置信度下，固定精度的紧上界和临界精度的紧下界仍由纸面论证支撑。其他应用、定理~\ref{thm:centered} 证明后的补充讨论和配套卷均未宣称完成全程形式化。正式声明与论文模型的语义对应仍需人工核查。

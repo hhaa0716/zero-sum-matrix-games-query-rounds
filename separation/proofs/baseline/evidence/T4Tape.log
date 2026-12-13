@@ -1,0 +1,3 @@
+'Bandit.sampler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandit.splitTape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandit.pd' depends on axioms: [propext, Classical.choice, Quot.sound]

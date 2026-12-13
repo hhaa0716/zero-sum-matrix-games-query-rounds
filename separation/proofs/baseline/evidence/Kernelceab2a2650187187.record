@@ -1,0 +1,27 @@
+{
+  "group": [
+    "M5Seed",
+    "M5Sides",
+    "M5Signal",
+    "M5Size",
+    "M5Slots",
+    "M5Stage",
+    "M5Stages",
+    "M5Staircase",
+    "M5Tax",
+    "M5Thin"
+  ],
+  "keys": {
+    "M5Seed": "a9b5b44837268f43ea66142adefe753dcceb7864d2faff6a7d84953f66d88114",
+    "M5Sides": "402188bfc53ed78fac09978c291b58697ea35288b6f29562385a02ec68802ceb",
+    "M5Signal": "7f4bba6945081e0029f73d4acc76c6dc5dbdfc18f56b1f2500538e4856cacd5f",
+    "M5Size": "26f8949bedf72a9badf480c341fd916fe1b782271daea7e67bab6f5e16967eb4",
+    "M5Slots": "ecdb430ff478fd6feca492ec75b3b631994e8124beac59e8ce951a67a9d672d3",
+    "M5Stage": "78c170601eb1b542ebad911a4bb796efa8e9ff8640d87ec162735dcf8990ad0c",
+    "M5Stages": "2686458e8330344419d35b23cd41abf18cb26c88857a65bb9d614b50851f7ed5",
+    "M5Staircase": "fdfb7047fb72eb34e19fa56cf4960ba78a4fbe511587075c9c9e36e82da386df",
+    "M5Tax": "5f750638b53b5a08fcc0e37c75a37894a0354a19f70e4785f19959fe916744c8",
+    "M5Thin": "6492c8d3a1445557a6a06b761c72f0caf055568bd69acf0278c0e5cb85c20738"
+  },
+  "log": "d715270993c119d7fcf3d6a0857c55efe3f15a0ab0bff38a16ee493535ce2fb6"
+}

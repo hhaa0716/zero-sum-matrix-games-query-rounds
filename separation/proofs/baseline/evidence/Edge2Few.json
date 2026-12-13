@@ -1,0 +1,16 @@
+{
+  "source_sha256": "9a5b6e81fdde0faa7279a0954662b96c26cd5672883b1367a34b290ed67e0841",
+  "imports": {
+    "Edge2Tilt": "5fb5f0a3853f1927fa9e6e0d77a12cac48382e28dc3159da3850a0ba982e152d",
+    "Edge2Tree": "179724a8e273c51eb0ee191f6af57ba5c83c134ee7d03fb14c7294a064fa402e"
+  },
+  "object_sha256": "ee5f1d008135490ff3853c6098235e942acc9a6c0e9d6ca27a23c4416ae08e56",
+  "log_sha256": "1feb6ccfd24c7be12a1911a0b28738520333bc9d1d9d38cb6ac93398445607a0",
+  "axioms": {
+    "Edge2.few": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

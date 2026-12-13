@@ -1,0 +1,21 @@
+{
+  "source_sha256": "640f956cae6c14ecda78323c0711527b3ab007797d7b2eef0b6fc801082f7096",
+  "imports": {
+    "Edge2Shatter": "9f7db4b4b9ce1c69b1546f3cf4bdb98ce912fc7971937a62363b94bbed82f6b7",
+    "J5Net": "f374ae60a8a68fc4e4254fff02f9af658b635ad71040eae3a767b6d931fb6ba8"
+  },
+  "object_sha256": "b24436e698ffd8088179f4b14c75f315163797f0ccd3688725fa4000996f749e",
+  "log_sha256": "f8d40cfa9e391ed5a390516d0b32357b1b3d582d94b476c6dde1f3179f3bea81",
+  "axioms": {
+    "J5Hull.Unit.lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hull.Unit.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

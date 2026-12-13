@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=20mm,right=20mm,top=18mm,bottom=18mm]{geometry}
+\usepackage[scheme=plain,fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,newtxmath,enumitem,booktabs}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={估值与求策略的查询复杂度分离},pdfsubject={专家评审导读},pdfauthor={}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{label={\raisebox{.12ex}{\small$\bullet$}},leftmargin=1.8em,labelsep=.65em,topsep=4pt,itemsep=4pt,parsep=0pt,partopsep=0pt}
+\newcommand{\parttitle}[3]{\par\addvspace{10pt}\noindent{\sffamily\bfseries\fontsize{14}{20}\selectfont #1\hspace{.65em}#2\hfill{\normalfont\sffamily\fontsize{10.5}{16}\selectfont #3}\par}\vspace{2pt}}
+\emergencystretch=1.5em
+\begin{document}
+\fontsize{11.5}{17.5}\selectfont
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+{\sffamily\small 零和矩阵博弈\quad / \quad 专家评审导读\hfill 第十四版\quad 2026 年 12 月 13 日\par}
+\vspace{5pt}\hrule height .7pt\vspace{12pt}
+{\bfseries\fontsize{19}{26}\selectfont 估值与求策略的查询复杂度分离\par}
+\vspace{6pt}
+收益矩阵为 $n\times n$，条目取 $[0,1]$ 内的有理数。每次查询读取一个条目的精确值。计算免费，自适应轮数不限。每个输入上的成功率至少为 $2/3$，代价为最坏输入下读取的不同条目数的期望。
+\parttitle{1}{知道精确的博弈值，求策略仍有额外代价}{第 2--3 页\quad 定理 1 与表 1}
+\begin{itemize}
+\item \textbf{固定精度下的严格分离。}固定 $0<s<1/2$。将博弈值 $v$ 估计到误差 $s/2$ 与求出鞍点间隙至多 $s$ 的策略对，两项任务的最优查询量分别为
+\[
+ \boldsymbol{Q_{\rm val}=\Theta_s(n)},\qquad
+ \boldsymbol{Q_{\rm str}=\Theta_s(n\log\log n)}.
+\]
+即使给出精确值、一个最优行策略及其支撑上的全部行，仅要求输出满足 $\max_i(Ay)_i\le v+s$ 的列策略 $y$，策略下界仍成立。困难在于列策略必须同时抵御所有纯行。
+\item \textbf{一条公式覆盖整个精度区间。}在 $0<s\le s_0<1/2$ 上，求策略和同时求值与策略的查询量均为
+\[
+ \boldsymbol{\Theta_{s_0}}\!\left(\frac{n}{s^2}\log\!\left(1+\min\{ns^2,s^{-2}\log n\}\right)\right).
+\]
+\item \textbf{最大分离比恰为 $\boldsymbol{\Theta(\log n)}$。}在 $s=n^{-1/4}$ 处，估值与求策略分别需要 $\Theta(n^{3/2})$ 和 $\Theta(n^{3/2}\log n)$ 次查询。对每个固定的 $0<\alpha<1/2$，取 $s=n^{-\alpha}$ 均达到最大分离的量级。
+\end{itemize}
+
+\parttitle{2}{为什么允许完全自适应查询仍有分离}{第 4--5 页\quad 第 2--9 节、附录 C.3}
+\begin{itemize}
+\item \textbf{策略下界。}均匀分布无需查询，仅要求大支撑不足以推出下界。高精度下，构造使成功策略在每个足够小的列集上只能放不到一半的概率。若某行只读了少数条目，大量概率就落在该行未读的位置。此时查询记录很难区分两种需要不同应对的隐藏行。
+\item \textbf{匹配的算法。}较粗精度下，用一份共享样本同时检验多种纯行动。高精度下，两个在线学习算法每轮分别选一行和一列。相加两条不等式即可控制两个受限博弈之间的期望宽度。两种算法分别给出公式中的两个分支。
+\item \textbf{估值下界。}要排除更大的分离，必须证明任何算法为估值付出的代价都足够大。给完整查询记录加权后匹配矩，再用偏差中点比较控制去权重的代价。这一步处理算法找到可疑列后回头细查的情形。
+\end{itemize}
+
+\parttitle{3}{哪些条件会改变分离}{第 6--7 页\quad 附录 G}
+\begin{itemize}
+\item \textbf{一般双矩阵博弈。}在固定的 $0<\varepsilon<1$ 下，求 $\varepsilon$-Nash 均衡或 $\varepsilon$-粗相关均衡，随机收益查询量为线性阶当且仅当 $\varepsilon\ge 1/2$。当 $\varepsilon<1/4$ 时，至少需要 $\Omega_\varepsilon(n\log\log n)$ 次查询。
+\item \textbf{失败概率。}固定 $0<s<1/2$，若失败概率降到 $1/\log n$，估值与求策略就都要 $\Theta_s(n\log\log n)$ 次查询。两者同阶时的代价仍低于零错误所需的 $\Theta_s(n\log n)$。
+\item \textbf{带噪反馈。}双方都看到行动对和一个带噪收益。预先指定目标间隙和启用轮次，允许先探索。固定 $0<s<1/2$ 时，达到目标所需观测轮数仍为 $\Theta_s(n\log\log n)$。在 $s=n^{-1/2}$ 处为 $\Theta(n^2\log n)$。附录 G.4 给出含失败概率的紧界。
+\end{itemize}
+\vfill\hrule height .45pt\vspace{6pt}
+{\fontsize{10.5}{15.5}\selectfont 主文第 9 页可跳转至各项证明。主文第 11 节列出 Lean 核验的范围及局限。一般矩阵在临界精度下能否用 $o(n^2)$ 次查询估值仍开放。\par}
+\end{document}

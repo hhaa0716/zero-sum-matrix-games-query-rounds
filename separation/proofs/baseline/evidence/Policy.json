@@ -1,0 +1,30 @@
+{
+  "source_sha256": "bea565aad1acf0ce997a62528933418b5954b3b2f9206821a14d8a49c0722f38",
+  "imports": {
+    "OneRow": "3c42936383895fde46f799aac54797e45e6e6edf2ae4fd03086f294a8439ad34"
+  },
+  "object_sha256": "887e43bafe889c724643ca37888de52e518d6c95efd5df5380309dd62c765d23",
+  "log_sha256": "938a68a241965b03d57e1f12601dc42436ca29f75e819024806b2b0bf1562427",
+  "axioms": {
+    "Posterior.Records.sumMarks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.Records.Policy.realize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.Records.sumProb": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.Records.policy_l1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

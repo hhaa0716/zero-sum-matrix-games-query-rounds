@@ -1,0 +1,15 @@
+{
+  "source_sha256": "00eadf897ee35322611bf6e2b2ed80d8eb84ace0c040be0eb7229eac68cd52e9",
+  "imports": {
+    "Batch2Online": "56bf5593bcd4b569fa851b5559a0e7fe9c5494cbc5148179af10e7dd04156750"
+  },
+  "object_sha256": "18a63f32821de1c85e7fc29eb167c4e76540362ab012704cf04776dde95443a3",
+  "log_sha256": "348081f25e23fa4d5e398cdd7b8c7d09630e215a3d227267a5b69bc339bbd8a9",
+  "axioms": {
+    "Batch2.Lower.saturate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "source_sha256": "3fc68eb385fde5779d404e7eeca0cfd9e887bec65ebf45861d6c76998d905888",
+  "imports": {
+    "Q5Plan": "e309853b620d76c2512188b8026070c6b5fb23d0e8acb3ae5cafdb449bc6cac6",
+    "W4Lottery": "e901584ddd42e30f6818a86da2717e8e991b6670254283322418456823e73809"
+  },
+  "object_sha256": "90e1e5157f592b096e8727e9cfb54f55e243236324f6601dd141a70704ec1baf",
+  "log_sha256": "f9d8da5d5f54a36d0b9eedfae492a016595e5a7acf8eb6028485f4c0a7a6f528",
+  "axioms": {
+    "Review.Scan.RunAt.bind": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.RunAt.random": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

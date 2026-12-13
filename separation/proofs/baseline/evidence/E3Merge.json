@@ -1,0 +1,22 @@
+{
+  "source_sha256": "eda99e34a8a6af8c6dcfe4bf3796d25eac3122f2f562a45606d20ee78431fb91",
+  "imports": {
+    "E3Advice": "11e97f503bafbca1c351bf016207257d277719ca00fe196cdb85d688a23aa294",
+    "E3Large": "53fecf2a2b6a66bb44c8ac039cc9f3a0f96a1704894f9cde7f127f48e0cdfdfe",
+    "Edge2AdviceCoarse": "957d71d450f527b8203fdfc13ddb8380e050ad5e20f5da58343ef82a11c0728e"
+  },
+  "object_sha256": "d613b746a252e94239eefa27770562712627e6aab88b05c9d03c34637685f023",
+  "log_sha256": "16e1d24c77b180398b71c96c880f93b3faf72d0668e89972e8a983f7092b7dfe",
+  "axioms": {
+    "RangeProof.tinyScale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.merge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

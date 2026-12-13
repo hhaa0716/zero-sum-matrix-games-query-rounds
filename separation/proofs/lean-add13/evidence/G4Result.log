@@ -1,0 +1,6 @@
+'Review.Manuscript.Observed.restrict_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Manuscript.Observed.from_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Manuscript.Observed.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Manuscript.Observed.all_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Manuscript.Observed.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Manuscript.Observed.high_confidence' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'Edge2.Coarse.branchE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.Coarse.boardUpdate' depends on axioms: [propext, Classical.choice, Quot.sound]

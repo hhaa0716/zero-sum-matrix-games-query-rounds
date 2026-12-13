@@ -1,0 +1,1162 @@
+\section{A sharper lower bound at critical accuracy}\label{app:eleven}
+
+\subsection{Two observations for all middle layers}\label{app:coherent}
+
+\begin{theorem}\label{thm:coherent}
+Let $S=\log\log N$ and fix $0<\varepsilon\le1/2$. Under the assumptions of Theorem~\ref{thm:ten},
+uniformly for $0<s<1$, the worst-input expected distinct query cost
+is at least
+\[
+             \Omega_\varepsilon\!\left(\frac{N^2}{(1+Ns^2)^2 S^{5+\varepsilon}}\right).
+\]
+\end{theorem}
+
+\begin{proof}
+We first work at $Ns^2\le1$. Keep the superposed binary game of
+Appendix~\ref{app:grow} but replace the prior filter and the
+experiment used to simulate one entry. Two observations suffice
+for a middle entry, one for each half of the chain. Within each
+half we analyze the sum directly. Its coefficient matrix has norm
+of order $d$ even though its Frobenius norm has order $d^{3/2}$
+before multiplication by the common scale. Keeping the halves
+separate will be important in the contour estimate.
+
+Fix any constant $X_*\ge\exp(10^{10})$. Set
+\[
+ \begin{aligned}
+ R&=X_* S,\quad p=R^{-5-\varepsilon},\quad
+ M=\left\lceil\frac{4S}{\log(1/p)}\right\rceil,\quad
+ M_\varepsilon=\left\lceil M/\varepsilon\right\rceil,\\
+ d&=10^6 M_\varepsilon,\quad m=d+1,\quad
+ n=\lfloor N/3\rfloor,\quad a=\sqrt{X_*/n},\\
+ D_*&=\log(2+X_*),\quad k=\lceil10M_\varepsilon S\rceil,\quad L=\lceil40\log n\rceil .
+ \end{aligned}
+\]
+Then $pe^{-4S}\le p^M\le e^{-4S}$ and $M=\Theta(S/\log S)$.
+The notation $\preceq$ allows fixed powers of $\log S$ and constants
+depending on $X_*,\varepsilon$. All bounds apply for sufficiently large $N$.
+
+\paragraph{A cutoff at a single scale.}
+Use the interpolation nodes and weights of Appendix~\ref{app:grow},
+including $B_0=C_1 L/D_*$ and $C_1=e^{12000}$. Replace
+its product filter by the following squared Chebyshev polynomial.
+Set $a_0=10^3 C_1 S$, $j_0=\lfloor L/2\rfloor$ and
+\[
+ P(t)=\left(
+ \frac{T_{j_0}\big((B_0^2+a_0^2-2t^2)/(B_0^2-a_0^2)\big)}
+      {T_{j_0}\big((B_0^2+a_0^2)/(B_0^2-a_0^2)\big)}
+ \right)^2 .
+\]
+For large $N$, $a_0<B_0\le3C_1 L$. We have $P(0)=1$,
+$0\le P\le1$ on the nodes, and $\deg P\le2L$. Thus matching
+through degree $L$, the lower bound on the zero atom and the
+outer twelfth-moment bound are preserved. On $a_0\le|t|\le B_0$
+the numerator has absolute value at most one. Using
+$\operatorname{arcosh}((1+x^2)/(1-x^2))=2\operatorname{artanh}x\ge2x$
+at $x=a_0/B_0$ gives
+\[
+ P(t)\le4\exp(-4j_0 a_0/B_0)\le e^{-100S}.
+\]
+Keep $\tau=1.5(t+12)/\sqrt{D_*}$ and $B_i=\tau_i\sigma_i$.
+Since $X_*\ge\exp(10^{10})$ is fixed, $\sqrt{X_*}|\tau|>R$
+implies $|t|\ge a_0$. The unfiltered absolute weights have bounded
+total mass for fixed $X_*$ and the filtered normalizing mass is at
+least one. As $|\tau|=O(L)$ and $L=O(e^S)$, the expected sum of
+$X_*\tau_i^2\sigma_i^2$ on revealed rows is
+$O(n e^{-98S})=o(np^{10M})$. Truncating at $|\sigma_i|\le n^{.06}$
+and applying Hoeffding as before gives the $np^{10M}$ bound with
+failure at most $\exp(-n^{.1})$.
+
+Here $(Ck/R^2)^k\le\exp(-cS^2\log\log S/\log S)$ for every fixed
+$C>0$ and large $N$, since $M=\Theta(S/\log S)$.
+This is $o(p^{AM})$ for every fixed $A>0$, so the damping
+estimates for the prior and its derivative still hold.
+For $Ns^2\le1$ the value proof in Appendix~\ref{app:grow} now
+applies without change. In particular the two value events have
+probability at least $.99$ each and their separation $.11a$ exceeds $2s$.
+
+For the contour estimate replace the previous damping-tail threshold
+by $n\exp(-c_0 S^2)$. Indeed for
+$Y_i=\ind_{\{|\sigma_i|>R/2\}}(1+(\sigma_i/R)^{2k})$,
+cancellation with the damping factor and the Gaussian tail give
+$\E e^{Y_i/2}\le1+C'\exp(-2c_0 S^2)$ for some $c_0>0$.
+Exponential Markov bounds the probability of exceeding the new sum
+threshold by $\exp(-n^{.1})$. This threshold absorbs
+$\exp(O(M_\varepsilon S))$ since $M_\varepsilon S=o(S^2)$.
+
+\paragraph{Simulating a middle read.}
+At an original middle address $(i,j)$ supply two independent
+unit-variance Gaussians conditional on the latents. For channel
+$\alpha=1,2$ their respective means are
+\[
+  8a\sqrt{2d}\sum_{r\in I_\alpha}V_{r,i}
+  (U_{r-1,j}/\omega_{r-1}-U_{r,j}/\omega_r),
+ \qquad I_1=\{1,\ldots,d/2\},\quad I_2=\{d/2+1,\ldots,d\}.
+\]
+The sign of the sum divided by $\sqrt2$ simulates the original bit.
+Order the two observations predictably, draw new noises only at
+new addresses and cache repeats. Anchor and terminal reads are
+unchanged. For each replacement, pre-reveal the target row with
+its baseline subtracted, and give the same extra information as
+in Appendix~\ref{app:grow}. Cap the distinct reads at $\lfloor pn^2\rfloor$,
+so each channel and the anchor have separate budgets of $pn^2$.
+
+Group the random coordinates by physical vertex, with $n$ middle
+and $n$ terminal vertices on the left and $n$ columns on the right.
+Each left block has dimension $d$, each right block $m$.
+A retained terminal vertex uses only its first coordinate $\sigma_i$.
+Fill unused coordinates and inactive terminal vertices with independent
+standard normals. Use the layer numbers $2r-1$ for middle coordinates,
+$2r$ for column coordinates and $2d+1$ for all terminal coordinates.
+Let $u_i$ be the vector at vertex $i$. The retained interaction means
+have the form
+\[
+     \frac{w_{ij,\alpha}}{\sqrt n} u_i^\top T_\alpha u_j,\qquad
+     |w_{ij,\alpha}|\le R,\qquad \|T_\alpha\|_{\rm op}\le1 .
+\]
+For $\alpha=1,2$ take $w_{ij,\alpha}=R$, absorbing the remaining
+coefficient into the $d\times m$ matrix $T_\alpha$. Indeed the
+difference map before scaling has norm at most $2\sqrt m$ and
+$16\sqrt{2dm X_*}\le R$ eventually. For $\alpha=3$ take
+$w_{ij,3}=\sqrt{X_*}\tau_i$ and $T_3$ the map taking the last
+column coordinate into the first terminal coordinate.
+On reversed edges use $T_{ij,\alpha}=T_\alpha^\top$ and otherwise
+$T_{ij,\alpha}=T_\alpha$. Set $\delta_{ij,\alpha}=w_{ij,\alpha}^2/n$
+on read edges and zero elsewhere.
+
+As before $A$ has edge blocks equal to the baseline-subtracted
+readings times $w_{ij,\alpha}T_{ij,\alpha}/\sqrt n$, summed over
+channels. Write $A=Z+B$, with $Z$ the symmetric extension of
+$\sum_\alpha\Xi_\alpha\otimes T_\alpha$. Here $\Xi_\alpha$ is the
+$2n\times n$ noise array with each read noise multiplied by
+$w_{ij,\alpha}/\sqrt n$, and zero elsewhere. In scalar channel
+indices below we also use $a$ locally as a channel label.
+Define
+\[
+ \begin{aligned}
+  B_{ij}&=\sum_\alpha\delta_{ij,\alpha}
+     (u_i^\top T_{ij,\alpha}u_j)T_{ij,\alpha},\\
+  (\mathcal D Y)_i&=\sum_{j,\alpha}\delta_{ij,\alpha}
+             T_{ij,\alpha}Y_j T_{ij,\alpha}^\top,\qquad
+  D=\operatorname{blockdiag}(\mathcal D I),\\
+  H_0&=I-Z+D,\qquad H=I-A+D+E_0 .
+ \end{aligned}
+\]
+The posterior and likelihood in Appendix~\ref{app:shift} now use
+the quartic term
+$-\tfrac12\sum_{i,j,\alpha}\delta_{ij,\alpha}
+ (u_i^\top T_{ij,\alpha}u_j)^2$, counting each undirected read
+once. Only retained terminal factors are damped. The linear field
+$h$, precision $E_0$, target $g$, and $t_0=4a C_*LR$ are unchanged.
+Put $b=R^{-(4+\varepsilon)/2}$ and $\rho=p/b=R^{-(6+\varepsilon)/2}$. In operator estimates
+$\Pi_I$ denotes projection onto physical vertices in $I$, including
+all coordinates there.
+
+\paragraph{Mixed noise coefficients.}
+Work in the joint zero-target experiment, with the original
+filtration including the channel index of the next observation.
+The following bounds hold for each predictable rule, with failure
+at most $\exp(-\log^{90}n)$. Write $X_a$ for the symmetric
+extension of $\Xi_a$, and $D_a$ for the diagonal of accumulated
+incident noise variances in channel $a$. For channel indices
+$a,b',c\in\{1,2,3\}$ put
+\[
+ \begin{aligned}
+ P_{a,b'}&=X_aX_{b'}-\ind_{\{a=b'\}}D_a,\\
+ P_{a,b',c}&=X_aX_{b'}X_c-
+     \ind_{\{a=b'\}}D_aX_c-\ind_{\{b'=c\}}X_aD_c.
+ \end{aligned}
+\]
+These are scalar matrices on physical vertices. Even powers of
+the block noise act separately on the two sides. In particular,
+the right block of $Z^2-D$ is the sum of the right blocks of
+$P_{a,b'}$ tensored with $T_a^\top T_{b'}$. The upper-right block
+of $Z^3-DZ-ZD$ is the sum of the corresponding blocks of
+$P_{a,b',c}$ tensored with $T_a T_{b'}^\top T_c$.
+The left block of the second coefficient uses $T_a T_{b'}^\top$,
+and the opposite cubic block follows by transposition.
+All tensor factors have norm at most one.
+
+For one channel, \eqref{eq:est-L3} and \eqref{eq:est-S2} in Appendix~\ref{app:ten} apply
+with zero increments outside that channel, for \eqref{eq:est-L3} using the
+same dyadic fractions from $p$ to one. Also \eqref{eq:est-L4} and \eqref{eq:est-S3} hold
+for $P_{a,b'}$ and its transpose, with \eqref{eq:est-S3} stopping immediately
+before the specified edge in \emph{any} fixed channel $h$,
+or at the end if it is never queried in that channel. In the
+equal-channel case the original proof applies because the stopping
+indicators are predictable. Otherwise, for
+$\Xi_a^\top\Xi_{b'}v$ the increments divided by the new noise
+at address $(i,j)$ are respectively
+$e_j(\Xi_{b',i}^\top v)$ on reading $a$ and
+$v_j\Xi_{a,i}$ on reading $b'$, writing rows as column vectors
+and using pre-read values. Thus the same two trace and directional
+variance bounds apply, using \eqref{eq:est-L3} and \eqref{eq:est-S2} separately for the two
+channels. There is no centered-square increment in this case.
+The left block follows by reversing the sides. In particular
+for any set $H$ of $O(n\rho)$ physical vertices,
+$\|\Pi_H P_{a,b'}\|_{\rm op}\preceq R^2\sqrt\rho$ simultaneously.
+
+For the cubic bound, at a read of channel $h$ write
+$I_a=\ind_{\{a=h\}}$, and similarly for the other indices.
+Let $E$ be the symmetric scalar edge matrix and $\xi$ the
+fresh noise with conditional variance $\delta$. The increment of
+$P_{a,b',c}$ is
+\[
+\begin{aligned}
+ &\xi(I_a EP_{b',c}+I_{b'} X_a E X_c+I_c P_{a,b'} E)\\
+ &\quad+(\xi^2-\delta)(I_a I_{b'}E^2X_c+I_{b'}I_cX_aE^2)\\
+ &\quad+I_a I_c\,\xi^2 E X_{b'} E+
+                  I_a I_{b'}I_c(\xi^3-2\delta\xi) E .
+\end{aligned}
+\]
+The penultimate term may be nonzero because another channel at
+the same address may already have been read. Its matrix is
+supported on that edge, since $E X_{b'}E$ is the old edge entry
+times $E$. Thus the last line summed over all reads has Frobenius
+norm $O(R^3\log^{180}n/\sqrt n)$ on the maximum-noise event of
+\eqref{eq:est-L5}, using at most three updates per physical address.
+For the first two lines, sandwich by sparse unit vectors as
+in \eqref{eq:est-S1}. The mixed \eqref{eq:est-S3} controls the two end terms and \eqref{eq:est-L3}
+applied separately to $X_a,X_c$ controls the middle term by
+the same largest-coordinate argument. The variance proxies
+are $\preceq R^6\rho/n$ and the centered-square scale is
+$\preceq R^3\sqrt\rho/n$ as in \eqref{eq:est-S1}.
+The same sparse-net union gives
+$\|\Pi_H P_{a,b',c}\Pi_H\|_{\rm op}\preceq R^3\rho$ simultaneously.
+Consequently both the second and the third coefficient bounds
+hold for $Z$ with the projection onto all coordinates of $H$,
+without a dimension loss.
+
+\paragraph{Whitening with blocks.}
+Mark a vertex heavy when its total interaction count or anchor
+count exceeds $bn$. There are $O(n\rho)$ such vertices. Use
+$H,L$ for the heavy and light subscripts locally, and put $C=Z_{HL}$.
+
+
+\paragraph{Sharper degree-dependent bounds for the second coefficient.}
+Here $p=R^{-5-\varepsilon}$, $b=R^{-2-\varepsilon/2}$ and
+$\rho=p/b=R^{-3-\varepsilon/2}$, so $\rho\le b$.
+We prove
+\[
+ \|D_H-CC^\top\|_{\rm op}+\|CZ_{LL}\|_{\rm op}
+                   \preceq R^2\sqrt p .
+\]
+As in the mixed coefficient argument we work with a pair of scalar
+channels at a time. Include anchor reads in the total degree used
+below. Each edge contributes at most a constant multiplicity.
+In particular the vertices in a degree class $sn$ to $2sn$,
+$b\le s\le O(1)$, have cardinality $O(np/s)\le O(ns)$.
+Use dyadic classes and allow an endpoint class of comparable size.
+
+\emph{A maximal inequality with a trace bound.}
+Let $M$ be a vector martingale starting at zero, with each step
+adding a conditionally centered Gaussian to one predictable
+coordinate. Write $V_i$ for its total predictable variance at
+coordinate $i$. For deterministic $v,\sigma^2>0$ and $x\ge1$,
+except with probability $O(e^{-x})$, on
+$\sum_i V_i\le v,\ \max_i V_i\le\sigma^2$,
+\[
+              \sum_i\max_t|M_i(t)|^2\le C(v+\sigma^2 x).
+\]
+Indeed let $S_i(t)=\max_{q\le t} M_i(q)$, including time zero.
+The inequality $\Delta S_i(t)^2\le2 M_i(t)\Delta S_i(t)$,
+where the left side denotes the increment of the square, and
+summation by parts give at the terminal time
+\[
+ \|S\|^2\le2\langle S,M\rangle
+                -2\sum_t\langle S(t-1),\Delta M(t)\rangle .
+\]
+The negative sum without the factor two is a Gaussian-increment
+martingale with predictable variance at most $\sigma^2\|S\|^2$
+on the indicated event. Its exponential martingale at
+$1/(4\sigma^2)$ bounds it there by $\|S\|^2/8+4\sigma^2x$.
+Absorb these terms using $2\langle S,M\rangle\le
+\|S\|^2/2+2\|M\|^2$, use \eqref{eq:est-L4}'s vector bound for the terminal
+$M$, and repeat for $-M$.
+
+In each application work on one side of a rectangular channel.
+For a symmetric extension split the input into the two sides and
+sum squared bounds over the disjoint output sides.
+For a channel $X$ and every unit $u$ on a degree class $s$, this gives
+\[
+             \sum_j\sup_t|(X(t)u)_j|^2\preceq R^2s .
+\]
+Indeed at fixed $u$ the variances have sum at most $2R^2s$
+if the support obeys the degree condition, and maximum at most
+$R^2/n$. Use exponent $C(np/s)\log S$ and take a union over all
+supports of size $O(np/s)$ and their half-nets. Intersect with
+the degree condition in each tail estimate. The square root of
+the displayed left side is a seminorm at each realization, so
+extension within each support costs at most two.
+
+For any scalar channel define $\widehat X$ by keeping only
+updates at which both endpoint interaction degrees immediately before the
+update are below $bn$. This predictable trimming agrees with $X$
+on $L,L$ and ensures degrees at most $\lceil bn\rceil$.
+We claim, for \emph{all} unit $z$,
+\[
+             \sum_j\sup_t|(\widehat X(t)z)_j|^2\preceq R^2b .
+\]
+Split $z$ into groups in decreasing magnitude, first of size
+$\lceil bn\rceil$ and then doubling, as for the light-block
+estimate. For a group with nominal size $k$, including the first,
+the trace is $O(R^2 b)$ and each variance is $O(R^2 b/k)$.
+For the first group use $\|z\|\le1$ and $k=\lceil bn\rceil$,
+and otherwise $\|z_{\rm group}\|_\infty\le\sqrt{2/k}$.
+Use exponent $Ck\log S$ and take half-nets of the intersection
+of the unit ball and this coordinate box in its own norm
+(the maximum of the Euclidean norm and the rescaled maximum
+norm), with at most $5^k$ points per support. For the first
+group simply use Euclidean half-nets. This allows
+seminorm extension within the same constrained ball.
+Summing the $O(\log S)$ group bounds proves the claim.
+
+\emph{The heavy block.}
+Test $P_{a,b'}$ against unit vectors $u,v$ from classes $s,s'$
+on the same side, ordered so $s\le s'$ by transposition if
+necessary. The log size of the supports and half-nets is
+$O((np/s)\log S)$. In the bilinear form
+$\langle X_a u,X_{b'}v\rangle$, updates on the first factor have
+linear variance at most a constant times
+\[
+ \frac{R^2}{n}\max_{|J|\le 2ns}
+        \sum_{j\in J}\sup_t|(X_{b'}(t)v)_j|^2
+       \preceq R^4s/n
+\]
+by \eqref{eq:est-L3}, since $|\operatorname{supp}v|=O(np/s')=O(ns)$.
+For the second factor use the full maximal bound on $X_a u$.
+In the equal-channel case combine the two via the squared triangle
+inequality and handle the centered diagonal squares as in \eqref{eq:est-L4}.
+The same exponent as for the nets therefore yields
+$\|\Pi_H P_{a,b'}\Pi_H\|_{\rm op}\preceq R^2\sqrt p$
+after summing classes. Subtracting the pure heavy product costs
+$\preceq R^2\rho\preceq R^2\sqrt p$.
+
+\emph{The mixed block.}
+Fix $u$ in class $s$ as above. Consider the vector
+$\widehat X_{b'}X_a u$, subtracting the simultaneous-update
+squares in the equal-channel case. These squares are diagonal
+operators applied to $u$, so the subtraction does not change
+the final projection onto $L$. The remaining process has
+conditionally centered Gaussian increments. In rectangular
+notation, a read with input index $i$ and intermediate index $j$
+has linear coefficients
+$u_i\widehat X_{b'} e_j$ when updating $X_a$, and
+$e_i(X_a u)_j$ when updating $\widehat X_{b'}$, with pre-read
+values and both terms included in a simultaneous update.
+The directional variance is $\preceq R^4s/n$ by the two maximal
+bounds above and $b\le s$. Its covariance trace is bounded by
+a constant times
+\[
+ \frac{R^2}{n}
+ \left(\|\widehat X_{b'}\|_F^2+
+ \sum_j \widehat N_j\sup_t|(X_a(t)u)_j|^2\right)
+ \preceq R^4p .
+\]
+The first term uses the final squared entries since each channel
+entry is updated at most once. For the second, the trimmed
+counts satisfy $\widehat N_j\le\lceil bn\rceil$ and
+$\sum_j\widehat N_j=O(pn^2)$. The largest $\lceil n\rho\rceil$
+maxima squared sum to $\preceq R^2\rho$ by \eqref{eq:est-L3}, because $u$
+has support $O(np/s)=O(n\rho)$. Use $b\rho=p$.
+Applying the vector inequality of \eqref{eq:est-L4} at exponent
+$C(np/s)\log S$ and taking the same sparse-net union gives
+the bound $\preceq R^2\sqrt p$ for this operator from $H$ to $L$.
+To remove the intermediate heavy vertices, the subtracted product
+has norm bounded by
+$\|\widehat X_{b'}\|_{\rm op}\|(X_a)_{HH}\|_{\rm op}
+ \preceq R^2\sqrt{b\rho}=R^2\sqrt p$.
+The remaining intermediate vertices see exactly the original
+untrimmed light block. Taking transposes and summing the bounded
+number of channel products proves both claimed bounds.
+
+\paragraph{Summary of the whitening estimates.}
+The bounds together give
+\[
+ \begin{aligned}
+ \|Z\|_{\rm op}&\preceq R,&
+ \|Z_{HH}\|_{\rm op}&\preceq R\sqrt\rho,&
+ \|Z_{LL}\|_{\rm op}&\preceq R\sqrt b,\\
+ \|D_H-CC^\top\|_{\rm op}&\preceq R^2\sqrt p,&
+ \|CZ_{LL}\|_{\rm op}&\preceq R^2\sqrt p,&
+ \|CZ_{LL}C^\top\|_{\rm op}&\preceq R^3\rho.
+ \end{aligned}
+\]
+The first line follows by applying the scalar estimates separately
+to each noise channel before taking tensor products. The final bound uses the mixed cubic estimate and the same block identities as in \eqref{eq:est-S1}. With $Q,Q_0$ as in \eqref{eq:est-S4}, now taking entire physical blocks in the
+heavy and light partition,
+\[
+ \|Q\Pi_I\|_{\rm op}+\|Q_0\Pi_I\|_{\rm op}
+              \preceq 1+R\sqrt{|I|/n}.
+\]
+Indeed $\|C\Pi_I\|_{\rm op}\preceq R\sqrt{\rho+|I|/n}$ by \eqref{eq:est-L3}.
+Integrating over the level sets of $\|v_i\|_{\rm op}$ for a block
+diagonal $V$ with blocks $v_i$ gives
+\[
+ \|QVQ_0^\top\|_{\rm op}\preceq
+      \max_i\|v_i\|_{\rm op}+(R^2/n)\sum_i\|v_i\|_{\rm op}.
+\]
+Use Cauchy--Schwarz after splitting each norm equally between the
+two factors. Either whitening matrix may be used on either side.
+These estimates use block norms without tracing over a vertex.
+For example $\|D_L\|_{\rm op}+\|(E_0)_L\|_{\rm op}=O(R^2 b)$,
+and the sum of the block norms is $O(R^2np)$, so the corresponding
+products between $C$ and $C^\top$ cost $\preceq R^4 p$. Indeed, integrating the sharper bound for $C\Pi_I$ gives $O(R^2\rho\max_i\|v_i\|_{\rm op}+(R^2/n)\sum_i\|v_i\|_{\rm op})$ up to logarithmic factors, and $\rho b=p$.
+Here we used the fixed anchor coefficient and the exceptional
+precision bound.
+
+\emph{The interaction signal.}
+With the same failure guarantee, for each channel on any subset
+of $O(pn^2)$ physical addresses,
+\[
+ \sum_{ij}\big|u_i^\top T_\alpha u_j\big|^2
+                         \preceq mpn^2 .
+\]
+To verify this, the contribution below magnitude $\sqrt m\log S$
+already satisfies the bound. Above that threshold the expected
+square per address is $o(mp)$, by conditioning on the left vector
+of norm at most $2\sqrt m$, using Gaussian tails and bounding its
+complement by Cauchy--Schwarz and the chi-square tail.
+Truncate each coordinate at $\log^{55}n$ and apply bounded differences
+to the sum of these large contributions over the full rectangle.
+Changing one vertex affects $O(n)$ terms bounded by a fixed power
+of $\log n$, so a deviation of $mpn^2$ has probability at most
+$\exp(-n^{.5})$. The truncation error is negligible by Gaussian
+tails. This calculation may condition on the disclosed amplitudes
+and the active vertex set, since the retained prior is still a
+product. In particular
+\[
+   \left(\sum_{ij}\|B_{ij}\|_{\rm op}^2\right)^{1/2}
+      \preceq R^2\sqrt{mp},
+   \qquad \|B\|_F\preceq R^2m\sqrt p.
+\]
+For the operator norm of $B$ use the first estimate.
+
+\emph{Conditioning on one side.}
+Here are two estimates that we will also use for the posterior
+residual. Put $\lambda_i=N_i/n+p$, where $N_i$ counts incident
+interaction reads with multiplicities, and write $D_\lambda$
+for the diagonal with blocks $\lambda_i I$. Thus
+$\sum_i\lambda_i=O(np)$ and $\lambda_i=O(1)$.
+With failure at most $\exp(-c np)$ on the joint space,
+\[
+ \sup_{\|z\|=1}\sum_{j\in I}|\langle z,u_j\rangle|^2
+           \preceq |I|+np
+ \quad\text{for every vertex set }I\text{ on either side}.
+\]
+Indeed use a quarter-net, the exponential moment at $1/4$ of
+each squared projection by Gaussian domination, and a union over
+subsets of size at least $\lceil np\rceil$, enlarging smaller sets.
+The log number of subsets of size $l$ is $O(l\log S)$ in this range.
+Applying the bound to the largest $\lceil np\rceil$ squares of each
+coordinate and using the degree sum gives
+$\|D_\lambda^{1/2}u\|^2\preceq mnp$.
+
+Fix a real target $|\beta|\le t_0$. Fix the random tape. Given the full augmented record, including the disclosures, and all
+latents on the opposite side, the vertex vectors on one side are
+independent. This follows directly from the posterior density,
+since fixing the record fixes all read decisions. With $P_W$ the
+target-coordinate projection, put
+\[
+ \begin{aligned}
+ D_i^u&=\sum_{j,\alpha}\delta_{ij,\alpha}
+    (T_{ij,\alpha}u_j)(T_{ij,\alpha}u_j)^\top,\\
+ \Gamma_i&=I+(E_0)_i+\beta^2(P_W)_i+D_i^u,\qquad
+ a_i=\Gamma_i^{-1}(h_i+\beta g_i+(Au)_i).
+ \end{aligned}
+\]
+The conditional law is Gaussian of mean $a_i$ and precision
+$\Gamma_i\ge_{\rm psd}I$, multiplied by the damping factor and
+renormalized at active terminal coordinates only. Its actual
+mean $c_i$ satisfies $\|c_i\|\le\|a_i\|$ and the centered
+conditional moment generating function in direction $z$ is
+at most $\exp(\|z\|^2/2)$. To see this for a damped coordinate
+of precision $\gamma$, integration by parts under any linear
+tilt gives
+$1=\gamma\operatorname{Var}(x)+(2k/R^{2k})
+\operatorname{Cov}(x,x^{2k-1})\ge\gamma\operatorname{Var}(x)$
+by monotonicity. Integrate the variance bound once from zero
+field for the mean and twice from the current field for the
+centered exponential moment. The remaining coordinates are
+independent standard normals at these vertices.
+
+Consequently, restricting $u,c$ to this side, for any linear map
+$G$ fixed under the conditioning, except with conditional probability
+at most $e^{-r}$,
+\[
+          \|G(u-c)\|\le2\|G\|_F+2\sqrt r\,\|G\|_{\rm op}.
+\]
+For $G\ne0$ integrate the centered exponential bound against an
+independent standard Gaussian test vector to bound the conditional
+exponential moment of $\|G(u-c)\|^2/(4\|G\|_{\rm op}^2)$ by
+$\exp(\|G\|_F^2/(2\|G\|_{\rm op}^2))$, then apply Markov.
+This estimate is applied before intersecting with any joint good
+event. In what follows one may use $r=\log^{100}n$ even for
+lists of size $n^{O(1)}9^{m^2}$.
+The field has $\|h\|\preceq\sqrt{np}$ by the anchor and exceptional
+precision bounds as in Appendix~\ref{app:ten}.
+
+\emph{The aggregate conditional centers.}
+On the joint space we have
+\[
+ \sum_i\|c_i\|^2\le\sum_i\|a_i\|^2\preceq R^2mnp .
+\]
+First, $\|Zu\|^2\preceq R^2mnp$. Include all latents in the
+filtration before the first read. The successive noise contributions
+to $Zu$ are conditionally centered Gaussian vectors. The accumulated
+covariance has trace at most
+$R^2\sum_i\lambda_i\|u_i\|^2\preceq R^2mnp$ and norm at most
+$O(R^2\|u\|^2/n)\preceq R^2m$, by testing a unit vector at both
+ends of each edge and using bounded channel multiplicity.
+Apply the vector martingale inequality of \eqref{eq:est-L4} at exponent $np$,
+intersecting with these variance bounds. Here the weighted latent
+bound follows by applying the uniform projection estimate to each
+coordinate on the largest $\lceil np\rceil$ squares and using
+$\sum_i\lambda_i=O(np)$ and $\max_i\lambda_i=O(1)$.
+
+We have $(Bu)_i=D_i^u u_i$. The projection estimate gives
+$\|D_i^u\|_{\rm op}\preceq R^2\lambda_i$, since for each
+channel a fixed unit test at $i$ induces the same direction
+at all its neighbors. Also
+\[
+ \Gamma_i^{-1}D_i^u
+ =I-\Gamma_i^{-1}\big(I+(E_0)_i+\beta^2(P_W)_i\big)
+\]
+has norm $O(1)$ by the precision bounds and $\Gamma_i\succeq I$.
+Taking the product of the two bounds thus gives
+$\|\Gamma_i^{-1}D_i^u\|_{\rm op}^2\preceq R^2\lambda_i$.
+Together with $\|h\|\preceq\sqrt{np}$ and
+$\|\beta g\|^2=o(np)$ this proves the asserted sum bound.
+
+\emph{Interaction terms after whitening.}
+For the two-sided product we have the sharper estimate
+\[
+           \|C B_{LL} C^\top\|_{\rm op}\preceq R^4\sqrt m\,p .
+\]
+Indeed put $x=C^\top z$ and $y=C^\top z'$ for unit vectors
+$z,z'$. The largest $\lceil n\rho\rceil$ squared block norms
+of each vector sum to $\preceq R^2\rho$ by the sparse projection
+bound, and all remaining squares are $\preceq R^2/n$.
+In the sum of $\|x_i\|^2\|y_j\|^2$ over light-light reads the
+two leading sets contribute $\preceq R^4\rho^2$ together.
+Pairs with exactly one leading endpoint contribute
+$\preceq R^4 b\rho$ since each leading vertex here is light
+and meets at most $bn$ reads. The remaining pairs contribute
+$\preceq R^4 p$. Thus the sum is $\preceq R^4p$,
+and Cauchy--Schwarz with the squared block-norm estimate on $B$
+proves the assertion.
+
+For the single-sided term we show
+\[
+        \|C B_{L,*}\|_{\rm op}
+             \preceq R^4mp+R^4\sqrt m\,p+R^3\sqrt{m\rho p}.
+\]
+It suffices to work in one orientation with two scalar channels,
+since each tensor factor is a contraction. Let $Y_c$ be the
+scalar signal of channel $c$, with entries
+$\delta_{ij,c}u_i^\top T_{ij,c}u_j$, and $A_a=X_a+Y_a$ the
+observable scalar array of channel $a$. Use
+$\|Y_c\|_F\preceq R^2\sqrt{mp}$ on each channel.
+Split the intermediate light vertices into dyadic classes
+$s\le\lambda_j<2s$, $p\le s\le2b$, of size $O(np/s)$.
+For $s\ge R^{-3}$ the restriction of $(X_a)_{HL}$ to the class
+has norm $\preceq R\sqrt{p/s}\preceq R^2\sqrt{mp}$
+if $m$ is of order $R$ up to powers of $\log S$, as here.
+For the smaller classes replace $X_a$ by $A_a$ at total cost
+$\preceq R^4mp$. On each of these classes the restricted
+$(A_a)_{HL}$ has norm $\preceq R\sqrt{p/s}$.
+
+Condition on the record and all latents on the side of the heavy
+output vertices. The remaining $u_j$ on the intermediate side
+have conditional centers $c_j$. Replacing $u_j$ by $c_j$ in
+$Y_c$ on a class yields a matrix of squared Frobenius norm at most
+\[
+ \frac{R^4}{n^2}\sum_{j\ {\rm in\ class}}
+       \sum_{k:\,jk\ {\rm read\ in}\ c}|c_j^\top T_{jk,c}u_k|^2
+       \preceq \frac{R^4s}{n}\sum_j\|c_j\|^2
+       \preceq R^6smp
+\]
+by the projection estimate and the aggregate center bound.
+Multiplication by the restricted $(A_a)_{HL}$ therefore costs
+$\preceq R^4\sqrt m\,p$.
+
+For the centered terms use the conditional norm inequality on
+the map from $(u_j-c_j)_j$ to the entries of the matrix
+\[
+ G_{hk}=\sum_j(A_a)_{hj}\delta_{jk,c}
+                     (u_j-c_j)^\top T_{jk,c}u_k,
+\]
+where $j$ runs through the smaller classes. The squared Frobenius
+norm of this map is at most
+\[
+ \frac{R^4}{n^2}\sum_{jk\ {\rm read\ in}\ c}
+       \|u_k\|^2\sum_{h\in H}|(A_a)_{hj}|^2
+       \preceq R^6m\rho p.
+\]
+Indeed $\sum_{h\in H}|(A_a)_{hj}|^2\preceq R^2\rho$
+by \eqref{eq:est-L3} and the maximum scalar signal entry bound
+$n^{-1}\log^{120}n$ from coordinate truncation. Also
+$\sum_k\lambda_k\|u_k\|^2\preceq mnp$.
+The squared operator norm of the map is at most
+$(R^4/n^2)\|A_a\|_{\rm op}^2\sum_k\|u_k\|^2\preceq R^6m/n$,
+by first forming the signal matrix and then multiplying by
+$A_a$. Use exponent $\log^{100}n$ and integrate the conditional
+estimate before intersecting with joint bounds. This proves
+the single-sided estimate, after summing the classes and
+channels. The other orientation follows by transposition.
+
+\emph{Layer weights.}
+Write $\theta=\varepsilon/500$ and let $\Lambda$ multiply layer $l$ by
+$R^{-\min\{(5+\varepsilon)M,\theta(d-l)_+\}}$, with restriction $\Lambda_i$
+to vertex $i$. Set $K_\Delta=H+\operatorname{blockdiag}\Delta$
+and $L_\Delta=(QK_\Delta Q^\top)^{-1}$. We allow symmetric
+blocks satisfying
+\[
+ \max_i\|\Lambda_i\Delta_i\|_{\rm op}\le R^{-\varepsilon/2}p^M,\qquad
+ \sum_i\|\Lambda_i\Delta_i\|_{\rm op}\le R^{2+\varepsilon/4}np^{M+1}.
+\]
+These blocks can couple arbitrarily distant layers.
+For any matrix of layer bandwidth $l'$,
+conjugation by $\Lambda$ or $\Lambda^{-1}$ costs a factor at most
+$(2l'+1)R^{l'\theta}$ by summing the block diagonals separately.
+Thus for $Q,Q_0$ of bandwidth one, all their sparse projection
+bounds persist under either conjugation at cost $O(R^\theta)$,
+since the physical projectors commute with the weights. The same
+holds for the bound on $QVQ_0^\top$, at cost $O(R^\theta)$ per
+conjugated whitening factor before inserting $V$.
+
+The whitened error at zero perturbation has bandwidth four since
+the two difference maps only connect adjacent layers. Its norm
+is bounded, up to $\preceq$ factors, by
+\[
+ \begin{aligned}
+ &R\sqrt b+R^2\sqrt p+R^3\rho+R^4p+R^2\sqrt{mp}\\
+ &\quad+R^4mp+R^4\sqrt m\,p+R^3\sqrt{m\rho p}
+                   =O(R^{-\varepsilon/4}).
+ \end{aligned}
+\]
+This follows by the block multiplication in Appendix~\ref{app:ten}
+with the new second-coefficient and signal bounds.
+Indeed $R\sqrt b=R^{-\varepsilon/4}$,
+$R^3\rho=R^{-\varepsilon/2}$ and $R^2\sqrt{mp}=O(R^{-\varepsilon/2})$.
+
+The perturbation contributes $\preceq R^{-\varepsilon/2}+R^{4+\varepsilon/4}p$
+without weights and at most $R^{2\theta}$ times this bound after
+conjugation by $\Lambda$, since
+$\|\Lambda_i\Delta_i\Lambda_i^{-1}\|_{\rm op}\le
+p^{-M}\|\Lambda_i\Delta_i\|_{\rm op}$. Hence in either case the
+error norm is at most $R^{-\varepsilon/8}$. In particular $K_\Delta$ is
+positive definite, and $L_\Delta$ and $\Lambda L_\Delta\Lambda^{-1}$
+have norms at most two.
+
+For $H_0$ use $Q_0$ and the same coefficient-norm argument as in
+Appendix~\ref{app:ten}. Replacing $Z,D,C$ by $zZ,z^2D,zC$ preserves
+the cancellations coefficient by coefficient. In particular
+$D_H-CC^\top$ has degree two and $CZ_{LL}C^\top$ degree three,
+so the sum of the coefficient norms of the whitened error
+is at most $R^{-\varepsilon/8}$.
+Keeping $240M_\varepsilon$ Neumann terms costs
+$\preceq R^2 R^{-30M}=o(p^{2M})$ and the resulting polynomial has
+degree at most $1000M_\varepsilon$. At zero perturbation the inverse of $H$ also
+has an approximation with this accuracy and bandwidth at most
+$1000M_\varepsilon$ by the same truncation including both whitening factors.
+
+\emph{The anchor field.}
+The desired estimates remain
+$\|Qh\|\preceq\sqrt{np}$ and
+$\|\Lambda Qh\|\preceq R^\theta p^M\sqrt{np}$.
+Treat the precision times the latent vector and the exceptional
+field as in Appendix~\ref{app:ten}. For the scalar anchor noise
+$r$ let $r'$ retain only the first $\lceil bn\rceil$ anchor reads
+per column. For the original noise the maximal inequality with
+$v=O(np)$, $\sigma^2=O(1)$, $x=np$ gives
+$\sum_i\sup_t|r_i(t)|^2\preceq np$, covering heavy anchor coordinates.
+The truncated precision entries are bounded by $O(b)$ with sum
+$O(np)$. The maximal inequality above gives
+$\sum_i\sup_t|r'_i(t)|^2\preceq np$. For any unit $z$ supported
+on at most $O(n\rho)$ middle vertices, the martingale
+$z^\top \Xi_1 r'$ on the middle rectangle now has variance
+$\preceq R^2p$. The interaction updates contribute at most
+$(R^2/n)\sum_i\sup_t|r'_i(t)|^2$.
+For the anchor updates weight $\sup_t|(\Xi_1(t)^\top z)_i|^2$
+by the truncated precisions. The largest $\lceil n\rho\rceil$
+entries sum to $\preceq R^2\rho$ by \eqref{eq:est-L3}, and $b\rho=p$.
+Sparse nets give
+$\|\Pi_H\Xi_1 r'\|\preceq R\sqrt{np\rho}\preceq\sqrt{np}$.
+Since $r'_L=r_L$, it only remains to subtract the heavy input
+columns, at cost $\preceq R\sqrt\rho\,\|r'\|$.
+Only channel one acts on the initial direction, taking it to
+layer one, so its tensor factor costs at most one. The weighted
+estimate follows as the anchor part is supported on layers zero
+and one after whitening, while the exceptional field has norm
+$\preceq\sqrt n\,p^{5M}$ before whitening.
+
+\paragraph{The block version of \eqref{eq:est-L5}.}
+A single read now updates the symmetric noise by $\xi F$,
+where $F$ has just the blocks $T_h,T_h^\top$ on that physical
+edge, and updates $D$ by $\delta F^2$. Thus the formal inverse
+update in \eqref{eq:est-L5} uses $z\xi F-z^2\delta F^2$. In particular
+the noncentered residual at weight two still contains
+$F(G-I)F$, even if another channel was already read.
+We verify the induction from Appendix~\ref{app:grow} through
+$1000M_\varepsilon$ with the same bound
+\[
+ |u^\top P_r v|\le
+ \mathcal L^{1000r+60(\nu(u)+\nu(v))}N_uN_v/\sqrt n,
+ \qquad \mathcal L=\log n,\quad 1\le r\le1000M_\varepsilon .
+\]
+Here $\nu(g)=1$, $\nu(e_i)=0$, $P_r$ denotes the full coefficient of order $r$, and the
+endpoints are $g$ or scalar coordinate vectors. Define the
+weights $U_i$ on physical vertices by
+$U_i(e_s)=\ind_{\{s\text{ belongs to }i\}}+n^{-1/2}$ and
+$U_i(g)=1$. Then $\|U(u)\|_2=O(N_u)$.
+For a product of explicit weight $q$ in the update, the
+coefficient orders in the inverse factors sum to $r-q$.
+The induction bounds an endpoint block of order $l<r$ by
+$\sqrt m\,\mathcal L^{1000l+60\nu(u)}U_i(u)$ and an interior
+block of positive order $l<r$ by $m\mathcal L^{1000l}/\sqrt n$.
+A zero-order interior block has norm at most one.
+Thus expanding into physical blocks costs at most the additional
+factor $m^{q+1}\le\mathcal L^{q+1}$, since each factor $F$ or
+$F^2$ has norm at most one. There are still only $C^r\le\mathcal L$
+products for a fixed constant $C$, since $1000M_\varepsilon=o(S)$.
+In the two centered terms this adds at most three to the
+logarithmic exponent. For the weight-two residual the interior
+block still gives the extra $1/\sqrt n$. For $q\ge3$ the
+logarithmic loss is absorbed by
+$1000(r-q)+56q+q+2\le1000(r-1)+100$.
+The sums of the endpoint weights used after \eqref{eq:est-L5} count each
+physical edge at most three times. The same stopped martingale
+estimates therefore close the induction. In \eqref{eq:est-L2} this gives
+$\mathcal P=\mathcal L^{10^7M_\varepsilon}$ with
+$T=\sum_{r=0}^{1000M_\varepsilon}P_r$. In fact, on every physical diagonal
+block $(T-I)_{ii}$ the operator norm is at most
+$m\mathcal P/\sqrt n=o(p^{2M})$ by the entrywise estimate.
+With the Neumann tail bound this gives
+$\|(H_0^{-1})_{ii}-I\|_{\rm op}\le2p^{2M}$.
+
+\paragraph{Posterior correction on physical vertices.}
+Let $\operatorname{dg}_b$ extract the diagonal blocks indexed by
+physical vertices. Write
+$f=\mathcal D\big(\operatorname{dg}_b(uu^\top-I)\big)$.
+Set $\Delta_0=0$, $J=\lceil80M/\varepsilon\rceil+2$, and use
+\[
+ K_t=K_{\Delta_t},\qquad m_t=K_t^{-1}h,\qquad
+ \Delta_{t+1}=\mathcal D\big(
+     \operatorname{dg}_b(K_t^{-1}+m_tm_t^\top-I)\big)
+                 \qquad (0\le t<J).
+\]
+Define $K_J,m_J$ likewise. For an array of blocks $v=(v_i)$ write
+$|v|_{w,q}$ for the $\ell^q$ norm across vertices of
+$\|\Lambda_i v_i\|_{\rm op}$. Use $\Pi_i$ for projection onto
+vertex $i$.
+We work first on the joint good event, maintaining
+\[
+ |\Delta_t|_{w,\infty}\le R^{-\varepsilon/2}p^M,\qquad
+ |\Delta_t|_{w,1}\le R^{2+\varepsilon/4}np^{M+1}.
+\]
+In particular conjugating the perturbation costs at most $p^{-M}$
+relative to these bounds, even for a dense block at a vertex.
+
+Put $A^\sharp=\Lambda A\Lambda^{-1}$ for a square matrix $A$.
+Use $K_t^{-1}=Q^\top L_{\Delta_t} Q$. Both $Q^\sharp$ and
+$(Q^\top)^\sharp$ have norm $\preceq R^{1+\theta}$, and
+$\|(Q^\top)^\sharp\|_{\rm op}$ after restriction to a single
+block row is $\preceq R^\theta$ by the sparse projection bound
+with reversed weight. By \eqref{eq:est-S4} of Appendix~\ref{app:ten} in its
+block form, $\|D_\lambda^{1/2}(Q^\top)^\sharp\|_{\rm op}
+\preceq R^\theta$ since $\sum_i\lambda_i=O(np)$.
+Hence the bounds for $L_{\Delta_t}^\sharp$ and $\Lambda Qh$ give
+\[
+ \|\Lambda m_t\|\preceq R^{1+2\theta}p^M\sqrt{np},\qquad
+ \|D_\lambda^{1/2}\Lambda m_t\|
+             \preceq R^{2\theta}p^M\sqrt{np}.
+\]
+Without weights the corresponding bounds are $\preceq R\sqrt{np}$
+and $\preceq\sqrt{np}$.
+
+Write $V=E_0+\operatorname{blockdiag}\Delta_t$, $v=\operatorname{dg}_b V$,
+and $x=\operatorname{dg}_b(K_t^{-1} V H_0^{-1})$. Then
+\[
+\begin{aligned}
+ |x|_{w,\infty}
+ &\preceq R^{4\theta}\big(|v|_{w,\infty}+R^2 |v|_{w,1}/n\big)
+ \preceq R^{4\theta}p^M,\\
+ |x|_{w,1}
+ &
+ \preceq m R^{2+\varepsilon/4+4\theta}np^{M+1}.
+\end{aligned}
+\]
+Indeed the endpoint precision bounds give
+$|v|_{w,\infty}=O(p^M)$ and $|v|_{w,1}=O(R^{2+\varepsilon/4}np^{M+1})$.
+For the first line factor
+$\Lambda K_t^{-1} V H_0^{-1}=(K_t^{-1})^\sharp(\Lambda V)H_0^{-1}$.
+The middle product $Q^\sharp(\Lambda V)Q_0^\top$ is bounded
+by the block form of \eqref{eq:est-S4} and Cauchy--Schwarz, factoring the
+scalar $\|\Lambda_i v_i\|_{\rm op}$ equally to the two sides of
+a contraction at each vertex. Use the single block row and column
+bounds on the outer whitening factors. For the second line put
+$T=\operatorname{blockdiag}(\|\Lambda_i v_i\|_{\rm op}I)_i$.
+Factor $\Lambda V=T^{1/2} W T^{1/2}$ with a block diagonal
+contraction $W$, setting its block to zero when the corresponding
+block of $T$ vanishes. Cauchy--Schwarz in the full Frobenius norm gives
+\[
+ |x|_{w,1}\le
+ \|(K_t^{-1})^\sharp T^{1/2}\|_F
+ \|H_0^{-1} T^{1/2}\|_F .
+\]
+Write $Q=J_0+U$, where $J_0$ is the block diagonal part of $Q$
+in the heavy/light partition. Then $\|J_0\|_{\rm op}\le1$ and
+$\|U\|_F^2\preceq mR^2np$. Indeed each channel uses at most
+$pn^2$ fresh noises and the sum of their squares is $O(pn^2)$
+with the required failure guarantee by padding with fresh noises
+and applying the chi-square tail. Expand only the outer whitening
+factor of $(K_t^{-1})^\sharp$. Since $J_0$ commutes with
+$\Lambda$, the single block column bound and \eqref{eq:est-S4} yield
+\[
+\begin{aligned}
+ \|(K_t^{-1})^\sharp T^{1/2}\|_F^2
+ &\preceq \|Q^\sharp T^{1/2}\|_F^2+
+    \|(U^\top)^\sharp\|_F^2\,
+       \|Q^\sharp T^{1/2}\|_{\rm op}^2\\
+ &\preceq mR^{2\theta}|v|_{w,1}
+       +m R^{2+4\theta}np\,p^M.
+\end{aligned}
+\]
+The same bound holds for the second factor squared with $Q_0$
+and no conjugation. This avoids paying the full operator norm
+of the outer whitening factor at every vertex.
+
+For any block array $y$ we have
+\[
+ |\mathcal D y|_{w,\infty}\preceq R^{2+\theta}|y|_{w,1}/n,
+ \qquad
+ |\mathcal D y|_{w,1}\preceq
+ R^{2+\theta}\sum_i\lambda_i\|\Lambda_i y_i\|_{\rm op},
+\]
+because the channels have bounded multiplicity and
+$\|\Lambda_i T_{ij,a}\Lambda_j^{-1}\|_{\rm op}=O(R^\theta)$.
+Use $K_t^{-1}-H_0^{-1}=K_t^{-1}(B-V)H_0^{-1}$.
+The term involving $B$ contributes at most $\sqrt n R^{O(1)}$
+to the block sum by the Frobenius bound, and the pure inverse
+block error is at most $R^{O(1)}p^{2M}$. For $x$ use its two bounds
+above and $\sum_i\lambda_i=O(np)$. For the blocks of $m_tm_t^\top$
+use the product of the weighted and unweighted bounds on $m_t$,
+including $D_\lambda^{1/2}$ on both factors for the second estimate.
+As $R^{O(1)}/\sqrt n=o(p^{3M})$, this gives
+\[
+ |\Delta_{t+1}|_{w,\infty}
+   \preceq m R^{4+\varepsilon/4+5\theta}p^{M+1},\qquad
+ |\Delta_{t+1}|_{w,1}\preceq R^{2+5\theta}np^{M+1}.
+\]
+Since $m=O(R)$ and $p=R^{-5-\varepsilon}$, the first bound is
+$\preceq R^{-37\varepsilon/50}p^M$ and the second preserves the induction
+because $5\theta=\varepsilon/100$.
+
+\emph{Record conditions.}
+Use the same designation as in Appendix~\ref{app:ten}, with the
+just-proved weighted block bounds on $\Delta_t$ and the two unweighted
+bounds on $m_t,D_\lambda^{1/2}m_t$ in place of the former ones.
+For $v^0=H^{-1}g$ strengthen the support requirement to
+$\|\Pi_{\le d}v^0\|\le\sqrt n\,p^{2M}$, including layer $d$.
+This follows on the joint event by the bandwidth-$1000M_\varepsilon$
+approximation of $H^{-1}$ since $g$ is on layer $2d$.
+As before require $\|v^0\|\preceq R^2\sqrt n$,
+$\|K_t^{-1}\|_{\rm op}\preceq R^2$, positive definiteness,
+$\|H\|_{\rm op}\le R^4$, and the precision and target concentration
+conditions. These are observable on the augmented record. The
+whitening matrices and latent bounds are used only on the joint
+space, after integrating over the unrestricted posterior.
+All the preceding joint bounds transfer to each real target
+$|\beta|\le t_0$ with failure at most $\exp(-\log^{50}n)$ since
+$nt_0^2=O(S^2L^2)$. With the same $\kappa$ as in \eqref{eq:est-L7} the crude
+$2\kappa$ moment estimates before whitening are still
+$\exp(O(k\log n))$. Hence the same Cauchy--Schwarz discard applies,
+including for the initial residual and all net directions.
+
+\emph{Moment contraction for a matrix-valued residual.}
+The posterior log gradient is $-K_t(u-m_t)+r_t$, where
+$(r_t)_i=-(f_i-\Delta_{t,i})u_i+e_i$. Here $e$ is the target
+and damping correction in \eqref{eq:est-L7}. Put
+\[
+ \mu_i=\sqrt{\lambda_i},\qquad
+ L'_t=\max_i\|f_i-\Delta_{t+1,i}\|_F/\mu_i
+                       \quad(-1\le t<J).
+\]
+In particular $L'_{-1}\preceq R^2\sqrt m$ by the projection
+estimate, since $\|f_i\|_{\rm op}\preceq R^2\lambda_i$.
+For a symmetric matrix $W$ of unit Frobenius norm in vertex $i$
+take in \eqref{eq:est-L7} the block diagonal $P$ with
+\[
+ P_{jj}=\mu_i^{-1}\sum_a\delta_{ij,a}
+               T_{ij,a}^\top W T_{ij,a}.
+\]
+Then $Y=\operatorname{tr}(W(f_i-\Delta_{t+1,i}))/\mu_i$.
+Integrate first on the full posterior for each designated record
+as in Appendix~\ref{app:ten}. Only subsequently discard the joint
+bad event in the moment bounds, before introducing $Q$.
+
+We first prove for all vertices and their fixed quarter-net tests
+\[
+           \|QPu\|+\|QPm_t\|\preceq R^2/\sqrt n .
+\]
+The support $I$ of $P$ has size at most $n\lambda_i$ in vertices.
+Each block has Frobenius norm $O(R^2/(n\mu_i))$.
+For each channel the same matrix $T_{ij,a}^\top W T_{ij,a}$
+of Frobenius norm at most one acts throughout this support on
+the opposite side. Applying the projection estimate to its rows
+gives $\|Pu\|\preceq R^2\sqrt{n\lambda_i}/(n\mu_i)=R^2/\sqrt n$.
+For $m_t$ use
+\[
+ \|QPm_t\|\preceq (1+R\sqrt{\lambda_i})^2\sqrt{np}\,
+              R^2/(n\mu_i)\preceq R^2/\sqrt n
+\]
+by the sparse projection bound applied on both sides of $P$
+using $m_t=Q^\top L_{\Delta_t}Qh$ and $\|Qh\|\preceq\sqrt{np}$.
+Here $\sqrt{p/\lambda_i}+R^2\sqrt{p\lambda_i}=O(1)$.
+
+When $\lambda_i\le R^{-2}$ the sparse projection bound suffices
+also for $QPu$. Otherwise, it remains to bound $C(Pu)_L$.
+Replace $C$ by $A_{HL}$ at cost
+$\preceq R^2\sqrt{mp}\,\|Pu\|\preceq R^2/\sqrt n$.
+Condition on the record and all latents on the side of $i$.
+Use the conditional norm bound on the opposite side with
+$G=A_{HL}\Pi_L P$, restricting the domain and range as needed.
+The single-vertex column norms of $A_{HL}$ are $\preceq1$ by
+\eqref{eq:est-L3} and the bound on $B$. Therefore
+\[
+ \|G\|_F\preceq \|P\|_F\preceq R^2/\sqrt n,\qquad
+ \|G\|_{\rm op}\preceq R\sqrt{\lambda_i}\,R^2/(n\mu_i).
+\]
+The second estimate uses the sparse projection bound on $I$
+and $\lambda_i>R^{-2}$. With $r=\log^{100}n$ the first estimate
+and $\sqrt r\|G\|_{\rm op}=o(R^2/\sqrt n)$ control the centered
+term. The conditional center costs
+$\preceq \|G\|_{\rm op} R\sqrt{mnp}\preceq R^2/\sqrt n$,
+since $R^2\sqrt{mp}=O(1)$. The joint estimates enter only after
+the conditional probability bound.
+
+\emph{Controlling the residual.}
+Write $F_i=f_i-\Delta_{t,i}$. We claim
+\[
+ \|Qr_t\|\preceq \sqrt{mnp}\,L'_{t-1}+R\sqrt n\,p^{3M}.
+\]
+The identity and diagonal contraction parts of $Q$ are harmless
+since $\sum_i\mu_i^2\|u_i\|^2\preceq mnp$.
+In the remaining product with $C$ replace it by $A_{HL}$ at
+cost $\preceq\sqrt{mnp}\,L'_{t-1}$, again using
+$\|B\|_{\rm op}\preceq R^2\sqrt{mp}$.
+
+Condition on a designated record and all latents on the
+opposite side, treating the two sides separately. Then $F_i$
+on this side is fixed, since $f_i$ uses only opposite vertices.
+Apply the preceding conditional norm estimate with the map
+$G=A_{HL}\operatorname{blockdiag}(F_i)_{i\in L}$ on this side.
+For use on the joint event write $L'=L'_{t-1}$.
+The single-vertex column bounds give
+$\|G\|_F^2\preceq\sum_{i\in L}\|F_i\|_F^2\preceq np(L')^2$.
+For the operator norm group the light inputs by
+$s\le\lambda_i<2s$ on dyadic scales $p\le s\le2b$.
+Each class has at most $O(np/s)$ vertices. On each class the
+corresponding norm of $A_{HL}$ is $\preceq1+R\sqrt{p/s}$.
+Since $\|F_i\|_{\rm op}\le\sqrt{2s}\,L'$ on this class, summing
+over classes gives
+\[
+ \|G\|_{\rm op}\preceq(\sqrt b+R\sqrt p)L'\preceq R^{-1}L'.
+\]
+Consequently $\|G\|_{\rm op}\|c\|\preceq \sqrt{mnp}\,L'$.
+Taking $r=\log^{100}n$ for the centered term proves the claim
+after including the existing bound on $e$. Here $G$ itself is
+fixed by the conditioning, whereas $L'$ may depend on both
+sides. We use the latter only in the deterministic inequalities
+after integrating the full conditional tail bound and taking a
+union over the two sides and all iterations.
+
+Apply \eqref{eq:est-L7} with $K_t^{-1}=Q^\top L_{\Delta_t}Q$ in the two
+inner products on the good event. Taking a quarter-net for each
+symmetric block costs only a constant since
+$(3n\,9^{m^2})^{1/\kappa}\le2$. Hence
+\[
+ \|L'_t\|_{\kappa,*}\preceq R^2\sqrt{mp}\,\|L'_{t-1}\|_{\kappa,*}
+                    +R^3p^{3M}+R^2\sqrt{\kappa/n}.
+\]
+Since $R^2\sqrt{mp}=O(R^{-\varepsilon/2})$, the contraction is at most
+$R^{-2\varepsilon/5}$ and the additive term at most $p^{5M/2}$.
+Starting with $\|L'_{-1}\|_{\kappa,*}\le R^3$ yields
+$\|L'_{J-1}\|_{\kappa,*}\le p^{2M}$.
+Applying the linear form bound after \eqref{eq:est-L7}, using
+$\|r_J\|\preceq R^{O(1)}\sqrt n\,(L'_{J-1}+p^{3M})$
+on the same event and $\|K_J^{-1}\|_{\rm op}\preceq R^2$,
+bounds the centered terminal forms by $o(\sqrt n\,p^M)$ in this
+moment norm. By Markov's inequality, simultaneously for a polynomial
+list of record-measurable unit vectors $q$ supported on layers
+$s\ge d$, with joint failure at most $\exp(-\log^{15}n)$
+on designated records,
+\[
+    |q^\top u|\le2\sqrt n\,p^M,\qquad
+    \max_i\|\Pi_{\ge d} f_i\|_{\rm op}\le p^M,
+\]
+where $\Pi_{\ge d}$ acts on the indicated vertex. This uses the
+weighted bounds on $\Delta_J,m_J$ and $\max_i\mu_i=O(R)$.
+
+\paragraph{The additional mixed term in the contour shift.}
+The new bilinear map produces a second interaction matrix
+\[
+ \widetilde B_{ij}=\sum_\alpha\delta_{ij,\alpha}
+       (T_{ij,\alpha}u_j)(u_i^\top T_{ij,\alpha}) .
+\]
+Its Frobenius norm is $R^{O(1)}$ on the joint event by summing
+squared block norms over all pairs and using $\|u\|^2\preceq mn$.
+We claim
+\[
+ \|Bv^0\|+\|\widetilde Bv^0\|+\|E_0v^0\|
+                   \le R^{O(1)}\sqrt n\,p^M .
+\]
+The precision term follows from its endpoint bounds. Discarding
+layers at most $d$ of $v^0$ costs $R^{O(1)}\sqrt n\,p^{2M}$.
+Write $v'=\Pi_{>d}v^0$. Then $T_{ij,1}v'_j=0$ and the other
+channels act only on layers at least $d$. For each $i,\alpha$
+and two coordinate indices $l,r$ of its block, form the vector
+with blocks
+\[
+       q_j=\delta_{ij,\alpha}
+             (e_l^\top T_{ij,\alpha}v'_j) T_{ij,\alpha}^\top e_r,
+                 \qquad \alpha\in\{2,3\}.
+\]
+It has norm at most $R^2\|v'\|/n\preceq R^4/\sqrt n$.
+The preceding linear-form estimate applies after normalization, omitting zero vectors.
+The $l$th output coordinate of $Bv'$ sums $q^\top u$ times
+$u_{i,r}$ over $r,\alpha$. For $\widetilde Bv'$ interchange $l,r$
+inside $q$. Cauchy--Schwarz over the coordinates and summation over
+vertices give the claim. This is where retaining two separate
+observations matters. A single sum would also put the first half
+of the chain inside $q$.
+
+Since $H_0v^0=g+(B-E_0)v^0$, we have
+$\|v^0-Tg\|\le R^{O(1)}\sqrt n\,p^M$. Clip at $\mathcal P$ as
+in Appendix~\ref{app:ten}. Using $\max_i\|f_i\|_{\rm op}\preceq R^2$
+from the projection estimate and its stronger terminal bound, we get
+\[
+ \begin{aligned}
+ 2g^\top v-v^\top H v&\ge\|g\|^2-R^{O(1)}np^M,\\
+ \sum_i|v_i^\top f_i v_i|+|v^\top Bv|+
+                |v^\top\widetilde Bv|&\le R^{O(1)}np^M.
+ \end{aligned}
+\]
+Indeed $\|v-v^0\|\le\|v^0-Tg\|$, $H$ has polynomial norm in $R$ and
+$|g^\top T g-\|g\|^2|\le\sqrt n\,\mathcal P=o(np^M)$ by \eqref{eq:est-L2}.
+
+In the contour calculation of Appendix~\ref{app:contour}
+replace the diagonal correction by $\sum_i v_i^\top f_i v_i$
+and $2v^\top Bv$ by $v^\top(B+\widetilde B)v$.
+To verify the second replacement, in a single edge write
+$A'=u_i^\top T_\alpha u_j$, $C'=v_i^\top T_\alpha v_j$,
+$D'=u_i^\top T_\alpha v_j$, $E'=v_i^\top T_\alpha u_j$.
+Then
+\[
+ \Re\big(A'+\mathrm i t(D'+E')-t^2C'\big)^2
+    =(A')^2-t^2\big(2A'C'+(D')^2+(E')^2+2D'E'\big)+t^4(C')^2.
+\]
+The last term again contributes a nonpositive exponent. In the
+contour domination and crude moment bounds the new quadratic terms
+cost $O(t_0^2R^2\|v\|^2\|u\|^2/n)$ by Cauchy--Schwarz, using the
+bounded channel multiplicity. The additional latent coordinates still give
+$\E\exp(t_0^2 R^{O(1)}\|u\|^2)\le\exp(O(\log^3 n))$ since $m=O(R)$.
+As $(.51)^{2k-2}\le e^{-13 M_\varepsilon S}$, $kt_0\mathcal P=o(1)$,
+$nt_0^2=O(S^2L^2)$ and the modified damping-tail threshold absorbs
+$\exp(O(M_\varepsilon S))$, the remaining estimates of
+Appendix~\ref{app:ten} apply. In particular
+\[
+ \sup_{|z|=t_0}\E_0[\ind_{\mathcal E}|F(z)|]
+       \le\exp(S^{O(1)}L^2 e^{-4S})+o(1)=1+o(1).
+\]
+Taylor cancellation and $n$ replacements give total variation
+$o(1)$ for every capped rule, and the same truncation argument
+yields $\Omega(pn^2)=\Omega_\varepsilon(N^2/S^{5+\varepsilon})$ when $Ns^2\le1$.
+Choose $X_*=\exp(10^{10})$ for a constant depending only on $\varepsilon$ and apply
+the copying reduction in Theorem~\ref{thm:ten} with
+$N_0=\min\{N,\lfloor s^{-2}\rfloor\}$ to conclude.
+\end{proof}
+
+\paragraph{A smaller loss at the fifth power.}
+The estimates also yield, for some absolute $A_*>0$, the uniform lower bound
+\[
+  \Omega\!\left(\frac{N^2}{(1+Ns^2)^2 S^5(\log S)^{A_*}}\right).
+\]
+This requires controlling the constants as the exponent varies.
+First run the critical construction in the range
+$\log\log R/\log R\le\varepsilon\le1/2$ with $X_*$ fixed.
+Here $M=\Theta(S/\log S)$, $M_\varepsilon=O(S/\log\log S)=o(S)$,
+$m=O(R)$ and $cS^2/\log S\le k=o(R^2)$ for a constant $c>0$.
+Thus $k\log(R^2/(Ck))$ is increasing throughout this range of $k$
+for any fixed $C>0$, preserving the damping estimate at its lower end.
+The tail still absorbs $\exp(O(M_\varepsilon S))$, and
+$C^{1000M_\varepsilon}\le\log n$ for the coefficient induction.
+
+All local losses in $\preceq$ may now be bounded by a common
+$(\log S)^{C_*'}$ independently of $\varepsilon$. The sparse nets, dyadic
+partitions and largest-coordinate estimates use only fixed powers of
+$1+\log(1/p)=O(\log S)$. The channel multiplicity and layer bandwidths
+in each local product are bounded, and each block dimension factor was
+kept explicitly or bounded by $O(R)$. In particular the conjugation
+bounds sum only a bounded number of diagonals. The induction bounds
+for $\Delta_t$ are reset at each step, and the inverse and moment
+iterations below use explicit contraction factors.
+
+Choose $A_*$ sufficiently large and set
+$\varepsilon=A_*\log\log R/\log R$. Each local loss can be absorbed by
+$R^{\varepsilon/100}$, since $R^\varepsilon=(\log R)^{A_*}$. For whitening, the
+total correction mass, and the moment contraction, respectively, the
+exponent checks are
+\[
+ -\varepsilon/4+4\theta+\varepsilon/100<-\varepsilon/8,\qquad
+ 2+5\theta+\varepsilon/100<2+\varepsilon/4,\qquad
+ -\varepsilon/2+\varepsilon/100<-2\varepsilon/5.
+\]
+The maximum correction satisfies $-37\varepsilon/50+\varepsilon/100<-\varepsilon/2$.
+Thus the same truncations give factors at most $R^{-30M}$ in the
+inverse series and $R^{-32M}$ in the homogeneous moment recurrence.
+Taking $X_*=\exp(10^{10})$ and using the copying argument, now with
+the increasing denominator $S^5(\log S)^{A_*}$, proves the claim.
+
+\clearpage
+
+\Needspace{10\baselineskip}
+\subsection{Transfer to other accuracies and diffuse strategies}\label{sec:coherent-transfer}
+Write $S=\log\log N$, $\ell=\log S$, $D_\circ=\log(\mathrm e+Ns^2)$ and
+$P=S^{-5-\varepsilon}$ for fixed $0<\varepsilon\le1/2$.
+Two consequences will be useful. First, uniformly in $0<s<1$,
+\[
+ Q_{\rm val}(N,s)=\Omega_\varepsilon\!\left(
+ \min\{N^2,N/s^2\}\max\left\{\frac{P}{S^3/\ell^2+D_\circ},
+                           \sqrt{\frac{P}{\log N}}\right\}\right).
+\]
+Indeed, in Theorem~\ref{thm:hide-rows} replace the underlying experiment
+by Theorem~\ref{thm:coherent}. The row reduction operates on the binary
+table, whose conditional variances before taking signs remain $O(d^3)$
+on regular rows. Here $d=\Theta_\varepsilon(S/\ell)$ and the query
+fraction $p=\Theta_\varepsilon(P)$ at the reduced size still has
+$\log(1/p)=O_\varepsilon(\ell)$. In particular $r_0=\lceil p^2h\rceil$
+is still $n^{1-o(1)}$ in the intermediate range. For the exceptional
+terminal rows the twelfth moment in Appendix~\ref{app:grow} gives
+$\Pr(|t|>d)=O(d^{-12})=o(p)$, since $d=\Theta_\varepsilon(S/\ell)$.
+The new filter lies in the unit interval and fixes the weight at zero.
+Moment matching at degree zero gives equal total weights of both signs,
+so both normalizing constants are bounded below. The Gaussian exceptions are exponentially small in $d$.
+The same coupling and the comparison with Theorem~\ref{thm:centered}
+therefore give the two terms displayed above.
+
+Second, on $\mathcal F_N(1+\eta)$ at critical accuracy we obtain
+\[
+             \Omega_\varepsilon\!\left(N+N^2\eta^8 P\right)
+                 \qquad (0<\eta\le1).
+\]
+Use the shrinking-cap construction in Appendix~\ref{app:flat}.
+The latent distributions retain the terminal mass and moment bounds,
+and the game and its balancing strategies are unchanged conditional
+on the latents. Only the information bound is replaced, with $X_*$
+fixed as for $D=2$. For $\eta\ge N^{-1/8}$ the core size
+$m=\lfloor\eta^4N/200\rfloor$ is at least $\sqrt N/400$, so
+$\log\log m=S+O(1)$ and the cost is $\Omega_\varepsilon(m^2P)$.
+For smaller $\eta$ the linear term suffices. By inclusion this also
+gives $\Omega_{D,\varepsilon}(N^2P)$ for every fixed $D>1$.

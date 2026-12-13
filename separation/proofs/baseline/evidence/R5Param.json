@@ -1,0 +1,27 @@
+{
+  "source_sha256": "1185c2ad0c8ddee6b081d496b3bbe82154e5cce2967959ee7199efb055ec7b8b",
+  "imports": {
+    "R5GridBudget": "121d1020ba3d7b3a41b524118459e2447acb48eaa5f759f06417dd44e91500a1",
+    "R5Path": "cd4d578f03d61e615fcacc10f167e038bae8801ac5ea1eddf51cf2b8edcee696",
+    "R5TheoremC": "8c3bedee18f4368e935192d7663aefa6cdb43cdddbd0de3f631571157ad29594"
+  },
+  "object_sha256": "e2fb96c8d8087ee495752ec893bbf41a9b7dc40d40305abb57a48e8c05cba914",
+  "log_sha256": "6ac41c95bfe3fad917f84e7254b823e52576378921196b8aeaeefe14a55c9eeb",
+  "axioms": {
+    "RoundBudget.exponent_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.large_grid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.near_grid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

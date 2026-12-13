@@ -1,0 +1,2 @@
+'Review.Scan.Legal.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.before' depends on axioms: [propext, Classical.choice, Quot.sound]

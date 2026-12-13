@@ -1,0 +1,15 @@
+{
+  "source_sha256": "017bf1745c80a87a73da9105cdc9dab179d61370136a2efb3122affb09b77063",
+  "imports": {
+    "J5Lemma": "0d1842c74df7968c953bbcae21c415472756aea8af814cff0eb569ff00e2ecbf"
+  },
+  "object_sha256": "8fe4908fb757d6065321a1d9db973db2d86b8ce7befe9a75f632d1fcd9c5d673",
+  "log_sha256": "d4ee2246b13c9084804cd8362b43110445abe313a746cffe1cc937fed1bc51ed",
+  "axioms": {
+    "Review.Engine.Paired.Controller.advance_history": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

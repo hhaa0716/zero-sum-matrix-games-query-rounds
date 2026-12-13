@@ -1,0 +1,9 @@
+{
+  "source": "cc282b8cdd13c98fd562106e27d08eb5eaa01bb31d235dbaf4a77b2ae14e1fd3",
+  "imports": {
+    "G4Average": "0a9fecdf9cc5b6e5afab303fddd4fca1d2c02879da9bcae54c77f3ea301ebfdf",
+    "G4Update": "22a0f24b9908588f753d1b659278380c080ccbc83d525cc1b9af88e32b362dbd"
+  },
+  "object": "c684465abd330d1d4335f6d84bbc95ef0d0006e49125d47c04130151974bd70c",
+  "output": "0661dd900e453f4683c737c8b6a7d1f0cba71b2cd89052e98c0042864c95dc2c"
+}

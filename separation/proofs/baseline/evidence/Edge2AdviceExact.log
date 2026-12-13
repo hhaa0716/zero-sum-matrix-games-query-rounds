@@ -1,0 +1,3 @@
+'Edge2.Advice.optimalRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.Advice.toSolver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.Advice.toColumn' depends on axioms: [propext, Classical.choice, Quot.sound]

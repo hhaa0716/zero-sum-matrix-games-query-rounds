@@ -1,0 +1,20 @@
+{
+  "source_sha256": "0ed7d55ec5fdb406ace17ee0372ccd4ec4fc011eaa36fbc92845a326e19f170b",
+  "imports": {
+    "V2Nodes": "cd96ea44700fc25c72a0e25d57b6886b1158960fb9b4c29ab43b4c2001435863"
+  },
+  "object_sha256": "552084207a738eed43f6fb1cb990cfee1b01a81e50d1cb798452b814509dce05",
+  "log_sha256": "6e2a54121cee898af38b84c29adf3bd157f6fc3e8eac4706685376d37a2c31af",
+  "axioms": {
+    "Matched.construct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.matched_priors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

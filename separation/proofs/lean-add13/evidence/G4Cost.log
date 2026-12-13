@@ -1,0 +1,4 @@
+'Review.Manuscript.Observed.move_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Manuscript.Observed.sign_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Manuscript.Observed.alt_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Manuscript.Observed.leaf_mass' depends on axioms: [propext, Classical.choice, Quot.sound]

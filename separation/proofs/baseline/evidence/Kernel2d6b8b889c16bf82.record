@@ -1,0 +1,27 @@
+{
+  "group": [
+    "Edge2AdviceCoarse",
+    "Edge2AdviceCoins",
+    "Edge2AdviceGadget",
+    "Edge2AdviceGeometry",
+    "Edge2AdviceLayout",
+    "Edge2AdvicePromise",
+    "Edge2AdvicePush",
+    "Edge2Balance",
+    "Edge2Base",
+    "Edge2Coarse"
+  ],
+  "keys": {
+    "Edge2AdviceCoarse": "7c64ef223e8c8976f867b4a5c8ef1cfc0356bfba9c2eb8aaee667442d0a10e08",
+    "Edge2AdviceCoins": "fe0340ef6850ece55c632e9ea97dea10f7862db3ef419e7f38ac9bf308e46503",
+    "Edge2AdviceGadget": "cafc71a279a06906f0bd80188b97ed6a9613fc1fca004de07b6bc38e17e084cb",
+    "Edge2AdviceGeometry": "42de78790d7b8bb1aaae1f42488a9f97b0a49dafc38e772340373c3d809d0f69",
+    "Edge2AdviceLayout": "515c6091fd9142a5b81a12967dfa1d1c4b5555b1e1bcd4224d28985f323ede16",
+    "Edge2AdvicePromise": "37e60bd8c4c8c6d7d0766faf1a925ec93dd2444adbb9f986c0e37f1bd617e170",
+    "Edge2AdvicePush": "38c0922840f3d065ff8dd1da43e6f79301a7e710e2d6b8114cba0f2f99efaf69",
+    "Edge2Balance": "22bfca0d1ad55608624824feb571872ddd4629ed1f8d3cf6584dc029ef58807d",
+    "Edge2Base": "ebd66d4e90e70b51c85e3bca59e1fa0b7fdf06239a81565682911050701ea6b1",
+    "Edge2Coarse": "8e06c8899dde47e50236505882099acb0bd570fd1c949783b3f8b978c564b461"
+  },
+  "log": "4d1a0f0599388867c5f4e6969e4ce3732c77231dd326af380dfa449c69bff285"
+}

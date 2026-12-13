@@ -1,0 +1,218 @@
+\section{Matching the value bound above the square-root scale}\label{sec:vm}
+
+The column player can lower the payoff by concentrating on an unknown
+set of columns. In one input distribution every row has low mean on
+these columns. In the other, a small fraction of rows have no such
+decrease. We match many moments of the two row distributions. The key
+issue is to preserve this match under adaptive queries, including queries
+that help locate the hidden columns after an exceptional row was read.
+
+\begin{theorem}\label{thm:vm}
+Fix $0<\alpha<1/2$. Uniformly for $n^{-\alpha}\le s<1$, estimating
+the value to error $s/2$ with probability at least $2/3$ on every binary
+$n\times n$ game requires worst-input expected cost
+$\Omega_\alpha(n/s^2)$, with no restriction on the number of rounds.
+\end{theorem}
+
+\begin{proof}
+First put $\delta=(1-2\alpha)/2$, $t_*=\cosh(\delta/41)$ and
+$B=8(t_*+1)/(t_*-1)$. We may assume $s\le 1/(16B)$.
+For larger $s$ the linear lower bound suffices. Indeed, distinguishing
+the zero matrix from one with a uniform hidden all-one row requires
+reading that row with probability at least $1/3$ under a common tape
+coupling, hence at least $n/3$ expected queries on the zero matrix.
+In what follows all estimates are uniform in $s$ for sufficiently large
+$n$ depending on $\alpha$.
+
+\paragraph{Row distributions with matching moments.}
+Let $L=\lceil40\log n\rceil$. We construct two laws $P_-,P_+$ on
+$[-Bs,0]$ whose moments through degree $L$ agree. The first is supported
+on $[-Bs,-8s]$ and the second has mass at least $n^{-\delta}$ at zero.
+Map the nodes $t_j=\cos(j\pi/L)$, $0\le j\le L$, from $[-1,1]$
+to $[-Bs,-8s]$ by the increasing affine map, obtaining $c_j$.
+The inverse image of zero is $t_*=(B+8)/(B-8)>1$. For every polynomial
+$f$ of degree at most $L$, Lagrange interpolation gives
+\[
+ f(0)=\sum_{j=0}^L\lambda_j f(c_j),\qquad
+ \lambda_j=\prod_{h\ne j}\frac{t_*-t_h}{t_j-t_h}.
+\]
+The signs are $(-1)^j$. The Chebyshev polynomial
+$T_L(\cos u)=\cos(Lu)$ takes exactly these signs at the nodes. Thus
+\[
+ \sum_j|\lambda_j|=T_L(t_*)=\cosh(L\delta/41)
+ \le \exp(L\delta/41)\le n^\delta ,
+\]
+since $L\le41\log n$.
+Put the positive weights on their nodes for $P_-$, and the absolute
+values of the negative weights on their nodes together with weight
+one at zero for $P_+$. Normalize both by their common mass
+$(1+\sum_j|\lambda_j|)/2$. The interpolation identity gives the claims.
+
+\paragraph{The two input laws.}
+Independently mark each column with probability $\theta=k/n$, where
+$k=100s^{-2}\log n=o(n)$. Independently of these marks draw row
+parameters $b_i$ independently from $P_-$ in the weak experiment or
+$P_+$ in the strong one. Conditional on all parameters and marks,
+draw independent signs $X_{ij}$ of mean $b_i$ in marked columns
+and zero in other columns. The fixed binary matrix is
+$A_{ij}=(1+X_{ij})/2$.
+
+In the weak experiment play uniformly on the marked columns.
+Every row has conditional mean at most $1/2-4s$ there. In the strong
+experiment play uniformly on the rows with $b_i=0$. Each column then
+has conditional mean $1/2$. In each case the size $M$ of the selected
+set is binomial with parameter $\rho$, where $\rho=\theta$ in the
+weak case and $\rho\ge n^{-\delta}$ in the strong case. Given the marks
+and parameters, Hoeffding's inequality and a union bound give failure
+probability at most $n e^{-Ms^2/8}$ for the respective value bounds
+$v\le1/2-3s$ and $v\ge1/2-s$. This includes $M=0$ as a failure.
+Averaging gives
+\[
+ n(1-\rho+\rho e^{-s^2/8})^n\le n e^{-n\rho s^2/16}\le n^{-2},
+\]
+since $n\rho s^2\ge48\log n$ for large $n$ by $1-\delta-2\alpha=\delta>0$.
+
+\paragraph{Posterior movement under adaptive reads.}
+Fix the random tape and impose a cap of $q=\lfloor\gamma n/s^2\rfloor$
+distinct entries, where $\gamma=10^{-9}/B^4$. Write $r=2Bs$. We will
+also use auxiliary laws with arbitrary fixed row parameters in $[-r,r]$.
+These include the two real endpoints used in the complex-analytic
+estimate below. No value guarantee is needed for these auxiliary laws.
+
+For a fixed tape there are finitely many binary inputs, so the latest
+stopping time is finite, even though no common horizon is imposed across
+tapes. After stopping, pad with empty batches and retain the output.
+Expand each batch in a fixed order, use the cache to reconstruct all
+replies in their original order and truncate before fresh read $(q+1)$. Pad shorter runs with
+empty steps. At every feasible prefix, the event of
+obtaining that prefix fixes precisely the recorded signs. Indeed, given
+the tape, the previous answers determine the addresses and stopping
+decisions. With all row parameters fixed, the column marks therefore
+remain conditionally independent. If $w$ is the current posterior of
+the column chosen for a fresh read in row $a$ and the result is $X$,
+then only this column changes. Given the pre-read history $\mathcal F$,
+\[
+ w'=\frac{w(1+b_a X)}{1+w b_a X},\qquad
+ \E[w'\mid\mathcal F]=w,\qquad |w'-w|\le 2r w .
+\]
+
+Let $w_j$ denote the current posteriors. We need an exponential moment
+that is uniform over adaptive choices. Use
+\[
+ \phi(w)=\frac{(w-\theta)^2}{w+\theta}
+        =w-3\theta+\frac{4\theta^2}{w+\theta},\qquad
+ V=\prod_j(1+\phi(w_j)).
+\]
+Initially $V=1$. The identity
+\begin{equation}\label{eq:vm-drift}
+ \phi(w')-\phi(w)-\phi'(w)(w'-w)
+ =\frac{4\theta^2(w'-w)^2}{(w+\theta)^2(w'+\theta)}
+ \le16r^2\theta
+\end{equation}
+uses only $w'+\theta\ge\theta$ and the jump bound. The linear term
+has conditional mean zero. Only one factor changes and its old value
+is at least one, so $\E[V'\mid\mathcal F]\le(1+16r^2\theta)V$.
+As $0\le\phi(w)\le1$ and $w+\theta\le2$, at termination
+\begin{equation}\label{eq:vm-posterior}
+ \sum_j(w_j-\theta)^2\le4\log V,\qquad
+ \E V\le \exp(16r^2q\theta).
+\end{equation}
+This uses no independence between the terminal posteriors.
+
+\paragraph{Changing one row on a fixed transcript.}
+Fix all row parameters except $b_i$. Let $\mathbb P_b$ be the record
+law with $b_i=b$. On a feasible terminal record $\tau$ write $Q_a$
+for the columns read in row $a$. Define
+\[
+ R_j=\prod_{\substack{a\ne i\\j\in Q_a}}(1+b_a X_{aj}),\qquad
+ u_j=\frac{\theta R_j}{1-\theta+\theta R_j}.
+\]
+The $u_j$ are the column posteriors under $\mathbb P_0$. For column
+$j\in Q_i$, the likelihood contribution apart from the fair-sign
+factors changes from $1-\theta+\theta R_j$ to
+$1-\theta+\theta R_j(1+bX_{ij})$. Thus
+\begin{equation}\label{eq:vm-ratio}
+ F_\tau(b)=\frac{\mathbb P_b(\tau)}{\mathbb P_0(\tau)}
+   =\prod_{j\in Q_i}(1+bX_{ij}a_j),\qquad a_j=u_j .
+\end{equation}
+All signs have positive probability. This is an algebraic identity on
+the \emph{complete} record, including later reads from other rows.
+Erasing the row and rerunning the algorithm could change its path.
+
+\paragraph{Integrating the analytic bound.}
+Set $A_\tau=\sum_j a_j^2$. For complex $|z|=r$, choose
+$\sigma\in\{-1,1\}$ so that $\sigma\sum_{j\in Q_i}X_{ij}a_j\ge0$.
+Since $|a_j|\le1$ and $r\le1/8$, the bounds
+$\log|1+v|\le\operatorname{Re}v+|v|^2$ and, for real $|v|\le1/2$,
+$\log(1+v)\ge v-v^2$ imply
+\[
+ \max_{|z|=r}|F_\tau(z)|\le
+ (F_\tau(r)+F_\tau(-r))\exp(2r^2 A_\tau).
+\]
+Indeed the linear term is at most the one at $\sigma r$.
+Even the sum of the endpoints can be too small without the correction.
+Take $s=1/(16B)$ so $r=1/8$. In each of $256$ columns first read
+the same $O(\log n)$ other rows with auxiliary bias $r$.
+On the all-positive prefix the posterior odds multiply by $1+r$ per
+read, so we can reach a common $a_j=a\ge1/2$ within the cap.
+Now read row $i$ in these columns. A balanced sign sequence gives
+$F_\tau(z)=(1-a^2z^2)^{128}$, with
+$|F_\tau(\mathrm i r)|/F_\tau(r)\ge\exp(256a^2r^2)\ge\mathrm e>2$.
+
+The correction is affordable in expectation.
+Under either real endpoint law, adding the possible sign of row $i$
+to the other likelihood factors gives $|w_j-u_j|\le2r u_j$.
+Hence $u_j\le2w_j$, and by \eqref{eq:vm-posterior}
+\[
+ A_\tau\le 8\sum_j(w_j-\theta)^2+8n\theta^2
+ \le 32\log V+R,\qquad R=8n\theta^2 .
+\]
+The potential here is evaluated under the corresponding endpoint.
+Writing $\E_b$ for expectation under $\mathbb P_b$, concavity of
+$v\mapsto v^{64r^2}$ gives for each sign
+\begin{equation}\label{eq:vm-endpoint}
+ \E_{\pm r}\exp(2r^2 A_\tau)
+ \le e^{2r^2R}(\E_{\pm r} V)^{64r^2}
+ \le\exp(2r^2 R+1024r^4q\theta)\le n .
+\end{equation}
+Here $2r^2R=O_B(n^{2\alpha-1}\log^2 n)=o(1)$ and
+$1024r^4q\theta\le0.00164\log n$. Changing measure separately for
+the two real likelihoods therefore yields
+$\E_0\max_{|z|=r}|F_\tau(z)|\le2n$.
+
+On $|b|\le r/2$, Cauchy's coefficient bound makes the absolute remainder
+above degree $L$ at most $2^{-L}\max_{|z|=r}|F_\tau(z)|$.
+The lower-degree terms integrate identically under the two row priors
+$P_-$ and $P_+$. Thus the $\ell_1$ distance of the corresponding record
+mixtures is at most $4n\,2^{-L}$. This estimate is uniform in the other
+parameters. Integrating them out and replacing one row at a time,
+we obtain, for every fixed tape and every terminal reward $|f|\le1$,
+\[
+ |\E_- f-\E_+ f|\le\varepsilon,\qquad \varepsilon=4n^2 2^{-L}\le4/n^3 .
+\]
+The expectations refer to the two capped record laws. Indicators give
+the same upper bound on total variation.
+
+\paragraph{From a depth cap to expected cost.}
+Let $C$ count distinct reads in the original run, $H$ be its success
+event and $Q$ its worst-input expected cost. Take $f$ to indicate an
+estimate of at least $1/2-2s$, setting $f=0$ on truncation.
+The score $G=\ind_H-2C/(q+1)$ satisfies
+\[
+ G\le1-f+\ind_{\{v>1/2-3s\}},\qquad
+ G\le f+\ind_{\{v<1/2-s\}}.
+\]
+Indeed $G\le-1$ on truncation. Otherwise an accurate estimate on the
+respective value event puts the output on the correct side of the
+threshold. Average the first inequality under the weak law and the
+second under the strong law. If each value bound fails with probability
+at most $\eta$ under its own law, the sum of the expected scores on each
+tape is at most $1+\varepsilon+2\eta$. Integrating only the original scores gives
+\[
+ 2\left(\frac23-\frac{2Q}{q+1}\right)\le 1+\varepsilon+2\eta.
+\]
+Here $\eta=n^{-2}$. Whenever $\varepsilon,\eta\le1/100$ we have $Q\ge(q+1)/20$.
+The likelihoods were never conditioned on a value event. Neither the
+tape-dependent horizon nor the auxiliary tree needs to be measurable.
+\end{proof}
+

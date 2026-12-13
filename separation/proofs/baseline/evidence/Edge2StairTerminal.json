@@ -1,0 +1,15 @@
+{
+  "source_sha256": "ad47440320de1872bfc1257c2711de873e97bc1a78a9f8d3e6f6f687f1c458dd",
+  "imports": {
+    "Edge2StairPlan": "a559fafc0660d101e01ab6d78d2a30dff81b0d8868a13b60ce30a2817826fa4e"
+  },
+  "object_sha256": "cf71c98f4833f5abc39060444282bb662d7bde5965a441dc43c7308bee233033",
+  "log_sha256": "e670ae23762aabe5ae818e74cce33bf01529a6aa2108bbf3c229694f0d749bae",
+  "axioms": {
+    "Edge2.Coarse.Stair.terminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

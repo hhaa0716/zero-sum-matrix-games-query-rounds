@@ -1,0 +1,284 @@
+Review.Scan.OpenRule.lemma7_public {α : ℝ} (hu : α < 1 / 2) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero n] (s : ℝ),
+      ↑n ^ (-α) ≤ s →
+        s < 1 →
+          let T := Review.Engine.time s;
+          let W := Review.Fine.W n T;
+          let K := Review.Engine.size n T;
+          let m := ⌈Review.Scan.quota n⌉₊;
+          ∃ C G x c,
+            Batch2.Prob (Review.Scan.OpenRule.insideLaw c W T) ∧
+              Batch2.Prob (Batch2.tuple m (Thin.lawLabel n)) ∧
+                ∀ (D init : Review.Engine.Team n),
+                  Finset.card init ≤ 2 * ⌈↑n ^ (1 - (1 / 2 - α) / 2)⌉₊ →
+                    ∀ (Ω Y : Type) [inst_1 : Fintype Ω] (μ : Ω → ℝ),
+                      Batch2.Prob μ →
+                        ∀ (r : ℕ) (Q : Ω → Review.Scan.OpenRule.PublicRule Y n K r)
+                          (y : Ω → (Fin m → Thin.Label n) → Y),
+                          (∀ (w : Ω) (b : Fin m → Thin.Label n) (z : Review.Scan.OpenRule.Roll G T T K W)
+                              (A : BinaryReduction.FrontTwoBatch.Board n),
+                              have p :=
+                                Review.Scan.OpenRule.publicTree c (Q w) D (Review.Scan.OpenRule.addSeed init b) (y w b)
+                                  z;
+                              have L := p.exec A;
+                              p.trace A = List.flatMap (fun e => e.raw D) L ∧
+                                Review.Scan.OpenRule.follows (Q w) D A (y w b) [] L ∧
+                                  (∀ e ∈ L, e.checked (Review.Scan.limit n) r D) ∧
+                                    Review.Scan.OpenRule.Spent T (Review.Scan.limit n) r D L ∧
+                                      ↑(Review.Scan.OpenRule.designatedCharge L D) ≤
+                                          257 * ↑(Finset.card D) * ↑T ^ 2 * Real.log W ∧
+                                        ↑(Review.Scan.OpenRule.addresses (p.trace A)).card ≤
+                                          ↑T * (Review.Engine.stageCost n T K (2 * Review.Scan.limit n) + ↑K) +
+                                              ↑(Review.Scan.OpenRule.designatedCharge L D) +
+                                            ↑(Review.Scan.OpenRule.distinctOwn L)) ∧
+                            ∀ (A : BinaryReduction.FrontTwoBatch.Board n),
+                              (∀ (i : BinaryReduction.FrontTwoBatch.Cell n), A i ∈ Set.Icc 0 1) →
+                                (Batch2.E μ fun w =>
+                                    Batch2.E (Batch2.tuple m (Thin.lawLabel n)) fun b =>
+                                      Batch2.E (Review.Scan.OpenRule.insideLaw c W T) fun z =>
+                                        Review.mark
+                                          ¬Review.Scan.OpenRule.everyPrefix D (Review.Scan.OpenRule.addSeed init b) A
+                                              (∅, fun x => 0)
+                                              ((Review.Scan.OpenRule.publicTree c (Q w) D
+                                                    (Review.Scan.OpenRule.addSeed init b) (y w b) z).exec
+                                                A)) ≤
+                                  4100 / Real.log ↑n
+structure Review.Scan.OpenRule.PublicView (n K : ℕ) : Type
+number of parameters: 2
+fields:
+  Review.Scan.OpenRule.PublicView.before : Review.Engine.Team n
+  Review.Scan.OpenRule.PublicView.plays : Review.Path n K
+  Review.Scan.OpenRule.PublicView.payoff : Fin K → ℚ
+  Review.Scan.OpenRule.PublicView.retained : Review.Engine.Team n
+constructor:
+  Review.Scan.OpenRule.PublicView.mk {n K : ℕ} (before : Review.Engine.Team n) (plays : Review.Path n K)
+    (payoff : Fin K → ℚ) (retained : Review.Engine.Team n) : Review.Scan.OpenRule.PublicView n K
+structure Review.Scan.OpenRule.PublicRule (Y : Type) (n K r : ℕ) : Type
+number of parameters: 4
+fields:
+  Review.Scan.OpenRule.PublicRule.halt : Y →
+      List (Review.Scan.OpenRule.PublicRecord Y n K) → ℕ → Review.Engine.Team n → Bool
+  Review.Scan.OpenRule.PublicRule.respond : Y →
+      List (Review.Scan.OpenRule.PublicRecord Y n K) →
+        ℕ → Review.Scan.OpenRule.PublicView n K → Review.Scan.OpenRule.RawPolicy n r (Review.Scan.OpenRule.Decision Y n)
+constructor:
+  Review.Scan.OpenRule.PublicRule.mk {Y : Type} {n K r : ℕ}
+    (halt : Y → List (Review.Scan.OpenRule.PublicRecord Y n K) → ℕ → Review.Engine.Team n → Bool)
+    (respond :
+      Y →
+        List (Review.Scan.OpenRule.PublicRecord Y n K) →
+          ℕ →
+            Review.Scan.OpenRule.PublicView n K →
+              Review.Scan.OpenRule.RawPolicy n r (Review.Scan.OpenRule.Decision Y n)) :
+    Review.Scan.OpenRule.PublicRule Y n K r
+structure Review.Scan.OpenRule.RawPolicy (n r : ℕ) (X : Type) : Type
+number of parameters: 3
+fields:
+  Review.Scan.OpenRule.RawPolicy.stop : BinaryReduction.FrontTwoBatch.Board n → ℕ
+  Review.Scan.OpenRule.RawPolicy.ask : BinaryReduction.FrontTwoBatch.Board n →
+      ℕ → Finset (BinaryReduction.FrontTwoBatch.Cell n)
+  Review.Scan.OpenRule.RawPolicy.out : BinaryReduction.FrontTwoBatch.Board n → X
+  Review.Scan.OpenRule.RawPolicy.bound : ∀ (A : BinaryReduction.FrontTwoBatch.Board n), self.stop A ≤ r
+  Review.Scan.OpenRule.RawPolicy.step : ∀ t < r,
+      ∀ (A B : BinaryReduction.FrontTwoBatch.Board n),
+        Review.Scan.OpenRule.rawAgree self.ask A B t →
+          (t < self.stop A ↔ t < self.stop B) ∧ (t < self.stop A → self.ask A t = self.ask B t)
+  Review.Scan.OpenRule.RawPolicy.obs : ∀ (A B : BinaryReduction.FrontTwoBatch.Board n),
+      Review.Scan.OpenRule.rawAgree self.ask A B (self.stop A) → self.out A = self.out B
+constructor:
+  Review.Scan.OpenRule.RawPolicy.mk {n r : ℕ} {X : Type} (stop : BinaryReduction.FrontTwoBatch.Board n → ℕ)
+    (ask : BinaryReduction.FrontTwoBatch.Board n → ℕ → Finset (BinaryReduction.FrontTwoBatch.Cell n))
+    (out : BinaryReduction.FrontTwoBatch.Board n → X)
+    (bound : ∀ (A : BinaryReduction.FrontTwoBatch.Board n), stop A ≤ r)
+    (step :
+      ∀ t < r,
+        ∀ (A B : BinaryReduction.FrontTwoBatch.Board n),
+          Review.Scan.OpenRule.rawAgree ask A B t → (t < stop A ↔ t < stop B) ∧ (t < stop A → ask A t = ask B t))
+    (obs :
+      ∀ (A B : BinaryReduction.FrontTwoBatch.Board n), Review.Scan.OpenRule.rawAgree ask A B (stop A) → out A = out B) :
+    Review.Scan.OpenRule.RawPolicy n r X
+def Review.Scan.OpenRule.follows : {n K T r : ℕ} →
+  {W : ℝ} →
+    {Y : Type} →
+      Review.Scan.OpenRule.PublicRule Y n K r →
+        Review.Engine.Team n →
+          BinaryReduction.FrontTwoBatch.Board n →
+            Y → List (Review.Scan.OpenRule.PublicRecord Y n K) → List (Review.Scan.OpenRule.Frame Y n T K W) → Prop :=
+fun {n K T r} {W} {Y} Q D A x x_1 x_2 =>
+  List.brecOn (motive := fun x => Y → List (Review.Scan.OpenRule.PublicRecord Y n K) → Prop) x_2
+    (Review.Scan.OpenRule.follows._f Q D A) x x_1
+def Review.Scan.OpenRule.everyPrefix : {n K T : ℕ} →
+  {W : ℝ} →
+    {Y : Type} →
+      Review.Engine.Team n →
+        Review.Engine.Team n →
+          BinaryReduction.FrontTwoBatch.Board n →
+            Review.Scan.OpenRule.Counts n → List (Review.Scan.OpenRule.Frame Y n T K W) → Prop :=
+fun {n K T} {W} {Y} D u A v L =>
+  ∀ (k : ℕ), Review.Scan.OpenRule.meets D u (List.foldl (Review.Scan.OpenRule.accumulate D A) v (List.take k L))
+def Review.Scan.OpenRule.meets : {n : ℕ} →
+  Review.Engine.Team n → Review.Engine.Team n → Review.Scan.OpenRule.Counts n → Prop :=
+fun {n} D u v => ↑(Finset.card u) + ↑(Finset.card v.1) ≤ 32 * ↑(Review.Scan.limit n) / Real.log ↑n ∧ ∀ i ∈ D, v.2 i < 8
+Review.Scan.OpenRule.jointTree_correct {n K N T r : ℕ} {W : ℝ} {G Y : Type} [NeZero n] [Fintype G]
+  {C : Review.Scan.OpenRule.chooser n T K N} (c : Review.Scan.OpenRule.Coins C G)
+  (R : Review.Scan.OpenRule.Program Y n T K W r) (D : Review.Engine.Team n) (A : BinaryReduction.FrontTwoBatch.Board n)
+  (j t : ℕ) (x : Review.Scan.Page n K) (y : Review.Scan.OpenRule.Memory Y n T K W)
+  (z : Review.Scan.OpenRule.Roll G j T K W) :
+  have p := Review.Scan.OpenRule.jointTree c R D j t x y z;
+  have L := Review.Scan.OpenRule.journey c R D A j t x y z;
+  p.exec A = L ∧ p.trace A = List.flatMap (fun e => e.raw D) L
+Review.Scan.OpenRule.fullRun_risk {n K N T r : ℕ} {W : ℝ} {G Y : Type} [NeZero n] [Fintype G]
+  {C : Review.Scan.OpenRule.chooser n T K N} (c : Review.Scan.OpenRule.Coins C G)
+  (R : Review.Scan.OpenRule.Program Y n T K W r) (D u : Review.Engine.Team n)
+  (A : BinaryReduction.FrontTwoBatch.Board n) (hk : 0 < K) (y : Y) :
+  (Batch2.E (Review.Scan.OpenRule.insideLaw c W T) fun z =>
+      Review.mark
+        ¬Review.Scan.OpenRule.everyPrefix D u A (∅, fun x => 0) (Review.Scan.OpenRule.fullRun c R D u A y z)) =
+    Review.Scan.OpenRule.prefixRisk C (Review.Scan.OpenRule.adapter N R D A) D u A T 0 (Review.Scan.fresh u K)
+      { state := y, stopped := false, history := [] } True
+Review.Scan.OpenRule.spent_distinct {n K T : ℕ} {W : ℝ} {Y : Type} (j N r : ℕ) (D : Review.Engine.Team n)
+  (L : List (Review.Scan.OpenRule.Frame Y n T K W)) (h : L.length ≤ j) (hc : ∀ e ∈ L, e.checked N r D) :
+  ↑(Review.Scan.OpenRule.addresses (List.flatMap (fun e => e.raw D) L)).card ≤
+    ↑j * (Review.Engine.stageCost n T K (2 * N) + ↑K) + ↑(Review.Scan.OpenRule.designatedCharge L D) +
+      ↑(Review.Scan.OpenRule.distinctOwn L)
+Complexity.critical {s : ℝ} (n : ℕ) [NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (hs : 0 < s) (hu : s < 1) :
+  ∃ R, ↑R ≤ 6400000000128 * Complexity.Dcost n s ∧ Complexity.Exact n D s R (19200000000384 * ↑n * Complexity.Dcost n s)
+Review.rational12 {δ ρ : ℝ} (hd : 0 < δ) (hd1 : δ < 1 / 4) (hr : 0 < ρ) (hr1 : ρ < 1) {j : ℕ} (hj : 2 ≤ j) :
+  ∃ r C,
+    0 < C ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (rows cols : Finset (Fin n)),
+          j = 2 ∨ ↑rows.card ≤ ↑n / Real.log (Real.log ↑n) ^ 2 ∧ ↑cols.card ≤ ↑n / Real.log (Real.log ↑n) ^ 2 →
+            Review.Solves n D r (C * ↑n * Edge2.Coarse.Stair.logN j ↑n) ρ fun A x =>
+              Review.Hybrid δ rows cols (Batch2.realGame A) x
+J5Hard.stopping.{u_1} {n : ℕ} {s Q : ℝ} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] [NeZero n] (hs : 0 < s) (hu : s < 1) (alg : Matched.Halting n μ s Q) :
+  ↑n * J5Hard.D n s / 10 ^ 23 ≤ Q
+def Paper01.PaperSix.miss : {n : ℕ} →
+  ℕ → (ℕ → ℕ) → ℕ → Paper01.NearSimulation.World n → Paper01.NearSimulation.Cell n → Prop :=
+fun {n} r sizes m w q => ∃ bit, Paper01.NearSimulation.sim r sizes w m q ≠ Paper01.NearSimulation.real r sizes bit w q
+Paper01.PaperSix.miss_mem {n r : ℕ} {sizes : ℕ → ℕ} {m : ℕ} (w : Paper01.NearSimulation.World n)
+  (q : Paper01.NearSimulation.Cell n) (h : Paper01.NearBoards.Thresholds n r sizes) (hm : m < 2 * r - 1)
+  (hx : Paper01.PaperSix.miss r sizes m w q) :
+  (Equiv.symm w.1) q.1 ∈ Paper01.PaperSix.ranks n r sizes m ↑((Equiv.symm w.2) q.2) ∧
+    ↑((Equiv.symm w.2) q.2) < sizes (m / 2 + 1)
+Paper01.PaperSix.ranks_card (n r : ℕ) (sizes : ℕ → ℕ) (m ci : ℕ) (h : Paper01.NearBoards.Thresholds n r sizes) :
+  (Paper01.PaperSix.ranks n r sizes m ci).card ≤ 2
+Paper01.PaperSix.joint_count_two {n : ℕ} (S : Finset (Fin n)) (R : Fin n → Finset (Fin n)) (m s : ℕ) (hm : m ≤ n)
+  (hs : s ≤ m) (hR : ∀ (j a : Fin n), a ∈ R j → a ∉ S) (h2 : ∀ (j : Fin n), (R j).card ≤ 2) (br bc : Equiv.Perm (Fin n))
+  (q : Fin n × Fin n) :
+  {w ∈ Lean01.UniformCompletion.wholeFiber S (Paper01.NearSamplingColumns.upper m) br bc |
+          (Equiv.symm w.1) q.1 ∈ R ((Equiv.symm w.2) q.2) ∧ ↑((Equiv.symm w.2) q.2) < s}.card *
+      ((n - S.card) * m) ≤
+    2 * s * (Lean01.UniformCompletion.wholeFiber S (Paper01.NearSamplingColumns.upper m) br bc).card
+Paper01.PaperSix.sharp_cell_count {n : ℕ} (r : ℕ) (sizes : ℕ → ℕ) (m : ℕ) (u : Paper01.NearSimulation.World n)
+  (q : Paper01.NearSimulation.Cell n) (h : Paper01.NearBoards.Thresholds n r sizes) (hm : m < 2 * r - 1)
+  (hrows : (m + 1) / 2 ≤ r) (hr : r < n) (hnext : sizes (m / 2 + 1) ≤ sizes (m / 2)) (hcap : sizes (m / 2) ≤ n)
+  (hpos : 0 < sizes (m / 2)) :
+  ↑{w |
+          Paper01.NearSimulation.prefixKey sizes m w = Paper01.NearSimulation.prefixKey sizes m u ∧
+            Paper01.PaperSix.miss r sizes m w q}.card ≤
+    ↑{w | Paper01.NearSimulation.prefixKey sizes m w = Paper01.NearSimulation.prefixKey sizes m u}.card *
+      (2 / ↑(n - r) * ↑(sizes (m / 2 + 1)) / ↑(sizes (m / 2)))
+def Paper01.PaperSix.badWorlds : {n : ℕ} →
+  ℕ →
+    (ℕ → ℕ) →
+      ℕ → ℕ → Paper01.Adaptive.Rule (Paper01.NearSimulation.Cell n) ℚ → Finset (Paper01.NearSimulation.World n) :=
+fun {n} r sizes rounds B ask =>
+  {w |
+    ∃ t,
+      ∃
+        q ∈
+          Paper01.Adaptive.capped ask B (↑t)
+            (Paper01.Adaptive.run (Paper01.Adaptive.capped ask B) (Paper01.NearSimulation.sim r sizes w) ↑t),
+        Paper01.PaperSix.miss r sizes (↑t) w q}
+Paper01.PaperSix.risk_trace {n : ℕ} (r : ℕ) (sizes : ℕ → ℕ) (h : Paper01.NearBoards.Thresholds n r sizes) (hrn : r < n)
+  (rounds B : ℕ) (hr : rounds ≤ 2 * r - 1) (p : ℝ) (hp : 0 ≤ p)
+  (ratio : ∀ a < r, 2 / ↑(n - r) * ↑(sizes (a + 1)) / ↑(sizes a) ≤ p)
+  (ask : Paper01.Adaptive.Rule (Paper01.NearSimulation.Cell n) ℚ) :
+  ↑(Paper01.PaperSix.badWorlds r sizes rounds B ask).card ≤ ↑B * p * ↑(Fintype.card (Paper01.NearSimulation.World n))
+Paper01.PaperSix.agrees {n r : ℕ} {sizes : ℕ → ℕ} (_h : Paper01.NearBoards.Thresholds n r sizes) (rounds B : ℕ)
+  (_hr : rounds ≤ 2 * r - 1) (ask : Paper01.Adaptive.Rule (Paper01.NearSimulation.Cell n) ℚ)
+  (w : Paper01.NearSimulation.World n) (hb : w ∉ Paper01.PaperSix.badWorlds r sizes rounds B ask) (bit : Bool) :
+  Paper01.Adaptive.run (Paper01.Adaptive.capped ask B) (Paper01.NearSimulation.sim r sizes w) rounds =
+    Paper01.Adaptive.run (Paper01.Adaptive.capped ask B) (fun x => Paper01.NearSimulation.real r sizes bit w) rounds
+Paper01.PaperSix.normalize_simulation.{u_1} {C V : Type} [DecidableEq C] {Tape : Type u_1} {Result : Type}
+  (ask : Tape → Paper01.Adaptive.Rule C V) (decode : Tape → Paper01.Adaptive.Transcript C V → Result) (T : ℕ) :
+  ∃ pay read,
+    ∀ (τ : Tape),
+      (∀ (A : C → V),
+          have raw := Paper01.Adaptive.run (ask τ) (fun x => A) T;
+          have paid := Paper01.Adaptive.run (pay τ) (fun x => A) T;
+          read τ paid = decode τ raw ∧
+            Paper01.Adaptive.queryCount paid = (Paper01.FirstReadNormalForm.addresses raw).card) ∧
+        (∀ (B : ℕ) (oracle : ℕ → C → V) (t : ℕ),
+            have h := Paper01.Adaptive.run (Paper01.Adaptive.capped (pay τ) B) oracle t;
+            Paper01.Adaptive.queryCount h = (Paper01.FirstReadNormalForm.addresses h).card) ∧
+          ∀ (B t : ℕ) (h : Paper01.Adaptive.Transcript C V),
+            have next := Paper01.Adaptive.capped (pay τ) B t h;
+            next.Nodup ∧ Disjoint (Paper01.FirstReadNormalForm.addresses h) next.toFinset
+Paper01.PaperSix.hard_value {n : ℕ} [NeZero n] (r : ℕ) (sizes : ℕ → ℕ) (h : Paper01.NearBoards.Thresholds n r sizes)
+  (hrn : r < n) (rounds B : ℕ) (hr : rounds ≤ 2 * r - 1) (ε p : ℝ) (hp : 0 ≤ p)
+  (ratio : ∀ a < r, 2 / ↑(n - r) * ↑(sizes (a + 1)) / ↑(sizes a) ≤ p) (sep : 2 * ε < 1 / ↑r)
+  (ask : Paper01.Adaptive.Rule (Paper01.NearSimulation.Cell n) ℚ)
+  (decode :
+    Paper01.Adaptive.Transcript (Paper01.NearSimulation.Cell n) ℚ →
+      Paper01.NearModel.Output Paper01.NearModel.Task.value n) :
+  ↑{i |
+          Paper01.NearModel.Good (Paper01.NearBoards.board r sizes i.2.1 i.2.2 i.1) ε Paper01.NearModel.Task.value
+            (decode
+              (Paper01.Adaptive.run (Paper01.Adaptive.capped ask B)
+                (fun x => Paper01.NearSimulation.real r sizes i.1 i.2) rounds))}.card ≤
+    (1 / 2 + ↑B * p) * ↑(Fintype.card (Bool × Paper01.NearSimulation.World n))
+Paper01.PaperSix.hard_gap {n : ℕ} [NeZero n] (r : ℕ) (sizes : ℕ → ℕ) (h : Paper01.NearBoards.Thresholds n r sizes)
+  (hrn : r < n) (rounds B : ℕ) (hr : rounds ≤ 2 * r - 1) (ε p : ℝ) (hp : 0 ≤ p)
+  (ratio : ∀ a < r, 2 / ↑(n - r) * ↑(sizes (a + 1)) / ↑(sizes a) ≤ p) (pos : 0 < 1 - ↑r * ε)
+  (ask : Paper01.Adaptive.Rule (Paper01.NearSimulation.Cell n) ℚ)
+  (decode :
+    Paper01.Adaptive.Transcript (Paper01.NearSimulation.Cell n) ℚ →
+      Paper01.NearModel.Output Paper01.NearModel.Task.gap n) :
+  ↑{w |
+          Paper01.NearModel.Good (Paper01.NearBoards.board r sizes w.1 w.2 false) ε Paper01.NearModel.Task.gap
+            (decode
+              (Paper01.Adaptive.run (Paper01.Adaptive.capped ask B)
+                (fun x => Paper01.NearSimulation.real r sizes false w) rounds))}.card ≤
+    (↑B * p + 1 / ((1 - ↑r * ε) * ↑(sizes (r - 1)))) * ↑(Fintype.card (Paper01.NearSimulation.World n))
+def Paper01.PaperSix.baseline : ℕ → (ℕ → ℕ) → ℝ → BinaryReduction.WholeWindow.Task → ℝ :=
+fun r sizes s x =>
+  match x with
+  | BinaryReduction.WholeWindow.Task.gap => 1 / ((1 - ↑r * s) * ↑(sizes (r - 1)))
+  | BinaryReduction.WholeWindow.Task.value => 1 / 2
+  | BinaryReduction.WholeWindow.Task.both => 1 / 2
+Paper01.PaperSix.expected_risk {n r R : ℕ} [NeZero n] {s q p : ℝ} {D : BinaryReduction.WholeWindow.InputClass}
+  {t : BinaryReduction.WholeWindow.Task} (sizes : ℕ → ℕ) (h : Paper01.NearBoards.Thresholds n r sizes) (hrn : r < n)
+  (hr : R ≤ 2 * r - 1) (hp : 0 ≤ p) (ratio : ∀ a < r, 2 / ↑(n - r) * ↑(sizes (a + 1)) / ↑(sizes a) ≤ p)
+  (sep : ↑r * s < 1) (alg : Review.Manuscript.capped n D t s q R) :
+  0 ≤ q ∧ 7 / 12 ≤ Paper01.PaperSix.baseline r sizes s t + ↑⌈12 * q⌉₊ * p
+Paper01.PaperSix.sharp_expected {n r R : ℕ} [NeZero n] {s q : ℝ} {D : BinaryReduction.WholeWindow.InputClass}
+  {t : BinaryReduction.WholeWindow.Task} (hr : 0 < r) (hn : r < n) (batches : R ≤ 2 * r - 1) (sep : ↑r * s < 1)
+  (hz : 2 ≤ ↑n ^ (1 / ↑r)) (tail : t = BinaryReduction.WholeWindow.Task.gap → 2 ≤ (1 - ↑r * s) * ↑n ^ (1 / ↑r))
+  (alg : Review.Manuscript.capped n D t s q R) : ((↑n - ↑r) * ↑n ^ (1 / ↑r) - 48) / 576 ≤ q
+Paper01.PaperSix.sharp_depth {n r R : ℕ} [NeZero n] {s q : ℝ} {D : BinaryReduction.WholeWindow.InputClass}
+  {t : BinaryReduction.WholeWindow.Task} (hr : 0 < r) (hn : 2 * r ≤ n) (big : 96 ≤ n) (batches : R ≤ 2 * r - 1)
+  (sep : ↑r * s < 1) (hz : 2 ≤ ↑n ^ (1 / ↑r))
+  (tail : t = BinaryReduction.WholeWindow.Task.gap → 2 ≤ (1 - ↑r * s) * ↑n ^ (1 / ↑r))
+  (alg : Review.Manuscript.capped n D t s q R) : ↑n ^ (1 + 1 / ↑r) / 2304 ≤ q
+Paper01.PaperSix.sharp_eventual_depth {r : ℕ} {s : ℝ} (hr : 0 < r) (sep : ↑r * s < 1) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task) (R : ℕ)
+      (q : ℝ), R ≤ 2 * r - 1 → Review.Manuscript.capped n D t s q R → ↑n ^ (1 + 1 / ↑r) / 2304 ≤ q
+Paper01.PaperSix.diagonal_sqrt {n R : ℕ} [NeZero n] {D : BinaryReduction.WholeWindow.InputClass}
+  {t : BinaryReduction.WholeWindow.Task} {s q : ℝ} (hn : 1 < ↑n) (hs : 0 < s) (hq : 1 ≤ q)
+  (hl : max s (Real.log q / Real.log ↑n) ≤ 1 / 4) (hlarge : max 4 (Real.log 2305) ≤ √(Real.log q))
+  (alg : Review.Manuscript.capped n D t s (↑n * q) R) :
+  have l := max s (Real.log q / Real.log ↑n);
+  have d := 1 / √(Real.log q);
+  have r := ⌊(1 - d) / l⌋₊;
+  2 * r ≤ R ∧ 2 - 2 * d - 2 * l < ↑R * l
+Paper01.PaperSix.diagonal_limit (s q : ℕ → ℝ) (sp : ∀ᶠ (k : ℕ) in Filter.atTop, 0 < s k)
+  (hs : Filter.Tendsto s Filter.atTop (nhds 0)) (hq : Filter.Tendsto q Filter.atTop Filter.atTop)
+  (ha : Filter.Tendsto (fun k => Real.log (q k) / Real.log ↑k) Filter.atTop (nhds 0)) (ε : ℝ) (ep : 0 < ε) :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero k] (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task) (R : ℕ),
+      Review.Manuscript.capped k D t (s k) (↑k * q k) R → 2 - ε ≤ ↑R * max (s k) (Real.log (q k) / Real.log ↑k)

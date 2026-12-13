@@ -1,0 +1,2 @@
+'RoundBudget.fixed_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.sharp_core' depends on axioms: [propext, Classical.choice, Quot.sound]

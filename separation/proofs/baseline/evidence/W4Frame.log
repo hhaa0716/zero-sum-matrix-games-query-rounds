@@ -1,0 +1,2 @@
+'Thin.Frame.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.Frame.predict' depends on axioms: [propext, Classical.choice, Quot.sound]

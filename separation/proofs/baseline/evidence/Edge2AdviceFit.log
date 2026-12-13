@@ -1,0 +1,3 @@
+'Edge2.Advice.hardFine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.Advice.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.Advice.fineEnd' depends on axioms: [propext, Classical.choice, Quot.sound]

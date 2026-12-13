@@ -1,0 +1,3 @@
+'Review.Fine.Data.pass_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Fine.Data.small_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Fine.Data.high_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,27 @@
+{
+  "group": [
+    "S4Finish",
+    "U3Base",
+    "U3Choice",
+    "U3Det",
+    "U3Moment",
+    "U3Ratio",
+    "U3Span",
+    "U3Trace",
+    "U3Unified",
+    "W4Base"
+  ],
+  "keys": {
+    "S4Finish": "c4525f9a2ea210cd99832a6752d3684e584706b80edab846de2a387be71179eb",
+    "U3Base": "d2ea3a6bff08ecaf08b68857261040edd97d9c0cddbb7cfa1eb9ac6a5295cd99",
+    "U3Choice": "b33958e17a62e574e1a2f2a37e86ec73991c238106eed96ebd8591eafcd77dd5",
+    "U3Det": "8769a63e032bb1ccfec3769718075526dc488c1045e1c6196060f7571dec8068",
+    "U3Moment": "d1515744f7e1f0e8a142af6bacdf28fff952e5ab4c3b601d978d1d67bcd1ca6a",
+    "U3Ratio": "99437e7a522f243f8a5cd49b514774b07c16ab0f88ca546dcf53813e47713486",
+    "U3Span": "81e733d26d3de4786777814beed9b866af616872417aa42aee1c70579dce63d4",
+    "U3Trace": "47ae5eee71c6568590025d16359254f4c98ea6ec92e78dd8710f2df79e50112c",
+    "U3Unified": "785a985ab6238745960098415c118c1ae418a6d8889af980b0b5264955f543b1",
+    "W4Base": "1e38edb98ded18cc5434267206eefb4c9b29c991a5991603393e5a13edadf090"
+  },
+  "log": "28c65fb163f6b1756f1bd2f7f7453b14c950f287bb2fd27838e5e2c6204da66d"
+}

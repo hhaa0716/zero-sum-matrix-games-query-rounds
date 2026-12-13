@@ -1,0 +1,16 @@
+{
+  "source_sha256": "1231c70b1842017ed3a7b896e218c590329022ed12604374ebfac6cf26ae3218",
+  "imports": {
+    "M5Stage": "00a215b819633d52a8825e4d736a335ec63f3be1db1890b1862e33e4c7d1c4c7",
+    "V2Scale": "9efdbc05c0b9bc6f0e2b5f86e2c7bb9b4bf34656d7316e15d8d2735337128c1e"
+  },
+  "object_sha256": "49a66e830b1e6d965bcc60844918b474148e8f80e492a9e48c1157fec0955582",
+  "log_sha256": "62fa799acba6681026157ee897c595d209600963257a55ad135ae574539592b9",
+  "axioms": {
+    "Review.Engine.scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

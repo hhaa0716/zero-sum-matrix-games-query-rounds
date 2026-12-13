@@ -1,0 +1,28 @@
+{
+  "source_sha256": "7902658d891e19d8458ce079d02958be2674ecb4fc9553601d81599f49ae09eb",
+  "imports": {},
+  "object_sha256": "45cd20d74ea4663a6fae613aa9af01a348bbb8159d507ea752c6e7a2a8150eef",
+  "log_sha256": "5988552366ee02644fb816a3c6c493c75a236290fdc33af7f9cac1f6dea90191",
+  "axioms": {
+    "Posterior.step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.drift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.spread": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.meanPhi": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

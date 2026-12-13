@@ -1,0 +1,17 @@
+{
+  "source_sha256": "2be0e15761c808514953ea19b8d0f4a266b9af6881440cc70f64e2d34af5300b",
+  "imports": {
+    "R5Affine": "33c2eaadd2ef44f676f8264e72eb2673aa0070ea858919dd05b2009673f06395",
+    "R5PublicModel": "330d3a4ab8a5c189b17bc425820039c8bc0f12dc77dbf03f5431a1261b6ed950",
+    "R5Strong": "b1ee91e7ff64562ed1d2a3c11aa85e9c30652334a5fe17ea01145f5e29fe4ba4"
+  },
+  "object_sha256": "f4ca4b9808db450d555277eff680584460269959e744a2dce80395f3bc48fc26",
+  "log_sha256": "4ee5f62417eb916c245f84251d03ac75bab4a4d1a9b17495a9a072b0be607ac8",
+  "axioms": {
+    "PublicRounds.hard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

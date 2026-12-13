@@ -1,0 +1,17 @@
+{
+  "group": [
+    "Edge2StairDepth",
+    "Edge2StairFinite",
+    "Edge2StairNumeric",
+    "Edge2StairRates",
+    "Edge2StairTree"
+  ],
+  "keys": {
+    "Edge2StairDepth": "9e0b8553446186865ba3775a5d02f965eb8ebd621ec31b43dc97a9fef9206591",
+    "Edge2StairFinite": "0fe8f14e2fc5e05f6aa10d72a196681cced645317a63e7e0cdeb4a8610a6af81",
+    "Edge2StairNumeric": "3c6320f03263ab3cf5f5bf685e1a6a71e1acc3b1c06f0f424be1b58c49aa9f1c",
+    "Edge2StairRates": "ddbd54a823650823f811cacbe6420e82b58a5a2f437a20d90433df6ee5c2884f",
+    "Edge2StairTree": "a3bbad53a8a8fc34356e624891343a1454da1dba5d0cea6a3133139dbdb4239d"
+  },
+  "log": "46d0952ae5b9f29ee2844160f3d5349c63d71f6499a6045c56eebd485a78cdc6"
+}

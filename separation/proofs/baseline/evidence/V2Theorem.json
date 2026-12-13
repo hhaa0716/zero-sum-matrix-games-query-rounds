@@ -1,0 +1,32 @@
+{
+  "source_sha256": "ba4fb79a9828af3ac0911630f9bb3523aa04dacd717faa8f24a5e9ea397e92bb",
+  "imports": {
+    "V2Fine": "ee9c91998d693d433317714bce405571843ca54005cbefe90a537c49f56b734c",
+    "V2Linear": "ebf8e80b3922f882013b9855973aadd5877be87ffb90288fbf78be91df4dd270",
+    "V2Scale": "9efdbc05c0b9bc6f0e2b5f86e2c7bb9b4bf34656d7316e15d8d2735337128c1e"
+  },
+  "object_sha256": "5a0803eb356375d60d8a2ea1b1ec1e4507d567424bc9350e8cdebb86cf383653",
+  "log_sha256": "80c886e66f105a052fafa05e2ac3e9f7e6bc89cfcbe526b0e4820025ebde0925",
+  "axioms": {
+    "Matched.halting": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.core": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.value_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.paper_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

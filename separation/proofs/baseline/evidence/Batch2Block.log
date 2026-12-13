@@ -1,0 +1,3 @@
+'Batch2.count_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.drift_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.entropy_total' depends on axioms: [propext, Classical.choice, Quot.sound]

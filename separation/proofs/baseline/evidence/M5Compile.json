@@ -1,0 +1,25 @@
+{
+  "source_sha256": "d7beef04521f65ef6304c7f0ec9871819aa8ed90d9c864af056f7ef2bd324370",
+  "imports": {
+    "M5Common": "367cfd9679edc4702a2776614006591a614b995e5731b8fb77f7aaf79ac2064e"
+  },
+  "object_sha256": "0d74c5d7a404b93aada24f14558745580b2058cb1041ee563989531b6d89c855",
+  "log_sha256": "4f94818e2afe35527b14503f3aa195eaab9d184626a8b51ef2f7f190a7b31d54",
+  "axioms": {
+    "Review.Can.toHybrid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Can.toBoth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Can.toValue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

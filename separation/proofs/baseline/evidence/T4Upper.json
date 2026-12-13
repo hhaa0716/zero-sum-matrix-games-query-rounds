@@ -1,0 +1,22 @@
+{
+  "source_sha256": "cc1f31d6fd39addd71ac578ca94990d89ab298a4e6acffb0a9fc75a8b00e8e76",
+  "imports": {
+    "T4Budget": "efd5142456002d4ea1e33e0e4b292ccfbf2794457bcc0a2e69ea2a80d76b9ecc",
+    "T4Causal": "e202af3aaa96040f45226afc29a31d96091509a54f27fa662e7c7f02d68491b5",
+    "T4Measure": "56f9133041d3972a4b2b35a3fe1eb789a10314e5ffe0340ec93409f5ee8c84ce"
+  },
+  "object_sha256": "47fe74095471a5f4c6d21614f7da192874ff2d3acc78604a4bb27fdd7df325e1",
+  "log_sha256": "3a4df02bd1add315b8a0689d00bf89b420caf142b0c97e3cb38a4ab5dd2676ba",
+  "axioms": {
+    "Bandit.Limited.model": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.value_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

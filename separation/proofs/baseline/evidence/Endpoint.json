@@ -1,0 +1,30 @@
+{
+  "source_sha256": "2e7f0b62521a345251e6fab589ec931de95995e29ec5393fdb695405b78d35ba",
+  "imports": {
+    "AdaptiveMoment": "54c39dfda63aabb42d079183a4fe3d8a3701d06eda5ffee4d13884edd586b2b6"
+  },
+  "object_sha256": "2f10b11d7ed9a77035bee046513aa318a02aefad4b485514507e63c7f38bd9f1",
+  "log_sha256": "a88ce65aa2bfdf972299bf8101a081bc9279de89f62b578edba1780487546889",
+  "axioms": {
+    "Posterior.removeRow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.energy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.endpoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.endpointCap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

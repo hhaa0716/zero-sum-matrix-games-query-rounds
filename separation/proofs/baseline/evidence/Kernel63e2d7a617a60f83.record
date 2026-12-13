@@ -1,0 +1,27 @@
+{
+  "group": [
+    "R5Charges",
+    "R5Contrast",
+    "R5Cross",
+    "R5Curve",
+    "R5Cylinder",
+    "R5Deep",
+    "R5Depth",
+    "R5Draw",
+    "R5Expose",
+    "R5Fit"
+  ],
+  "keys": {
+    "R5Charges": "023f0ae52cf1e7277cf11875b5b502d4dbff1b72644cfcfd5997fca5ea5cb8e1",
+    "R5Contrast": "9d5137c4a878f17254afedead8a1cbdc892ee17ed384d1c2b348e5f3288a82b0",
+    "R5Cross": "e46b93065444c07daeb8efe8a31cb0aebdcda8fe0b3c2bc41862e1f1e96177e4",
+    "R5Curve": "b6e230b8f35672cf688c1bd01813b799248704762b05a19eb7371b7d7a759189",
+    "R5Cylinder": "39fbcc38b5117be747af4f46b725fdd7c8ac86160ac6b8092779fbeff6cefdeb",
+    "R5Deep": "edc85f9320dcf8206956bd78be9ce70eac4cb95f85cc83fd26351f0ac55d0f0f",
+    "R5Depth": "49166e928df4362fb1f9f097be191a0496e4d1d82cf1a463cea4c32282ad9e97",
+    "R5Draw": "00c293136bc6f5350b7ad28f126d7b55e9916d25147e4739b36fe4a40b89b4d4",
+    "R5Expose": "6a79014955def1de776c73640c520526c8ffe9f599818e35223090d2855ab0aa",
+    "R5Fit": "3acda96c2bef3139a1615baad89b8eab526da234ef1a158509aa7e9198c924f4"
+  },
+  "log": "80e2defac4060160ea11aac381168bca9837c6019b462792a44ebe680e9e07b1"
+}

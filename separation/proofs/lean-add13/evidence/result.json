@@ -1,0 +1,429 @@
+{
+  "status": "PASS",
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "packages": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "base_objects": 1405,
+  "v13_objects": {
+    "BaseT": "a5753b84c593fd512417a645819e3f09efbb38299df48e6d8be90039bde5d46d",
+    "ChargeAvg": "dc59176bf78400e85f827a49b02d6b461a5962769e51ac582257ccd86524305a",
+    "ChargeMain": "d7135b07e06f98d44c92d274090ffbddf797fff67fc8ed4e68114719609860d1",
+    "ChargeMoment": "6424b4ce02df2629e6e0754c182fbaba614a529aa27ef119ec7089b9a58e10f8",
+    "ChargeScalar": "dd83437f41a815eaca9e6629a696c283284ad46a2c4302da55cd765b81474e04",
+    "ChargeStop": "1be4bcd798c8d45bfadb36f69891b5971f5269ee64a25337d0483c737a449225",
+    "CutMix": "515d437390be98f8c4261ecd2794b1eb862000f1ef96109dd0e1188c86739d71",
+    "CutPoly": "e43c8d1951855f26f910ed107225c5fcae841841317489695d4ded3e033d59a5",
+    "CutScalar": "d3f329887f30889ea2ee77d8931ebe18f37396f88d80e5e0113a1ab05165a26b",
+    "HellBasic": "4c7f254caf0faca1635442015437cb5cf3bb0d40291d0ecd3d0349b2ae2b03e9",
+    "HellInc": "556e6589c7e8b055f99ab65f5c4ac25a40fdece470f93f5245baa48359a4896c",
+    "HellLeafBase": "851b7092df570afb88169507d9cc8f4133bb996ad56c8e666044e374de3e793c",
+    "HellReads": "a9756d2e0ca37433520e159c455c6009d04181db58901f9c5457d5e5571ce4ec",
+    "HellWeight": "2a6fa5a91db0360f01786fa3882ece139b3993d9ae5bdb82668beff49a9ea218",
+    "HybBase": "33010d07c4157713737cfa8fa612d9801a8c5636c827c75db5075773a891d422",
+    "HybCompare": "ac24a0b6ab6691077659e74bbd759198374d357ce6f984f662c7c558823c313d",
+    "HybFinal": "0ff7bda7ba3639e943787d85bdda178751fbd38641fbc12d4f7042ee99ce7f07",
+    "HybShared": "4cea10d4aa76aa4b87f9e4d6f71ce3c730ece9bf0c1ecbb55c13fd85ae171cc2",
+    "HybTree": "113480ece193308fc87f339620e0d9672496b961e72b0ca197e25d71f5005b21",
+    "ParamA": "69fa55d2beeb4838257eaf4ca3b60d82aed4e55b511ea24ee043a747b54c95bf",
+    "PriCap": "033a64e4b5803a709fe72705e5b1347a06954ec7938cad899bffdf35c468fa75",
+    "PriComplete": "afcc21785ea95e6d1b4fe7796ebcf30a85914872f89ee6d5bd0ea10f042935ae",
+    "PriDefs": "219b9770f2407dcdf21634f46f1703b1bb2c5aff2acf476d5f50dd53a2846407",
+    "PriDivision": "5c09ccf2e0fac060b6a119f82518a28a834ae12d3974bef52b92b18c02a360f4",
+    "PriNear": "4bbeb923709ed3e6874375f6affe33e128cdd70f334ea38e577edafc8fba56e4",
+    "PriOuter": "344d0c32224de1aa61543f0f5e2bf48512cd7a30710e81869d50415904015a30",
+    "PriRaw": "a2b9ef10ab0d2505a11ec4a14300be3e75f59a27fccd9303153b4a3ae21657e9",
+    "PriShrink": "4bef83f6de6befecbaa8d004b5a7fe0dce523282a51422343ab4bd8b88ed1eab",
+    "PriSigns": "25e2e6bbd98ac881f9fb8483156f78fc6291743a5a66252c7fe921e2a85b71c5",
+    "PriSize": "3379bc6059b636ede4940f1a7dbda947b938bb0483cc7a7d84815c385120f35d",
+    "RateScaleBase": "07e73187aff111c8af1f621a7d237ccdbdfccd5e1aea58f178e9a44b5765b44d",
+    "RatioCompile": "ab3d378d2449b4668bc663987cd82af260f21c30dd2ea71d7957c01aa2440716",
+    "RatioCore": "d49738943fda778e42dce86d315092bc6532e920419cc14b919e64037d7502d0",
+    "RatioDice": "639bfdd67c3ee2e0344c85ac2dbd0148bdec8e07c2a64dd195316c6440a54a99",
+    "RatioFinal": "e2abcef360a88ba3e5a3f27b6d9b11ad1f18f6fc60b57e63266019a3f8990a2d",
+    "RatioLaw": "e9aa84dc862251d3a2a0b99084222533f61205f279c55e68f0630430308f5513",
+    "RatioLists": "a64ad5eec6b02bb2a2df5829f9e68cee843d95be8d9a0c4b46b4cc15311b404d",
+    "RatioMaximum": "189a4180d1819451efaa272eb4ef7cdff5a2469aae2d7509aa316f72934def80",
+    "RatioOnline": "8dbbdc1a1301e7d68cf9208c833c59e263a20d4c9b360b28c65bd34185f42c98",
+    "RatioSuccess": "bfdee07999cb277dd2c6156bd889779c9236c9c2db4e3856c2c5106fd6b7a6b6",
+    "RatioTheorem8": "dd33a38851f0fa6ea0df8c4a87c4f2dc48b8586e7d1dfe5fd8bd5becd9b312c3",
+    "Sharp20": "e1302e79b2d474beedab94d54104f870c48935e6dc1058b040fb4d4e8fd29767",
+    "SharpCost": "f3e3abbc325a3bc724d339467d7ffc670ee22cadf2252770171154cf92e472f6",
+    "SharpExtend": "a6c369efe18efe0a6ac9edbd29449e00963dc9f7f18f29b03de99d9ff5240c2a",
+    "SpareScale": "67aec3e5eeef39e3d431c62ee8675d5d8cfeb110c1c36863240715cf050c389a",
+    "VSepApply": "4f905e44962d04a1d15393c75b67beebad22cd2f2b5c2c8dba9ba0311b6189ed",
+    "VSepBase": "e88ee34bf01cb61b5ea7781b64c9a2c0b47754512313b9361eb9be38a38d72be",
+    "VSepClip": "c609b158be0e334a0256019a9aa2ca21ce50ca2fddef3bfc65d4ec510665dd86",
+    "VSepEntropy": "2899d484cff39621641137ba7d72a5b4323a021f9ae88c0dd476532af96e4712",
+    "VSepMeasure": "c8993bce5467e8eca0c819071c9b399476f47b9081c61bce4832a33424529608",
+    "VSepResults": "b8d651b2be45a2791843af0a64e48dabb2778772bd69fe139eb54394049836a0",
+    "VSepScale": "f79d333b0b3dc1dc9cfee7f3d0f6e60c0bc38042af729d8e57816c2046c00db1",
+    "Concrete": "8c565a64739a05f17afc7d442ee4e67e122f343e8fb9a52971786ade062d81d2"
+  },
+  "base_binding": "3273e8d34545490831dba4a016052520268cb80d77d3736336c0cb2895b6d6e2",
+  "claims_sha256": "fe427fd92bcb58fc66d92a246e60f17d41441df158360438a7fd12971a145ce7",
+  "checker_sha256": "4e8cb2cd52c903ded8c0a507e5e142ed718f7d5a8442b285c098a4dce12b1198",
+  "compiled": [
+    "G2Exist",
+    "G2CCE",
+    "G2Count",
+    "G2Upper",
+    "G2Model",
+    "G2Threshold",
+    "G4ExactModel",
+    "G4Sign",
+    "G4Block",
+    "G4Cost",
+    "G4Confidence",
+    "G4ExactTape",
+    "G4Exact",
+    "G4ExactScale",
+    "G4Lower",
+    "G4Average",
+    "G4Update",
+    "G4Potential",
+    "G4Rate",
+    "G4Explore",
+    "G4Window",
+    "G4RealModel",
+    "G4Dirac",
+    "G4Real",
+    "G4Public",
+    "G4Result",
+    "Printed20",
+    "RationalLaw",
+    "Rational8"
+  ],
+  "replayed": [
+    "G2Exist",
+    "G2CCE",
+    "G2Count",
+    "G2Upper",
+    "G2Model",
+    "G2Threshold",
+    "G4ExactModel",
+    "G4Sign",
+    "G4Block",
+    "G4Cost",
+    "G4Confidence",
+    "G4ExactTape",
+    "G4Exact",
+    "G4ExactScale",
+    "G4Lower",
+    "G4Average",
+    "G4Update",
+    "G4Potential",
+    "G4Rate",
+    "G4Explore",
+    "G4Window",
+    "G4RealModel",
+    "G4Dirac",
+    "G4Real",
+    "G4Public",
+    "G4Result",
+    "Printed20",
+    "RationalLaw",
+    "Rational8"
+  ],
+  "axioms": {
+    "Review.Manuscript.FiniteLaw.preserve": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.theoremOne": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.theoremA": "propext, Classical.choice, Quot.sound",
+    "PublicRounds.theoremA_balanced": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.theoremB": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.uniform_limit": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.theoremC": "propext, Classical.choice, Quot.sound",
+    "RoundBudget.theoremC": "propext, Classical.choice, Quot.sound",
+    "RangeProof.precise": "propext, Classical.choice, Quot.sound",
+    "Edge2.Exact.lemma3": "propext, Classical.choice, Quot.sound",
+    "Edge2.Exact.lemma4": "propext, Classical.choice, Quot.sound",
+    "Review.Engine.Paired.Controller.lemma5": "propext, Classical.choice, Quot.sound",
+    "Review.Engine.Paired.Controller.finish": "propext, Classical.choice, Quot.sound",
+    "Review.Scan.theorem6": "propext, Classical.choice, Quot.sound",
+    "Review.Scan.vanishing": "propext, Classical.choice, Quot.sound",
+    "Review.Scan.OpenRule.lemma7_open": "propext, Classical.choice, Quot.sound",
+    "Review.Scan.OpenRule.bills": "propext, Classical.choice, Quot.sound",
+    "Review.Scan.lemma7": "propext, Classical.choice, Quot.sound",
+    "Review.Scan.fraction_zero": "propext, Classical.choice, Quot.sound",
+    "Review.Scan.OpenRule.failure_zero": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.Direct.theorem8": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.FiniteLaw.theorem8": "propext, Classical.choice, Quot.sound",
+    "Review.PaperOnline.LP.feasible": "propext, Classical.choice, Quot.sound",
+    "Review.PaperOnline.LP.works": "propext, Classical.choice, Quot.sound",
+    "Review.PaperOnline.LP.dimensions": "propext, Classical.choice, Quot.sound",
+    "Review.PaperOnline.lemma9": "propext, Classical.choice, Quot.sound",
+    "Review.PaperOnline.lemma9_conditional": "propext, Classical.choice, Quot.sound",
+    "Matched.value_lower": "propext, Classical.choice, Quot.sound",
+    "Matched.paper_lower": "propext, Classical.choice, Quot.sound",
+    "Review.Fine.theorem11": "propext, Classical.choice, Quot.sound",
+    "Review.rational12": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.theorem13": "propext, Classical.choice, Quot.sound",
+    "RoundBudget.theorem13": "propext, Classical.choice, Quot.sound",
+    "RoundBudget.theorem14_complete": "propext, Classical.choice, Quot.sound",
+    "Review.Stair.theorem14": "propext, Classical.choice, Quot.sound",
+    "Review.Stair.theorem14_boundary": "propext, Classical.choice, Quot.sound",
+    "Edge2.Coarse.Stair.Boundary.critical": "propext, Classical.choice, Quot.sound",
+    "Review.theorem16": "propext, Classical.choice, Quot.sound",
+    "Complexity.appendixA": "propext, Classical.choice, Quot.sound",
+    "Bandit.RealInput.proposition17": "propext, Classical.choice, Quot.sound",
+    "Complexity.exceptional": "propext, Classical.choice, Quot.sound",
+    "J5Hard.stopping": "propext, Classical.choice, Quot.sound",
+    "J5Hull.hull": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.Printed.theorem20": "propext, Classical.choice, Quot.sound",
+    "Review.PaperOnline.proposition21": "propext, Classical.choice, Quot.sound",
+    "Review.lemma22_sampling": "propext, Classical.choice, Quot.sound",
+    "Review.lemma23_centers": "propext, Classical.choice, Quot.sound",
+    "PaperChecks.lemma23": "propext, Classical.choice, Quot.sound",
+    "Review.lemma24_slots": "propext, Classical.choice, Quot.sound",
+    "Paper01.SingleLog.PaperSlots.lemma24": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.theorem20": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.Ratio.maximum_separation": "propext, Classical.choice, Quot.sound",
+    "Matched.Center.paperSplit": "propext, Classical.choice, Quot.sound",
+    "Matched.Center.by_theorem10": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.Printed.maximum_separation": "propext, Classical.choice, Quot.sound",
+    "Complexity.g2Upper": "propext, Classical.choice, Quot.sound",
+    "Complexity.BiQuery.full": "propext, Classical.choice, Quot.sound",
+    "Complexity.BiQuery.linear_lower": "propext, Classical.choice, Quot.sound",
+    "Complexity.BiQuery.linear_upper": "propext, Classical.choice, Quot.sound",
+    "Complexity.BiQuery.threshold": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.Observed.exact_algorithm": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.Observed.exact_lower": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.Observed.sign_conf": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.Observed.pot_step": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.Observed.block_run": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.Observed.sign_upper": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.Observed.expanded": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.Observed.public_expansion": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.Observed.diracBridge": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.Observed.restrict_sign": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.Observed.from_sign": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.Observed.attainable": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.Observed.all_lower": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.Observed.window_lower": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.Observed.polynomial": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.Observed.high_confidence": "propext, Classical.choice, Quot.sound"
+  },
+  "component_checks": {
+    "G2Exist": {
+      "Complexity.nash_any": "propext, Classical.choice, Quot.sound",
+      "Complexity.nash_exists": "propext, Classical.choice, Quot.sound"
+    },
+    "G2CCE": {
+      "Complexity.nash_to_cce": "propext, Classical.choice, Quot.sound",
+      "Complexity.cce_spike": "propext, Classical.choice, Quot.sound",
+      "Complexity.general_to_cce": "propext, Classical.choice, Quot.sound",
+      "Complexity.cce_sumGap": "propext, Classical.choice, Quot.sound",
+      "Complexity.cce_reduction": "propext, Classical.choice, Quot.sound",
+      "Complexity.cce_superlinear": "propext, Classical.choice, Quot.sound",
+      "Complexity.cce_loglog": "propext, Classical.choice, Quot.sound"
+    },
+    "G2Count": {
+      "Complexity.RowSearch.on_tape": "propext, Classical.choice, Quot.sound",
+      "Complexity.RowSearch.by_rows": "propext, Classical.choice, Quot.sound"
+    },
+    "G2Upper": {
+      "Complexity.g2Upper": "propext, Classical.choice, Quot.sound"
+    },
+    "G2Model": {
+      "Complexity.BiQuery.upper": "propext, Classical.choice, Quot.sound",
+      "Complexity.BiQuery.to_general": "propext, Classical.choice, Quot.sound",
+      "Complexity.cce_expected": "propext, Classical.choice, Quot.sound"
+    },
+    "G2Threshold": {
+      "Complexity.BiQuery.full": "propext, Classical.choice, Quot.sound",
+      "Complexity.BiQuery.linear_lower": "propext, Classical.choice, Quot.sound",
+      "Complexity.BiQuery.linear_upper": "propext, Classical.choice, Quot.sound",
+      "Complexity.BiQuery.threshold": "propext, Classical.choice, Quot.sound"
+    },
+    "G4ExactModel": {
+      "Review.Manuscript.Observed.move_ok": "propext, Classical.choice, Quot.sound"
+    },
+    "G4Sign": {
+      "Review.Manuscript.Observed.alt_range": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Observed.sign_law": "propext, Classical.choice, Quot.sound"
+    },
+    "G4Block": {
+      "Review.Manuscript.Observed.block_run": "propext, Classical.choice, Quot.sound"
+    },
+    "G4Cost": {
+      "Review.Manuscript.Observed.move_log": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Observed.sign_log": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Observed.alt_log": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Observed.leaf_mass": "propext, Classical.choice, Quot.sound"
+    },
+    "G4Confidence": {
+      "Review.Manuscript.Observed.pad_bound": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Observed.sum_pad": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Observed.confidence": "propext, Classical.choice, Quot.sound"
+    },
+    "G4ExactTape": {
+      "Review.Manuscript.Observed.sample": "propext, Classical.choice, Quot.sound"
+    },
+    "G4Exact": {
+      "Review.Manuscript.Observed.path_compile": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Observed.negative_gap": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Observed.exact_algorithm": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Observed.exact_lower": "propext, Classical.choice, Quot.sound"
+    },
+    "G4ExactScale": {
+      "Review.Manuscript.Observed.scale_log": "propext, Classical.choice, Quot.sound"
+    },
+    "G4Lower": {
+      "Review.Manuscript.Observed.direct_lower": "propext, Classical.choice, Quot.sound"
+    },
+    "G4Average": {
+      "Review.Manuscript.Observed.average_adv": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Observed.witness": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Observed.linear_adv": "propext, Classical.choice, Quot.sound"
+    },
+    "G4Update": {
+      "Review.Manuscript.Observed.uniform_start": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Observed.update_pos": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Observed.update_inv": "propext, Classical.choice, Quot.sound"
+    },
+    "G4Potential": {
+      "Review.Manuscript.Observed.pot_step": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Observed.terminal": "propext, Classical.choice, Quot.sound"
+    },
+    "G4Rate": {
+      "Review.Manuscript.Observed.count_rounds": "propext, Classical.choice, Quot.sound"
+    },
+    "G4Explore": {
+      "Review.Manuscript.Observed.explore": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Observed.sign_upper": "propext, Classical.choice, Quot.sound"
+    },
+    "G4Window": {
+      "Review.Manuscript.Observed.window_lower": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Observed.compare_cost": "propext, Classical.choice, Quot.sound"
+    },
+    "G4RealModel": {},
+    "G4Dirac": {
+      "Review.Manuscript.Observed.diracBridge": "propext, Classical.choice, Quot.sound"
+    },
+    "G4Real": {
+      "Review.Manuscript.Observed.coin_mean": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Observed.integrate_sign": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Observed.expanded": "propext, Classical.choice, Quot.sound"
+    },
+    "G4Public": {
+      "Review.Manuscript.Observed.public_expansion": "propext, Classical.choice, Quot.sound"
+    },
+    "G4Result": {
+      "Review.Manuscript.Observed.restrict_sign": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Observed.from_sign": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Observed.attainable": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Observed.all_lower": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Observed.polynomial": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Observed.high_confidence": "propext, Classical.choice, Quot.sound"
+    },
+    "Printed20": {
+      "Matched.Center.paperSplit": "propext, Classical.choice, Quot.sound",
+      "Matched.Center.by_theorem10": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Printed.theorem20": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.Printed.maximum_separation": "propext, Classical.choice, Quot.sound"
+    },
+    "RationalLaw": {
+      "Review.Manuscript.FiniteLaw.projections": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.FiniteLaw.preserve": "propext, Classical.choice, Quot.sound"
+    },
+    "Rational8": {
+      "Review.Manuscript.FiniteLaw.convert_tape": "propext, Classical.choice, Quot.sound",
+      "Review.Manuscript.FiniteLaw.theorem8": "propext, Classical.choice, Quot.sound"
+    }
+  },
+  "dependencies": {
+    "G2CCE": [],
+    "G2Count": [],
+    "G2Exist": [],
+    "G2Model": [
+      "G2CCE",
+      "G2Count",
+      "G2Upper"
+    ],
+    "G2Threshold": [
+      "G2Exist",
+      "G2Model"
+    ],
+    "G2Upper": [],
+    "G4Average": [
+      "G4Sign"
+    ],
+    "G4Block": [
+      "G4Sign"
+    ],
+    "G4Confidence": [
+      "G4Cost"
+    ],
+    "G4Cost": [
+      "G4Sign"
+    ],
+    "G4Dirac": [
+      "G4RealModel"
+    ],
+    "G4Exact": [
+      "G4ExactTape"
+    ],
+    "G4ExactModel": [],
+    "G4ExactScale": [
+      "G4ExactModel"
+    ],
+    "G4ExactTape": [
+      "G4ExactModel"
+    ],
+    "G4Explore": [
+      "G4Block",
+      "G4Lower",
+      "G4Potential",
+      "G4Rate"
+    ],
+    "G4Lower": [
+      "G4Confidence",
+      "G4Exact",
+      "G4ExactScale"
+    ],
+    "G4Potential": [
+      "G4Average",
+      "G4Update"
+    ],
+    "G4Public": [
+      "G4Real"
+    ],
+    "G4Rate": [
+      "G4Update"
+    ],
+    "G4Real": [
+      "G4RealModel"
+    ],
+    "G4RealModel": [
+      "G4Sign"
+    ],
+    "G4Result": [
+      "G4Dirac",
+      "G4Explore",
+      "G4Public",
+      "G4Window"
+    ],
+    "G4Sign": [
+      "G4ExactModel"
+    ],
+    "G4Update": [
+      "G4Sign"
+    ],
+    "G4Window": [
+      "G4Lower"
+    ],
+    "Printed20": [],
+    "Rational8": [
+      "RationalLaw"
+    ],
+    "RationalLaw": []
+  }
+}

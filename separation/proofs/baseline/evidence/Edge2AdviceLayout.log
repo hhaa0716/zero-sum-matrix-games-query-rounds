@@ -1,0 +1,2 @@
+'Edge2.Advice.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.Advice.size' depends on axioms: [propext, Classical.choice, Quot.sound]

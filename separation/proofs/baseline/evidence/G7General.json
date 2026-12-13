@@ -1,0 +1,21 @@
+{
+  "source_sha256": "45fb71db6bd1a545a33d805308f31522d2b99bfa000425e1688fc2f635a02f32",
+  "imports": {
+    "Edge2StairRates": "b014bf49d4178165a466676a952fef8c401d6c326df3823a1ad467341a1105dc",
+    "G7Nash": "4ac972483de0e167f68beb24c7307a86035d65e160dd262c21699c6a11601c71"
+  },
+  "object_sha256": "50300fe6f42629f1e9d8ef62a494fbc54b5c6f4e1ab54b3348cb2c069c1f2c6a",
+  "log_sha256": "6004abe8d6ef08033f66db9d35a89813a9f1bc555e4e13ae459f5309bfc7e72f",
+  "axioms": {
+    "Complexity.bimatrix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.bimatrix_loglog": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

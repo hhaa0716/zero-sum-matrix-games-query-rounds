@@ -1,0 +1,3 @@
+'Bandit.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandit.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandit.accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]

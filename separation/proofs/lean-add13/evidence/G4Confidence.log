@@ -1,0 +1,3 @@
+'Review.Manuscript.Observed.pad_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Manuscript.Observed.sum_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Manuscript.Observed.confidence' depends on axioms: [propext, Classical.choice, Quot.sound]

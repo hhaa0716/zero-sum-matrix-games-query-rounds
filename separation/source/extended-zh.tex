@@ -1,0 +1,651 @@
+\section{从临界精度到全精度的估值下界}\label{app:extended}
+
+本附录分两步加强定理~\ref{thm:grow}。先利用三个相邻噪声因子之间的抵消，
+再将临界规模的实例藏在较大博弈的未知地址中。所有下界沿用定理~\ref{thm:main} 的模型。
+
+\subsection{用三阶估计减小双对数损失}\label{app:ten}
+
+\begin{theorem}\label{thm:ten}
+记 $S=\log\log N$。对充分大的 $N$ 和所有 $0<s<1$，
+若算法在每个 $N\times N$ 二元博弈上都以至少 $2/3$ 的概率将博弈值估计到误差 $s/2$，
+则最坏输入上的期望不同查询数至少为
+\[
+ \Omega\!\left(\frac{N^2}{(1+Ns^2)^2}
+          \left(\frac{\log S}{S}\right)^{10}\right)
+\]
+且下界常数一致，自适应轮数不限。
+\end{theorem}
+\begin{proof}
+我们改变定理~\ref{thm:grow} 中叠加链的分析。
+把三个噪声块的乘积放回逆矩阵级数的三阶系数中估计，避免逐项取范数相乘带来的损失。
+随后在每层用两种范数跟踪对角校正。
+
+先假设 $Ns^2\le1$。任取固定常数 $X_*\ge\exp(10^{10})$。
+沿用附录~\ref{app:grow} 的两组插值先验、阻尼和条件均值，
+将相应参数替换为
+\[
+ R=X_*(S/\log S)^{3/2},\qquad p=R^{-20/3},\qquad
+ M=\left\lceil\frac{4S}{\log(1/p)}\right\rceil,\qquad d=10^6 M.
+\]
+仍取 $n=\lfloor N/3\rfloor$、$m=d+1$、$a=\sqrt{X_*/n}$、
+$k=\lceil10MS\rceil$ 和 $L=\lceil40\log n\rceil$。
+记 $f\preceq g$ 表示 $f\le C(\log S)^C g$，其中 $C$ 可依赖于固定的 $X_*$。
+有 $p e^{-4S}\le p^M\le e^{-4S}$、$M=\Theta(S/\log S)$ 和 $m=O(R^{2/3})$。
+附录~\ref{app:grow} 的值分离证明原样适用。
+先验估计只用到 $X_*,L$ 和 $(Ck/R^2)^k\le e^{-c S^2}$，
+多重集计数只涉及 $X_*$ 的取值，且 $.11a>2s$。
+因此两个值事件各以至少 $.99$ 的概率成立。
+因最终有 $m\le10^6S/\log S$，模拟系数 $8\sqrt2\,d\sqrt{m X_*}$ 至多为 $R$。
+对 $\sqrt{X_*}|\tau_i|>R$ 的行作揭示，精度仍有原保证。
+这些行上 $X_*\tau_i^2\sigma_i^2$ 的期望总和至多为
+$nS^C\exp(-c(S/\log S)^{10/7})=o(np^{10M})$，故同样可截断后使用 Hoeffding 估计。
+按固定顺序读取各分量，缓存重复查询。每对相邻层及锚点各有 $pn^2$ 的预算。
+沿用原扩充记录、$P(u),F(z)$ 和 $t_0=4a C_*LR$。下文重新指定记录需满足的条件。
+
+\paragraph{三阶系数的稀疏估计。}
+先在零目标下的联合空间工作。对每个可预测规则，下列矩阵事件的失败概率至多为
+$\exp(-\log^{90} n)$。令
+\[
+        b=R^{-7/3},\qquad \rho=p/b=R^{-13/3}.
+\]
+这里 $b$ 是相对度数阈值。估计矩阵时取至多常数个相邻层组成的矩形，
+沿用原过滤，把矩形外的增量置零。两侧的大小均为 $O(n)$，矩形中有
+$O(pn^2)$ 次读取。因此 \eqref{eq:est-L3} 和 \eqref{eq:est-L4} 对下文用到的从 $p$ 到一的所有比例
+及其二进尺度均成立。带宽固定时，按块行和块列对各块的算子范数求和，
+即可把局部估计转为相差常数倍的全局估计。对至多三个因子的乘积，
+先把矩形向两端各扩展三层，再把结果限制回所需位置，
+从而计入所有中间指标及全部关联边。
+
+除非专门指明矩形块，均用对称形式书写 $Z$。
+令 $P_2=Z^2-D$ 和 $P_3=Z^3-ZD-DZ$，即 \eqref{eq:est-L5} 中的两个系数。
+我们断言，对每层至多含 $O(n\rho)$ 个指标的所有集合 $H$，
+记其坐标投影为 $\Pi_H$，同时有
+\[
+            \|\Pi_H P_3\Pi_H\|_{\rm op}\preceq R^3\rho .             \tag{S1}\label{eq:est-S1}
+\]
+由于查询掩码依赖此前的观测，下面详述停时论证。
+
+\emph{投影的最大值估计。}
+与 \eqref{eq:est-L3} 相同，取矩形块 $Z$，其行向量为 $Z_i^\top$。
+对任意单位向量 $z$ 及各坐标的删除时刻 $\tau_j$，
+置 $z_j(t)=z_j\ind_{\{t\le\tau_j\}}$。同时有
+\[
+             \sum_i\sup_t |Z_i(t)^\top z(t)|^2\le C R^2.             \tag{S2}\label{eq:est-S2}
+\]
+固定层级 $k\ge0$，考虑至多 $2^{k+1}$ 个互不相交的坐标块，
+每块上取一个范数至多为 $2^{-k/2}$ 的向量。给每行任选其中一个向量或零向量。
+当分块、向量和分配固定时，各行的鞅在互不相交的时刻更新，
+方差至多为 $R^2 2^{-k}/n$。由 \eqref{eq:est-L3} 的阈值论证，
+这些鞅的最大绝对值的平方和至多为 $C R^2(k+1)2^{-k}$，
+失败概率为 $\exp(-C'n(k+1))$。增大 $C$ 即可使 $C'$ 任意大。
+分块与分配的方案数取对数为 $O(n(k+1))$，
+各块上半径为一半的网组成的乘积网大小至多为 $5^{O(n)}$。
+最大绝对值的平方和开方后是向量组的次可加函数。
+以各块范数的最大值为范数，从网推广到整个球只损失二倍因子。
+
+将坐标按删除时刻递减排列。对每个区间，按质量 $z_j^2$ 取加权中位点，
+单独保留中位点，再对严格位于两侧的部分递归。深度 $k$ 的每个存续区间
+质量至多为 $2^{-k}$。任意前缀在每个深度至多取一个完整子区间和一个中位单点，
+余下部分交给下一深度处理。每行选取达到最大值的前缀，
+对完整子区间和单点分别使用前述分块界。在至多 $O(n)$ 个深度上按欧氏范数求和，
+利用 $\sum_{k\ge0}\sqrt{k+1}\,2^{-k/2}<\infty$ 即得 \eqref{eq:est-S2}。
+这一逐路径估计无需删除时刻可预测。
+
+\emph{对二阶系数逐坐标停止。}
+固定顶点 $i$。对每个顶点 $j$，在读取边 $ij$ 之前一刻停止
+$P_2 v$ 的第 $j$ 个坐标。若从未读取该边，则在结束时停止。
+用 $t_{ij}^-$ 表示这个前缀。对所有这样的 $i$ 以及支撑大小为 $O(n\rho)$
+的单位向量 $v$，一致地有
+\[
+          \sum_j |(P_2(t_{ij}^-)v)_j|^2\preceq R^4\rho .            \tag{S3}\label{eq:est-S3}
+\]
+下一地址在其噪声揭示之前选定，所以停止指示量可预测。
+对 $P_2$ 的对角部分沿用 \eqref{eq:est-L4} 中心化平方和的最大值估计。
+对矩形记号下 $Z^\top Z-D_R$ 的非对角部分，
+将 \eqref{eq:est-L4} 证明中的每个增量投影到尚未停止的坐标上。
+这只会减小协方差的迹，故总迹仍为 $\preceq R^4\rho$。
+现沿任意单位向量 $z$ 检验协方差时改用 $z(t)$。
+因为 $|z_j(t)|\le|z_j|$，第一个方差项至多为
+$(2R^2/n)\sum_l\sup_t|Z_l(t)^\top v|^2$。
+又因 $\|v\|=1$，另一项至多为
+$(2R^2/n)\sum_l\sup_t|Z_l(t)^\top z(t)|^2$。
+由 \eqref{eq:est-S2} 两者均为 $O(R^4/n)$。取指数 $C n\rho\log(\mathrm e/\rho)$
+应用 \eqref{eq:est-L4} 中的向量鞅不等式，对稀疏支撑、半径为一半的网以及 $i$ 的
+$O(n)$ 种选择并合。再计入转置块即可对所需停止规则得到 \eqref{eq:est-S3}，
+无需在向量尾界中对任意停止规则并合。
+
+\emph{三阶系数。}
+在新读取的边上，沿用 \eqref{eq:est-L5} 的记号并利用 $EZE=0$，增量为
+\[
+ \xi(EP_2+P_2 E+ZEZ)
+ +(\xi^2-\delta)(E^2 Z+ZE^2)+(\xi^3-2\delta\xi)E .
+\]
+在两端乘以如 \eqref{eq:est-S3} 中的固定稀疏单位向量 $u,v$。
+对 $EP_2$ 和 $P_2E$ 项，先沿同一顶点的关联边求和，
+再由 \eqref{eq:est-S3} 及 $\sum_i u_i^2=\sum_i v_i^2=1$，
+得到可预测方差 $\preceq R^6\rho/n$。
+对 $ZEZ$，令 $x_i=\sup_t|(Z(t)u)_i|^2$，用 $v$ 同样定义 $y$。
+由 \eqref{eq:est-L3}，两者中最大的 $\lceil n\rho\rceil$ 项之和均为 $\preceq R^2\rho$，
+全部项之和均为 $O(R^2)$。特别地，按降序重排后有
+\[
+    x_{(l)},y_{(l)}\preceq R^2/n\qquad(l\ge\lceil n\rho\rceil)
+\]
+因为可以用前 $\lceil n\rho\rceil$ 项的平均值作上界。
+因此，任一端属于相应序列中最大 $\lceil n\rho\rceil$ 项的边，
+由总和界得其贡献为 $\preceq R^4\rho$。其余边合计贡献 $\preceq R^4p$。
+故线性鞅的方差为 $\preceq R^6\rho/n$。
+对中心化平方项，由 \eqref{eq:est-L3} 各系数均为 $\preceq R\sqrt\rho$，
+再由单位范数和最大度数界，系数的平方和为 $\preceq nR^2\rho$。
+方差代理量为 $\preceq R^6\rho/n$，Bernstein 尺度为 $\preceq R^3\sqrt\rho/n$。
+在 \eqref{eq:est-L5} 的最大噪声事件上，三次项矩阵的 Frobenius 范数为
+$O(R^3\log^{180}n/\sqrt n)$。以指数 $C n\rho\log(\mathrm e/\rho)$
+应用两个鞅界并在稀疏网上并合，即得 \eqref{eq:est-S1}。
+各方差估计都用于与相应良好事件的交集，没有对选中的支撑作条件化。
+
+\paragraph{按度数分组的白化变换。}
+以下估计对允许的所有对角扰动同时成立。
+若某坐标的交互次数或锚点观测次数超过 $bn$，则将其标为重坐标。
+每层有 $O(n\rho)$ 个重坐标。本段用下标 $H,L$ 分别表示重、轻坐标，
+令 $C=Z_{HL}$，并沿用式 \eqref{eq:est-L7} 中的 $\lambda_i=N_i/n+p$。
+每层有 $\sum_i\lambda_i=O(np)$，且 $\lambda_i=O(1)$。
+由高斯控制，取参数 $1/4$ 的指数矩并对所有子集取并，
+每层中最大的 $\lceil pn\rceil$ 个潜变量平方之和均为 $\preceq np$。
+对四次幂，沿用式 \eqref{eq:est-L4} 附近的论证，在 $C'\sqrt{\log S}$ 处分拆，
+在 $\log^{55}n$ 处截断。取充分大的常数 $C'$ 时尾部期望为 $o(p)$，故同一界仍成立。
+特别地，每层有 $\sum_i\lambda_i u_i^2\preceq np$。
+由式 \eqref{eq:est-L4} 之后的度数估计，$B$ 的每个交互块的 Frobenius 范数为 $\preceq R^2\sqrt p$。
+
+与固定链长时相同，$\|Z\|_{\rm op}\preceq R$。此外，
+\[
+ \|Z_{HH}\|_{\rm op}\preceq R\sqrt\rho,\quad
+ \|D_H-CC^\top\|_{\rm op}+\|CZ_{LL}\|_{\rm op}\preceq R^2\sqrt\rho,\quad
+ \|Z_{LL}\|_{\rm op}\preceq R\sqrt b .
+\]
+事实上，由式 \eqref{eq:est-L4}，$Z^2-D$ 的第一块行的范数为 $\preceq R^2\sqrt\rho$。
+对轻块，在局部矩形中按绝对值递减的顺序划分各单位检验向量，
+首组取最大的 $\lceil bn\rceil$ 个坐标，此后每组大小为上一组的两倍，末组补零。
+两个首组之间使用式 \eqref{eq:est-L3}。对任意其他组对，标称大小较大者 $k'$ 对应非首组，
+其元素的最大绝对值至多为 $\sqrt{2/k'}$。当对侧向量支撑在轻坐标上时，
+双线性型的可预测方差至多为 $2R^2 b/k'$。
+对所有支撑上的受限单位球取 $p$-网，总规模的对数为 $O(k'\log S)$。
+把方差事件与高斯尾事件相交。从网推广的误差为 $O(p\|Z\|_{\rm op})$。
+最后对 $O((\log S)^2)$ 个组对求和。
+
+最关键的一点是由式 \eqref{eq:est-S1} 得
+\[
+ \|C Z_{LL} C^\top\|_{\rm op}\preceq R^3\rho .
+\]
+实际上，忽略各项符号，该矩阵与 $P_3$ 的重块之差只包含 $Z_{HH}^3$，
+以及 $Z_{HH}$ 与 $CC^\top-D_H$ 按两种顺序相乘所得的矩阵。
+若对上式左端乘积的三个因子分别估计，就会损失 $R$ 的一个幂次。
+
+对任一层的任意轻坐标集 $J'$，从 $\rho n$ 起将集合大小向上舍入到二进尺度，
+由式 \eqref{eq:est-L3} 得 $\|C\Pi_{J'}\|_{\rm op}^2\preceq R^2(\rho+|J'|/n)$。
+对支撑于这些轻坐标的非负对角矩阵 $T'$，在 $T'$ 的各上水平集上使用该界并积分，得
+\[
+ \|CT'C^\top\|_{\rm op}\preceq
+ R^2(\rho\|T'\|_\infty+\operatorname{tr}T'/n).
+\]
+由于重叠次数有界，将迹换为各层迹的最大值就得到整体的同类估计。
+特别地，$D_L$ 和 $(E_0)_L$ 的范数为 $O(R^2 b)$，每层的迹为 $O(R^2np)$，
+故两者在此处的贡献均为 $\preceq R^4p$。
+以 $1/\sqrt n$ 为单位，锚点系数现在为常数，
+故 $\|E_0\|_{\rm op}=O(1)$ 且 $\operatorname{tr}E_0=O(np)$。
+
+沿用式 \eqref{eq:est-L1} 证明中的比较矩阵 $\widehat K$，取 $J=I+(E_0)_H$，记
+\[
+ Q=\begin{pmatrix}J^{-1/2}&J^{-1/2}C\\0&I\end{pmatrix},\qquad
+ Q\widehat KQ^\top=I,\qquad K_\Delta=H+\operatorname{diag}\Delta .
+\]
+对支撑在单层上的任意对角向量 $v$，
+\[
+ \|Q\operatorname{diag}(v) Q^\top\|_{\rm op}\preceq
+ \|v\|_\infty+R^2\|v\|_1/n .                                      \tag{S4}\label{eq:est-S4}
+\]
+对 $|v|$ 使用前述水平集估计及 $R^2\rho=o(1)$ 即可。
+还有 $\|Q\|_{\rm op}\preceq R$ 和 $\|Qe_i\|\preceq1$。
+将 $J=I$ 时的 $Q$ 记为 $Q_0$。
+
+对交互信号，只含一个 $C$ 因子的混合项为 $\preceq R^3\sqrt p$。
+为在局部估计 $C B_{LL}C^\top$，对两个单位检验向量取 $x=C^\top z$、$y=C^\top z'$。
+由式 \eqref{eq:est-L3} 及式 \eqref{eq:est-S1} 中对最大若干坐标的估计，$x_i^2y_j^2$ 在读取地址上的和为
+$\preceq R^4\rho$。使用柯西不等式和 $B$ 的 Frobenius 范数界，得
+$\|C B_{LL}C^\top\|_{\rm op}\preceq R^4\sqrt{p\rho}$。
+
+假设 $\|\Delta\|_\infty\le R^{-1/4}$，且每层 $l$ 均有
+$\|\Delta_l\|_1\le R^{2+1/8}np$，其中层下标表示限制到该层。
+对扰动使用式 \eqref{eq:est-S4}，直接按块相乘得
+\[
+ \|QK_\Delta Q^\top-I\|_{\rm op}
+ \preceq R\sqrt b+R^2\sqrt\rho+R^3\rho+R^4p+
+ R^3\sqrt p+R^4\sqrt{p\rho}+R^{-1/4}+R^{4+1/8}p\le R^{-1/8}.
+\]
+对含有 $D_L+(E_0)_L$ 的非对角块，取它自身的范数界与左右乘 $C,C^\top$ 后的范数界的几何平均。
+上式中最大的两项为 $R\sqrt b=R^{-1/6}$ 和 $R^2\sqrt\rho=R^{-1/6}$。
+
+对于纯噪声情形的逆矩阵，令 $E_0,B,\Delta$ 为零，
+把 $Z,D,C$ 换为 $zZ,z^2D,zC$，并使用各系数算子范数之和。
+由于 $D_H-CC^\top$ 出现在二次项，$CZ_{LL}C^\top$ 出现在三次项，同一展开仍然适用。
+白化后误差的每一项次数至多为四。保留 Neumann 级数的 $240M$ 项，计入外侧的两个白化因子后，
+次数至多为 $1000M$，舍去项的范数之和为 $\preceq R^2 R^{-30M}=o(p^{2M})$。
+在式 \eqref{eq:est-L2} 中取 $T=\sum_{r=0}^{1000M}P_r$，误差 $p^{2M}$，
+并取 $\mathcal P=(\log n)^{10^7M}$。
+
+\emph{延长系数归纳。}
+在 \eqref{eq:est-L5} 中取 $\mathcal L=\log n$，将附录~\ref{app:grow} 中的归纳从
+$96M$ 阶延长到 $1000M$ 阶。仍有
+$\mathcal L^{1000r+60(\eta(a)+\eta(b))}N_aN_b/\sqrt n$ 的界，各指数不变。
+事实上，$1000M=o(S)$ 保证对任意固定的 $C_1$ 最终有 $C_1^{1000M}\le\mathcal L$。
+维数至多为 $S^2n$，每条边的方差至多为 $R^2/n\le\mathcal L^2/n$，
+正好满足归纳所需条件。求和即得前述 $\mathcal P$，特别地，
+$H_0^{-1}$ 的对角误差至多为 $2p^{2M}$。
+
+\paragraph{在逐层范数下校正后验。}
+沿用 \eqref{eq:est-L6} 的递推，取 $J=120M+2$。下文向量的层下标与迭代下标分开使用。
+对前文允许的任意扰动，均有
+\[
+ K_\Delta^{-1}=Q^\top L_\Delta Q,\qquad
+ L_\Delta=(QK_\Delta Q^\top)^{-1}.
+\]
+白化后的误差带宽至多为四。由 Neumann 级数，对层分块有
+$\|(L_\Delta)_{ij}\|_{\rm op}\le2R^{-|i-j|/32}$，其中 $i,j$ 是层号。
+对 $H_0^{-1}$ 取 $Q_0$ 时也成立。为跟踪逐层衰减，置 $\theta=1/1000$ 及
+\[
+       w_l=R^{-\min\{(20/3)M,\,\theta(d-l)_+\}},\qquad
+       |v|_{w,q}=\max_l w_l\|v_l\|_q .
+\]
+特别地，$w_0=p^M$，且 $w_l=1$ 对 $l\ge d$ 成立。
+也可取全一权重作同样的估计。忽略常数因子，权重每穿过一个带宽为一的因子至多损失
+$R^\theta$ 倍。上述衰减核即使乘上 $R^{\theta|i-j|}$，行和与列和依然有界。
+
+\emph{直接观测场。}
+我们断言，在联合良好事件上有 $\|Qh\|\preceq\sqrt{np}$。
+对 $E_0u$ 的贡献，将 \eqref{eq:est-S4} 用于 $E_0$ 并结合
+$\|E_0^{1/2}u\|\preceq\sqrt{np}$ 即可。
+与前文一样，$W$ 上的例外观测场范数为 $\preceq\sqrt n\,p^{5M}$。
+对锚点噪声向量 $r$，有 $\sum_j\sup_t r_j(t)^2\preceq np$。
+事实上，将各坐标最终的锚点读取次数占比向上取整到二进尺度 $s'$，其中最小尺度为 $p$，据此分组。
+尺度 $s'$ 上有 $O(np/s')$ 个坐标。对各坐标可预测地仅保留前
+$\lceil ns'\rceil$ 次更新，使坐标方差至多为 $O(s')$。
+对所有该大小的子集应用 \eqref{eq:est-L3} 中更新互斥的论证，再对各尺度求和即得所需估计。
+
+现把 $Z$ 限制到 $V_1$ 对 $U_0$ 的矩形块。固定单位向量 $z$，其支撑在 $O(n\rho)$ 行上。由于两个因子的高斯更新互斥，
+$z^\top Z r$ 是标量鞅，其可预测方差上界为
+\[
+ \frac{R^2}n\sum_j\sup_t r_j(t)^2+
+ \sum_j (E_0)_{jj}\sup_t |(Z(t)^\top z)_j|^2\preceq R^2\rho .
+\]
+对第二项，在最大的 $\lceil pn\rceil$ 个坐标上应用 \eqref{eq:est-L3}，再用精度界。
+稀疏网给出 $\|\Pi_H Zr\|\preceq R\rho\sqrt n=\sqrt{np}$，
+去掉重列的代价至多为 $\|Z_{HH}\|_{\rm op}\|r\|$。
+这就证明了关于直接观测场的断言。
+
+\emph{在联合事件上归纳。}
+本段记 $g_t=\operatorname{dg}(K_t^{-1})-\mathbf1$。归纳保持
+\[
+ |\Delta_t|_{w,\infty}\le p^M R^{-1/4},\qquad
+ |\Delta_t|_{w,1}\le p^M R^{2+1/8}np .                         \tag{S5}\label{eq:est-S5}
+\]
+这两个界蕴含全局扰动假设。由于 $h$ 的支撑只在两端，由直接观测场估计可得
+$|Qh|_{w,2}\preceq R^\theta p^M\sqrt{np}$。
+在每层对 $\lambda$ 用 \eqref{eq:est-S4} 得
+$\|Q\operatorname{diag}(\sqrt\lambda)\|_{\rm op}\preceq1$。
+因此对 $m=m_t$，先用分块衰减再作用 $Q^\top$，得到
+\[
+ |m|_{w,2}\preceq R^{1+2\theta}p^M\sqrt{np},\qquad
+ |\sqrt\lambda\circ m|_{w,2}\preceq R^{2\theta}p^M\sqrt{np}.
+\]
+取全一权重时，相应两界分别为 $\preceq R\sqrt{np}$ 和 $\preceq\sqrt{np}$。
+
+利用下式分解 $g_t$，
+\[
+ K_t^{-1}-H_0^{-1}
+   =K_t^{-1}(B-\operatorname{diag}v)H_0^{-1},
+ \qquad v=\operatorname{dg}(E_0)+\Delta_t .
+\]
+对角项 $x=\operatorname{dg}(K_t^{-1}\operatorname{diag}v H_0^{-1})$ 满足
+\[
+ |x|_{w,1}\preceq R^{2+4\theta}|v|_{w,1},\qquad
+ |x|_{w,\infty}\preceq R^{4\theta}
+       (|v|_{w,\infty}+R^2|v|_{w,1}/n).
+\]
+对第一个界，按来源坐标求和，对两个逆矩阵相应列在目标层上的限制使用 Cauchy--Schwarz 不等式。
+每列的范数为 $\preceq R$，这由 $Q,Q_0$ 的列范数界可得。另有上述衰减核，其中层距至多减小二。
+对第二个界，逐一处理每个来源层。约定向量在该层之外补零。
+由 \eqref{eq:est-S4} 和 Cauchy--Schwarz 不等式，中间因子 $Q\operatorname{diag}(v_l)Q_0^\top$ 的范数为
+$\preceq\|v_l\|_\infty+R^2\|v_l\|_1/n$。两端白化矩阵的列范数均为 $\preceq1$。
+对同样的衰减核求和就证明了两个界。从而有
+\[
+ |x|_{w,1}\preceq R^{4+1/8+4\theta}p^M np,\qquad
+ |x|_{w,\infty}\preceq R^{4\theta}p^M
+\]
+其中用到了两个端点的精度界。由 Frobenius 范数估计及维数界，
+含 $B$ 的一项的对角向量未加权 $\ell^1$ 范数至多为 $\sqrt n\,R^{O(1)}$。
+由 \eqref{eq:est-L2}，$H_0^{-1}$ 的纯噪声对角误差逐项至多为 $2p^{2M}$。
+
+对一个来源层，所需的 $\mathcal D$ 的两个界为
+\[
+ \|\mathcal D y\|_\infty\le R^2\|y\|_1/n,\qquad
+ \|\mathcal D y\|_1\le R^2\sum_i\lambda_i|y_i|.
+\]
+将它们用于 $g_t+m_t^{\circ2}$。在第二个界中，用每层的 $\|\mathcal D\|_{\infty\to1}=O(R^2np)$ 估计 $x$ 和纯噪声误差的贡献。对均值平方，用均值的加权界和未加权界之积，
+其中第二项估计需在两者中均计入 $\sqrt\lambda$。由于 $R^{O(1)}/\sqrt n=o(p^{3M})$，得到
+\[
+ |\Delta_{t+1}|_{w,\infty}\preceq R^{6+1/8+5\theta}p^{M+1},
+ \qquad
+ |\Delta_{t+1}|_{w,1}\preceq R^{2+5\theta}n p^{M+1}.
+\]
+从零出发，两界保持 \eqref{eq:est-S5} 成立。特别地，$\|(m_t)_{\{s_i\ge d\}}\|\le\sqrt n\,p^M$，因为 $\sqrt d=O(R^{1/3})$。
+
+\emph{记录上允许施加的条件。}
+下文按以下条件指定记录。要求 $E_0$ 的各项界（包括例外精度界）、
+$g$ 的集中条件以及 $\|H\|_{\rm op}\le R^4$ 成立。每一步都要求 \eqref{eq:est-S5}、
+$K_t$ 正定、$\|K_t^{-1}\|_{\rm op}\preceq R^2$，
+并要求 $m_t$ 和 $\sqrt\lambda\circ m_t$ 的两个逐层无权界成立。
+对 $v^0=H^{-1}g$ 还要求 $\|v^0\|\preceq R^2\sqrt n$ 及
+$\|(v^0)_{\{s_i<d\}}\|\le\sqrt n\,p^{2M}$。
+由前述估计，这些条件在联合良好事件上都成立。最后一项用零扰动时 $L_0$ 的块衰减、
+$Q$ 的带宽和 $d=10^6M$。符号 $\preceq$ 中的阈值都预先固定。
+特别地，指定记录的规则不使用 $Q$ 或任何涉及未观察噪声的条件。
+
+联合空间上的估计（包括 \eqref{eq:est-L7} 所用的潜变量和阻尼界）在每个实目标 $|\beta|\le t_0$ 下的
+失败概率至多为 $\exp(-\log^{50}n)$。这是因为 $nt_0^2=O(S^3L^2)$，
+可沿用二阶矩换测度。阻尼估计用 $(Ck/R^2)^k\le e^{-cS^2}$ 和此前相同的截断。
+以下使用 \eqref{eq:est-L7} 时，先对每条指定记录的完整后验作积分，
+然后才把右端的矩范数限制在联合良好事件上。白化之前，
+由乘积先验和可观测的界，这些表达式在指定记录上的 $2\kappa$ 阶矩范数
+粗略地至多为 $\exp(O(k\log n))$。由 Cauchy--Schwarz 不等式，即使开方并对多项式多个坐标求和，
+舍弃的贡献仍为 $o(n^{-10})$。这同样适用于初始归一化残差、线性形式及其矩估计。
+全程无需以不可观测的检验通过为条件。
+
+\emph{矩的收缩。}
+在 \eqref{eq:est-L7} 中取相同的 $\kappa$。对坐标 $i$，置
+\[
+ \mu_i=\sqrt{\lambda_i}+R\lambda_i,\qquad
+ P_{jj}=d_{ij}/\mu_i,\qquad
+ L_t'=\max_i |f_i-\Delta_{t+1,i}|/\mu_i .
+\]
+在联合良好事件上有
+\[
+ \|QP(u+m_t)\|+\|QPu\|\preceq R^2/\sqrt n .
+\]
+事实上，两个相邻层中的支撑总大小至多为 $n\lambda_i$。
+由最大坐标平方和的估计，$u$ 限制在该支撑上的范数为
+$\preceq\sqrt{n\lambda_i}$。对 $m_t$，相应的界为
+$\preceq(1+R\sqrt{\lambda_i})\sqrt{np}
+\preceq\sqrt{n\lambda_i}$，这由 \eqref{eq:est-S4} 用于支撑投影并结合 $m_t$ 的表达式可得。
+将 $Q$ 限制在同一支撑上，其范数为 $\preceq1+R\sqrt{\lambda_i}$，从而断言成立。
+
+在该事件上，由同一最大坐标平方和估计，置
+$L_{-1}'=\max_i |f_i|/\mu_i\preceq R^2$。
+分解 $\mu_i=\sqrt{\lambda_i}(1+R\sqrt{\lambda_i})$，并对 $\lambda$ 用 \eqref{eq:est-S4}，得到
+\[
+ \max_l\|(Qr_t)_l\|\preceq R\sqrt{np}\,L_{t-1}'+R\sqrt n\,p^{3M},
+\]
+其中 $r_t$ 为 \eqref{eq:est-L7} 中的后验残差。对 $\sqrt\lambda$ 项用 $\|Q\|_{\rm op}\preceq R$，对 $R\lambda$ 项用 $\|Q\operatorname{diag}(\sqrt\lambda)\|_{\rm op}\preceq1$。每层加权潜变量平方和为
+$\preceq np$，而同样的阻尼估计给出 $\|e\|\le\sqrt n\,p^{3M}$。
+\eqref{eq:est-L7} 中两个白化后的因子由 $L_{\Delta_t}$ 连接，后者的分块范数和有界。
+含 $P$ 的因子至多占五层。因此
+\[
+ \|L_t'\|_{\kappa,*}\preceq
+ R^3\sqrt p\,\|L_{t-1}'\|_{\kappa,*}
+          +R^3p^{3M}+R^2\sqrt{\kappa/n}.
+\]
+这里取最大值至多损失 $(S^2n)^{1/\kappa}\le2$ 倍。
+由于 $R^3\sqrt p=R^{-1/3}$，收缩系数至多为 $R^{-1/4}$，
+加性项至多为 $p^{5M/2}$。于是 $\|L_{J-1}'\|_{\kappa,*}\le p^{2M}$。
+在 \eqref{eq:est-L7} 之后的线性型估计中使用
+$\|K_J^{-1}\|_{\rm op}\preceq R^2$，并用联合事件上的界
+$\|r_J\|\preceq R^{O(1)}\sqrt n\,(L_{J-1}'+p^{3M})$，
+即可将中心化末端线性型在该矩范数下控制到 $o(\sqrt n\,p^M)$。
+
+\emph{试向量估计。}
+用 Markov 不等式，阈值取矩范数界的两倍，再对附录~\ref{app:post} 中多项式多个末端向量取并合界。
+于是在指定记录上，除去至多 $\exp(-\log^{15}n)$ 的联合失败概率，有
+\[
+       \max_{s_i\ge d}|f_i|\le p^M,\qquad
+       |q^\top u|\le 2\sqrt n\,p^M .
+\]
+此处用到 \eqref{eq:est-S5}、$\mu_i=O(R)$ 和 $m_J$ 的加权界。
+以 $d_{ij}v_j^0\ind_{\{s_j\ge d\}}$ 为各坐标的向量在归一化前的范数
+$\preceq R^4/\sqrt n$。由于 $\|u\|\preceq R\sqrt n$ 且
+$\|B\|_{\rm op}\preceq R^2\sqrt p$，沿用 \eqref{eq:est-L7} 后的试向量论证，得到
+$\|Bv^0\|+\|E_0v^0\|\preceq R^5\sqrt n\,p^M$ 和
+$\|v^0-Tg\|\preceq R^7\sqrt n\,p^M$。
+照旧在 $\mathcal P$ 处截断 $v^0$。同一事件上全局有 $\|f\|_\infty\preceq R^2$，故
+\[
+ 2g^\top v-v^\top H v\ge\|g\|^2-R^{100}np^M,\qquad
+ \sum_i v_i^2|f_i|+|v^\top Bv|\le R^{100}np^M .
+\]
+下文不再使用白化矩阵的记号 $Q$。在复积分论证中，$Q$ 恢复为指数标量修正项。
+
+\paragraph{从复积分到下界。}
+现在可在新的一致估计下沿用附录~\ref{app:contour} 和~\ref{app:grow} 的复积分论证。
+核对各尺度，有 $nt_0^2=O(S^3 L^2)$、$k t_0\mathcal P=o(1)$、
+$(.51)^{2k-2}\le e^{-13MS}$ 和 $R^2\ge(S/\log S)^3$。
+除去至多 $\exp(-n^{.1})$ 的失败概率，前述阻尼尾部变量之和至多为
+$n e^{-S^{5/2}}$。因 $\mathcal P^2=\exp(O(MS))$，
+对这类例外所需的粗矩仍至多为 $\exp\{\exp(O(MS))\}$，
+其他例外所需的二阶矩至多为 $\exp(O(\log^3 n))$。
+其余关于 $R$ 的多项式因子均至多为 $S$ 的固定次幂。因此存在常数 $C$ 使
+\[
+ \sup_{|z|=t_0}\E_0[\ind_{\mathcal E}|F(z)|]
+ \le \exp\!\left(O(S^C L^2 e^{-4S})\right)+o(1)=1+o(1).
+\]
+由相同的 Taylor 抵消和 $n$ 次替换，每个截断规则的总变差为 $o(1)$。
+沿用定理~\ref{thm:grow} 的截断论证得到下界
+$\Omega(pn^2)=\Omega(N^2(\log S/S)^{10})$。
+固定 $X_*=\exp(10^{10})$ 即可得到绝对常数。
+再对 $N_0=\min\{N,\lfloor s^{-2}\rfloor\}$ 使用相同的复制归约即得结论，
+因为 $\log x/x$ 在 $x\ge\mathrm e$ 上递减，且 $N_0$ 有界时可比较全零与全一博弈。
+\end{proof}
+
+\clearpage
+
+\subsection{把链的各行藏在带偏差的辅助行中}\label{app:hide-rows}
+
+每个原行在各自组内占据一个独立均匀的随机位置。其余位置填入均值稍低的独立比特。
+若两类行采用同一种抽样率，多重集计数就会损失过多。
+我们改为分别抽样，利用辅助行的均值偏低这一点减小第二个样本的规模，
+再估计自适应地定位原始条目的代价。
+
+\begin{theorem}\label{thm:hide-rows}
+记 $Y=Ns^2$、$D_\circ=\log(\mathrm e+Y)$、$S=\log\log N$、
+$\ell=\log S$。在定理~\ref{thm:ten} 的假设下，
+对所有 $0<s<1$，最坏输入上的期望不同查询数一致地至少为
+\[
+ \Omega\!\left(
+ \min\{N^2,N/s^2\}\,\frac{(\ell/S)^{10}}{S^3/\ell^2+D_\circ}
+ \right).
+\]
+特别地，与定理~\ref{thm:centered} 合并可得一致下界
+\[
+ \Omega\!\left(
+ \min\{N^2,N/s^2\}\,\frac{(\ell/S)^{5}}{\sqrt{\log N}}
+ \right).
+\]
+\end{theorem}
+
+\begin{proof}
+当 $Y<2$ 时，第一项结论由定理~\ref{thm:ten} 得到。
+当 $Y>\exp(\sqrt{\log N})$ 时，由于
+$D_\circ/\log N\ge 1/D_\circ$，可用定理~\ref{thm:centered}。
+在其余范围取
+\[
+ n=\left\lfloor1/(3s^2)\right\rfloor,\qquad
+ N'=3n,\qquad T=\lfloor N/N'\rfloor .
+\]
+则 $T\ge2$、$T=\Theta(Y)$、$n=N^{1-o(1)}$、
+$S'=\log\log N'=S+o(1)$ 且 $N's^2\le1$。
+在维数 $N'$、精度参数 $s$ 下使用定理~\ref{thm:ten} 证明中的直接构造。
+取复制前的 $3n$ 个原行和 $n$ 个原列。沿用该构造的记号，以 $S'$ 代替 $S$。
+记 $A_0=\exp(10^{10})$，则有
+\[
+ X_*=A_0,\qquad
+ a^2=X_*/n,\quad d=\Theta(S/\ell),\quad p=\Theta((\ell/S)^{10}).
+\]
+在此矩形上至多作 $\lfloor pn^2\rfloor$ 次不同查询，
+所得两种记录分布间的总变差为 $o(1)$。
+这里用的是该定理证明最后降维前对设有查询上限的检验得到的结论。
+
+把第 $i$ 行换成一组 $T$ 行，在组内独立均匀的位置 $I_i$ 放置原行。
+其余位置用均值为 $1/2-b$ 的独立比特填充，这些比特与博弈及位置独立，其中
+\[
+                    b=\sqrt{A_0\log(\mathrm e T)/n}=o(1).
+\]
+称这些行为辅助行。再通过复制补齐到 $N$ 维。公开分组和复制映射，隐藏 $I_i$。
+把复制地址映回扩充矩形后缓存应答。
+
+\paragraph{用两组样本控制弱侧的值。}
+增加行不会降低博弈值，因此强侧以至少 $.99$ 的概率达到下界
+$1/2+.13a$。在定理~\ref{thm:ten} 的截断弱实验中，固定各位置和行潜变量。
+再分别固定一个原行多重集和一个辅助行多重集，其大小依次为
+\[
+        q=\lceil10^{12}/a^2\rceil,\qquad q'=\lceil10^{12}/b^2\rceil .
+\]
+对第一个多重集，由列目标 $\omega$ 的投影论证，
+每个原列独立地以至少 $1/100$ 的概率合格。
+除去至多 $\exp(-n/800)$ 的失败概率，至少有 $n/200$ 列合格。
+在潜变量良好事件上给定所有潜变量和位置，
+称一列成功，如果其在两个多重集上的平均比特收益分别至多为
+$1/2+.01a$ 和 $1/2-b/2$。对合格列，这两次检验独立。
+合并重复项后对互补比特用四阶矩论证可知，每次检验成功的概率至少为 $1/24$。
+事实上，两个条件均值分别至多为 $1/2+o(a)$ 和
+$1/2-b$，各比特的方差均至少为 $3/16$。各列条件独立。
+由于 $1/(8\cdot200\cdot24^2)>10^{-6}$，
+由 Chernoff 不等式，除去至多 $\exp(-10^{-6}n)$ 的额外失败概率，
+成功列占所有 $n$ 列的比例至少为 $10^{-6}$。
+
+多重集对数目的对数至多为
+\[
+\begin{aligned}
+ &q\log\big(\mathrm e(1+3n/q)\big)
+ +q'\log\big(\mathrm e(1+3nT/q')\big)\\
+ &\le\frac{2\cdot10^{12}n}{A_0}
+ \left(\log\big(\mathrm e(1+6A_0)\big)
+ +\frac{\log\big(\mathrm e(1+3TA_0\log(\mathrm eT))\big)}
+ {\log(\mathrm eT)}\right)\le10^{-8}n.
+\end{aligned}
+\]
+并合后，失败事件与潜变量良好事件的交集概率至多为 $\exp(-10^{-7}n)$。
+
+若实际博弈值超过 $1/2+.02a$，把最优行策略分解为原行和辅助行两部分，
+分别归一化，某一部分缺失时任取该类上的分布。
+对每一列，或者第一部分的收益超过 $1/2+.02a$，
+或者第二部分的收益超过 $1/2$。
+按上述两种样本规模从这两个分布独立抽样。
+对超过阈值的那一部分用 Chebyshev 不等式得期望成功比例至多为
+\[
+          \max\{1/(4q(.01a)^2),\,1/(q'b^2)\}<10^{-6},
+\]
+矛盾。新增位置与比特在两实验中服从相同的独立分布，
+所以截断的相对熵代价仍至多为 $nX_*^{-2}$。
+对二元事件用相对熵收缩并舍去潜变量坏事件，原弱实验以至少 $.99$ 的概率
+使博弈值至多为 $1/2+.02a$。
+
+\paragraph{一行被深入读取前的信息量。}
+令 $z_{ij}$ 为直接构造的原始表项。给定潜变量，原始符号的均值为
+$\mu_{ij}=2\Phi(az_{ij})-1$，其中 $\Phi$ 是标准正态分布函数。
+特别地 $|\mu_{ij}|\le a|z_{ij}|$。固定充分小的绝对常数 $c_0>0$，取
+\[
+ h=4\left\lfloor\frac{c_0 n}{4A_0(d^3\ell+D_\circ)}\right\rfloor,\qquad
+ \epsilon=1/64 .
+\]
+若对每个至多含有 $h$ 个列的子集 $J$ 都有
+\[
+       \sum_{j\in J}(\mu_{ij}+2b)^2\le
+       (\epsilon/3)(|J|/h+p^2),
+\]
+就称第 $i$ 组正则。
+在任一分布下，每一组不正则的概率均为 $o(p)$。
+事实上，中间行潜向量的范数至多为 $2\sqrt d$，
+失败概率至多为 $\exp(-\Omega(d))$。
+末端行由滤波尾界及高斯控制知，除去 $o(p)$ 的失败概率，
+有 $|t|\le d$ 和 $|\sigma_i|\le\sqrt d$，故 $|B_i|=O(d^{3/2})$。
+给定这些行潜变量，同一行各表项为独立高斯变量，
+均值有界，方差为 $O(d^3)$。对中间行用到加权差分矩阵的算子范数
+至多为 $2\sqrt{d+1}$。取 $r_0=\lceil p^2 h\rceil=n^{1-o(1)}$。
+对至多 $(\mathrm e n/r)^r$ 个大小为 $r$ 的子集，
+利用高斯平方矩并合得
+\[
+ \max_{|J|=r}\sum_{j\in J}z_{ij}^2
+ \le C d^3 r\log(\mathrm e n/r)
+ \qquad(r_0\le r\le h)
+\]
+且失败概率至多为 $\sum_{r\ge r_0}\exp(-r)=o(p)$。当 $N$ 充分大时，
+\[
+ \log(\mathrm e n/r_0)\le C\ell+\log(1+D_\circ/(d^3\ell))
+                     \le C\ell+D_\circ/(d^3\ell)
+\]
+其中绝对常数 $C$ 不依赖于固定的 $c_0$。把更小的子集扩充到大小 $r_0$。
+由于 $r_0\le 2p^2 h$，正则性条件中的和至多为
+$C A_0(|J|+p^2 h)(d^3\ell+D_\circ)/n$。只要 $c_0$ 足够小，就得到所需结论。
+
+\paragraph{自适应搜索的计费。}
+固定随机带，在任一分布下给定所有原始潜变量。
+每次只考虑一个正则组 $i$。将实际实验 $P$ 与另一实验 $Q$ 比较，
+两者的唯一区别是在后者中，该组的原行位置也填入辅助比特。
+两实验均独立均匀地抽取所有原行位置。
+这些位置只计入分析者的记录，不向算法公开。
+出现以下任一情况就停止比较，即位置 $I_i$ 被读了 $h$ 次，
+该组共被读了 $Th/4$ 次，或算法停机。对这个停止前缀记
+\[
+      W=\frac{\#\text{原行位置上的读取}}{h},
+      \qquad X=\frac{\#\text{组内读取}}{Th}.
+\]
+只统计不同地址的读取。其他组在停止之前仍按原来的条件分布给出应答。
+
+在 $Q$ 下可以先运行到组内总读取数达到上限或算法停机，忽略原行位置的上限。
+这条路径与 $I_i$ 独立。若其组内各位置的读取数为 $m_1,\ldots,m_T$，
+那么至少 $3T/4$ 个位置的读取数小于 $h$。当 $I_i$ 落在这些位置时，
+$X$ 等于 $\sum_j m_j/(Th)$。对任意选择均有 $W\le m_{I_i}/h$。
+取平均即得 $\E_Q W\le(4/3)\E_Q X$。
+
+用 $K=D_{\rm KL}(Q\Vert P)$ 表示停止记录间的相对熵。
+对单元素集使用正则性可知，最终有 $|\mu_{ij}|\le1/2$。
+给定所有位置，只有位置 $I_i$ 的读取才对 $K$ 的链式分解有贡献。
+由伯努利相对熵界，每次至多贡献 $3(\mu_{ij}+2b)^2$。
+所有选择和停止决定均由过去和位置确定。
+对实际读到的至多 $h$ 列使用正则性，得到
+\[
+              K\le\epsilon(\E_Q W+p^2).
+\]
+对 $0\le F\le1$，将两个密度的平方根分别乘以 $\sqrt F$，
+由反三角不等式得
+\[
+  (\sqrt{\E_Q F}-\sqrt{\E_P F})^2
+  \le\int(\sqrt{dQ}-\sqrt{dP})^2\le K ,
+\]
+最后一步使用 $-\log x\ge 2(1-\sqrt x)$。
+先对 $X$ 再对 $W$ 应用此式，得
+\[
+ \E_Q X\le 2\E_P X+2K\le 3\E_P X+p^2,\qquad
+ \E_P W\le 2\E_Q W+2K\le 9\E_P X+4p^2 .
+\]
+第一个界使用 $\E_Q W\le(4/3)\E_Q X$，
+再由 $\epsilon=1/64$ 把含 $\E_Q X$ 的项移到左侧。
+
+在 $P$ 下的完整运行中，该组原行位置上的读取数至多为 $n(W+4X)$。
+事实上，若在停机前就达到截断条件，则 $W=1$ 或 $4X=1$，
+否则该位置的读取数为 $hW$。
+记 $Z$ 为各组被读的原始条目总数，$Q_{\rm all}$ 为总读取数。
+对每一组，停止前缀中的组内读取数不超过同一路径上的完整组内读取数。
+在实际分布下对各组求和，每个不正则组至多计 $n$ 次，再去掉条件化即得
+\[
+       \E Z\le \frac{13n}{Th}\E Q_{\rm all}+o(pn^2).
+\]
+
+\paragraph{模拟。}
+给定原始矩形，模拟器独立抽取位置和辅助比特。只有读到原行时才查询输入，
+全程不使用潜变量。若扩充后博弈的最坏输入期望费用至多为 $pnTh/2000$，
+则由上式，对充分大的 $N$，在两种分布下均有 $\E Z\le .01pn^2$。
+在 $\lfloor pn^2\rfloor$ 次读取处截断，至多损失 $.01$ 的成功概率。
+由于 $.11a>s$，按两侧值界的中点判别，就能在任一侧以至少
+$2/3-.01-.01$ 的概率区分原始分布，与设有查询上限的检验界矛盾。
+由于 $nT=\Theta(N)$ 且 $d=\Theta(S/\ell)$，
+$pnTh$ 即为第一项结论中的量级。
+
+当 $D_\circ\le S^3/\ell^2$ 时，因 $\log N=\exp S$，第一项下界已蕴含第二项。
+对更大的 $D_\circ$，把第一项与定理~\ref{thm:centered} 的下界取几何平均，
+再用 $\log(2+Y)=\Theta(D_\circ)$ 即可。
+\end{proof}

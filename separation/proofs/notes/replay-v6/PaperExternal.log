@@ -1,0 +1,67 @@
+Review.Scan.OpenRule.jointTree_correct {n K N T r : ℕ} {W : ℝ} {G Y : Type} [NeZero n] [Fintype G] {C : chooser n T K N}
+  (c : Coins C G) (R : Program Y n T K W r) (D : Team n) (A : Board n) (j t : ℕ) (x : Page n K) (y : Memory Y n T K W)
+  (z : Roll G j T K W) :
+  have p := jointTree c R D j t x y z;
+  have L := journey c R D A j t x y z;
+  p.exec A = L ∧ p.trace A = List.flatMap (fun e => e.raw D) L
+'Review.Scan.OpenRule.jointTree_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Scan.OpenRule.journey_visible {n K N T r : ℕ} {W : ℝ} {G Y : Type} [NeZero n] [Fintype G] {C : chooser n T K N}
+  (c : Coins C G) (R : Program Y n T K W r) (D : Team n) (A B : Board n) (j t : ℕ) (x : Page n K) (y : Memory Y n T K W)
+  (z : Roll G j T K W) (h : ∀ e ∈ journey c R D A j t x y z, ∀ q ∈ e.raw D, ∀ i ∈ q.1, A i = B i) :
+  journey c R D A j t x y z = journey c R D B j t x y z
+Review.Scan.OpenRule.journey_checked {n K N T r : ℕ} {W : ℝ} {G Y : Type} [NeZero n] [Fintype G] {C : chooser n T K N}
+  (c : Coins C G) (R : Program Y n T K W r) (D : Team n) (A : Board n) (j t : ℕ) (x : Page n K) (y : Memory Y n T K W)
+  (z : Roll G j T K W) : (journey c R D A j t x y z).length ≤ j ∧ ∀ e ∈ journey c R D A j t x y z, e.checked N r D
+Review.Scan.OpenRule.journey_law {n K N T r : ℕ} {W : ℝ} {G Y : Type} [NeZero n] [Fintype G] {C : chooser n T K N}
+  (c : Coins C G) (R : Program Y n T K W r) (D u : Team n) (A : Board n) (hk : 0 < K) (j t : ℕ) (x : Page n K)
+  (y : Memory Y n T K W) (past : Prop) (reach : c.reach t x.I) :
+  (E (insideLaw c W j) fun z => traceLoss D u A t x past (journey c R D A j t x y z)) =
+    prefixRisk C (adapter N R D A) D u A j t x y past
+'Review.Scan.OpenRule.journey_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.journey_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.journey_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Scan.OpenRule.fullRun_risk {n K N T r : ℕ} {W : ℝ} {G Y : Type} [NeZero n] [Fintype G] {C : chooser n T K N}
+  (c : Coins C G) (R : Program Y n T K W r) (D u : Team n) (A : Board n) (hk : 0 < K) (y : Y) :
+  (E (insideLaw c W T) fun z => mark ¬everyPrefix D u A (∅, fun x => 0) (fullRun c R D u A y z)) =
+    prefixRisk C (adapter N R D A) D u A T 0 (fresh u K) { state := y, stopped := false, history := [] } True
+Review.Scan.OpenRule.fullRun_budget {n K N T r : ℕ} {W : ℝ} {G Y : Type} [NeZero n] [Fintype G] {C : chooser n T K N}
+  (c : Coins C G) (R : Program Y n T K W r) (D u : Team n) (A : Board n)
+  (budget : ↑T * (↑(samples W T) * ↑(#D)) ≤ 257 * ↑(#D) * ↑T ^ 2 * log W) (y : Y) (z : Roll G T T K W) :
+  have L := fullRun c R D u A y z;
+  Spent T N r D L ∧ ↑(designatedCharge L D) ≤ 257 * ↑(#D) * ↑T ^ 2 * log W ∧ ∀ e ∈ L, e.checked N r D
+Review.Scan.OpenRule.lemma7_external {α : ℝ} (hu : α < 1 / 2) :
+  ∀ᶠ (n : ℕ) in atTop,
+    ∀ [inst : NeZero n] (s : ℝ),
+      ↑n ^ (-α) ≤ s →
+        s < 1 →
+          let T := time s;
+          let W := Fine.W n T;
+          let K := Engine.size n T;
+          let m := ⌈quota n⌉₊;
+          ∃ C G x c,
+            Prob (insideLaw c W T) ∧
+              Prob (tuple m (lawLabel n)) ∧
+                ∀ (D init : Team n),
+                  #init ≤ 2 * ⌈↑n ^ (1 - (1 / 2 - α) / 2)⌉₊ →
+                    ∀ (Ω Y : Type) [inst_1 : Fintype Ω] (μ : Ω → ℝ),
+                      Prob μ →
+                        ∀ (r : ℕ) (R : Ω → Program Y n T K W r) (y : Ω → (Fin m → Label n) → Y),
+                          (∀ (A : Board n) (w : Ω) (b : Fin m → Label n) (z : Roll G T T K W),
+                              have L := fullRun c (R w) D (addSeed init b) A (y w b) z;
+                              have p :=
+                                jointTree c (R w) D T 0 (fresh (addSeed init b) K)
+                                  { state := y w b, stopped := false, history := [] } z;
+                              (p.exec A = L ∧ p.trace A = List.flatMap (fun e => e.raw D) L) ∧
+                                Spent T (limit n) r D L ∧
+                                  ↑(designatedCharge L D) ≤ 257 * ↑(#D) * ↑T ^ 2 * log W ∧
+                                    ∀ e ∈ L, e.checked (limit n) r D) ∧
+                            ∀ (A : Board n),
+                              (∀ (i : Cell n), A i ∈ Set.Icc 0 1) →
+                                (E μ fun w =>
+                                    E (tuple m (lawLabel n)) fun b =>
+                                      E (insideLaw c W T) fun z =>
+                                        mark
+                                          ¬everyPrefix D (addSeed init b) A (∅, fun x => 0)
+                                              (fullRun c (R w) D (addSeed init b) A (y w b) z)) ≤
+                                  4100 / log ↑n
+'Review.Scan.OpenRule.lemma7_external' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,21 @@
+{
+  "source_sha256": "0afa13bf796ba0b467043370e487e30873b5b52f5d51b74dcd0805763083b41b",
+  "imports": {
+    "Policy": "887e43bafe889c724643ca37888de52e518d6c95efd5df5380309dd62c765d23",
+    "V2Finite": "d83e07a0bb6daba3b114107b440d841991aa2090d2927357197787d49a1165d2"
+  },
+  "object_sha256": "7b9a07e23f76876b93ac7c5d37fe8c67ad3ff90c4ea9bf03548b0adff43cb24c",
+  "log_sha256": "5b173025777ad257d9f5de83963129fbe2091828a668eb86fbed6836f6b37774",
+  "axioms": {
+    "Matched.branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.stepLikelihood": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

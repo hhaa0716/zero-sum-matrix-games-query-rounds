@@ -1,0 +1,2 @@
+'Thin.Walk.backwards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.from_frames' depends on axioms: [propext, Classical.choice, Quot.sound]

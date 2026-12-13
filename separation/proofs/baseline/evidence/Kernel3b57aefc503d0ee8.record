@@ -1,0 +1,13 @@
+{
+  "group": [
+    "R5Sharp",
+    "R5Supply",
+    "R5Survive"
+  ],
+  "keys": {
+    "R5Sharp": "481c7bb4538aafba0c20a34eb6f7424da8cbf94e13200c81e1876bfa6e7b2ac3",
+    "R5Supply": "24ae842a5c4f86d983253f784382f60b5579433ed1f2bc64685cd61eb9070fa8",
+    "R5Survive": "819c426cfc5b06760ae8c5638cd886d26fc73a5d4302ecf0fe1bfefe636ae6c1"
+  },
+  "log": "9c156bf3c83ec56743fb41c08aa4c1d04d3115ae01a4ccd351723f690232eb22"
+}

@@ -1,0 +1,26 @@
+{
+  "source_sha256": "03418635ff12ed19a9edebdc89e18fb5c89651711f7275dce4222ae69aa6a93e",
+  "imports": {
+    "B6Time": "aa036e27f26e3ecdf51e6cfdc47c9a70a16455c8c61003b15a9b6771ee3e4840",
+    "B6Transfer": "d161a604771ef33b94ffcdbd54c4955d1604fa42b0f6be8ef0d6f540e933a5d0"
+  },
+  "object_sha256": "292dbe93fa482d382376879c5be6a683f5d34e93b9e787d30482762a73506897",
+  "log_sha256": "c1447ee9723563f8729379c4085c144b9be34a3a8188db241c0cadb2d8ae4f06",
+  "axioms": {
+    "Complexity.everything": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.scales": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

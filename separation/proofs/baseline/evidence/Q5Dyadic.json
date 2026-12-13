@@ -1,0 +1,20 @@
+{
+  "source_sha256": "ca7fbedbf7bb0620a59927cf0e2b8b8f50ccb70dd5ed58f3eecb4370417c1890",
+  "imports": {
+    "M5Dyadic": "e7b8e653236306d7512c1b091b0e2c56a9291f4a4b27c603d088aa9750c8777f"
+  },
+  "object_sha256": "223bb296fb40580cfde54aad49fc7f1c49873f2c4ac1cfcfcb4963afb98e0afd",
+  "log_sha256": "b43c1f19364bfc39fd0f38e8ae420e79fc07cbcdb619da1bf175faf4d942089e",
+  "axioms": {
+    "Review.lemma22_sampling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.lemma23_centers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

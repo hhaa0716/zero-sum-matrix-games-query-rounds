@@ -1,0 +1,17 @@
+{
+  "source_sha256": "0b17921a1bcf1a2054885a2bdf50e5474794afd5ddba414ac1aedcf3a28b88f8",
+  "imports": {
+    "E3Advice": "11e97f503bafbca1c351bf016207257d277719ca00fe196cdb85d688a23aa294",
+    "Edge2AdviceFit": "7d3965257a5f9b0c9a7e8e624bc18bc5160d0833c2456b20cf1e613334dbd1aa",
+    "Edge2AdviceStatic": "ff444ac17beeeea0445d46c78affa6354aadeda520f275e87193678181a06b9d"
+  },
+  "object_sha256": "3086e0410a63c80c13f4c6839f2badbd4c1da87b4f9a2e8109523cb5d6f4d29b",
+  "log_sha256": "746380a2da87c9dab3f2040b16c23a8d1b8a13de174134a78e7aa602aa190951",
+  "axioms": {
+    "Edge2.Advice.small": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

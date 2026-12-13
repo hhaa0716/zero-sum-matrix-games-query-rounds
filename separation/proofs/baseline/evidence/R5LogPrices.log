@@ -1,0 +1,3 @@
+'RoundBudget.logsF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.logs_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.iter_runs' depends on axioms: [propext, Classical.choice, Quot.sound]

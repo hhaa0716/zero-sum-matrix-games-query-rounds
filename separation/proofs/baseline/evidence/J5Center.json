@@ -1,0 +1,16 @@
+{
+  "source_sha256": "1a9ed4e9300e0adc4e1ae4eaa597af48b43d86ee9c8068e989851a293dae6b52",
+  "imports": {
+    "C5Rates": "944005ad8dc3787d77bb71bc6423788672bc94e4d3dfbf22a03888a9679c4408",
+    "J5Uniform": "7c854c3a4d5b85b406950ffb123a230da0c9b00053e7713b6d5b11aba6d2cd53"
+  },
+  "object_sha256": "7b20bb7ace034bcaf42014c8aa32c273be5b0959c58e3e1d3a8a8d58c6cbb695",
+  "log_sha256": "0f7eda15caf2dd3bed11e0282a4120c7b35a5aa11792c97226fcf6718e8ef183",
+  "axioms": {
+    "Complexity.centered_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

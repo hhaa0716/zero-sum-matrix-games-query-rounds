@@ -1,0 +1,15 @@
+{
+  "source_sha256": "e302e93ada31003a4bdd4838fda75eb609b5cdbdfd3cfdea92c096b0eb40b74c",
+  "imports": {
+    "Z3Play": "ebaba073b18f966f3cd16999a75ecec6a02a8322bd5b3e36008856d007cb6916"
+  },
+  "object_sha256": "521fc9a14b1c836ba713238b7bffff268d8eb45a5f7b4e9dd25e54313332cbbb",
+  "log_sha256": "04cb7b5f1087e53b394f7af1762ad78624ee15e272dea5755d4dea971e5500c3",
+  "axioms": {
+    "Thin.BlockParam": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "source_sha256": "34702b1c352b2d89c40d3591d4d5a7e6721e6f6be7159e3cdc187d18549510c6",
+  "imports": {
+    "Edge2CoarseGrowth": "1328b6b79c3b5dbb4ffa00da0177accba6449740ceee991426e26fb57b2fe2f7",
+    "Edge2StairPlan": "a559fafc0660d101e01ab6d78d2a30dff81b0d8868a13b60ce30a2817826fa4e"
+  },
+  "object_sha256": "e1fa6194fcd8e8f82810a45ccc3f8c5aad18d53514bcbba856aa5329a4e0a491",
+  "log_sha256": "26f82ca5814cbbd6488f685ad1e90c0a5def6c685f1b0f8c367722ac124565fd",
+  "axioms": {
+    "Edge2.Coarse.Stair.depth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

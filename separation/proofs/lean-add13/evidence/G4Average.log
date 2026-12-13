@@ -1,0 +1,3 @@
+'Review.Manuscript.Observed.average_adv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Manuscript.Observed.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Manuscript.Observed.linear_adv' depends on axioms: [propext, Classical.choice, Quot.sound]

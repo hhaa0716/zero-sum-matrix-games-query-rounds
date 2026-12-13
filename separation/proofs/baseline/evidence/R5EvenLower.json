@@ -1,0 +1,20 @@
+{
+  "source_sha256": "398ca8b1e814aa431f00eaa32c30b62c81ec2cb15d2c0cd60d24a2e3cb3312f5",
+  "imports": {
+    "R5EvenZero": "4098f86430418f9aeceacd76e013297a14521fbb83c4b13fee67bc69714e0f9f"
+  },
+  "object_sha256": "ef95ea0109f816543b7f2e53cc4ffd2139723394c4fe659599a2f1f1b841e56d",
+  "log_sha256": "64cabea9fde3069764e1b5f7b30d8b5e7dc5ea27eae1b728a303afc6fe217f43",
+  "axioms": {
+    "PublicRounds.all_strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.all_public_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

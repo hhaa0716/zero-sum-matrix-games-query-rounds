@@ -1,0 +1,2 @@
+'Thin.initial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.gain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

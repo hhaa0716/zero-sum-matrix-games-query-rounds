@@ -1,0 +1,2 @@
+'Batch2.solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.simulator_loss' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,27 @@
+{
+  "group": [
+    "V2Converse",
+    "V2Distribution",
+    "V2Fine",
+    "V2Finite",
+    "V2Game",
+    "V2Hybrid",
+    "V2Linear",
+    "V2Lines",
+    "V2Nodes",
+    "V2Priors"
+  ],
+  "keys": {
+    "V2Converse": "d76c6137dfb733bda0e44331695daacd7526462b9d0ec955ed62ab26db6fd5d3",
+    "V2Distribution": "f6945dbfd06f1787def1092e7ba4bd0e0eb217c2a61c1fae6059097fdfcef5fe",
+    "V2Fine": "e1e6462c3b3aae4e7c1a2dccdf88489ce3398e4e9071e5e5ffd6d7e60c957f98",
+    "V2Finite": "b52f885671574e3f988502f7b66e3997679cd96b143622195aba2f64b1e88715",
+    "V2Game": "e14bf292d86a18eb53a36689947b8a580e78bf33f380f425c1c8ad65a0e51e9e",
+    "V2Hybrid": "21049bce8df89b9c8f03448344d063fd39be7a3f1986a881e43aa988c34daf51",
+    "V2Linear": "a199c19705c526129933eb2be4b512eaf9f07ad387fe09d74a0f40b5b7a2a1d6",
+    "V2Lines": "e5a2ee1ec16003e1e87391431419bbdc48b9f4b61d2caa040fe7e56512e414a8",
+    "V2Nodes": "0e79d78d59d23d7494f481f394ab96656ac0ca1234d90117a298c7193d48a211",
+    "V2Priors": "c1cc311b539098f413444869c992fd89fbd8445ef65b9a1bf5ea2ad01e66d4c8"
+  },
+  "log": "3d78abe932e930b2b83b1150a5bf5485b95a5ca88dac13b84a500a0befb27938"
+}

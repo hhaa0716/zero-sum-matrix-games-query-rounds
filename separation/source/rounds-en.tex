@@ -1,0 +1,94 @@
+\clearpage
+\section{How the query budget controls adaptivity}\label{sec:rounds}
+
+For a real budget $Q$ let $R_v(n,s,Q)$ be the least integer cap on batches
+over all inputs and tapes among value estimators of worst-input expected
+cost at most $Q$. Both the budget multiplier and the cap may grow.
+Section~\ref{sec:diagonal} combines the hidden row used below with
+the nested sets of Appendix~\ref{app:last-column}.
+
+\begin{theorem}\label{thm:rounds}
+For fixed $0<s<1$ there is a constant $C_s\ge1$ such that for
+all sufficiently large $n$, uniformly over $C_s n\le Q\le n^2$,
+the minimum is attained on either input class and
+\[
+ R_v(n,s,Q)=\Theta_s\!\left(1+\log^*n-\log^*(Q/n)\right).
+\]
+An estimator with cost at most $Q$ on every path achieves the same
+order of batch complexity.
+\end{theorem}
+\begin{proof}
+Write $q=Q/n$. Use the general grid bound proved in
+Lemma~\ref{lem:hybrid} with $D=\varnothing$, $\tau=s/4$ and $\rho=1/8$.
+Let $C$ be its query coefficient, put $B_0=\max\{1,C\}$ and choose
+$C_s\ge B_0$. Set
+\[
+ g=q/B_0,\qquad a=1+\log^*n-\log^*q,\qquad
+ k=a+\log^*B_0+2 .
+\]
+Here $g,a\ge1$ since $C_s\le q\le n$. For $u=\max\{B_0,g\}$,
+$q\le u^2\le\exp(\exp u)$, so
+$\log^*q\le\log^*B_0+\log^*g+2$.
+Thus $\log^*n<\log^*g+k$. We pay at most $Cng\le Q$ on every path
+and use at most $T(r+3+k)=O_s(a)$ batches. Round down on a grid of
+spacing at most $s/4$ and keep only the estimate. Its error is at most
+$s/2$ with probability at least $7/8$. The feasible integer caps for
+the expected budget therefore form a nonempty set with a least element.
+
+For the converse take a weak matrix of independent $\Bern(p)$ entries,
+$p=(1-s)/4$. In the strong experiment replace a uniform hidden row $U$
+by ones. The weak value is at most $2p<1-s$ with probability $1-o(1)$ by
+testing the uniform column strategy and applying Hoeffding's inequality
+to all rows. The strong value is one. The test $f=\ind_{\{z\ge1-s/2\}}$ thus accepts with probability at
+least $2/3$ under the strong law and at most $1/3+o(1)$ under
+the weak law. The transcript includes the tape and hides $U$.
+
+Pad early stops to $b$ batches with empty lists, preserving the first
+output. Count each distinct address only on its first read, including
+within a batch. Define
+\[
+ D=1000q,\qquad t_0=0,\qquad
+ \Delta_j=\lceil Dp^{-t_{j-1}}\rceil,\qquad t_j=t_{j-1}+\Delta_j .
+\]
+Let $Q_j$ be the number of fresh reads scheduled in batch $j$.
+The per-input expectation bound gives $\sum_j\E_0 Q_j\le Q$
+under the weak law. The next allocation is fixed by the tape and the
+pre-batch history.
+If the read count of $U$ first crosses above $t_j$ in batch $j$, that
+row has at most $t_{j-1}$ earlier reads and more than $\Delta_j$ fresh
+reads scheduled. For a fixed such row, the pre-batch likelihood ratio
+of planting it relative to the weak law is at most $p^{-t_{j-1}}$.
+This follows by multiplying by $1/p$ for each observed one in the row
+and by zero for each zero. At most $Q_j/\Delta_j$ rows have the required
+new allocation. Averaging over $U$ and summing gives crossing probability
+at most $\sum_j p^{-t_{j-1}}\E_0 Q_j/(n\Delta_j)\le q/D$ under the
+strong law.
+
+Let $W_i$ be the final likelihood ratio for planting row $i$.
+Then $\E_0 W_i=1$ and $\E_0 W_iW_k=1$ for $i\ne k$, since
+$W_iW_k$ is the likelihood ratio for planting both rows. Indeed,
+each fresh answer contributes to at most one of the two factors,
+even when addresses are adaptive. Set $Z_i=W_i$ if the final
+read count of row $i$ is at most $t_b$ and $Z_i=0$ otherwise.
+Write $W,Z$ for the averages of these variables over $i$. The discarded
+mass $\varepsilon=\E_0(W-Z)$ is at most $q/D$, by the crossing bound.
+The diagonal terms satisfy $Z_i^2\le p^{-t_b}W_i$ and each off-diagonal
+term has expectation at most one. Thus
+\[
+ \E_0 Z^2\le 1+p^{-t_b}/n,\qquad
+ \E_0(Z-1)^2\le p^{-t_b}/n+2\varepsilon.
+\]
+For any test $0\le f\le1$, use
+$(Z-1)f\le1/16+4(Z-1)^2$.
+Applying this to the preceding test yields
+\[
+ \tfrac13-o(1)\le\E_0[(W-1)f]\le 1/16+4p^{-t_b}/n+9\varepsilon .
+\]
+Thus $n\le100p^{-t_b}$ for large $n$. Enlarge $C_s$ so that $1/p\le D$.
+For $z_j=t_j+D\ge1000$ we have $p^{-t_j}\le\exp(z_j^2)$, hence
+$z_{j+1}\le 3z_j\exp(z_j^2)\le\exp(\exp(z_j))$.
+The same last bound with $j=b$ dominates $100p^{-t_b}$. Taking iterated
+logarithms gives $\log^*n\le\log^*q+2b+O(1)$.
+At least one batch is necessary to distinguish the two constant matrices,
+which absorbs the additive loss.
+\end{proof}

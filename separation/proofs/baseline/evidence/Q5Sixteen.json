@@ -1,0 +1,15 @@
+{
+  "source_sha256": "e9baf4149bbf66c4cf735f00b6873321817a1fbc8fcda264b85993fc0323055e",
+  "imports": {
+    "B6End": "2aaafa3ee48cbb10334f7af6de619c3c1edfe9eda8ee015000ba22e41ef43165"
+  },
+  "object_sha256": "1868ca517d702bb70170d55deec8ac8d57801c08697e691711db83a9420f0a5f",
+  "log_sha256": "aa5ccb837db2d74e220fa68f0aa1200aa78a1dff9bb2b60e6ffda42ab5fa0e0f",
+  "axioms": {
+    "Review.theorem16": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

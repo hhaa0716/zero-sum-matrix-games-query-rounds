@@ -1,0 +1,27 @@
+{
+  "group": [
+    "M5Designated",
+    "M5Dyadic",
+    "M5Eleven",
+    "M5Energy",
+    "M5Expenses",
+    "M5Filtration",
+    "M5Formula",
+    "M5Init",
+    "M5Pool",
+    "M5Raw"
+  ],
+  "keys": {
+    "M5Designated": "069718ce0ad2208aaf771f33d9642785e014a96d421d573dd0c0623c6c83ce31",
+    "M5Dyadic": "bac22e28c32257855d7babc6f813a1f03160133e54e846fa720f01fc2321f95a",
+    "M5Eleven": "2826b270ee384c1cdf13a37d47248178dece6c11ad683a1a1ebb96cdcc45365e",
+    "M5Energy": "d6e532160af3c4900c135b6bdb3da2a576562a6e0452f3165b44d73edd231874",
+    "M5Expenses": "a23277253c6ba77d01cc51034c89cc56548e6dbfa51b4b1a4abbe241a83ebb3f",
+    "M5Filtration": "3c44b5901a30ed8702f3902e36fedc8f6d86e0319be11fdb5d56e0f093e82f59",
+    "M5Formula": "85ac058022aeef2134be04090935eab1ad618371fb9fe6b117a5a4c4b9d46787",
+    "M5Init": "6d67532b1ccf46a9c53aca057ae74c71823b203a8baa87c4f6fa3e3c45c58f27",
+    "M5Pool": "d01f9d4d0865797485a37eb426732bb213b912217548eae4f88005e74c993b45",
+    "M5Raw": "632994f6abd706e8bedb645293614bf3bfd3d43ed4277a7ebce4d4ae33b95279"
+  },
+  "log": "90c74cfe6781ad0f0f92476643bb382c94a05c1624e82f34bd432e38c2ea818b"
+}

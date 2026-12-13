@@ -1,0 +1,3 @@
+'PublicRounds.theoremA_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicRounds.all_public_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicRounds.Every.forget' depends on axioms: [propext, Classical.choice, Quot.sound]

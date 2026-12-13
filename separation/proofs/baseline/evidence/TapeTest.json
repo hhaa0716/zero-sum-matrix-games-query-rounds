@@ -1,0 +1,25 @@
+{
+  "source_sha256": "d5335a4594b9ebc3bf0aee4436da1a157eb9c7b146449a29b8f05ce71b2baba2",
+  "imports": {
+    "Policy": "887e43bafe889c724643ca37888de52e518d6c95efd5df5380309dd62c765d23"
+  },
+  "object_sha256": "119cf01adc67c14a6998937808475112be30b3c20423e30f4aaa6d5ec0465713",
+  "log_sha256": "7844760ba4676fd1f8b5d91b9def4768ee55c1f049d39406e9e3946089d460bd",
+  "axioms": {
+    "Posterior.Records.finite_scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.Records.tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.Records.test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "source_sha256": "debd6b9b8d8029288dd21938ca36ca76c69527e74ac8952b9648e431a50345d4",
+  "imports": {
+    "M5Energy": "70613e094409f4c0d6eb4a80c055ff8b3917e420f5ac4754b65080c48535e390",
+    "Q5Channel": "4ccda6fa1b3305d4a1ea8f039b761ac33dbe11e5d8d9f39370ca8de2a96310ca"
+  },
+  "object_sha256": "e8d404c36d27afeb583a160b60aac8f5b6fdcb5339c1f209acdca5afa7588e79",
+  "log_sha256": "343e3961105daed34b28b29728a9c06678500484154efb8d10785369dc20aca9",
+  "axioms": {
+    "Review.Scan.safeguards": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.thermal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

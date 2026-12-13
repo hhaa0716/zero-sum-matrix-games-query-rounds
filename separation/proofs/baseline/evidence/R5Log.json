@@ -1,0 +1,25 @@
+{
+  "source_sha256": "f18b7b600dc3f090a216637f363cd1a842d04c47792f9d54b5fadfba99826ccb",
+  "imports": {
+    "V2Finite": "d83e07a0bb6daba3b114107b440d841991aa2090d2927357197787d49a1165d2"
+  },
+  "object_sha256": "89cb74b621bb25305941d518fa0b8b71ce28c5aa6124182ddd380594c42c9d8d",
+  "log_sha256": "3d296b5173a9370c9ea123f98c6402f805e0ee89c21e193dccbe1d25c38c5bdc",
+  "axioms": {
+    "RoundBudget.star_exp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.star_log": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.star_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

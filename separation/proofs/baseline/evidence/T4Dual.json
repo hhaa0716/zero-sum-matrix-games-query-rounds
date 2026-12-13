@@ -1,0 +1,30 @@
+{
+  "source_sha256": "d3d05a4abaae9691f579f74ee1faa05589709244d752baa8bea060af7ceae1ee",
+  "imports": {
+    "Batch2Minimax": "3727f506152f45225bddd23daab1ae5e90699b294d4fb8e7cf605209af328dc2"
+  },
+  "object_sha256": "312159caafde1775837133cbca11ab870b1fd495829bbe30487614708aa75c1e",
+  "log_sha256": "e1a049f7dae1c581d6e06b2d3f7ac150037e6be2bae2284b21180f71bdc06248",
+  "axioms": {
+    "Bandit.normal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.optimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.initial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

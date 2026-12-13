@@ -1,0 +1,2 @@
+'Edge2.weightMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.weightedResidual' depends on axioms: [propext, Classical.choice, Quot.sound]

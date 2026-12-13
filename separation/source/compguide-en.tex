@@ -1,0 +1,54 @@
+\phantomsection\label{sec:guide}\addcontentsline{toc}{section}{Proof guide and contents}
+\markboth{Proof guide}{}
+{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\fontsize{11}{14.9}\selectfont
+{\Large\bfseries Proof guide and contents}\hfill{\sffamily Page}\par\vspace{5pt}
+This volume continues the numbering of \emph{Separating Value Estimation from
+Strategy Computation in Zero-Sum Matrix Games}. The separation and its
+uniform query bound are proved entirely in the main paper.\par
+\guidegroup{Value lower bounds and tests for the hard distributions}
+\guideentry{app:shift}{Hidden Gaussian directions and growing chains}
+\guideentry{app:masks}{Limits of choosing addresses from a short list}
+\guideentry{app:profile}{Two restrictions that preserve the value}
+\guideentry{app:witnesses}{Average violations and public defenses}
+\guideentry{app:extended}{Third-order estimates and the hidden-row reduction}
+\guidegroup{Additional structure and sharper bounds}
+\guideentry{app:cap}{Nearly uniform equilibria and sampling the interaction}
+\guideentry{sec:equalize}{Value estimation under near indifference}
+\guideentry{app:eleven}{Two observations per middle entry and the sharper lower bound}
+\guideentry{app:distinguish}{An equilibrium promise versus explicit probability caps}
+\guideentry{app:support}{Concentration on one side and the sharp pure-row bound}
+\guideentry{app:smallsaddle}{Exact values and complete equilibrium sets}
+\vspace{4pt}\hrule height .35pt\vspace{4pt}
+\hyperref[sec:refs]{\textbf{References}\hfill\pageref*{sec:refs}}\par}
+
+\paragraph{Where to start.}
+For the critical lower bound, follow the growing chain in
+Appendix~\ref{app:grow}, the third-order estimate in
+Appendix~\ref{app:ten} and the two observations in
+Appendix~\ref{app:coherent}. For a bound at all tolerances, combine
+the hidden-row reduction in Theorem~\ref{thm:hide-rows} with
+Appendix~\ref{sec:coherent-transfer}. For obstructions to a quadratic
+lower bound, start with the tests in Appendices~\ref{app:reverse},
+\ref{app:stacktest} and~\ref{app:public-y}.
+
+\paragraph{Model.}
+The row player maximizes and the column player minimizes.
+Write $\Delta_n$ for the probability simplex. For $0<s<1$ we seek
+\[
+ |z-v|\le s/2,\qquad
+ v=\val(A)=\max_{x\in\Delta_n}\min_{y\in\Delta_n}x^\top A y.
+\]
+Each adaptive query returns one exact entry. The algorithm must halt
+on every input and tape and succeed with probability at least $2/3$
+on each input in the stated class. The cost $\QV(n,s)$ is the infimum
+of the worst-input expected number of distinct addresses read. The
+random tape is independent of the input. Logarithms are natural.
+
+\hypertarget{main.link}{}
+\paragraph{References to the main paper.}
+Links to the following results lead here. Theorem~\ref{thm:main} fixes the comparison with strategy computation.
+Lemma~\ref{lem:edge-value} supplies the fair-row argument in Appendix~\ref{app:witnesses}.
+Proposition~\ref{prop:general} gives the value algorithm used in
+Appendix~\ref{app:cap}. Theorem~\ref{thm:vlb} uses an exceptional row.
+For the interpolation formula and the bounded-query comparison, see
+Appendix~\ref{sec:centered}, the proof of Theorem~\ref{thm:centered}.

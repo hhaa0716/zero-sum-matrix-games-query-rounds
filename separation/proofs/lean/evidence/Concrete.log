@@ -1,0 +1,50 @@
+Review.Manuscript.theorem20 :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in atTop,
+        ∀ [NeZero n] (D : InputClass) (s : ℝ),
+          0 < s → s < 1 → c * (min (↑n ^ 2) (↑n / s ^ 2) * (log (2 + ↑n * s ^ 2) / log ↑n)) ≤ Q n D Task.value s
+'Review.Manuscript.theorem20' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Review.Manuscript.Q : ℕ → InputClass → BinaryReduction.WholeWindow.Task → ℝ → ℝ :=
+fun n D t s => optimum terminates n D t s
+def Review.Manuscript.terminates : Complexity.Family :=
+fun n D t s Q =>
+  ∃ (x : NeZero n),
+    ∃ Ω m μ,
+      MeasureTheory.IsProbabilityMeasure μ ∧
+        ∃ ask stop out,
+          (∀ (j : ℕ) (r : Paper01.Adaptive.Transcript (Paper01.PathCollision.Cell n) ℚ)
+              (p : List (Paper01.PathCollision.Cell n) → Prop), MeasurableSet {w | p (ask w j r)}) ∧
+            (∀ (r : History n), MeasurableSet {w | stop w r = true}) ∧
+              (∀ (r : History n), named t fun w => out w r) ∧
+                ∃ time,
+                  ∀ (A : Paper01.ValueQueryModel.MatrixInput n),
+                    Allowed D A →
+                      have tr := fun w => Paper01.ValueQueryModel.observe ask (time A w) A w;
+                      have c := fun w => ↑(Paper01.FirstReadNormalForm.addresses (tr w)).card;
+                      have success := {w | Good A s t (out w (tr w))};
+                      (∀ (w : Ω),
+                          (∀ j < time A w, stop w (Paper01.ValueQueryModel.observe ask j A w) = false) ∧
+                            stop w (tr w) = true) ∧
+                        Measurable (time A) ∧
+                          Measurable c ∧
+                            MeasureTheory.Integrable c μ ∧
+                              ∫ (w : Ω), c w ∂μ ≤ Q ∧ MeasurableSet success ∧ 2 / 3 ≤ μ.real success
+inductive BinaryReduction.WholeWindow.InputClass : Type
+number of parameters: 0
+constructors:
+BinaryReduction.WholeWindow.InputClass.rational : InputClass
+BinaryReduction.WholeWindow.InputClass.binary : InputClass
+def Complexity.Exact : (n : ℕ) → [NeZero n] → InputClass → ℝ → ℕ → ℝ → Prop :=
+fun n [NeZero n] D s R q =>
+  ∃ Ω x m μ,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      MeasurableSingletonClass Ω ∧
+        ∃ ask out,
+          ∀ (A : Paper01.ValueQueryModel.MatrixInput n),
+            Allowed D A →
+              (∀ (w : Ω),
+                  have tr := Paper01.ValueQueryModel.observe ask R A w;
+                  (Paper01.FirstReadNormalForm.addresses tr).card = Paper01.Adaptive.queryCount tr ∧
+                    ↑(Paper01.Adaptive.queryCount tr) ≤ q) ∧
+                3 / 4 ≤ μ.real {w | Good A s Task.both (out w (Paper01.ValueQueryModel.observe ask R A w))}

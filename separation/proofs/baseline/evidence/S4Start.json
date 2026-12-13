@@ -1,0 +1,21 @@
+{
+  "source_sha256": "f44a8af6dd247969fc3f550818ed82fe7fefdfb9bdafe3ee5004965fe2991863",
+  "imports": {
+    "S3Sampling": "655c29e3df4350a2f397e33101ac7136026ae69d655b3b42c1c6df74c307c88d",
+    "S4Base": "ef1c1a35b0c7111bc2487b949241dc3f3e2bd7222767ffd43afbb7578af3a727"
+  },
+  "object_sha256": "79f6bf6bf3e08a78cab84bb595c858d61f688aea1245fb40360483b574463c03",
+  "log_sha256": "c019838e9653ae4b9003cecd10c9cb1573b1ec408b30004c510933b65a0feb65",
+  "axioms": {
+    "Thin.initial_cheap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.start_cheap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

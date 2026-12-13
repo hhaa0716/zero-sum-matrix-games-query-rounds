@@ -1,0 +1,26 @@
+{
+  "source_sha256": "4fcdd2db6514ae215befcda9bb1b27d8d65a01af39220264b289c1d43cb49436",
+  "imports": {
+    "V9Span": "00792273159eb3d06898d68b65acfb48c8ae6674f6db62d2356ecf5745a7ac25",
+    "V9Weak": "c185b7fdd78ebed7aa9a23942e69ce3bf175472a6d1a692f32bc307ce6931250"
+  },
+  "object_sha256": "b884095dea455e170e5aa8e5fc50b097ef6f31131c5bd3d1a11434cd22461506",
+  "log_sha256": "81e52ef19f03be4dd8e0429342d50caf478613b85eb2dfb25b7b413b1e616490",
+  "axioms": {
+    "Matched.Center.growth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.markOK": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.largeN": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "source_sha256": "43df1c510d2c287da330ab00d5955e2fc8f2cb93992207087386b11caebb8a62",
+  "imports": {
+    "Q5Plan": "e309853b620d76c2512188b8026070c6b5fb23d0e8acb3ae5cafdb449bc6cac6"
+  },
+  "object_sha256": "500aea9e9cb5a9bed39f71a289a12156c04e572335059b126046212e36e0dd22",
+  "log_sha256": "624d9234af6772af6ba460e03bc2768f14c2587969ebc01759e2b4b57cd02fc5",
+  "axioms": {
+    "Review.Can.map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Can.pad": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Can.trivial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Can.subgame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Can.of_prob": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source_sha256": "afef3bcade93d32bd5e98187954827d0a7ced0409a5fa397b62f309b9ee46748",
+  "imports": {
+    "Batch2Posterior": "cc1e8c4ee14fd38f14891d11f4bc0eff58af149e9e322ab55b89fc46d42ff839"
+  },
+  "object_sha256": "086cbce2629b5eaf0d8b442f7ed08b762db23a129d8f441dd34107295eece6ca",
+  "log_sha256": "86770b292b3590f14ac0b32c456c7e68e3caf3715017c003f7377ed56ee38bb9",
+  "axioms": {
+    "Batch2.finite_tests": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

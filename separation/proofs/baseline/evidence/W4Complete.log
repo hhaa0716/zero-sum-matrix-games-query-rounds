@@ -1,0 +1,3 @@
+'Thin.rate_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.each_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.all_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]

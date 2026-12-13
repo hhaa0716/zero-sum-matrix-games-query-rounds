@@ -1,0 +1,23 @@
+{
+  "source_sha256": "ce1b0277be51f259937007608bba7464033600a06e0bd6dd3ae8fa270c5da5b5",
+  "imports": {
+    "E3Cost": "f7c04eb9a8b5aa99da8c2901aa57c44571940910f94778e9949aeee3ca7e0a2f",
+    "E3Spread": "ba80bb746435433bd46c2b699375ef316bc441f1f10701cf4230739a96c95f62",
+    "Edge2Balance": "1892ec40e85b7db811a1691860260ccfa676638a4a9acc644e93a6e0ea57b097",
+    "Edge2Uniform": "e6dbea55b75c307831d2878f549a5fc0fe71090b17661f15cb0fb1ac6861f254"
+  },
+  "object_sha256": "0de995ea1dd5f5fde84aebb73f213e65f6f2384f1c58e2f34a6bdc2930d615f6",
+  "log_sha256": "3be87d7d0a9b070b08c5eca4ef94ec39a55944b1b3685bd70da3b3ab05f63880",
+  "axioms": {
+    "RangeProof.numeric": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.through_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

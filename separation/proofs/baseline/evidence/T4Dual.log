@@ -1,0 +1,4 @@
+'Bandit.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandit.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandit.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandit.upper' depends on axioms: [propext, Classical.choice, Quot.sound]

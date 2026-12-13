@@ -1,0 +1,3 @@
+'RoundBudget.grid_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.draw_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.paid_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

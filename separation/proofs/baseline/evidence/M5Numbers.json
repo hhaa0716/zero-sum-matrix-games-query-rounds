@@ -1,0 +1,25 @@
+{
+  "source_sha256": "825ccf79c78517adf9d475f09423d5db59f1fa61cfb129059d18532d3a881922",
+  "imports": {
+    "M5Tax": "9f16461fce0c1c845228c6f9edfbb99c17015f0179b0cd5103563c1ba0498508"
+  },
+  "object_sha256": "aea02e0cfaa4094387467551ee6d9508c6895506fd77a1c6c75857d36caea08a",
+  "log_sha256": "34d9adb197ecfff22200886c796d43aab911300d3e53dfa4b4c7fe079f299990",
+  "axioms": {
+    "Review.Fine.Data.accuracy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.available": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

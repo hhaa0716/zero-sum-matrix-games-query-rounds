@@ -1,0 +1,30 @@
+{
+  "source_sha256": "f9baf8e13a2a66cd7ca8c8c9c5342bbf4540de22e5d5aa73427a258a2926d932",
+  "imports": {
+    "H8Rows": "fd9dc7733aba0a7a54b0edcd6e6485714553c6a81b65912b6e118c3d7ee47767"
+  },
+  "object_sha256": "73d3a00885a560e0b632ab11acecca191e2761b5d19d4f997236649eb7942875",
+  "log_sha256": "95fc1317704c28248a9469efcea7e12869abd42be176f0bb085e8887f03940b0",
+  "axioms": {
+    "Matched.Rare.row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Rare.ledger": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Rare.payment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Rare.hidden": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

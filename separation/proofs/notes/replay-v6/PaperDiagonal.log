@@ -1,0 +1,3 @@
+'Paper01.PaperSix.diagonal_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.PaperSix.diagonal_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.PaperSix.diagonal_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]

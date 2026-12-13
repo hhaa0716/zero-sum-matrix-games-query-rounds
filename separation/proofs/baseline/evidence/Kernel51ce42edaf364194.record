@@ -1,0 +1,27 @@
+{
+  "group": [
+    "Batch2FPSperner",
+    "Batch2Fibre",
+    "Batch2Final",
+    "Batch2Grid",
+    "Batch2History",
+    "Batch2Info",
+    "Batch2Kernel",
+    "Batch2Law",
+    "Batch2Lot",
+    "Batch2Machine"
+  ],
+  "keys": {
+    "Batch2FPSperner": "c3f57df266b413eab068534dddad3436bd75af4341fa54dfa7be306c5f4d4d46",
+    "Batch2Fibre": "b2188630f137b18124dab776bea2c2588856679c8602ce07c22acd37311e29df",
+    "Batch2Final": "09f9a00236e92da676610b2137f134a40f372801e3153011dc82b5eb58ae341a",
+    "Batch2Grid": "ff022c355bbf76c7a9a93a5f355ba7ee536d579f2bb1b855ee2f07690e2c4871",
+    "Batch2History": "5b59779691a1126cdb237b736d79edba1d27b64d293178e184743abc74b05e97",
+    "Batch2Info": "4fc226b524e1bf7744669cb33f94ef54811243242436a78cb27e1334826d00d5",
+    "Batch2Kernel": "44d0b2fd5aefbd80172b1acac2f51279e3babe543fb67c16c426482256f4a42d",
+    "Batch2Law": "8391cde5a74a945922eedff79a6a57f1be62d875e4c2593cd93003442550170b",
+    "Batch2Lot": "c25fa3a53641400c3c11da019d85c5ce93cf51da46bfe5eb9588e12fd5e874bf",
+    "Batch2Machine": "264042fc2a5d7802f65df090925e5365d5aa9b99028ea37b7605ff6b5ae3ee92"
+  },
+  "log": "2ff326ace23ef413d6f8d38373fa3ad4d20556ee9566df03a030b90a3c2841d3"
+}

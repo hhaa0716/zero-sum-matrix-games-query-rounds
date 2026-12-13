@@ -1,0 +1,404 @@
+{\paperheader{RANDOMIZED QUERY COMPLEXITY}{Separating Value Estimation\\from Strategy Computation\\in Zero-Sum Matrix Games}{Abstract}
+How many entries of a zero-sum game must one read to find a strategy that is safe against every opponent? How many suffice to estimate the value?
+We study exact entry queries to an unknown $n\times n$ payoff matrix with rational entries in $[0,1]$.
+An algorithm may adapt after every query. We count the worst-case expected number of distinct entries read and require success probability at least $2/3$ on each input.
+
+For every fixed $0<s<1/2$, estimating the value $v$ to error $s/2$ and finding a strategy pair with saddle-point gap at most $s$ have the respective query costs
+\[
+ \QV=\Theta_s(n),\qquad \QS=\Theta_s(n\log\log n).
+\]
+The strategy lower bound holds even on binary games with the exact value, an optimal row strategy and all rows in its support given for free. It applies even to algorithms required to output only a column mixture $y$ satisfying $\max_i(Ay)_i\le v+s$.
+
+Uniformly for $0<s\le s_0<1/2$, the optimal query cost of finding strategies, with or without a value estimate, is
+\[
+ \Theta_{s_0}\!\left(\frac{n}{s^2}
+ \log\!\left(1+\min\{ns^2,s^{-2}\log n\}\right)\right).
+\]
+The largest ratio of strategy cost to value cost over $0<s<1$ is $\Theta(\log n)$. It has this order at every polynomial tolerance $s=n^{-\alpha}$ with fixed $0<\alpha<1/2$.
+
+The lower bound couples the mass of the output on unobserved entries to the uncertainty left by an adaptive transcript. Two algorithms attain the two branches of the formula. One screens many deviations on shared samples. The other learns from the minimum payoff on the lines it reads. A moment comparison for weighted transcripts bounds the maximum ratio by ruling out overly cheap value estimates.
+\artnote{\hyperref[thm:main]{Main result and Table~\ref*{tab:regimes}\quad \pageref*{thm:main}}\hfill\hyperref[sec:lastlog]{Online learning\quad \pageref*{sec:lastlog}}\hfill\hyperref[sec:guide]{Proof guide\quad \pageref*{sec:guide}}}
+\clearpage}
+
+\section{What does a strategy have to reveal?}\label{sec:intro}
+Consider two games in which the row player maximizes the payoff and the column player minimizes it.
+\[
+ A=\begin{pmatrix}0&0\\1&0\end{pmatrix},
+ \qquad
+ A'=\begin{pmatrix}0&0\\0&1\end{pmatrix}.
+\]
+Both games have value zero and the first row is optimal in both. Publishing that row and the exact value leaves the column player with a choice. A mixture $y$ that holds every row payoff to at most $s$ must satisfy $y_1\le s$ in the first game and $y_2\le s$ in the second. For $s<1/2$ the two requirements are incompatible. One query resolves this example. How much information can the same choice require in dimension $n$?
+
+\paragraph{Two guarantees of the same width.}
+Let $x,y\in\Delta_n$ be probability vectors and write
+$v=\val(A)=\max_x\min_y x^\top A y=\min_y\max_x x^\top A y$.
+For $0<s<1$, we compare the following outputs.
+\[
+ \underbrace{|z-v|\le s/2}_{\text{value}},\qquad
+ \underbrace{\gap_A(x,y):=\max_i(Ay)_i-\min_j(x^\top A)_j\le s}_{\text{strategies}} .
+\]
+A successful estimate specifies an interval of width $s$ containing $v$. A strategy pair secures the endpoints of an interval of width at most $s$ against all pure deviations. These endpoints depend on the unknown matrix, so the pair alone need not reveal the midpoint. The joint task requires both guarantees on the same run.
+
+\paragraph{Query cost.}
+The matrix is fixed, with entries in $\{0,1\}$ or in $\mathbb Q\cap[0,1]$. Each query reveals one entry exactly. Let $C(A)$ count the distinct addresses read before stopping. We write $\QV,\QS,\QJ$ for the respective infima of $\sup_A\E C(A)$ over randomized algorithms that succeed with probability at least $2/3$ on each input. Computation is free and the number of adaptive batches is unrestricted.
+
+\paragraph{Separation even with public information.}
+For fixed $0<s<1/2$, linear estimation appears in our preprint \cite{QR} and follows from fixed-comparator bounds \cite{TS}. Goldberg and Roth \cite[Corollary 2.2]{GR} give an $O_s(n\log n)$ strategy bound. Both budgets have exponent one. Can full adaptivity eliminate the extra logarithm? We prove on either input class
+\leadbound{\[
+ \QV=\Theta_s(n),\qquad
+ \QS=\Theta_s(n\log\log n),\qquad
+ \QJ=\Theta_s(n\log\log n).
+\]}
+\noindent The distinction already appears in finding a feasible point. Even if we give the algorithm the exact value, an optimal row strategy and all rows in its support, finding just $y$ with $Ay\le(v+s)\mathbf1$ costs the extra factor. Thus the difficulty persists when the optimum and a dual certificate are known.
+
+\paragraph{Conventions.}
+Fix $n\ge1$, the input class, the task and $s$ before selecting the algorithm. A batch is a finite list of addresses chosen before any of its answers are seen. The private random tape has an arbitrary law independent of the input. At every fixed history the next batch, stop decision and output coordinates are measurable functions of the tape. The algorithm halts at its first stop decision after finitely many batches on every input and tape. Unless stated otherwise, upper bounds cap queries and batches on every path. Logarithms are natural.
+
+\clearpage
+
+\subsection{A uniform query bound and the largest separation}
+
+\begin{theorem}[Value estimation and strategy computation]\label{thm:main}
+On either input class fix $0<s_0<1/2$. For all sufficiently large $n$,
+uniformly over $0<s\le s_0$, put
+\[
+ F(n,s)=s^{-2}\log\!\left(1+\min\{ns^2,s^{-2}\log n\}\right).
+\]
+\noindent\textbf{Strategies.} $\QS=\Theta_{s_0}(nF(n,s))$ and $\QJ=\Theta_{s_0}(nF(n,s))$.
+For each $n,s$ in this range a joint algorithm meets the query bound
+in $O(1/s)$ batches. 
+
+\noindent\textbf{One-sided lower bound.} For each $s_0$ there is a family of binary games
+on which the lower bound holds throughout the range even for returning
+only a column strategy $y$ with $\max_i(Ay)_i\le v+s$. The value $v$,
+a designated optimal row strategy and all rows in its support are public
+and identical across the family at each dimension.
+
+\noindent\textbf{Value and fixed tolerances.} For every fixed $0<\alpha<1/2$, uniformly over $n^{-\alpha}\le s<1$,
+we have $\QV=\Theta_\alpha(n/s^2)$. For every fixed $0<s<1$,
+$\QV=\Theta_s(n)$ and $\QS=\omega_s(n)$. For fixed $0<s<1/2$,
+the strategy and joint costs are both $\Theta_s(n\log\log n)$,
+attainable in $O_s(1)$ batches.
+\end{theorem}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\captionsetup{type=table}
+\centering
+\renewcommand{\arraystretch}{1.32}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+\textbf{Tolerance} & \textbf{Value} & \textbf{Strategies or joint} & \textbf{Batches}\\
+\midrule
+Fixed $0<s<1/2$ & $\Theta_s(n)$ & $\Theta_s(n\log\log n)$ & $O_s(1)$\\
+$s=1/\log n$ & $\Theta(n\log^2 n)$ & $\Theta(n\log^2 n\log\log n)$ & $O(\log n)$\\
+$s=n^{-\alpha}$ & $\Theta_\alpha(n^{1+2\alpha})$ & $\Theta_\alpha(n^{1+2\alpha}\log n)$ & $O_\alpha(n^{2\alpha/3}\log n)$\\
+\addlinespace[2pt]\midrule
+$s=\sqrt{\log n/n}$ & $O(n^2/\log n)$ & $\Theta(n^2\log\log n/\log n)$ & $O(n^{1/3}\log^{2/3} n)$\\
+$0<s\le C/\sqrt n$ & $O(n^2)$ & $\Theta_C(n^2)$ & $1$\\
+\bottomrule
+\end{tabular*}
+\caption{Query costs at five tolerances, for fixed $0<\alpha<1/2$ and $C>0$. The last two value entries give only upper bounds. The batch counts suffice for the joint query bound.}\label{tab:regimes}
+\end{minipage}\par\medskip
+
+\paragraph{Where the formula changes.}
+The two terms in the minimum coincide at $s=(\log n/n)^{1/4}$. Above this tolerance, $\log(1+s^{-2}\log n)$ is smaller. Below it, $\log(1+ns^2)$ is smaller. Once $ns^2\le1$, the latter is of order $ns^2$, canceling $s^{-2}$ and giving quadratic cost.
+
+\paragraph{The maximum ratio.}
+At $s=n^{-1/4}$ the third row gives $\Theta(n^{3/2})$ queries for the value and $\Theta(n^{3/2}\log n)$ for strategies. No tolerance gives an asymptotically larger ratio. On both input classes,
+\leadbound{\[
+ \sup_{0<s<1}\frac{\QS}{\QV}=\Theta(\log n),\qquad
+ \sup_{0<s<1}\frac{\QJ}{\QV}=\Theta(\log n).
+\]}
+\noindent The \hyperref[sec:ratio-proof]{ratio proof} uses Theorems~\ref{thm:critical} and~\ref{thm:centered}. More generally, $\QS/\QV\to\infty$ if $s\le s_0$ and $ns^2\to\infty$, by Proposition~\ref{prop:general} and Theorem~\ref{thm:main}.
+\clearpage
+\subsection{Why strategies cost more and how to attain the bound}
+
+\paragraph{What a short transcript leaves unresolved.}
+A support-size bound alone cannot force any queries. A player can
+name the uniform distribution without reading a single entry. We
+instead prove a statement about \emph{where the algorithm has read}
+and where its answer places mass. To see the mechanism for small $s$,
+write
+\[
+ d=\left\lfloor c\,s^{-2}\log(1+\min\{ns^2,s^{-2}\log n\})\right\rfloor
+\]
+for a sufficiently small constant $c>0$. The hard distribution in
+Section~\ref{sec:edge} pairs each random row with its complement.
+Most rows are fair. A few hidden rows have bias $8s$. This construction
+has two properties when $ns^2$ is sufficiently large.
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.7em,itemsep=4pt]
+\item \textbf{No small column set carries half the mass.}
+With high probability, no set of $d$ columns carries half the mass
+of any successful answer. To make this uniform over all answers, we
+sample a candidate mixture and count multisets of sampled columns.
+Counting ordered samples would lose the bound near the quadratic regime.
+
+\item \textbf{Inspect the entries missed in one row.}
+Fix the tape and transcript. Count observations through all copies and
+complements. In a base row with at most $d$ observed bits, more than
+half the mass of such an answer is unread. The conditional
+means of its payoff for the two possible row types then differ by more
+than $4s$. The complementary row turns an error of either sign into a
+profitable deviation. A likelihood bound uniform over read prefixes leaves
+enough plausible biased rows that success is unlikely.
+\end{enumerate}
+
+We condition only on the tape and transcript. The base rows remain
+conditionally independent. We check the mass condition on the resulting
+output and add the probability of a bad matrix only at the end. To make the
+value public, we add indicator rows that certify a fixed optimum.
+Summing constraints over paired column classes recovers a strategy
+for the hidden game (Section~\ref{sec:advice}).
+
+\paragraph{How to control all deviations.}
+The two branches of Theorem~\ref{thm:main} come from two algorithms. We switch at $s=n^{-1/4}$ for convenience. At this point the logarithms are within constant factors of one another, although they are equal at $s=(\log n/n)^{1/4}$.
+
+\noindent
+For $s\ge n^{-1/4}$, the algorithm keeps weights across stages of play.
+A single list of random positions in each stage tests every designated
+action. Two potentials control false admissions and missed profitable
+deviations separately. The latter potential only needs to count
+actions whose cumulative gain is already large. This gives the
+$\log(1+s^{-2}\log n)$ scale (Sections~\ref{sec:engine}--\ref{sec:screen}).
+
+For $s\le n^{-1/4}$, the games restricted to observed rows and columns
+bracket the value on a rounded matrix. Their dual mixtures certify this
+interval against every pure deviation. Expanding it by one grid unit on
+each side transfers the certificate to the input. It suffices to compete with
+one mixture's \emph{minimum} payoff on the observed lines. For $1\le T\le n$,
+this costs $O(\sqrt{T\log(\mathrm e n/T)})$ in cumulative error, giving
+the $\log(1+ns^2)$ scale. Appendix~\ref{sec:batch} batches this comparison
+by prefetching two candidate lines per side and controlling delays by
+relative entropy. Section~\ref{sec:unify} combines the two bounds.
+
+
+
+\paragraph{Why estimation is cheaper.}
+For the value, errors in the play need only be small when averaged
+against two fixed optimal strategies. This permits the algorithm to
+leave some deviations untested. The converse must handle an algorithm
+that locates informative columns \emph{after} it first inspects a row,
+then returns to it. In Section~\ref{sec:vm} we match moments of two
+row-bias distributions \cite{WY} and approximate the likelihood of the
+complete transcript. A potential on column posteriors controls how
+much those later queries can reveal.
+\clearpage
+\subsection{Why the separation stops at one logarithm}\label{sec:ceiling}
+
+The example $s=n^{-1/4}$ is one of many. Fix $0<\beta\le 1/4$ and let
+\[
+ n^{-1/2+\beta}\le s\le n^{-\beta}.
+\]
+Both terms inside the minimum in $F$ are at least $n^{2\beta}$. Thus strategies cost at least $c\beta\log n$ times as much as estimation throughout this interval, for an absolute $c>0$ and sufficiently large $n$ (see the \hyperref[sec:ratio-band]{interval proof}). Could the ratio grow faster near the point where strategy cost becomes quadratic?
+
+Put $x=ns^2$ and $B=\min\{n^2,n/s^2\}$. Theorems~\ref{thm:critical}
+and~\ref{thm:centered} give the two lines of the comparison
+\[
+ \QJ=O\!\left(B\log(2+x)\right),\qquad
+ \QV=\Omega\!\left(B\,\frac{\log(2+x)}{\log n}\right).
+\]
+Canceling the common factor proves the $O(\log n)$ ceiling for all $0<s<1$ (Section~\ref{sec:ratio-proof}). This avoids having to settle the value complexity at $x=1$.
+
+\paragraph{The obstacle to the value lower bound.}
+Suppose a hidden row bias is $b_i$ and a hidden column multiplier is
+$u_j$. Given both, the bit in cell $(i,j)$ has mean $1/2+b_i u_j$.
+We center the multipliers, so learning which columns are informative
+is itself costly. Matching the first $L$ moments of each bias makes
+short row experiments indistinguishable. But a tester can return to a
+row after other observations have identified promising columns.
+Bounding this advantage by the largest possible bias at every read
+loses powers of the logarithm.
+
+\paragraph{Control the sum of squared biases.}
+For the distinct cells $S$ read on a path, charge
+$h=\sum_{(i,j)\in S}b_i^2$. We need a bound under the two original
+input distributions only. Stop the experiment for row $i$ using the
+charge from all other rows. Compare the probability of each leaf for
+two choices of $b_i$ through its probability at their midpoint.
+This controls how strongly the tester can favor exceptional rows.
+The ordinary rows cost only order $s^2$ per read.
+
+\paragraph{Compare before removing the weight.}
+Multiply the test at a leaf by $(1-h/H)_+^4$ for a suitable $H$.
+In a comparison that varies just one bias $z$, the charge is
+$h_0+mz^2$, where $m$ counts reads in that row. If $h_0\ge H$ the
+leaf contributes zero. Otherwise replacing the positive part by the
+polynomial costs at most $(nr^2/H)^4$ for $|z|\le r$.
+This leaves an analytic expression to which the moment comparison
+applies. The error remains small after summing over all $n$ row
+replacements. Only now remove the weight, once at each endpoint.
+Appendix~\ref{sec:centered} gives the details.
+
+\paragraph{Where the single logarithm comes from.}
+In the range of the construction, take $D=\log(2+x)$, $L=\lceil40\log n\rceil$
+and use a marked column with probability $\theta=\Theta(D/x)$.
+The inner interpolation nodes make very large biases rare. The outer
+nodes let us match $L$ moments with $r=\Theta(sL/D)$. Keeping the exponent in
+the likelihood comparison below $\log n$ allows a charge of order
+\[
+ H\asymp\frac{\log n}{r^2\theta}\asymp\frac{nD}{\log n}.
+\]
+Ordinary rows then allow order $H/s^2$ reads. The midpoint comparison
+shows that exceptional rows cannot consume a substantial part of this
+budget. For $x\le\sqrt n$, the accumulated polynomial error
+$n(nr^2/H)^4=O(\log^{12}n/n)$ tends to zero. This is why a fourth power
+suffices even though the number of row replacements grows with $n$.
+\clearpage
+\subsection{What changes with noisy observations?}\label{sec:lastlog}
+
+In a learning problem the players may observe each other's actions and
+just one noisy payoff per round. Replaying an action pair costs another
+round. In particular, reading every cell once need no longer resolve
+the game. Which part of the separation survives?
+
+\paragraph{Accuracy of the strategies actually played.}
+Use the observed-action model of Zhang~\cite{Zhang}. The row player
+minimizes a fixed unknown matrix $M\in[-1,1]^{n\times n}$, and the column
+player maximizes it. Both see the sampled actions and a common bounded
+observation with conditional mean equal to the entry played. We ask for
+the least number $N(n,s,\rho)$ of rounds before the players use mixed
+strategies whose gap is at most $s$, with probability at least $1-\rho$.
+We prescribe the target and deployment time in advance. The players
+can keep using that pair thereafter.
+
+\paragraph{A sharp bound for one target.}
+For fixed $0<s_0<1/2$, uniformly over $0<s\le s_0$ and $0<\rho\le1/3$,
+Appendix~\ref{sec:observed} proves
+\leadbound{\[
+ N(n,s,\rho)=\Theta_{s_0}\!\left(
+ \frac n{s^2}\left[\min\{\log n,\log(1+s^{-2}\log n)\}
+                      +\log(1/\rho)\right]\right).
+\]}
+At constant confidence this is $\Theta_s(n\log\log n)$ for fixed $s$,
+just as for exact queries. At $s=n^{-1/2}$ it is $\Theta(n^2\log n)$.
+For a budget $b=\lceil n^{1+\beta}\rceil$ with any fixed $\beta>0$,
+the optimal gap is of order $\sqrt{n\log n/b}$.
+
+\paragraph{Why scaling a hard instance is not enough.}
+A weak signal can be sampled repeatedly at a few adaptively chosen
+addresses. We need to count how many individual bits have become
+informative, even when the sampling rule decides when to move on.
+Their posterior means are martingales. The sum of their squared
+increments pays for every informative bit. The spread argument of
+Section~\ref{sec:edge} then forces substantial mass onto ambiguous
+bits in many rows.
+
+\paragraph{Why screening survives.}
+The players use public actions to probe gains. A union bound over
+all labels would cost a full logarithm. Instead, on the first crossing
+of a true gain threshold, record the label for analysis. Only a short
+list can cross. Fresh probes control future misses conditional on
+the history at that crossing. The upper bound allows arbitrary
+exploration before deployment. It leaves open the best decreasing
+guarantee valid at all times in a single run.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{Target gap} & \textbf{Exact entry queries} & \textbf{Noisy rounds}\\
+\midrule
+Fixed $0<s<1/2$ & $\Theta_s(n\log\log n)$ & $\Theta_s(n\log\log n)$\\
+$s=n^{-1/4}$ & $\Theta(n^{3/2}\log n)$ & $\Theta(n^{3/2}\log n)$\\
+$s=\sqrt{\log n/n}$ & $\Theta(n^2\log\log n/\log n)$ & $\Theta(n^2)$\\
+$s=n^{-1/2}$ & $\Theta(n^2)$ & $\Theta(n^2\log n)$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent Both columns give the cost of producing a strategy pair at confidence $2/3$. In the last two rows, the finite supply of exact entries changes the rate.
+\clearpage
+\subsection{What the query bounds imply elsewhere}
+
+\paragraph{When is a linear budget sufficient?}
+Fearnley and Savani \cite[Section~8]{FS} asked for randomized
+lower bounds for fixed-accuracy Nash equilibrium. They also asked
+whether order $n\log n$ was necessary at the guarantees of two
+specific algorithms. These are different questions. With success
+probability at least $2/3$ on every input, we obtain the following
+answers for general bimatrix games with payoffs in $[0,1]$.
+
+\begin{itemize}[leftmargin=1.5em,itemsep=4pt]
+\item For every fixed $0<\varepsilon<1$, computing an
+$\varepsilon$-Nash or $\varepsilon$-coarse correlated equilibrium
+costs $\Theta_\varepsilon(n)$ exactly when $\varepsilon\ge1/2$.
+Below $1/2$ it costs $\omega_\varepsilon(n)$, and below $1/4$
+it costs $\Omega_\varepsilon(n\log\log n)$.
+\item For every fixed $0<\xi<1/2$, either a
+$((3-\sqrt5)/2+\xi)$-Nash equilibrium or a $(1/2+\xi)$-well-supported
+Nash equilibrium costs at most $O_\xi(n\log\log n)$ queries.
+In \cite[Sections~6--7]{FS} the well-supported guarantee is $2/3+\xi$ in general and $1/2+\xi$ for binary games. At fixed slack, an $n\log n$ lower bound at either guarantee would therefore fail at constant success probability.
+\end{itemize}
+
+On the constant-sum subclass $(A,1-A)$ the sum of the gains from
+the best fixed deviations is exactly the saddle-point gap of the
+marginals. This gives the lower bounds. For the positive results we
+use the strategy algorithm as a subroutine, including on a small
+set of candidate rows against \emph{all} columns. The latter solve
+avoids querying an entire sampled support against the opponent.
+See Appendix~\ref{sec:bimatrix} for the guarantees and the comparison
+with \cite{FGGS,DFM,Liu}. The rates at smaller approximation errors
+remain open.
+
+\paragraph{Can a public optimum hide a difficult search problem?}
+Consider a graph given by adjacency queries, with a known partition
+into a clique and an independent set. Assign nonnegative weights to
+vertices so each closed neighborhood has weight at least one.
+For fixed $0<\varepsilon<1$, even on graphs of diameter two supplied
+with a minimum dominating pair, the query costs differ:
+\[
+\begin{array}{ll}
+ \text{estimate within }1+\varepsilon\text{ of optimum}
+    & \Theta_\varepsilon(n),\\
+ \text{construct within }1+\varepsilon\text{ of optimum}
+    & \Theta_\varepsilon(n\log\log n).
+\end{array}
+\]
+The construction lower bound survives disclosure of the exact
+fractional optimum, an optimal dual packing and its support
+neighborhoods. Appendix~\ref{sec:graph} transfers the full construction cost
+curve. Its reduction uses four copies of each constraint so that
+a solution placing weight on auxiliary vertices can be decoded
+without discovering any new edge. The maximum ratio over
+$0<\varepsilon\le\varepsilon_0<1$ is again $\Theta_{\varepsilon_0}(\log n)$.
+
+\paragraph{How much does confidence cost?}
+For fixed $0<s<1/2$, tighten the allowed failure probability from $1/3$ to $\delta=1/\log n$. The value and strategy costs then \emph{both} have order $\Theta_s(n\log\log n)$. They rise to $\Theta_s(n\log n)$ at inverse-polynomial failure. Appendix~\ref{sec:confidence} gives the \hyperref[sec:confidence-ratio]{full ratio}. The comparison for the two general-game algorithms at the failure rates of \cite[Sections~6--7]{FS} remains open.
+\clearpage
+\subsection{What a larger query budget buys}
+Fix $0<s<1/2$ and take the budget multiplier $C_s$ sufficiently large. Table~\ref{tab:budgets} compares three budgets.
+\par\medskip\noindent\begin{minipage}{\linewidth}\captionsetup{type=table}\centering
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{Query budget} & \textbf{Batches for the value} & \textbf{Batches for strategies}\\
+\midrule
+$C_s n$ & $\Theta_s(\log^* n)$ & Infeasible\\
+$C_s n\log\log\log n$ & $\Theta_s(1)$ & Infeasible\\
+$C_s n\log\log n$ & $\Theta_s(1)$ & $\Theta_s(1)$\\
+\bottomrule
+\end{tabular*}
+\caption{Batch complexity at fixed accuracy under three query budgets.}\label{tab:budgets}
+\end{minipage}\par\medskip
+\noindent Theorems~\ref{thm:rounds} and~\ref{thm:main} distinguish these budgets even though all three are $n^{1+o(1)}$. Theorem~\ref{thm:bridge} tracks accuracy as well. Theorems~\ref{thm:curve} and~\ref{thm:window} give the exponent formulation.
+
+\paragraph{Larger tolerances.}
+Write $\log^{(j)}$ for $j$ iterated logarithms and $\log^*$ for the number required to reach at most one. For fixed integer $L\ge1$, strategy and joint costs are
+$\Theta_s(n\log^{(L+1)} n)$ for fixed $1-1/L<s<1-1/(L+1)$.
+Section~\ref{sec:stairs} treats the transition points separately.
+
+\subsection{Relation to earlier work}
+
+\paragraph{From rounds to entries.}
+Our preprint \cite{QR} gives the fixed-accuracy round curve, its near-linear endpoint and linear estimation (Appendix A, p.~7). The endpoint estimator first appeared in our manuscript \cite[Section 4.2]{companion}. An exponent cannot distinguish the three budgets in Table~\ref{tab:budgets}. Here we determine the cost of strategies without a round cap, its dependence on precision, and the largest separation from estimation.
+
+\paragraph{What an entry lower bound must rule out.}
+The classical scale is $O(ns^{-2}\log n)$ \cite{GK,GR}. Support bounds \cite{KY} allow a large support to be guessed. Ben Daniel \cite[Theorems A.1 and A.3]{BD} treats adaptive queries on tournaments and input-independent security proposals. The former bound becomes vacuous at a linear budget. In the latter construction the two rows of the displayed optimal pair sum to one on the planted columns and two elsewhere. Publishing those rows reveals an optimal uniform mixture. Our public rows are identical across the hard family. For related batched tests see \cite{GS,AA}.
+
+\paragraph{Other feedback models.}
+The weaker noisy task of Maiti, Jamieson and Ratliff \cite{MJR} still asks for a pair with payoff near the value. We ask for a number. A bound on the gap of mean strategies \cite[Eq.~(2)]{Ito} also differs from a guarantee on the realized output. For $A=I_2$, either matching pure pair has gap one, but their equal mixture gives marginals of gap zero. Zhang \cite{Zhang} gives a simultaneous guarantee over time. Appendix~\ref{sec:observed} fixes one target.
+
+Matrix-vector bounds \cite{KOS,Tsu,WF} count a different resource. On a binary matrix one exact product $Ax$ with $x_j\propto 3^{-j}$ reveals every entry by ternary decoding.
+
+\paragraph{Online learning.}
+For losses $\mathbf1-v_t$, Lemma~\ref{lem:critical-online} uses the max-regret comparator and minimax formulation of \cite[Eq.~(1) and Proposition 4]{BGM}. We obtain the sharp simplex dependence on $n/T$. Offline sparsification \cite{Boost} has a similar logarithm, but SparsiBoost trains $T\lceil\log n/\log(2+n/T)\rceil$ classifiers before reducing to $T$. We count every vector obtained.

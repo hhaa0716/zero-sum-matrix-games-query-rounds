@@ -1,0 +1,3 @@
+'Unified.DecisionAudit.output_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified.DecisionAudit.transcript_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified.DecisionAudit.decision_event' depends on axioms: [propext, Classical.choice, Quot.sound]

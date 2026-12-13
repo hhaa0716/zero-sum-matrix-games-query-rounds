@@ -1,0 +1,30 @@
+{
+  "source_sha256": "abc0bb3604b364f48a5762329bea4966d71f06786a9d830f5fb9abb48402fae5",
+  "imports": {
+    "C5Full": "de474ccf91b0684a1d3b2744f4ca40aeb45d569445de3394176e149b53ea33de"
+  },
+  "object_sha256": "944005ad8dc3787d77bb71bc6423788672bc94e4d3dfbf22a03888a9679c4408",
+  "log_sha256": "5ee86a885be3cd8498e920992dc4fdace9459879b2ef6f363bf841dd805ab13e",
+  "axioms": {
+    "Complexity.estimate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.value_rate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.strategy_rate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.quadratic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

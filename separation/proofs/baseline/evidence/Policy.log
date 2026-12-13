@@ -1,0 +1,4 @@
+'Posterior.Records.sumMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Posterior.Records.Policy.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Posterior.Records.sumProb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Posterior.Records.policy_l1' depends on axioms: [propext, Classical.choice, Quot.sound]

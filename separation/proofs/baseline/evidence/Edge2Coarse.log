@@ -1,0 +1,2 @@
+'Edge2.Coarse.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.Coarse.coarseLower' depends on axioms: [propext, Classical.choice, Quot.sound]

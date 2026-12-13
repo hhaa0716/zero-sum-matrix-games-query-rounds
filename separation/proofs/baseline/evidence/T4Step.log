@@ -1,0 +1,3 @@
+'Bandit.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandit.pr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandit.ws' depends on axioms: [propext, Classical.choice, Quot.sound]

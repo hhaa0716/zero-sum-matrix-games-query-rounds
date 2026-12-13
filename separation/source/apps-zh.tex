@@ -1,0 +1,43 @@
+\clearpage
+
+\section{高精度上界背后的在线问题}\label{sec:apps}
+\input{maxlower-zh}
+\subsection{在线比较的两个推论}
+\paragraph{预言机应答的混合。}
+对每个 $t$ 固定一个预言机，对任意 $x_t\in\Delta_n$ 返回满足
+$x_t^\top u_t\ge\gamma$ 的向量 $u_t=u_t(x_t)\in[0,1]^n$。
+由于学习器只使用严格前缀，可递归确定反馈序列。将 $\mathbf1-u_t$ 交给引理~\ref{lem:critical-online} 的学习器。
+对 $1\le T\le n$，记 $e_T=1000\sqrt{\log(\mathrm e n/T)/T}$，则
+\[
+ \min_{x\in\Delta_n}\max_{t\le T}x^\top u_t
+ \ge T^{-1}\sum_t x_t^\top u_t-e_T\ge\gamma-e_T .
+\]
+由极小极大定理，存在这 $T$ 个返回向量的混合，使每个坐标至少为 $T^{-1}\sum_t x_t^\top u_t-e_T$。
+这里计入了全部调用，包括最终权重为零的向量。特别地，若收益来自重新缩放的带符号预测，
+这就给出分类间隔保证。
+
+当 $1\le T\le n/(2K)$ 时，若输出限于应答的混合，则即使预言机始终按
+同一规则返回最优响应，误差阶也已最优。下面直接构造提升学习中的稀疏性障碍 \cite{Boost}。
+在第~\ref{sec:maxlower} 节的立方体构造中取 $d=2T$，令
+\[
+ \bar z_i=d^{-1}\sum_{j=1}^d z_{i,j},\qquad
+ U_{ij}=\tfrac12+(z_{i,j}-\bar z_i)/4\in[0,1].
+\]
+给定 $x$，返回使 $x^\top U_{\cdot j}$ 最大的列，平局时取标号最小者。
+由于均匀列混合为常向量 $1/2$，可取 $\gamma=1/2$。
+对至多含 $T$ 个应答列的任意集合 $S$，选取 $p\in\Delta_n$ 使
+$\sum_i p_i z_i$ 在 $S$ 上等于 $-h$，其余坐标等于 $h$。
+这个向量的坐标平均值非负，故对每个 $j\in S$ 都有
+$p^\top U_{\cdot j}\le1/2-h/4$。这些应答的任意混合都至少有一个坐标
+不超过 $1/2-h/4$，其中 $h=\Theta(\min\{1,\sqrt{\log(\mathrm e n/T)/T}\})$。
+这对任意随机算法的每条路径均成立。
+
+\paragraph{一阶优化。}
+再看标准的优化归约 \cite[引理 2]{BGM}。在 $\Delta_n$ 上考虑凸函数，
+预言机给出函数值，并按固定规则选择次梯度 $g_t=g(x_t)$，
+对每个 $x_t$ 都有 $\|g_t\|_\infty\le1$。
+令学习器接收 $v_t=((2+\langle g_t,x_t\rangle)\mathbf1-g_t)/4$。
+它属于 $[0,1]^n$，给 $x_t$ 的收益为 $1/2$。由次梯度不等式，任意 $y\in\Delta_n$ 的收益至少为
+$1/2+(f(x_t)-f(y))/4$。因此已查询点中最好的一个，其函数值对每个 $y$
+都不超过 $f(y)+4e_T$。
+两项上界都只要求相应条件在实际查询点成立。它们只计预言机调用次数，不限制计算量。

@@ -1,0 +1,25 @@
+{
+  "source_sha256": "8e5eade39d7f447f589019b7b083309470475cb40d8fe8ca7156485cbf04acea",
+  "imports": {
+    "R5Tuner": "cd391165e945d2c8c31e77f9c7defc35127387ce3dca9398755adfee5f208bb6"
+  },
+  "object_sha256": "929f3e9bcdef6b3496a2e9c97b11d47f3fdc4f58ecf5f28a8817e1e1152105d8",
+  "log_sha256": "412fdaed3e4f7bd64cefe23130279cf85b367743f0c46715703482278921058a",
+  "axioms": {
+    "Review.Fine.Settings.labels": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.Settings.short_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.Settings.total_rounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

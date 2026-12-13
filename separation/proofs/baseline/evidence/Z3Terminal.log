@@ -1,0 +1,2 @@
+'Thin.Reach.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.Reach.totals' depends on axioms: [propext, Classical.choice, Quot.sound]

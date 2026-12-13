@@ -1,0 +1,4 @@
+'Matched.Center.paperSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matched.Center.by_theorem10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Manuscript.Printed.theorem20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Manuscript.Printed.maximum_separation' depends on axioms: [propext, Classical.choice, Quot.sound]

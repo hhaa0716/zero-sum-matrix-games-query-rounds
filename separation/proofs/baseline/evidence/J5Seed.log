@@ -1,0 +1,3 @@
+'Review.Engine.Paired.draws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Engine.Paired.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Engine.Paired.first' depends on axioms: [propext, Classical.choice, Quot.sound]

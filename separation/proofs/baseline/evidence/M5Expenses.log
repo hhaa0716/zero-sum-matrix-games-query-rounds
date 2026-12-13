@@ -1,0 +1,4 @@
+'Review.Scan.Pool.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.Pool.prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.Pool.workAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.Pool.workFull' depends on axioms: [propext, Classical.choice, Quot.sound]

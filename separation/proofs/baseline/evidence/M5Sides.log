@@ -1,0 +1,3 @@
+'Review.Stair.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Stair.rightGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Stair.leftGood' depends on axioms: [propext, Classical.choice, Quot.sound]

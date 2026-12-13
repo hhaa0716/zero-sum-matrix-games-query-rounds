@@ -1,0 +1,27 @@
+{
+  "group": [
+    "R5Diagonal",
+    "R5Diverge",
+    "R5Exclusion",
+    "R5Join",
+    "R5Lambda",
+    "R5LogPrices",
+    "R5Margins",
+    "R5Minimum",
+    "R5Numerics",
+    "R5Order"
+  ],
+  "keys": {
+    "R5Diagonal": "a548532a4da5a3a2bb3713c153a98f2c95f7d8a82f0e39df2d62b333f5c02c0e",
+    "R5Diverge": "71bb0e45bf49e7b010332777817c579f6053f09415c0a74721653e378af83e5a",
+    "R5Exclusion": "2d16b91664a009b1071cc026bb90a376d033552d134eb6a9e5500afb5e131ef2",
+    "R5Join": "a0459595e9c26ccf803f70ed0db4fb07b3657b6c97e1ca3d872cb38185edb2a4",
+    "R5Lambda": "8d98593936de419d70b67933a2fd9af5808bc801dd84cf488abe3537d1c5a307",
+    "R5LogPrices": "f2b4d18d2b4b60112ae2afd922f651a956d55d25c02b2fe17bfb5bfe8cdcd28a",
+    "R5Margins": "c45a72e19668710c6879c5f924b992427a32efe3671197a2aee45ccdc6cee28c",
+    "R5Minimum": "f09398dd6db1814e67a8aa79cdbbe9fc96a8d46f23765f765a9e3494d4c7a021",
+    "R5Numerics": "26238ff2d890a51709ed6478a4929a6db9be7b97329dcc4f7f98965b6e73e87d",
+    "R5Order": "bbcc2bf422ec214863d33861af32bc9f8a674cca92a2a8a40376bab22c4c2808"
+  },
+  "log": "108e5cffe6e5013defc796842ba0fa30871fc32bc87f4e4e22eb54f058c73d44"
+}

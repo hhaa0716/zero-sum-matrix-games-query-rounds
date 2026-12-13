@@ -1,0 +1,15 @@
+{
+  "source_sha256": "0106a6c63459b965b92bc72a96a4b0e2a4fea4426a4aa9e6aeb2ecc9330ed7a5",
+  "imports": {
+    "Edge2Potential": "d490026744b50a7b0c78b38a0a283bfa184119523ee3738eaab1857549083381"
+  },
+  "object_sha256": "41e327dfb31d90812f4a6bf7830e0e5019dce25377d7235f7451c3467e1fbd79",
+  "log_sha256": "f5d012a8150c71e448efbc394b3d8d776a6f8036cb9e24fac9ed1cb1f462f364",
+  "axioms": {
+    "Edge2.terminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

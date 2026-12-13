@@ -1,0 +1,21 @@
+{
+  "source_sha256": "33df3e7aed414a641f82d50d2f129a65a8196ff414c42e7ac150b7ab03853e69",
+  "imports": {
+    "C5Rates": "944005ad8dc3787d77bb71bc6423788672bc94e4d3dfbf22a03888a9679c4408",
+    "H8Count": "73d3a00885a560e0b632ab11acecca191e2761b5d19d4f997236649eb7942875"
+  },
+  "object_sha256": "4ae0b32db027779c261a6b8c38451e421b771a1407d5e5f339a6957137f74d71",
+  "log_sha256": "61c83a232e9f13ff6080d3acdcf2d6d3e82a0731d9752d9ece88863582e97263",
+  "axioms": {
+    "Complexity.hidden_zeros": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.micro": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

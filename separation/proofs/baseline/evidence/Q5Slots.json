@@ -1,0 +1,25 @@
+{
+  "source_sha256": "300ebe39493c395035b746a3ec265cc7ccbf558f59d404926d49d4bc8a874764",
+  "imports": {
+    "M5Slots": "376d99e211285bdb5b252818ce0bfd8b5aa4b03c729050f2896c124cc22e5b1b"
+  },
+  "object_sha256": "5628951c835e6a7984e0d0452ff10d66fc6e5ce0da2b5eaab076023f79e02517",
+  "log_sha256": "602d1e492b2a4f12fb1db6a74a3382b4aa676fc60bb2eac594d1828da40514bd",
+  "axioms": {
+    "Review.actual_slots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.common_max": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.lemma24_slots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

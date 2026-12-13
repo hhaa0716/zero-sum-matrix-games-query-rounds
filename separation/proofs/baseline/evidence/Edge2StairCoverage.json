@@ -1,0 +1,15 @@
+{
+  "source_sha256": "d83120137d5b8e7485609db6c6f9075822084afed61d8632a6326dbb905ed626",
+  "imports": {
+    "Edge2CoarseSpread": "70c9c3bddaea2bf5e38fd5dbdb33e94211070dd2e936e134187b05d25cae119e"
+  },
+  "object_sha256": "42e5c46a58201f5070dfff166cb2643d4dfa6456154e58be1228a8d8fc1d41df",
+  "log_sha256": "61b022182da419ab24fe5b69665bb3cfcd943a628802d6c10a54d4c1fac95226",
+  "axioms": {
+    "Edge2.Coarse.Stair.coverage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

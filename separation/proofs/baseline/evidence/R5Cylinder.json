@@ -1,0 +1,20 @@
+{
+  "source_sha256": "6d4c52e88e865206e14ebd0530455edbf47d00f5b9d0d71b6419184b13bb9561",
+  "imports": {
+    "V2Linear": "ebf8e80b3922f882013b9855973aadd5877be87ffb90288fbf78be91df4dd270"
+  },
+  "object_sha256": "40805201aaf84d430c154707bb48547afb15f3a29696ee176630f46edd8797a3",
+  "log_sha256": "044f7253129eb7279994f8577b09f61f15a91adb4ffd8d1a728477bc44dc68a6",
+  "axioms": {
+    "RoundBudget.history_cyl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.Cyl.ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

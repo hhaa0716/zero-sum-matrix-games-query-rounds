@@ -1,0 +1,26 @@
+{
+  "source_sha256": "bb7430986dd9c5052099197856e9b27536fcd8ba4b1383f2f898f28eb4f7e1ee",
+  "imports": {
+    "E3Main": "555c5991e3fc1a068f0d60f1a9490abeed3a07f3e138a6fd47f7bd0010ba1ac5",
+    "Edge2AdvicePromise": "c085bc75cefbc4a20b8dd3e883e13b74ddcd7e7558bdcd60a99efd151bb997c8"
+  },
+  "object_sha256": "897882d37031da96be22721adbece8619c279b8c74e723715bca4dfdedc60ed0",
+  "log_sha256": "a8ac26d889b7609645d9cf549b66fb6fbc12a19431b78bfcde48f19c922e3196",
+  "axioms": {
+    "Edge2.Advice.optimalRow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.toSolver": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.toColumn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

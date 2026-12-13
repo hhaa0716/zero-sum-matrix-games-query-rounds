@@ -1,0 +1,26 @@
+{
+  "source_sha256": "e04891f9d796937754b07b39fd1c1e2cef8c6dafac3c79f2d5a0051250efe1cd",
+  "imports": {
+    "R5Draw": "2b73de13707cb94fd29e44c6a2920fd6ad5057dc00d678402527f3d9d01ad902",
+    "R5Space": "502fbb4fbea7160a2c510bf86b4e93554d981953097a6af5d98c60c48bfd6cc3"
+  },
+  "object_sha256": "121d1020ba3d7b3a41b524118459e2447acb48eaa5f759f06417dd44e91500a1",
+  "log_sha256": "a44b943542807e3dece26685973e11a1f81a4daf48cd8447db97db0dcac81fa6",
+  "axioms": {
+    "RoundBudget.grid_condition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.draw_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.paid_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

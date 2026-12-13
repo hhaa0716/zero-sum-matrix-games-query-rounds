@@ -1,0 +1,2 @@
+'Review.Scan.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.compile' depends on axioms: [propext, Classical.choice, Quot.sound]

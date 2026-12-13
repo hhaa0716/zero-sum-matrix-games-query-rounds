@@ -1,0 +1,247 @@
+\section{The near-linear endpoint}\label{app:endpoint}
+We prove Theorem~\ref{thm:window} and the uniform bound used in Theorem~\ref{thm:bridge}. The optional zero-error variant below is charged in expectation.
+\subsection{A joint algorithm with a single logarithm in the query budget}\label{app:single-log}
+The algorithm chooses its strategies using only the entries of a rectangle.
+The next scan permanently admits actions whose cumulative deviations exceed
+the largest deviation among the initial actions. To form the final answer we
+will omit a different extreme stage on each side. Keeping one specialist
+weight per possible omission lets us choose the omitted stage after the run.
+The selective updates are in the spirit of specialist experts~\cite{specialists}.
+
+Take an integer $T$ with $1<s(T-1)$ and $T\le\lceil2/s\rceil+1$, and put $\Delta=s(T-1)-1$. We show that $2T-1$ batches and $O(nT^2\Delta^{-2}\log(2n))$ entries suffice. For $T=\lceil1/s\rceil+2$ we have $\Delta\ge s$. For $T=\lceil(1+\gamma)/s\rceil+1$ we have $\Delta\ge\gamma$. In each case the round bound is pathwise. We prove a pathwise budget with success probability at least $2/3$ on every input, and also give an always-correct rule with the same order of expected cost on each input.
+
+\emph{Choosing strategies and scanning.}
+Let $E=nT$, $B=32E(2n)^3$, and set
+\[
+  \eta=1/\lceil8T/\Delta\rceil,\quad
+  K=\lceil72T\log(B)/\Delta^2\rceil,\quad M=TK,\quad d=M+T .
+\]
+If $T\ge n$ or $d\ge n$, read the whole matrix in one batch and return its value and an exact saddle point. Otherwise take $m=\lceil\sqrt{nd}\rceil$ initial slots independently and uniformly with replacement on each side, independently across the two sides. Retain all initial labels; several slots with the same label represent one action. Each row action $i$ has $T$ weights $W_{i,q}$, all initially one. The column actions have analogous weights. In stage $t$, weight $W_{i,q}$ participates in selection and updating whenever $i$ has been retained and $t\ne q$. In the first batch of each stage read the rectangle of retained rows and columns, submitting only uncached addresses. Run $K$ steps on the known rectangle. At each step the sides independently select a participating copy by the finite ticket rule below and play its action. Write $(i_z,j_z)$ for the chosen actions and $p_z=A_{i_zj_z}$ for the observed payoff. Each participating row copy multiplies its weight by $1+\eta(A_{ij_z}-p_z)$, and each participating column copy multiplies its weight by $1+\eta(p_z-A_{i_zj})$. Other weights are unchanged, and all weights carry over between stages.
+
+Let $x_t,y_t$ be the empirical marginals in this stage and let $h_t=K^{-1}\sum_zp_z$ be the common payoff benchmark. Each of the first $T-1$ stages uses one batch to scan the full rows and columns of the supports, obtaining all of $Ay_t,x_t^\top A$. For row $i$, define
+\[
+ c_i(t,q)=\sum_{a\le t,\ a\ne q}\big((Ay_a)_i-h_a\big).
+\]
+The row threshold is the maximum of $c_i(t,q)$ over all \emph{initial} row labels and all $q$. Permanently retain any row that strictly exceeds the threshold for some $q$. On the column side do the same for deviations $h_a-(x_a^\top A)_j$. Fix deterministic tie breaking for all extrema. The final stage produces $x_T,y_T,h_T$ from the rectangle already read and proceeds directly to decoding.
+
+\emph{Cumulative deviations certify both sides.}
+Suppose first that the sum of all weights stays at most $B$. For every copy, the sum of its deviations over participating steps in any prefix is at most $\log(B)/\eta+\eta M$, since $\log(1+\eta g)\ge\eta g-\eta^2$ for $|g|\le1$. In units of stage-average payoff the bound becomes
+\[
+ R=\log(B)/(\eta K)+\eta T\le\Delta/4.
+\]
+Here $\Delta/(9T)\le\eta\le\Delta/(8T)$. Initial actions are retained from the first stage, so every threshold is at most $R$.
+
+Fix a row $i$ and an omitted stage $q$. If $i$ was retained initially, its cumulative deviation is at most $R$. Otherwise, let $b$ be the first stage in which it crosses a threshold, taking $b=T$ if it never does. Its deviation through $b-1$ is at most $R$, since it still satisfied the threshold at the previous check (and the empty sum is zero). Stage $b$ adds at most $1-h_b$. Thereafter the participating steps of copy $(i,q)$ cover exactly the remaining nonomitted stages, with total deviation again at most $R$. Thus, writing $h_-=\min_t h_t$, $h_+=\max_t h_t$, this row's deviation over all nonomitted stages is at most $1-h_-+2R$. The corresponding column deviation is at most $h_++2R$. Write $S=\sum_t h_t$. Average the row strategies after omitting a stage attaining $h_-$, and the column strategies after omitting a stage attaining $h_+$. This gives
+\[
+ \frac{S-h_--h_+-2R}{T-1}
+ \le \min_j(\bar x^\top A)_j\le\val(A)\le\max_i(A\bar y)_i
+ \le \frac{S-h_--h_++1+2R}{T-1}.
+\]
+These outer bounds have width $(1+4R)/(T-1)\le s$. Their midpoint, $(S-h_--h_++1/2)/(T-1)$, uses only the stage record.
+
+\emph{Accuracy on every tape and query cost.}
+The two players draw independently within a step. With exact weight-proportional draws, conditional on the opponent's action, each player's expected sampled payoff equals the average under its participating weights. The expected one-step change in the total weight is therefore zero. The finite tape uses a fresh uniform ticket permutation for each player and step, independent of the initial samples and all other permutations. Take $H=\lceil64M(2n)^3 2^M\rceil$. Reserve $H2^M$ tickets per copy. A participating copy offers its first $\lfloor H W_{i,q}\rfloor$ tickets, and the earliest available ticket wins. Each update factor lies in $[1/2,2]$, so every weight throughout the run lies in $[2^{-M},2^M]$.
+
+We bound the crossing probability directly under the ticket distribution. Split each exact ticket mass $HW_{i,q}$ into its integer part and its remainder. The remainders constitute at most an $\varepsilon=2^M/H$ fraction of the participating mass on each side. The exact distribution is a mixture of the first-ticket distribution and a distribution on the remainders. Hence the two sampling means differ by at most $\varepsilon$ for every payoff in $[0,1]$. Conditional on the history and the opponent's current action, the expected increase on each side is at most $\eta\varepsilon$ times its participating weight. Write $Z$ for the combined weight. The next step satisfies $\mathbb E[Z'\mid\text{history}]\le(1+\eta\varepsilon)Z$. This inequality also holds if we freeze the weight on its first crossing above $B$. Iterate for $M$ steps and apply Markov's inequality to the terminal stopped weight to obtain
+\[
+ \Pr(\text{the uncorrected run ever crosses }B)
+ \le \frac{2E}{B}(1+\eta\varepsilon)^M
+ \le \frac{4E}{B}=\frac{1}{8(2n)^3}.
+\]
+Here $Z_0=2E$ and $\eta M\varepsilon\le1/[64(2n)^3]<\log 2$. For pathwise accuracy, use the following correction. When a proposed action pair would take the weight above $B$, substitute a pair in the known rectangle that does not increase the weight, using a choice rule fixed in advance. Such a pair exists by the zero expected increase under exact sampling. The two runs agree until the first correction. The rule checks every subsequent step too, so its pathwise accuracy guarantee includes the final stage.
+
+The following deletion argument is related to stable sample compression \cite{compression}.
+\begin{lemma}[Deleting initial sample slots]\label{lem:slot-replay}
+Consider the uncorrected, untruncated sampling branch. Fix the matrix,
+the algorithm parameters, all labeled ticket orders and all tie rules.
+For any two nonempty lists of initial samples, possibly of different
+lengths, one can protect at most $d=T(K+1)$ slots on each side.
+Deleting unprotected slots on either or both sides while keeping
+both lists nonempty preserves both players' actions at every step,
+their thresholds at every scan, and each side's union of strictly
+violating labels after each scan.
+\end{lemma}
+
+\begin{proof}
+For analysis only, also compute the scores after stage $T$ from the fixed
+matrix. This adds no query to the algorithm. On each side protect one slot
+per initial label played and one maximizing witness at each of the $T$
+scans, at most $TK+T$ slots. Fix any allowed deletion. Induct on the stages,
+maintaining equal violation unions and equal weights for surviving copies.
+Within a stage the available tickets form a subset of the original offers.
+Its original winner survives, either by protection or by an earlier
+violation. Hence the same pair is played, preserving the shared weights.
+The plays determine every score, and a surviving witness attains the
+original threshold. Thus exactly the same labels strictly exceed it,
+which closes the induction. Only the first $T-1$ scans are used below.
+\end{proof}
+
+\paragraph{Application of Lemma~\ref{lem:slot-replay}.}
+Use the full uncorrected run. To choose the protected slots deterministically, break ties among threshold witnesses by smallest label and use the first slot of each protected label. Tickets belong to action copies, so deleting a repeated occurrence leaves the offers of a surviving label unchanged. A label that loses its last initial slot never strictly exceeded the original threshold. It is therefore never readmitted on replay. The queried rectangles themselves can shrink.
+
+\paragraph{A two-slot count.}
+Let $P$ be the union of all strictly violating row labels in the complete
+uncorrected run, and $D$ its column analogue. No initial label belongs to
+the corresponding union. To analyze row slots, use the same rule with
+$m+2$ initial row slots, the usual $m$ column slots and the same law for
+the permutations. The algorithm on the remaining slots always uses the
+same parameters and hence the same labeled tickets. This comparison uses
+the full untruncated rule on all three sample sizes.
+
+Fix the complete sample, column sample, and permutations, and consider
+an ordered pair of distinct row slots $(p,q)$ for which both labels lie
+in the violation union after the pair is deleted. At least one slot had
+to be protected in the complete run. Deleting two unprotected slots
+would preserve the original union, which excludes both labels. Delete a
+protected member first. The remaining member is still a training slot
+and its label is outside the new union. By hypothesis deleting this
+second member changes the union, so it must be protected in the run on
+$m+1$ slots. There are at most $d$ choices at each deletion and two
+possible orders. Thus at most $2d^2$ ordered pairs meet the condition.
+This count distinguishes slots even when labels repeat.
+
+For a uniformly chosen ordered pair, fix its indices, the remaining
+row slots, the column slots, and the permutations. These determine the
+violation union $P$ for the reduced run. The two held-out labels remain
+independent and uniform, so their conditional probability of both lying
+in $P$ is $(|P|/n)^2$. Averaging gives $\mathbb E[(|P|/n)^2]$, with $P$
+distributed as in a run with $m$ row slots. Dividing the deterministic count by the number of
+ordered pairs, and repeating the argument on the column side, yields
+\[
+ \mathbb E[(|P|/n)^2]\le
+ \frac{2d^2}{(m+1)(m+2)},\qquad
+ \max\{\mathbb E|P|^2,\mathbb E|D|^2\}\le 2nd.
+\]
+If $I,J$ are the final retained sets, then $|I|\le m+|P|$ and
+$|J|\le m+|D|$. Since $m\le2\sqrt{nd}$, each size has second moment
+at most $2m^2+4nd\le12nd$. Cauchy--Schwarz gives
+$\mathbb E[|I||J|]\le12nd$, including when the two sizes are
+correlated. Stage rectangles are nested. With caching, all rectangles
+together cost at most $|I||J|$ distinct entries, and the support scans
+add at most $2nK(T-1)\le2nd$. Thus the complete uncorrected run costs
+at most $14nd$ in expectation on each fixed input.
+
+\paragraph{Two query budgets.} For a hard cap, use the uncorrected run itself. Before sending a batch, check the new entries. The retained sets follow from earlier scans, and the support of a scan follows from the rectangle just read, so this check uses only the current transcript and the private tape. If the new entries would bring the total above $\min\{n^2,45nd\}$, stop and return a fixed output. The distinct-entry count of the complete run is always at most $n^2$. By Markov's inequality, truncation has probability at most $14/45$. When the run is affordable and its weight never crosses the cap, the cumulative-deviation argument certifies the output. On each input the sum of the two failure probabilities is at most $14/45+1/64<1/3$.
+
+For zero error with expected charges, use the corrected rule. It agrees with the uncorrected run up to the first crossing, and caching limits every path to $n^2$ entries. Its expected charge is therefore at most $14nd+n^2/[8(2n)^3]\le15nd$. Both rules decode directly at the last stage.
+
+Since $0<\Delta\le2$, when $T<n$ we have $d=O(T^2\Delta^{-2}\log(2n))$. For $d\ge n$ the full-matrix branch also meets this budget. For $T\ge n$ the full-matrix bound follows directly from $\Delta\le2$. Every branch uses at most $2T-1$ batches. Substitution of the two values of $T$ gives, respectively, $O(ns^{-4}\log(2n))$ entries in $2\lceil1/s\rceil+3$ batches and $O(n\gamma^{-2}s^{-2}\log(2n))$ entries in $2\lceil(1+\gamma)/s\rceil+1$ batches. Caching always bounds the cost by $n^2$.\hfill$\square$
+
+\subsection{A hidden column forces nearly as many rounds for value estimation}
+\label{app:last-column}
+
+Fix an integer $r\ge1$ and $s>0$ with $rs<1$.
+In every sufficiently large dimension $n$, any randomized algorithm using
+at most $2r-1$ rounds and succeeding on each binary input with probability
+at least $2/3$ incurs $\Omega_{r,s}(n^{1+1/r})$ queries in worst-input
+expectation, even for either individual task. The construction and the value
+lower bound at any estimation radius strictly below $1/(2r)$ are due to
+the companion manuscript~\cite[Sec.~4.2]{companion}. We give the coupling in
+full and derive a separate constraint on strategy output from the weak game.
+
+\paragraph{Two binary games.}
+Choose $r$ distinct marked rows $i_0,\ldots,i_{r-1}$ uniformly without
+replacement. Independently, start with $T_0=[n]$ and sample
+$T_{a+1}\subset T_a$ uniformly at each step, with
+$t_a=|T_a|=\lceil n^{1-a/r}\rceil$ for $0\le a\le r$.
+Assume $r<n$ and $z=n^{1/r}\ge2$. Generate the labels by independent uniform
+row and column permutations: use the first $r$ rows and take the first
+$t_a$ columns for $T_a$. Since $t_a=\lceil z^{r-a}\rceil$, successive
+sizes decrease strictly. Thus each $D_a=T_a\setminus T_{a+1}$ is nonempty
+and $T_r=\{j_*\}$. The weak matrix $A^-$ has ones exactly on
+$\{i_a\}\times D_a$ for $0\le a<r$. The strong matrix $A^+$ also has
+a one at $(i_{r-1},j_*)$. The zero column in $A^-$ gives value zero.
+In $A^+$ every column meets exactly one marked row. The uniform distribution
+on these rows guarantees $1/r$, and the uniform distribution on one column
+from each $D_a$ caps every row payoff at $1/r$. Thus the value of $A^+$
+is exactly $1/r$. Since $s<1/r$, the two closed intervals of valid
+estimates of radius $s/2$ are disjoint.
+
+For strategies, consider $A^-$ alone. For any pair $x,y$,
+$\min_j(x^\top A^-)_j=0$ and
+$\max_i(A^-y)_i=\max_{a<r}y(D_a)$. A full gap of at most $s$
+forces $y(D_a)\le s$ for every $a$. Hence
+\[
+                         y(j_*)\ge 1-rs=:c>0 .
+\]
+
+\paragraph{A simulation shared by both games.}
+Fix the tape and issue only first reads. A cache restores all answers in
+the requested order. On each true input this preserves the output and makes
+the number of issued addresses equal to the original charge. Pad early
+stops by empty batches and extend the rule to all histories. Cap issued
+addresses at $B$ also on simulated runs. Replace the first batch that would
+exceed the cap and every subsequent batch by empty batches. Apply the
+fixed decoder to this padded history.
+
+The simulator uses only the marked rows and nested column sets revealed so
+far. After the addresses of round $2a+1$ have been fixed, it reveals
+$i_a$ and answers new queries as though this row were one throughout
+$T_a$ and zero elsewhere. After the addresses of round $2a+2$ have
+been fixed, if this round is present, it reveals $T_{a+1}$ and from then
+on answers new queries on $i_a$ using its true support $D_a$.
+Previously completed rows receive their true payoffs and rows still concealed
+receive zero. Repeated addresses always receive their first answer. Only
+the payoffs are shown to the algorithm. The last round is $2r-1$, so the
+simulator never uses $j_*$.
+
+\paragraph{Counting on the pre-batch information.}
+After $m$ batches, put $a=\lfloor m/2\rfloor$ and $h=\lceil m/2\rceil$.
+Fix the first $h$ row labels and the ordered column labels outside $T_a$.
+On this set of completions the entire simulated history through batch $m$
+is fixed by induction, hence so is the next list of addresses. The two
+remaining permutations are independent and uniform.
+
+Consider one address. A discrepancy with \emph{either} game requires a
+column rank below $t_{a+1}$ (ranks start at zero). For any such rank,
+at most two unexposed row ranks can cause a discrepancy. In batch $2a+1$,
+one is the provisional row. The true supports of the later rows are
+disjoint even after assigning the terminal column to the last row.
+Together they contribute at most one more candidate. In batch $2a+2$
+only this latter candidate remains. Each eligible pair of ranks has
+conditional probability at most $1/((n-h)t_a)$ of matching the address,
+with probability zero if a label has already been exposed. Summing over
+at most $2t_{a+1}$ pairs bounds the conditional probability by
+\begin{equation}\label{eq:nested}
+ p_n=\frac{2}{n-r}\max_{a<r}\frac{t_{a+1}}{t_a}
+          \le\frac{4}{(n-r)z}.
+\end{equation}
+Here $t_a\ge z^{r-a}$ and $t_{a+1}\le 2 z^{r-a-1}$. When $r=1$ there is only the first odd round. The weak game disagrees with its provisional answer only at the hidden entry, and the strong game never disagrees.
+Let $L_m$ be the next list on the simulated run and let $E$ mean that
+some issued answer differs from at least one game. Summing within each
+set of completions, then over all such sets and batches, gives
+\[
+ \Pr(E)\le p_n\sum_{m=0}^{2r-2}\mathbb E|L_m|\le Bp_n .
+\]
+We never condition on past agreement. Off $E$, induction on the batches
+identifies both true histories with the simulated one, including all
+addresses, answers and the decoded output.
+
+Choose the two game types with equal probability. For each realization of the
+hidden labels, the common simulated value estimate is valid for at most one
+type. The truncated estimator therefore succeeds on this distribution with
+probability at most $1/2+Bp_n$. For the strategy task use just the weak type.
+Conditional on the entire simulated prefix, including $T_{r-1}$, the
+output strategy is fixed and $j_*$ is uniform in $T_{r-1}$. At most
+$1/c$ coordinates can receive mass at least $c$. Its success probability
+on weak matrices is thus at most $Bp_n+1/(c\,t_{r-1})$.
+
+\Needspace{18\baselineskip}
+\paragraph{Expected cost and the five-round window.}
+Let $q$ be the supremum, over inputs, of the original expected charge in
+dimension $n$, and take $B=\lceil12q\rceil$. On every input the original
+algorithm succeeds and costs at most $B$ with probability at least
+$2/3-1/12=7/12$ by Markov's inequality (if $q=0$, the cost is zero almost
+surely). Truncation preserves this event. Average over the finite hard distribution
+and the independent private tape. Joint success implies a valid estimate,
+so the value argument covers the joint task too. For strategies assume
+also $cz\ge2$, giving $1/(c\,t_{r-1})\le1/2$. In each case
+\[
+ \frac7{12}\le\frac12+\lceil12q\rceil\,\frac4{(n-r)z},
+ \qquad q\ge\frac{(n-r)z-48}{576}.
+\]
+For $n\ge\max\{2r,96\}$ this is at least $n^{1+1/r}/2304$.
+All size conditions hold eventually for fixed $r,s$ with $rs<1$.
+
+Fix $0<s<1$ and let $r=\lceil1/s\rceil-1$. Then $rs<1$. For $a<1/r$ the budget $n^{1+a+o(1)}$ precludes the lower bound just obtained for $2r-1$ rounds. Section~\ref{app:single-log} gives the upper bound $2r+5$, with query cost $O_s(n\log(2n))$. When $1/s$ is not integral, choose $\gamma=s\lceil1/s\rceil-1\in(0,1)$ to obtain $2r+3$ rounds instead. For $a\le s$, the strict inequality $a<1/r$ always holds. Multiplying the window endpoints by $s$ and then sending $s$ to zero gives the leading coefficient two uniformly over these exponents. This argument also applies under the smaller fixed-accuracy budget $O_s(n\log(2n))$.\hfill$\square$
+

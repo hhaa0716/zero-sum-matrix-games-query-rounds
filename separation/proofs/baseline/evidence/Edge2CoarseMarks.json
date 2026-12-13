@@ -1,0 +1,21 @@
+{
+  "source_sha256": "64ba2e224c31a7b9d712193b388f3b069c1a9639c13fdd9116007e2fba81c3d3",
+  "imports": {
+    "Edge2CoarseKernel": "39bd38ecd0cb8f7abe7d76e3740c11a4123b9c51677853adbfe9b42807589f7b",
+    "Edge2Marks": "2f764e2f10751e42070dfed653165ed558f088b23a2d9c29b9a482fbf20381d6"
+  },
+  "object_sha256": "3b0148f15d4b5b59a9d84c41dbb56dd9842669cf6e24d2d76ba218d81905d901",
+  "log_sha256": "f5141a940c36febcebad9cd8c29482ed3fa6d3d5e42b74e23079d5cae4d4a776",
+  "axioms": {
+    "Edge2.Coarse.conditional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.mixBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

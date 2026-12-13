@@ -1,0 +1,3 @@
+'Paper01.PaperSix.ranks_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.PaperSix.ranks_card_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.PaperSix.miss_mem' depends on axioms: [propext, Classical.choice, Quot.sound]

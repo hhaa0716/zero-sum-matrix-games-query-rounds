@@ -1,0 +1,45 @@
+Review.Collision.conditional_error {n r a : ℕ} {odd : Bool} {C X : Type} [Fintype C] [Fintype X] (hr : r < n)
+  (ha : a < r) (he : odd = false → a + 1 < r) (strong : Bool) (i j : Fin n) (S : C → ℕ → Finset (Fin n))
+  (nested : ∀ (c : C) (k l : ℕ), k ≤ l → l ≤ r → S c l ⊆ S c k) (P : Finset (Fin n)) (cur : ∀ (c : C), S c a = P)
+  (t : ℕ) (size : ∀ (c : C), #(S c (a + 1)) = t) (w : C → ℝ) (hw : ∀ (c : C), 0 ≤ w c) (total : ∑ c, w c = 1)
+  (symm : ∀ j ∈ P, ∀ k ∈ P, (∑ c, if j ∈ S c (a + 1) then w c else 0) = ∑ c, if k ∈ S c (a + 1) then w c else 0)
+  (row : C → X → ℕ → Fin n) (p : C → X → ℝ) (hp : ∀ (c : C) (x : X), 0 ≤ p c x) (norm : ∀ (c : C), ∑ x, p c x = 1)
+  (unused : Finset (Fin n)) (large : n - r ≤ #unused)
+  (uniform :
+    ∀ (c : C),
+      ∀ k < r,
+        waiting a odd k →
+          (∀ (x : X), row c x k ∈ unused) ∧
+            ∀ u ∈ unused,
+              ∀ v ∈ unused, (∑ x, if row c x k = u then p c x else 0) = ∑ x, if row c x k = v then p c x else 0) :
+  have risk := ∑ c, w c * discrepancy r a strong odd (S c) (row c) (p c) i j;
+  risk ≤ (if odd = true then 2 else 1) / (↑n - ↑r) * (↑t / ↑(#P)) ∧ risk ≤ 2 / (↑n - ↑r) * (↑t / ↑(#P))
+'Review.Collision.conditional_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Collision.inclusion {n : ℕ} {C : Type} [Fintype C] (w : C → ℝ) (hw : ∑ c, w c = 1) (P : Finset (Fin n))
+  (U : C → Finset (Fin n)) (t : ℕ) (sub : ∀ (c : C), U c ⊆ P) (sz : ∀ (c : C), #(U c) = t)
+  (symm : ∀ j ∈ P, ∀ k ∈ P, (∑ c, if j ∈ U c then w c else 0) = ∑ c, if k ∈ U c then w c else 0) (j : Fin n) :
+  (∑ c, if j ∈ U c then w c else 0) ≤ ↑t / ↑(#P)
+'Review.Collision.inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Collision.one_address {n r a : ℕ} {odd : Bool} {C X : Type} [Fintype C] [Fintype X] (hr : r < n) (ha : a < r)
+  (he : odd = false → a + 1 < r) (strong : Bool) (i j : Fin n) (S : C → ℕ → Finset (Fin n))
+  (nested : ∀ (c : C) (k l : ℕ), k ≤ l → l ≤ r → S c l ⊆ S c k) (P : Finset (Fin n)) (cur : ∀ (c : C), S c a = P)
+  (t : ℕ) (size : ∀ (c : C), #(S c (a + 1)) = t) (w : C → ℝ) (hw : ∀ (c : C), 0 ≤ w c) (total : ∑ c, w c = 1)
+  (symm : ∀ j ∈ P, ∀ k ∈ P, (∑ c, if j ∈ S c (a + 1) then w c else 0) = ∑ c, if k ∈ S c (a + 1) then w c else 0)
+  (row : C → X → ℕ → Fin n) (p : C → X → ℝ) (hp : ∀ (c : C) (x : X), 0 ≤ p c x)
+  (hit : ∀ (c : C), ∀ k < r, waiting a odd k → (∑ x, if row c x k = i then p c x else 0) ≤ 1 / (↑n - ↑r)) :
+  have risk := ∑ c, w c * discrepancy r a strong odd (S c) (row c) (p c) i j;
+  risk ≤ (if odd = true then 2 else 1) / (↑n - ↑r) * (↑t / ↑(#P)) ∧ risk ≤ 2 / (↑n - ↑r) * (↑t / ↑(#P))
+'Review.Collision.one_address' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Collision.row_marginal {n r : ℕ} {X : Type} [Fintype X] (hr : r < n) (p : X → ℝ) (total : ∑ x, p x = 1)
+  (v : X → Fin n) (P : Finset (Fin n)) (hP : n - r ≤ #P) (mem : ∀ (x : X), v x ∈ P)
+  (symm : ∀ i ∈ P, ∀ j ∈ P, (∑ x, if v x = i then p x else 0) = ∑ x, if v x = j then p x else 0) (i : Fin n) :
+  (∑ x, if v x = i then p x else 0) ≤ 1 / (↑n - ↑r)
+'Review.Collision.row_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Collision.unique_later {n r a : ℕ} {strong : Bool} {S : ℕ → Finset (Fin n)} {j : Fin n}
+  (nested : ∀ (k l : ℕ), k ≤ l → l ≤ r → S l ⊆ S k) : #(later r a strong S j) ≤ 1
+'Review.Collision.unique_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Collision.locate {n r a : ℕ} {strong odd : Bool} {S : ℕ → Finset (Fin n)} {i j : Fin n} (ha : a < r)
+  (he : odd = false → a + 1 < r) (nested : ∀ (k l : ℕ), k ≤ l → l ≤ r → S l ⊆ S k) (row : ℕ → Fin n)
+  (bad : ¬(realBit r strong S row i j ↔ simBit a odd S row i j)) :
+  j ∈ S (a + 1) ∧ ∃ k ∈ candidates r a strong odd S j, row k = i
+'Review.Collision.locate' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,95 @@
+\documentclass[11pt,letterpaper]{article}
+\newif\ifChinese\Chinesefalse
+\newcommand{\TitleText}{Estimating the Value of a Zero-Sum Game at Critical Accuracy}
+\newcommand{\LeftText}{Value estimation at critical accuracy}
+\newcommand{\RightText}{Review manuscript}
+\newcommand{\DraftText}{Companion \enspace / \enspace Version 14}
+\def\hasproofguide{1}
+\input{layout}
+\input{mainlinks}
+\begin{document}
+{\paperheader{APPENDICES H--R}{Estimating the Value of a Zero-Sum Game\\at Critical Accuracy}{Can we estimate the value with subquadratic query cost?}
+Let $A$ be an unknown $n\times n$ matrix with rational entries in $[0,1]$.
+At tolerance $s=n^{-1/2}$, finding strategies with saddle-point gap at
+most $s$ requires $\Theta(n^2)$ exact entry queries. Does estimating
+the value to error $s/2$ also require quadratic cost?
+
+For every fixed $\varepsilon>0$, Theorem~\ref{thm:coherent} gives
+\[
+ \Omega_\varepsilon\!\left(\frac{n^2}{(\log\log n)^{5+\varepsilon}}\right)
+ \le \QV(n,n^{-1/2})\le n^2.
+\]
+The lower bound holds even for binary matrices with unlimited adaptivity.
+A chain of hidden Gaussian directions changes the value without making
+its last direction easy to detect. Simulating each middle entry with
+two observations keeps the signal small enough to control the full
+adaptive experiment. Whether $o(n^2)$ queries suffice in general remains open.
+
+\textbf{When fewer queries suffice.}
+If one row optimizer puts mass $1-o(1)$ on $o(n)$ actions, an algorithm
+given the two bounds achieves subquadratic cost without knowing the
+actions (Theorem~\ref{thm:support}). Subquadratic cost is also possible
+when both players have optimizers with each probability bounded by
+a known $(1+\eta)/n$ and $\eta=o(1)$.
+
+The second condition differs from imposing caps on all feasible
+strategies. For $0<\eta\le1$, the two problems share an upper bound of
+$O(n\log^2 n+\eta^5n^2\log(\mathrm e/\eta))$. The known binary lower bounds
+differ in the power of $\eta$.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{Value to estimate} & \textbf{Lower bound on binary games} & \textbf{Result}\\
+\midrule
+Ordinary, promise only & $\Omega(n+\eta^6 n^2/\log^3 n)$ & Theorem~\ref{thm:frame-promise}\\
+Both caps imposed & $\Omega(n+\eta^5 n^2/\log^2 n)$ & Theorem~\ref{thm:explicit-cap}\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\artnote{\hyperref[sec:guide]{Proof guide\quad \pageref*{sec:guide}}\hfill\hyperref[app:eleven]{Critical lower bound\quad \pageref*{app:eleven}}\hfill\hyperref[app:distinguish]{Probability caps\quad \pageref*{app:distinguish}}}
+\clearpage}
+\input{compguide-en}
+\clearpage
+\appendix
+\setcounter{section}{7}
+\setcounter{theorem}{24}
+\renewcommand{\sectionmark}[1]{\markboth{\ifChinese 附录\,\thesection\else Appendix \thesection\fi}{}}
+\input{shifted-en}
+\clearpage
+
+\input{nested-en}
+\clearpage
+
+\input{profile-en}
+\clearpage
+
+\input{witness-en}
+\clearpage
+
+\input{extended-en}
+\clearpage
+\input{flat-en}
+\clearpage
+\input{equalizer-en}
+\clearpage
+\input{coherent-en}
+\clearpage
+\input{nearly-en}
+\clearpage
+\input{support-en}
+\clearpage
+\input{saddle-en}
+\clearpage
+\markboth{\refname}{}
+\phantomsection\label{sec:refs}\pdfbookmark[1]{\refname}{bibliography}
+\input{comprefs}
+\Needspace{6\baselineskip}
+\paragraph{AI methodology.}
+OpenAI Codex contributed to derivations, proof construction and review,
+literature searches, bilingual writing and finite tests throughout
+these appendices. The Lean verification in the main paper does not
+cover the results in this companion. Independent human review of the
+proofs, references and priority remains pending.
+\end{document}

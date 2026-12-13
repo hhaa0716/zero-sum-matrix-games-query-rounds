@@ -1,0 +1,23 @@
+{
+  "source_sha256": "19c5bf28d094cc001a8581f583efb55843d2eacfc489d62e71dfc8f174e3793a",
+  "imports": {},
+  "object_sha256": "a5c816d0e3b91da6cfc437617f631ceba7143b0881e48d913a076b6717724274",
+  "log_sha256": "91c3581e48cf0a24b21ac2d0d4186e69c274c7b92429b0099996f6e269942106",
+  "axioms": {
+    "Batch2.hell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.dist_sq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.ent_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

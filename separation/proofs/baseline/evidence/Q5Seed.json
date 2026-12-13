@@ -1,0 +1,16 @@
+{
+  "source_sha256": "2d961d946958c04629e0d00cfa184b39fbe0af9999d006687a37a403c33bb802",
+  "imports": {
+    "Q5Path": "6ca84578d5f323d9f81ef38a57d6bc57033ead2999fecfef3b1c054277c3f007",
+    "S3SeedBounds": "f4171b5d2155e158fec0a69fc073e0e763e0564b9ee034dcf51428e529bacb12"
+  },
+  "object_sha256": "e70b7679cf13d41ce757313d89ddd1b4c4373ae3cf01c89e87e5816cf35e9112",
+  "log_sha256": "8f496206b3abf732a4174e5df46029e05bf408bed2a0ad3afef8110747bc46c4",
+  "axioms": {
+    "Review.seed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

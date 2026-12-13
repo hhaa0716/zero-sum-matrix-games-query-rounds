@@ -1,0 +1,23 @@
+{
+  "source_sha256": "18af5d4c0f97eeacde0d2e291383edfdc09aa68c92373663292e8565a5c6cc61",
+  "imports": {
+    "C5Separation": "36e76b520a926876ce73c1ee47e88cd402f1e5cd72dc8901e31564ef532f1e69",
+    "Edge2StairRates": "b014bf49d4178165a466676a952fef8c401d6c326df3823a1ad467341a1105dc",
+    "W4Finite": "b4d9994817ca45e8aa29ded89fd7354398f70662a2d9e56bbb33e506957be25e",
+    "W4Main": "77a03dc63ede22c0c26ff5edcdd0b4cab0010761d399655f42ced5aeacebab26"
+  },
+  "object_sha256": "e3c18aae06fd17f55b2e34d0315e1ef418a489cf74a5857feb1ae77532523791",
+  "log_sha256": "8dd584eb1edc5aaf065ed69887c8b07d7abe7cf580183d6f0216cb059db3d68f",
+  "axioms": {
+    "Thin.theoremOne": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.finite_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

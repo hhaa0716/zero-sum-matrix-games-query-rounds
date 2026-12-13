@@ -1,0 +1,1 @@
+'J5Hard.Plan.lower' depends on axioms: [propext, Classical.choice, Quot.sound]

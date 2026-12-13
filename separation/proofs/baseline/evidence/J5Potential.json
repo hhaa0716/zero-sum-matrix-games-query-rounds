@@ -1,0 +1,15 @@
+{
+  "source_sha256": "73e63d02611a5ce8f7bff6ec76c939681042f3f8647e4e403ecd0f0f7b026fee",
+  "imports": {
+    "J5Node": "cee85bf98c5d50751bb759b8604c5e28916022acf34d18b550afd3b73af84847"
+  },
+  "object_sha256": "9c7b4cec064133b31bf5981805682e856b2611a69ca4e0d7d30d0845caa720f5",
+  "log_sha256": "cd41d2b1456f6f0ce09fe38796db17854993e896babe7e41e086dcadfff8b41b",
+  "axioms": {
+    "Matched.Center.Node.Ready.capStep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

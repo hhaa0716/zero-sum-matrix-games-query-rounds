@@ -1,0 +1,23 @@
+{
+  "toolchain": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_sha256": "69cac14ed2ead2d505ef2d82f4304ae6a837b4b426ab598b563670dc169d0664",
+  "object_sha256": "65e0b6a761aa1b691c7c562baa711a3167700bd7ad1df62fd4e9e87618a0e937",
+  "kernel_replay": true,
+  "theorem_axioms": {
+    "Paper01.FirstReadNormalForm.normalize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Paper01.FirstReadNormalForm.expected_count_and_success": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Paper01.FirstReadNormalForm.firstRead_to_original": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "source_sha256": "91e522d4ff06c82fa50bf9ad0aa66ce5c5d5e7257bf084d3520f8f8da688fee2",
+  "imports": {
+    "E3Growth": "19b5ba43e84fbd847fc3dbd2745d2abe61615f4ce81a64d6abb674be8b1ff4b3",
+    "Z3Data": "a984516bab29a86756ea99d641c1adf75bae6a7b31f3b7a244447a2641479365"
+  },
+  "object_sha256": "ed68bd532df5dec8dc392049a6b8ff736f353e178eb61f54e0091c1fd2c1368f",
+  "log_sha256": "6243726a2366c06c5325338dd6696e867310d1118cf97e55653856834584b0f2",
+  "axioms": {
+    "Thin.planSpan": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

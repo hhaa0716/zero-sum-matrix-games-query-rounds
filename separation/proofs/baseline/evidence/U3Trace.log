@@ -1,0 +1,3 @@
+'Thin.false_alarm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.dark_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.cold_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

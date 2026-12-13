@@ -1,0 +1,10 @@
+{
+  "source": "4a615d482a17046e1f3d2a62c792235ef4f4392a73ebbcb6f1d1cae32a5b2105",
+  "imports": {
+    "G4Confidence": "78b89138c45bdab6da4d3c74c685d6eedb5e8995c13a74fca931571445f8fd29",
+    "G4Exact": "a616d3a45adfbbfa5295b8fb62db6848629cede16912439e1c1eeedcc0058f24",
+    "G4ExactScale": "529a7cdd077c042c2cbcf22e664e49af7efd7ec6d0db16973eeff54f68b3a83f"
+  },
+  "object": "5e6631f0ca5784930f17fb2074afb653ef99468b4421c1d8b3df2c823cfb5136",
+  "output": "f8ccc45685a4f3e22d981a269bef5af66366fdac514fca7d8b6daadd41b0addd"
+}

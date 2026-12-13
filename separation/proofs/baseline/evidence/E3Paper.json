@@ -1,0 +1,25 @@
+{
+  "source_sha256": "f3cd931952f5340a871d27d0d7731672b1350e91248b3c70722bad8486b4f71c",
+  "imports": {
+    "E3Main": "555c5991e3fc1a068f0d60f1a9490abeed3a07f3e138a6fd47f7bd0010ba1ac5"
+  },
+  "object_sha256": "d023109b7ce39bbeb16a5d1c7f791e4fd7901bcefc16899963bc66a893a53884",
+  "log_sha256": "959aa9838a69ccc1b2f7bf3b5c3dc8e562571a11ef264ef9e6a4a68c7bbf7f18",
+  "axioms": {
+    "RangeProof.pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.precise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.coarseSize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

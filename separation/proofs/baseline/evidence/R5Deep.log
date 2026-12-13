@@ -1,0 +1,2 @@
+'RoundBudget.deep_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.deep' depends on axioms: [propext, Classical.choice, Quot.sound]

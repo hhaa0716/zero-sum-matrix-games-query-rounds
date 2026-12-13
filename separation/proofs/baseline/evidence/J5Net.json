@@ -1,0 +1,21 @@
+{
+  "source_sha256": "4cb361964f1233f3bf2c8e3e84fb30cdeffcb9ffc65a4d508136568c322c5571",
+  "imports": {
+    "Edge2Counts": "69858977a33496d618f67f859f198539dfa0d9da26b649fc6fe7732d8348af0a",
+    "V2Tail": "35adc2797dacee4b4164091bd96a7b0df5a4f3b8a721bfe907f129c3c84375eb"
+  },
+  "object_sha256": "f374ae60a8a68fc4e4254fff02f9af658b635ad71040eae3a767b6d931fb6ba8",
+  "log_sha256": "947e382717aacfb3d54a2deee0303b8218a96c4370f5bb616d166e3cf4ad6a8c",
+  "axioms": {
+    "J5Net.witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Net.union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

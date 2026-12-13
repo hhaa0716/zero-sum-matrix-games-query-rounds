@@ -1,0 +1,15 @@
+{
+  "source_sha256": "c21cbe3493e1fac225e7fa2bffefd829a33f9feff543f29b5b58b331948f1753",
+  "imports": {
+    "M5Thin": "9ac51335dabbf7ab4b28f9df95d70b9c6acd4e4d1661fc556c8631ebec0ce8b0"
+  },
+  "object_sha256": "e0bf57b7446fc642503ca3e689680bf8a636dc1f3e740d251b3fc56b282ee054",
+  "log_sha256": "79eb54fe4fbfa6d1423cbb889fbd60780884e8a5fc832d70a0c566c490a16f8b",
+  "axioms": {
+    "Review.Stair.probe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

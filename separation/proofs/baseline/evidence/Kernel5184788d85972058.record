@@ -1,0 +1,27 @@
+{
+  "group": [
+    "J5Audit",
+    "J5Complete",
+    "J5Terminal",
+    "M5Budget",
+    "M5FirstStop",
+    "M5Honest",
+    "M5LP",
+    "M5TheoremOne",
+    "R5Advice",
+    "R5Balanced"
+  ],
+  "keys": {
+    "J5Audit": "927e125f34f13d71735a8f8bda349406cf494420a9b28a8cd95257b28b8f4de9",
+    "J5Complete": "eabfdf4e963ae0c4c545a264e2fbd75e35fb609deef2dc1ebaf0f2d9238edb1f",
+    "J5Terminal": "293314190c1998a2d1e9e0827a658945bc45eda4793b32230d2d5ff8693775fa",
+    "M5Budget": "d2f7e9ebfabba4b76daf8f609eb10f9b3af345e34404042b5c0bc80e7c856e89",
+    "M5FirstStop": "db5b5fe2dc0ba9ba95c977396efddb02bfa71553f960e416c117b0469d7c8ceb",
+    "M5Honest": "570b9763706ea5ab0282aadc0e92a1c25bb9a9ca9b2a8c7bf102e681a28d2885",
+    "M5LP": "a7a454e3a4017dd2f43f7b506077a29e4334754a8c3635f73fc1ee7912033835",
+    "M5TheoremOne": "edca1d32e012b38c6d8700767a3a8fa315c485407ce7fc73226ad2bf41d5613b",
+    "R5Advice": "77ece33c2affd11a5cc96629df0c20be3083fbbb4e9415e65be24fd0cc95149c",
+    "R5Balanced": "663390ec2227712962e5c8f670fcd613c45e8553497c0ea5642caa6c0f2c9f84"
+  },
+  "log": "9d512a2f68f1c9ece5739ca7cf054587a82474908873998a5c89bfafa875fcf2"
+}

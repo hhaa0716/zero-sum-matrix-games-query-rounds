@@ -1,0 +1,21 @@
+{
+  "source_sha256": "89c265d047722ab2060877816e95c944ebb99ca944d4cf38e2950ba52ba4c50d",
+  "imports": {
+    "J5Decision": "1465f8472a91d1acdec77dcffa43cab31706d3f20228269b7b5cb714a1be32a7",
+    "V2Distribution": "48ade3a2859cdc7d8ee5312efb10d6ed08d57dd6f6b27806c538fb0be1ba0d88"
+  },
+  "object_sha256": "f29e7f6fc13179ded122d86b3419e3892f9a0a2d04a0f9472fe1ed971ef11d38",
+  "log_sha256": "1765fb66a7e5938c17c983723dd6a5e6b769685aa8efbfb796a73b200af1137d",
+  "axioms": {
+    "J5Hard.Plan.close": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.Plan.high": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

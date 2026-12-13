@@ -1,0 +1,4 @@
+'Thin.Script.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.Script.win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.Protocol.fixedGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.Protocol.solve' depends on axioms: [propext, Classical.choice, Quot.sound]

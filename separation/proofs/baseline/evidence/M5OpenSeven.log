@@ -1,0 +1,2 @@
+'Review.Scan.OpenRule.lemma7_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.failure_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

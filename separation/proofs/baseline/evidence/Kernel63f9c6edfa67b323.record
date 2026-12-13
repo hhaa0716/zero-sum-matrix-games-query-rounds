@@ -1,0 +1,27 @@
+{
+  "group": [
+    "J5Edge",
+    "J5ExactParams",
+    "J5Exceptional",
+    "J5Finite",
+    "J5Games",
+    "J5Ghost",
+    "J5Hull",
+    "J5Hybrid",
+    "J5Lower",
+    "J5Mom"
+  ],
+  "keys": {
+    "J5Edge": "0a73bbf0589682d3edb87df10c1987fe809c0d6ad33e307477aa078050503529",
+    "J5ExactParams": "e0f7aa7b8bcfdb64ca18354482b809f0fb0c9c46ec481ac8c8075306acd961f5",
+    "J5Exceptional": "11ac0afe1b067e27c755cc20435619d6189eda75826eafbe643704c9433ef816",
+    "J5Finite": "01c99feffd4f418617420ba6972ef46826ec05427b42049108645e976b226b54",
+    "J5Games": "d6066e2892675c14bc78620d0b34353e706dbeea8e2f3b78992a41462439caf5",
+    "J5Ghost": "16a6fcc9aaddb3b629ef349645819b487a5441c7178f6cd25d898dedf53860a3",
+    "J5Hull": "49bc5dc7f0877d35a016f3cdbd04b58af1e248eaeae55be31fc93e956e13e218",
+    "J5Hybrid": "92daac1e0cf7b2f9bd3202ddf4c391a2d22295cf7911828ab34decdc39de0320",
+    "J5Lower": "bb35fb73a2dde602c9262b461a4dd323230c79d0376da80f1da6f24737619efb",
+    "J5Mom": "c1910a3003247159c42c06d457f0914d8c8c2fb247c90f15f394cfaeac960d3a"
+  },
+  "log": "bababd83fe90ab66a0da7f26501a997b75cc232f22d9ab66bd132daf70f60584"
+}

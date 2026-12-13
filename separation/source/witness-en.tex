@@ -1,0 +1,479 @@
+\section{What a value algorithm can leave unresolved}\label{app:witnesses}
+
+\subsection{An obstacle to estimating the value through average violations}\label{sec:average}
+
+For a column strategy put $D_A(y)=n^{-1}\sum_i((Ay)_i-\val(A))_+$.
+For each fixed $C>0$, even obtaining $D_A(y)\le C/\sqrt n$ with
+probability at least $2/3$ on every binary input takes
+$\Omega_C(n^2)$ expected queries in the worst case. The same holds
+if one asks only that at most $n/128$ rows exceed $\val(A)+C/\sqrt n$.
+The value $1/2$, an optimal row strategy and its support rows
+can be fixed and public.
+
+\begin{proof}
+Fix an integer $K\ge\max\{2,(2048C)^2\}$. Put
+$N=\lfloor n/K\rfloor$, $m=\lfloor N/4\rfloor$ and draw $B$ with
+$m$ rows and $N$ columns of independent fair bits. Include every row
+and its complement at least $\lfloor(n-2)/(2m)\rfloor$ times, filling
+any extra places by copies. Make two copies of each column and add
+two public rows indicating the respective classes of copies. Duplicate
+columns to fill the dimension. The equal mixture of the public rows
+guarantees $1/2$. With probability $1-o(1)$ there is a mixture giving
+$1/2$ in every row of $B$ by the fair-law argument of
+Lemma~\ref{lem:edge-value}. Splitting that mixture equally between
+the two classes proves equality. We pool any returned strategy to a
+vector $y\in\Delta_N$.
+
+For a shifted sum $Z$ of independent fair signs with arbitrary
+coefficients, $\E Z^4\le3(\E Z^2)^2$ by expansion. Thus when
+$\E Z^2>0$, the probability of $|Z|>\sqrt{\E Z^2}/2$ is at least
+$3/16$ by the second moment bound on $Z^2$.
+
+Set $d=\lfloor cN\rfloor$ for a sufficiently small absolute $c>0$.
+With probability $1-o(1)$, every $y$ placing mass at least $1/2$
+on at most $d$ columns has
+$|(By)_i-1/2|>1/(24\sqrt d)$ on more than $m/32$ rows.
+Otherwise sample $\ell=65536d$ columns from such a $y$.
+Some empirical mixture puts mass at least $1/3$ on that same set and
+has at most $m/16$ rows with deviation above $1/(12\sqrt d)$.
+Indeed the mass test fails with probability at most $9/\ell$ and the
+expected fraction of rows with sampling error above $1/(24\sqrt d)$
+is at most $144d/\ell$. Apply Markov's inequality at $1/32$.
+For each fixed empirical candidate passing the mass test, the row
+variance is at least $1/(36d)$ by Cauchy--Schwarz.
+The preceding fourth moment bound and independence give probability
+$\exp(-\Omega(m))$ of so few deviations by Chernoff's inequality.
+The logarithm of the multiset count $\binom{N+\ell-1}{\ell}$ is
+$O(c\log(1/c)N)$ for small $c$, proving the claim by a union bound.
+
+For a promise algorithm, stop with a default output whenever the record
+ceases to admit a promised completion. Use the unconditioned input law.
+Fix the tape and condition on a transcript revealing at most $md/2$
+distinct bits of $B$. If the output passes the spread requirement,
+at least $m/2$ rows have at most $d$ observed bits and unread mass
+at least $1/2$. On each, $(By)_i-1/2$ is a shifted fair sum of
+conditional variance at least $1/(16N)$. These sums are conditionally
+independent. Hence except with probability $\exp(-\Omega(m))$, more
+than $m/32$ rows have absolute deviation above $1/(8\sqrt N)$.
+For outputs failing the spread requirement the previous paragraph
+gives the same conclusion since $d\le N/9$. The input events used
+above are charged unconditionally.
+
+Complementation and copying turn these into more than $n/128$ positive
+violations above $1/(8\sqrt N)$ since
+$\lfloor(n-2)/(2m)\rfloor\ge n/(4m)$ for large $n$.
+Their contribution alone exceeds $C/\sqrt n$ in the average.
+Thus on inputs with the public value, success at cost at most $md/2$
+has probability $o(1)$ under the construction, proving the lower bound.
+\end{proof}
+
+The lower bound also applies to $\E D_A(y)\le C/\sqrt n$ by Markov's inequality with $3C$. In particular a scalar estimate $z$ certified by
+$|z-\val(A)|+n^{-1}\sum_i((Ay)_i-z)_+\le C/\sqrt n$
+would incur this cost. The positive part is taken on each realized
+output before averaging. A fixed-comparator guarantee in expectation
+does not supply such a certificate.
+
+\paragraph{The largest ratio already occurs at the critical scale under these promises.}
+For the very same public threshold rule and cap in
+Appendix~\ref{app:profile}, taking $K$ larger and $c$ smaller if
+necessary, strategies and joint output still cost $\Theta(n^2)$ at
+$s=n^{-1/2}$. Thus their cost relative to value estimation is
+$\Theta(\log n)$ on this one promised class.
+
+Keep its parameters $S,d$ and unpadded dimension $n_0=2d\lfloor n/(2d)\rfloor$. Take
+$N=\lfloor n_0/4096\rfloor$, $m'=\lfloor N/10^5\rfloor$ and an independent
+fair bit matrix $B$ of size $m'\times N$. Write $Z=2B-1$ entrywise.
+With probability $1-o(1)$,
+\[
+ \|Z\|_{\rm op}\le8\sqrt N,\qquad
+ Zr=0\ \text{for some }r\in\Delta_N,\quad \|r\|_\infty\le64/N .
+\]
+The same two-net argument as in Appendix~\ref{app:profile} gives the norm.
+For any fixed unit direction in $\R^{m'}$, a column has projection
+above $1/2$ with probability at least $3/32$ by the fourth moment
+bound and symmetry. Chernoff gives at least $N/32$ such projections
+simultaneously on a $1/256$-net of size at most $513^{m'}$, except with
+probability at most $513^{m'} e^{-N/64}$. Extending from the net loses
+at most $4(8/256)^2 N$ positive projections by the norm bound.
+Thus in every direction at least $N/64$ projections are positive,
+so the image under $Z$ of the capped simplex has positive support
+function in every direction. It contains zero by separation.
+
+In the first $n_0-2$ columns use all rows of $B$ and their complements
+as paired columns, repeating pairs evenly. The $2N$ primary rows
+index the $N$ coordinates twice. In the last two columns put the
+indicators of the two copies on these rows, and zeros elsewhere.
+Add complements of the primary rows on the paired columns.
+Fill the remaining $(n_0-4N)/2$ pairs of rows with primary rows
+and their complements, cycling evenly. In each paired column set
+both entries of $\lceil\sqrt n\rceil$ consecutive filler pairs to
+zero, rotating the start by one pair per column. Pad to $n$ by
+duplicating auxiliary rows and existing columns at most once each.
+
+The sign matrix still has norm $O(\sqrt n)$ since all repetitions are
+bounded, the last two columns have this norm, and the edits change
+$O(\sqrt n)$ entries per row and column. The edit matrix obeys
+the same operator norm bound by the geometric mean of the maximum
+absolute row and column sums. Each paired column now has unpadded
+average sign $-2\lceil\sqrt n\rceil/n_0\le-3S/d$, and the last two
+averages are smaller. Thus the rule selects all unpadded columns.
+Their uniform mixture holds every row to at most $1/2$.
+Split $r$ across the primary copies to secure $1/2$ against every
+column. This respects the cap since $32/N\le1/k$ for large $n$.
+Both stability errors are zero.
+
+A successful row strategy puts mass at most $2s$ off the primary rows
+by the two indicators. Pool and normalize its primary part to obtain
+$y\in\Delta_N$. Each paired column and its complement then give
+$|(By)_i-1/2|\le 2s/(1-2s)<1/(8\sqrt N)$.
+The spread and unread-mass argument of
+Appendix~\ref{sec:average} applies verbatim for this fixed positive
+ratio $m'/N$ by taking its spread constant small enough.
+Each entry query uses at most one bit of $B$. Use the unconditioned law of $B$, stopping by default on records
+with no promised completion. The failure probability of the promise
+is $o(1)$, and the mixture $r$ is never supplied. Thus even on the
+promised inputs the expected cost is $\Omega(n^2)$.
+
+
+\subsection{A public column certificate permits a subquadratic test}\label{app:public-y}
+
+At $s=n^{-1/2}$, a quadratic lower bound by testing two separated
+value ranges cannot use a common, known column strategy certifying
+the weak instances. In this statement the
+strong strategy may have arbitrary support and no matrix entries
+need be public.
+
+\paragraph{Claim.}
+Given $y\in\Delta_n$ and $v\in[0,1]$, distinguish
+$\max_i(Ay)_i\le v$ from $\val(A)\ge v+s$ with error at most $1/3$
+on these promises. Two batches and $O(n^2(\log\log n)^2/\log n)$ reads
+on every path suffice. The algorithm need not find a winning strategy.
+
+\begin{proof}
+Write $L=\log n$, $q=\lceil16n/L\rceil$ and
+$B_{ij}=A_{ij}-v$. Use $\|h\|^2=\E_{j\sim y} h(j)^2$ on the
+support of $y$. We work with sufficiently large $n$ and can read
+smaller matrices in full.
+
+\paragraph{First batch.}
+Draw all first-batch samples in advance and retain them in the
+analysis even if the algorithm would already return.
+Read $q$ independent uniform rows in full and accept strong if any
+has positive mean in $B$ under $y$. Also sample
+$\lceil100\sqrt n\,L\rceil$ independent columns from $y$ and read
+them in full. Accept strong if any empirical row mean in $B$ exceeds
+$n^{-1/4}/2$. By Hoeffding all row means are estimated within
+$n^{-1/4}/3$ except with probability $o(1)$. If more than $L$ rows have
+positive mean, the chance of missing all of them is at most
+$e^{-16}$. In proving acceptance of strong inputs it thus suffices
+to consider matrices with at most $L$ positive means and all means
+at most $n^{-1/4}$. We impose these conditions on the matrix, without
+conditioning the random samples on failing the preliminary tests.
+
+\paragraph{A sparse part that can be predicted.}
+Fix a winning $x$ on such a strong input and let $u=x^\top B$.
+Since $s\le u_j\le1$, we have $\|u\|^2\le\E_y u\le n^{-1/4}$.
+Set aside all rows of positive mean. Among the remaining rows order the
+weights as $b_1\ge b_2\ge\cdots$, padding by zeros.
+For dyadic $k$,
+\[
+ \sum_k\sqrt{k\sum_{i>k} b_i^2}
+ \le\sum_\ell\sum_{k\le\ell}\sqrt{k\ell}\, b_{\ell+1}
+ \le4\sum_\ell \ell b_{\ell+1}\le 8 .
+\]
+Here both indices run over powers of two starting at one.
+The first step groups the tail in blocks $(\ell,2\ell]$ and the last
+uses disjoint preceding blocks and $\sum_i b_i\le1$.
+There are at least $L/10$ dyadic choices in $[L,n^{1/8}]$.
+Put $d=\lceil\log_2 L\rceil$ and $M=2^d$.
+Let $m_k=\sum_{k<i\le Mk} b_i$.
+Each index belongs to at most $d$ such intervals, so $\sum_k m_k\le d$.
+Adding this bound divided by $d$ to the preceding inequality with
+dyadic index $Mk$, some allowed $k$ satisfies
+\[
+ m_k\le100d/L,\qquad \sum_{i>Mk} b_i^2\le10^4/(MkL^2).
+\]
+
+Keep the positive-mean rows and the first $k$ remaining rows.
+Compress the middle block $k<i\le Mk$ to at most $2k$ rows, preserving
+both its mass $m_k$ and its mean under $y$. Indeed, for nonzero mass,
+normalize the middle weights and decompose them into a convex
+combination of vertices of the probability simplex sliced by the
+prescribed mean constraint. Each vertex uses at most two rows, since
+there are at most two independent equalities. Average $k$ independent
+vertices of this decomposition and restore the mass. The expected
+squared norm of the change of the middle block is at most $m_k^2/k$,
+by independence and the unit norm bound on each convex combination.
+Fix a realization meeting this bound. For zero mass take the empty sum.
+
+Let $R$ be the resulting combination of at most $4k$ rows of $B$,
+rounding each weight down to a multiple of $1/n^2$ without
+renormalizing. The omitted far tail $W$ has nonpositive mean, and
+rounding changes each coordinate by at most $4k/n^2$.
+Thus $\E_y R\ge3s/4$.
+Let $U$ be the span of the $q$ sampled rows of $B$. For each uniform
+draw $i$ use $nx_i B_i$ if it belongs to the far tail and zero
+otherwise. Their average $\widehat W\in U$ is an unbiased estimate
+of $W$ with
+\[
+ \E\|\widehat W-W\|^2
+ \le (n/q)\sum_{i>Mk} b_i^2\le10^4/(kL^2).
+\]
+Comparing $R$ to $-\widehat W$, summing the four errors from $u$,
+compression, rounding and tail sampling, gives
+$\E\min_{h\in U}\|R-h\|^2\le 10^5d^2/(kL^2)$ by Cauchy--Schwarz.
+Only the proof uses $x$ or knows the selected rows.
+
+\paragraph{Shared regression measurements.}
+We use a constant-factor form of active regression \cite{CP}.
+Here is a derivation ensuring the same queries serve all targets.
+Given $U$, draw nonnegative weights $a_j$ on the support of $y$,
+on at most $4(q+2)$ columns, with
+\[
+ \|h\|^2\le\sum_j a_j h(j)^2\le9\|h\|^2
+ \quad(h\in U+\mathrm{span}\{\mathbf1\}),\qquad \E a_j\le9 y_j .
+\]
+Indeed, for any nonnegative cost vector $c$, enlarge the displayed
+space by $\sqrt c$ coordinatewise. Apply \cite[Theorem~3.1]{BSS}
+with parameter four to the evaluation vectors of a $y$-orthonormal
+basis scaled by $\sqrt{y_j}$. Their outer products sum to the identity.
+Multiplying the returned weights by $y_j$ gives the norm inequalities on the enlarged space, in particular
+$\sum_j a_j c_j\le9\sum_j y_j c_j$. The set of designs for the
+original space with the support bound is compact, since it contains
+the constant function among the constraints. If its convex hull
+missed the full set of real vectors dominated by $9y$, strict separation from
+that downward closed set would give a nonnegative cost contradicting
+the preceding bound. Take a finite mixture representing a point of
+intersection. For each fixed first-batch history we may preselect a
+finite mixture and sample it with an independent uniform random number.
+
+Read the selected columns in full in the second batch. Fit any target
+$R$ as above by weighted least squares in $U$, then clip the fit to
+$[-1,1]$ to obtain $f$. For any fixed target and best approximant $h$
+in $U$, the fit before clipping differs from $h$ by at most twice
+the weighted residual norm of $h$ in the design, hence also in
+the original norm by the lower inequality. Clipping cannot increase
+error. Conditional on the sampled rows this gives
+\[
+ \E\|R-f\|^2\le 2\|R-h\|^2+8\E\sum_j a_j(R_j-h_j)^2
+ \le74\|R-h\|^2 .
+\]
+Thus for the fixed strong witness, $P=\|R-f\|^2$ is at most
+$P_k=10^9 d^2/(kL^2)$ except with probability below $1/100$.
+No uniform regression guarantee is required.
+
+\paragraph{Validation without knowing the witness.}
+Use fresh randomness independent of the first batch and the regression design.
+The fitted functions cannot use validation data.
+For every allowed $k$ enumerate all such rounded nonnegative
+combinations of at most $4k$ rows with total weight at most one.
+There are at most $n^{16k}$ of them. All fits and their exact means
+$\E_y f$ are computable from the common observations.
+Also in the second batch take fresh independent columns from $y$ in
+groups of $t=\lceil2^{15}P_k/s^2\rceil$ each. In one group accept a
+candidate when
+\[
+ \E_y f+\operatorname{avg}(R-f)>s/2,\qquad
+ \operatorname{avg}(R-f)^2\le16P_k ,
+\]
+where the second average is of the squared residuals.
+For a true witness with $P\le P_k$, Markov and Chebyshev bound the
+rejection probability by $1/16+16P_k/(ts^2)<1/8$.
+On weak inputs $\E_y R\le0$ for every candidate.
+When $P\le32P_k$, Chebyshev bounds false acceptance by
+$128P_k/(ts^2)$. Otherwise the squared residual has variance at
+most $4P$, giving false acceptance at most $16/(tP)<1/8$ since
+$P_k\ge s$ for large $n$.
+
+Accept strong if any candidate passes a majority of
+$\lceil100 kL\rceil$ groups. Conditional on the fits, each relevant
+majority error is at most $2^{-\lceil100 kL\rceil/2}$, enough for a
+union bound on weak inputs and for the fixed witness on strong inputs.
+Use the same sequence of columns across candidates and scales,
+regrouping it for each $k$. Its maximum required length is
+$O(nd^2/L)$, proving both bounds.
+\end{proof}
+
+\subsection{The limit of correcting one row with public rows}\label{app:public-correction}
+
+The exceptional-row construction in Theorem~\ref{thm:vlb} cannot reach
+a quadratic lower bound at $s=n^{-1/2}$ merely by improving the correcting
+rows. In fact it is optimal in order at this scale within the following
+promise problem.
+
+Let $y$ be a public column distribution, $v\in[0,1]$ a public threshold,
+and $B_1,\ldots,B_m\in[0,1]^n$ public rows with $B_k y\le v$.
+There are $N$ unknown candidate rows in $[0,1]^n$. Distinguish
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item every candidate $X$ satisfies $Xy\le v$,
+\item some candidate $X$ and some $w^*=(\alpha,w^*_1,\ldots,w^*_m)\in\Delta_{m+1}$ satisfy
+$\alpha X+\sum_k w^*_k B_k\ge(v+s)\mathbf 1$ coordinatewise.
+\end{itemize}
+With error at most $1/3$ this takes
+$O(N\sqrt{1+\log(m+1)}/s)$ entry queries on every path.
+In particular, when $N,m\le n$ and $s=n^{-1/2}$ the worst-case cost
+over such problems is $\Theta(n^{3/2}\sqrt{\log n})$.
+This is a promise about a strong witness using one candidate. An
+arbitrary winning mixture need not have this form.
+
+\begin{proof}
+Write $L=1+\log(m+1)$ and $T=\lceil2^{20}\sqrt L/s\rceil$.
+We first test one candidate $X$ with error at most $1/8$ on either
+promise for that candidate.
+
+\paragraph{Predicting the candidate.}
+Draw $T$ independent columns from $y$. Before seeing the answer at
+column $j$, use weights $w\in\Delta_{m+1}$ to predict $p\in[0,1]$
+by clipping $(v-\sum_k w_k B_{kj})/w_0$ to this interval.
+The weights below are strictly positive. After reading $X_j$ put
+\[
+ D=X_j-p,\quad H=(p,B_{1j},\ldots,B_{mj}),\quad g=D(H-v\mathbf 1).
+\]
+Clipping gives $w\cdot g\ge0$. Put $\tau=Xy-v$. Under the strong promise let
+$r_j=\alpha X_j+\sum_k w^*_k B_{kj}-v\ge s$.
+Then $\E_y r_j\le\alpha\tau$, so $\alpha\tau\ge s$, and
+\[
+ w^*\cdot g=D r_j-\alpha D^2\le r_j-\alpha D^2.
+\]
+
+For $V=\sum_{t=1}^T D_t^2$, exponential weights give
+$\sum_t(w_t-w^*)\cdot g_t\le11(L+\sqrt{LV})$.
+Indeed use phases of budgets $b=L,2L,4L,\ldots$ for the sum of
+$D_t^2$, restarting uniformly when the current sum reaches its budget.
+Within each phase multiply weights by $\exp(-\eta g_{tk})$ and normalize,
+where $\eta=\sqrt{L/b}$. As $\|g_t\|_\infty\le |D_t|$, the bound
+$e^{-z}\le1-z+z^2$ for $|z|\le1$ gives regret at most
+$L/\eta+\eta(b+1)\le3\sqrt{Lb}$ by comparing total weight to each
+coordinate. Summing geometrically gives the claim since the last budget
+is at most $L+V$. Thus
+\[
+ V\le (2/\alpha)\sum_t r_{j_t}+143L/\alpha^2 .
+\]
+
+Each predictor $p_t$ before the draw defines a known function on all
+columns. Let $f$ be their average. By independence of each fresh draw
+and convexity, the conditional mean squared prediction error
+$P=\E_y(X_j-f(j))^2$ satisfies
+\[
+ \E P\le \E V/T\le2\tau+143L/(\alpha^2T)\le2^{-18}T\tau^2
+\]
+under the strong promise. Here $T\tau\ge2^{20}$ and
+$\alpha T\tau\ge2^{20}\sqrt L$.
+
+\paragraph{Validation.}
+On $T$ fresh draws form the empirical averages of $X_j-f(j)$ and
+$(X_j-f(j))^2$. Add the known number $\E_y f-v$ to the first, and call
+the results $Z,\widehat P$, respectively. Accept if
+$Z>8\sqrt{(\widehat P+64/T)/T}$.
+Conditionally on training the means are $\tau,P$, and both variances
+are at most $P/T$. In the weak case $\tau\le0$.
+If $P>64/T$, Chebyshev bounds the probability of
+$\widehat P<P/2$ by $1/16$. Otherwise $\widehat P+64/T\ge P$
+automatically. Thus in either case a false acceptance has probability
+at most $1/16+1/32$ by Chebyshev, with $P=0$ immediate.
+Under the strong promise the rejection probability is at most
+\[
+ \Pr(Z\le\tau/2)+\Pr(\widehat P+64/T\ge T\tau^2/256)
+ \le \frac{260\,\E P}{T\tau^2}+\frac{16384}{T^2\tau^2}<1/8 .
+\]
+
+\paragraph{Searching all candidates.}
+At stage $a=1,2,\ldots$, give each survivor $8a$ fresh tests, keeping
+a majority of acceptances. A wrong majority for a promised candidate
+has probability at most $2^{8a}(1/8)^{4a}=16^{-a}$.
+Return weak if none survive, and strong before exceeding $64N$
+individual tests. A strong witness is ever removed with probability
+at most $\sum_{a\ge1}16^{-a}=1/15$. On a weak input the uncapped
+expected test count is at most $8N\sum_{a\ge1}a16^{1-a}<10N$,
+so Markov controls the cap. This proves the upper bound.
+
+For sharpness, take the construction of Theorem~\ref{thm:vlb}
+before binary expansion, mapping the ternary entries to $[0,1]$
+by $z\mapsto(1+z)/2$. Use uniform $y$ on the original columns and
+$v=1/2$. The weak inputs satisfy the first promise. Except with
+probability $1/32$, the strong draw supplies the required single
+candidate and public correcting rows, with margin at least $2s$.
+The single-row bound there already allows observing full ternary
+entries. For each tape complete the finite tree of promised inputs with
+arbitrary answers on unreachable branches. Let $f$ indicate a strong
+decision and $I$ a strong draw satisfying the stated margin. Average
+the single-row bound under the weak law and over the uniformly chosen
+candidate, using $If\le f$ under the strong law. Integrate over tapes
+only after this replacement. With $Q_0$ the maximum expected cost on
+weak inputs and $L_0$ the single-row budget parameter there, we get
+\[
+ 5/16=(31/32)(2/3)-1/3\le \E_1[If]-\E_0 f
+ \le 1/16+2Q_0/(N L_0).
+\]
+Thus $Q_0\ge N L_0/8=\Omega(n^{3/2}\sqrt{\log n})$ at the claimed
+scale, without charging any cost on unpromised inputs. Duplicate
+columns if needed.
+\end{proof}
+
+\paragraph{Sparse witnesses in one batch.}
+Allow the strong witness to mix up to $h$ unknown candidates with
+the public rows, where $1\le h\le N$. The weak promise is unchanged.
+For $L=1+\log(m+1)$ and $D=h\log(2N/s)$, one batch of
+$O(N(D+\sqrt{LD})/s)$ queries suffices with error at most $1/3$.
+In particular, if $N,m\le n$ and $s=n^{-1/2}$, this is
+$o(n^2/\log n)$ for $h=o(\sqrt n/\log^2 n)$.
+
+Normalize the witness on its unknown part, whose mass $\alpha$ is
+positive. Form an $\ell_1$ net of radius $s/2$ for these mixtures.
+On each ordered $h$-tuple use weights with denominator $J=\lceil2h/s\rceil$.
+Round down and distribute the leftover units among distinct coordinates
+with nonzero remainders. The error is at most $h/J$ and the number of
+net points is $M\le N^h\binom{J+h-1}{h-1}$. Thus $d=\log(3M)=O(D)$.
+Every net point gives a synthetic row $X$. In the strong case at least
+one retains margin $u=s/2$ with the original public weights. In the
+weak case each has $Xy\le v$.
+
+Draw two independent lists of $T=\lceil 2^{20}(d+\sqrt{Ld})/u\rceil$
+columns from $y$ and read all $N$ candidates there in one batch.
+For each synthetic row compute the preceding predictor $f$ on the
+first list, processing it in order. On the second list put
+$Y_j=X_j-f(j)+\E_y f-v$, where $\E_y f$ is computed exactly from training
+and the public data. Bars denote averages on this validation list.
+Return strong if some net point satisfies
+\[
+ \lambda\bar Y-\lambda^2\overline{Y^2}>d/T,\qquad
+ \lambda=64d/(Tu)\le1/4.
+\]
+In the weak case, conditional on training, $\E Y_j=\tau\le0$ and
+$|Y_j|\le2$. Since $e^{z-z^2}\le1+z$ for $z\ge-1/2$, independence and
+Markov's inequality bound the probability for each point by $e^{-d}$.
+A union bound suffices. For the strong point $\alpha\tau\ge u$.
+The training bound $\E P\le2\tau+143L/(\alpha^2 T)$ gives
+\[
+ \E(\bar Y-\tau)^2\le\E P/T\le\tau^2/128,\qquad
+ \frac{\lambda\E\overline{Y^2}}{\tau}
+ \le\frac{64d}{Tu}\left(3+\frac{143L}{Tu}\right)<1/128 .
+\]
+Indeed the conditional mean is $\tau$ and the conditional variance of
+one draw is at most $P$. Except with probability $1/16$, Chebyshev and
+Markov give $\bar Y>\tau/2$ and $\lambda\overline{Y^2}<\tau/4$.
+This suffices since $d/(\lambda T)=u/64$.
+
+\paragraph{Sharp single-candidate cost in one batch.}
+For $h=1$, $N,m\le n$ and $s=n^{-1/2}$, the worst-case one-batch
+cost is $\Theta(n^{3/2}\log n)$. For the lower bound use $N=n$,
+uniform $y$, $k=\lceil\sqrt n\rceil$, $v=1-k/n$ and a public zero row.
+Each weak candidate independently has $k$ uniform zero positions and
+ones elsewhere. In the strong law fill one uniformly chosen row with
+ones. Both laws satisfy their promises.
+
+Fix the tape and write $t_i$ for the number of distinct reads in row $i$.
+Let $\mathcal L$ consist of the light rows with $t_i\le b=n\log n/(16k)$. For large $n$, the weak
+probability of seeing only ones there is
+\[
+ p_i=\prod_{a=0}^{t_i-1}(1-k/(n-a))
+ \ge e^{-4kt_i/n}\ge n^{-1/4}.
+\]
+The indicators $I_i$ of these events are independent under the weak law.
+For a light row the likelihood ratio of filling it is $I_i/p_i$.
+Thus the light contribution $n^{-1}\sum_{i\in\mathcal L}(I_i/p_i-1)$
+to the likelihood difference has mean zero and variance at most
+$n^{-3/4}$. The difference in acceptance probabilities is therefore at
+most $n^{-3/8}+\sum_i t_i/(nb)$, charging each heavy row by $1/n$.
+Averaging over tapes must give a difference of at least $1/3$,
+which proves the lower bound even for expected cost.

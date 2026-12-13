@@ -1,0 +1,3 @@
+'PublicRounds.rebate_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicRounds.shifted_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicRounds.shifted_back' depends on axioms: [propext, Classical.choice, Quot.sound]

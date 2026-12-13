@@ -1,0 +1,20 @@
+{
+  "source_sha256": "6950ed93c4eb88dc6a1a65f264676124fd37265e13295d39aa92dcbe1279839c",
+  "imports": {
+    "Q5Channel": "4ccda6fa1b3305d4a1ea8f039b761ac33dbe11e5d8d9f39370ca8de2a96310ca"
+  },
+  "object_sha256": "4de732c818d9010cf80b2aae45e0ad117303ca73bad481add161f7f38f8f319a",
+  "log_sha256": "717abe0cba3d8ad4a71312184e1d5cfa9770d062d178f4baaba3113c474ca05e",
+  "axioms": {
+    "Review.Quest.bind": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Quest.then_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

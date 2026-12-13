@@ -1,0 +1,3 @@
+'Batch2.Apps.learner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.Apps.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.Apps.optimization' depends on axioms: [propext, Classical.choice, Quot.sound]

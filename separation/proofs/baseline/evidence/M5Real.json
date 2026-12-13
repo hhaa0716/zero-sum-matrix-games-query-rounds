@@ -1,0 +1,30 @@
+{
+  "source_sha256": "6bc236bcea6359dcb49f78b8973da822fbd7d30ffc27da9841157d1f6fa195cb",
+  "imports": {
+    "T4Upper": "47fe74095471a5f4c6d21614f7da192874ff2d3acc78604a4bb27fdd7df325e1"
+  },
+  "object_sha256": "36402019cbe6ff694bf06b8c3ecb02d7795fe73ac1835345e574510217b35ba0",
+  "log_sha256": "729d0956465f2159499e87c0068813e4f9800201f0a497fbf6ada6b8628122fc",
+  "axioms": {
+    "Bandit.RealInput.len": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.RealInput.causal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.RealInput.realizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.RealInput.proposition17": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

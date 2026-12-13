@@ -1,0 +1,10 @@
+Review.Scan.OpenRule.pairLaw_prob {G H : Type} [Fintype G] [Fintype H] {p : G → ℝ} {q : H → ℝ} (hp : Prob p)
+  (hq : Prob q) : Prob (pairLaw p q)
+Review.Scan.OpenRule.pairLaw_step {G H : Type} [Fintype G] [Fintype H] {j : ℕ} (p : G → ℝ) (q : H → ℝ)
+  (f : (Fin (j + 1) → G × H) → ℝ) :
+  E (tuple (j + 1) (pairLaw p q)) f = E p fun g => E q fun h => E (tuple j (pairLaw p q)) fun z => f (Fin.cons (g, h) z)
+'Review.Scan.OpenRule.pairLaw_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.pairLaw_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Scan.OpenRule.Coins {n T K N : ℕ} [NeZero n] (C : chooser n T K N) (G : Type) [Fintype G] : Type
+Review.Scan.OpenRule.coins_exist {n T K N : ℕ} [NeZero n] (C : chooser n T K N) : ∃ G x, Nonempty (Coins C G)
+'Review.Scan.OpenRule.coins_exist' depends on axioms: [propext, Classical.choice, Quot.sound]

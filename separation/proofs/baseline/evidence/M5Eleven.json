@@ -1,0 +1,17 @@
+{
+  "source_sha256": "362a3f2b70353bb258506b113abbc97bd7d1f707ea7e72b3be8739babc8a78b2",
+  "imports": {
+    "M5Numbers": "aea02e0cfaa4094387467551ee6d9508c6895506fd77a1c6c75857d36caea08a",
+    "Q5Bounds": "f4cb74811bd02a59a91d6a68dd20a243e90dbf0825f28370bde2f77dd70ddcf1",
+    "Q5Eleven": "f06b19e45bfb4d71245c455127a12ab013110474c53cdc7a2d416b1972d264b5"
+  },
+  "object_sha256": "45622a2a779a60e2c6e27c2fd88f9cd1e2750f7186cc89a88eabe48ac5eebc1b",
+  "log_sha256": "de9387462a0e36659e63739a8a631a007a05fed9bcdaefb31ba35636d3908c9d",
+  "axioms": {
+    "Review.Fine.theorem11": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

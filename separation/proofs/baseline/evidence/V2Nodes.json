@@ -1,0 +1,23 @@
+{
+  "source_sha256": "8200c06a2c630ed441b9de51d271a9afc982fd41740e80a38d7ef60b18c86af9",
+  "imports": {},
+  "object_sha256": "cd96ea44700fc25c72a0e25d57b6886b1158960fb9b4c29ab43b4c2001435863",
+  "log_sha256": "981047c1828d6d0ceab652eb926d05338245e98f047806575799bb176e4a8e3f",
+  "axioms": {
+    "Matched.interp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.variation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.polyMoment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

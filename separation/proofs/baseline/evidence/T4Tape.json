@@ -1,0 +1,25 @@
+{
+  "source_sha256": "942d5311defc51657475eb7234bc1b885569c92f31b91584df7e067c245bfcc8",
+  "imports": {
+    "T4Ghost": "27cc93007de5b7054a26f47a273b94d152703ca63c115430b235be95e8c63284"
+  },
+  "object_sha256": "7bb33a6e95131989b5dbea189af2af80385b5c54892ffd5eb27ab16293e9376c",
+  "log_sha256": "1c08cfe403179528cf771932410fb0bc6d42f3758f884d0b2dbfcc84f5014feb",
+  "axioms": {
+    "Bandit.sampler": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.splitTape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.pd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

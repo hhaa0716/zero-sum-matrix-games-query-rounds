@@ -1,0 +1,30 @@
+{
+  "source_sha256": "60880c7554a86e68571e9884dfc9747c462ad19e68d8c0a102cc83dba8ae946a",
+  "imports": {
+    "Q5Action": "500aea9e9cb5a9bed39f71a289a12156c04e572335059b126046212e36e0dd22"
+  },
+  "object_sha256": "b9e62884f28ebe650ba69b39c4b45d37cd5195237a91d84cec937c212beb46a6",
+  "log_sha256": "e0a684aac694ba836dc5c70c03c08bd6734be193c4a8d629395190c6494c64cb",
+  "axioms": {
+    "Review.Aim.random": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Aim.bind": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Aim.truncate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Aim.parallel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

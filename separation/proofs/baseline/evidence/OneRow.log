@@ -1,0 +1,3 @@
+'Posterior.Records.likelihood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Posterior.Records.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Posterior.Records.oneRow' depends on axioms: [propext, Classical.choice, Quot.sound]

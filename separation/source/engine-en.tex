@@ -1,0 +1,180 @@
+\section{Playing on a growing set of actions}\label{sec:engine}
+
+Restarting a restricted game at every stage would multiply two round
+bounds of order $1/s$. We carry weights across stages instead. The floor
+on each weight gives a regret bound on \emph{every interval after admission}.
+This lets a screening rule decide retrospectively which intervals matter.
+Appendix~\ref{app:endpoint} uses exact scans. Here we need only samples.
+
+For $n^{-1/2}<s<1$ set
+\[
+ T=\lceil64/s\rceil,\quad W=T\log(2n),\quad b=\lceil W\rceil,\quad
+ K=2048b,\quad \eta=\frac{1}{32T}.
+\]
+There are $T$ stages of $K$ microsteps each. A label specifies a side and
+an action. On each side start with a nonempty set of at most $N$ labels.
+The sets stay fixed within each stage. After it, a screen may add labels
+or stop. It may use the retained
+sets, the played pairs and their payoffs, and its own queries. It has no
+access to unused proposals or speculative reads. We allow arbitrary
+private state and an independent finite tape, with a round cap per
+stage and empty batches for padding. Charge its reads and rounds
+separately. Cache entries across all steps. If either proposed
+set would exceed $N$, record this last stage and return a default output.
+Overflow is distinct from simulation failure.
+
+At microstep $z$ the players choose $I_z,J_z$ and receive the common
+benchmark $P_z=A_{I_z J_z}$. Let $x_t,y_t$ be their empirical
+distributions in stage $t$ and $h_t$ the mean of its $K$ paired payoffs.
+In general $h_t\ne x_t^\top A y_t$. For all labels, observed or not,
+define gains by
+\[
+ g_{it}=(Ay_t)_i-h_t\quad\text{for a row},\qquad
+ g_{jt}=h_t-(x_t^\top A)_j\quad\text{for a column}.
+\]
+
+\begin{lemma}\label{lem:engine}
+There is a procedure, chosen before the screen, generating the pairs
+and their payoffs in $O(T)$ batches and $O(NTK)+o(nT^2)$ queries on
+every path, excluding screening. For each screen and each input, with
+probability $1-o(1)$ all completed stages satisfy the certificates
+below and the following hold at every completed prefix, including
+the stage causing a stop or overflow.
+\begin{enumerate}
+\item For either side and every interval $[r,t]$, each label retained
+at the start of stage $r$ satisfies
+\[
+                 \sum_{u=r}^t g_{iu}\le 1/8.
+\]
+\item Fix $1/10\le\alpha<1/2$, put $\nu=(1/2-\alpha)/2$ and suppose
+$s\ge n^{-\alpha}$. Start with $\lceil n^{1-\nu}\rceil$ independent
+uniform row--column pairs, merging duplicates on each side, and take
+$N=\lfloor n/\log(2n)\rfloor$. Across both sides at most $n^{1-\nu}$
+labels have gain sum above $1/4$ on \emph{some} interval.
+The query cost excluding screening is $O(nT^2)$.
+\end{enumerate}
+The probability bounds are uniform in the indicated ranges for fixed
+$\alpha$.
+\end{lemma}
+
+\begin{proof}
+\paragraph{One stage.}
+We give a guarantee that can be reused with a different grid in
+Section~\ref{sec:screen}. Work on $B=\lfloor JA\rfloor/J$ entrywise
+for an integer $J\ge1$. A single read gives both the raw and rounded
+payoff. Superscripts indicate the matrix used for gains and benchmarks.
+Initialize all $2n$ weights to one. At each microstep the ideal process
+draws the two actions independently in proportion to their retained
+weights. With $G_i$ the microstep gain on $B$ relative to the played
+pair, update each retained weight by
+\[
+                   w_i\gets\max\{1,w_i(1+\eta G_i)\}.
+\]
+Other weights stay fixed. Before flooring, each side has zero expected
+change in total weight, by conditioning on the opposite action. The
+floor adds at most one per label. Track $L(w)=\sum_i w_i/n^4$, charging
+one from the first time it reaches one. The conditional expected
+increase of this stopped quantity is at most $2n/n^4$ per ideal step.
+
+A successful stage $t$ plays retained actions, reports their correct
+mean $h_t^B$ and leaves all weights at least one with $L(w(t))<1$.
+For each label retained at its start it also certifies
+\[
+ g^B_{it}\le D_i(t)-D_i(t-1),\qquad
+ D_i(t)=\frac{32T}{K}\log w_i(t)+\frac{t}{16T}.
+\]
+Indeed, sum $\log(1+\eta G_i)\ge\eta G_i-2\eta^2$ over the $K$
+microsteps. Charge $L(w(t))$ for a successful stage and one otherwise.
+The ideal process bounds the expected charge. We make no distributional
+claim about the plays conditional on success.
+
+\paragraph{Two batches per block.}
+Use $2048$ blocks of $b$ microsteps per stage. Relative to the weights
+$w^0$ at the start of a block, each log weight changes by at most
+$G=5\eta b/4$, since $\eta\le1/16$. For each step independently prepare
+$d=\lceil n^{1/5}\rceil$ candidate pairs from the product distribution
+at $w^0$. In list order, accept the first pair $(i,j)$ passing a fresh
+uniform test with probability
+\[
+ \frac{w_iw_j}{w_i^0 w_j^0 e^{2G}}\in[e^{-4G},1].
+\]
+Use a fixed retained pair as fallback. The first batch reads the rectangle
+between all candidate and fallback rows and columns in the block.
+The payoffs there suffice to reconstruct the current weights of every
+candidate using the preceding plays. The second batch reads the played
+rows against all retained columns and conversely, including the paired
+payoffs, so the next block starts with the exact updated weights.
+
+For a fixed matrix, expose lists only at their own steps, without
+conditioning on the prefetched rectangle. Conditional on acceptance,
+the selected pair has the ideal law because proposal mass times
+acceptance is proportional to $w_iw_j$. The fallback probability is
+at most $(1-e^{-4G})^d\le\exp(-n^{1/80})$ for large $n$, since
+$4G\le(3/16)\log n$. The stopped quantity lies in $[0,1]$, so fallback
+adds at most its probability to the ideal drift $2/n^3$ per step.
+The expected stage charge is at most its starting $L$ plus $3K/n^2$.
+
+\paragraph{Adaptive use of a stage.}
+The stage bound holds at each fixed starting state. To obtain finite
+randomness, average against any prior on the finite grid, fix the stage
+coins by averaging, and apply finite minimax to choose a distribution
+of plans valid on every grid matrix. For the latter step it suffices to
+group plans by their vectors of charges rounded down to multiples of
+$1/n$, keeping one plan per vector. This costs at most $1/n$ per stage
+and preserves the query caps. A plan uses only previous batches to
+choose its next one. Its output depends only on the replies. At each
+stage use a fresh draw for the current retained set and weights.
+There are finitely many reachable such states by induction, since
+both the grid and the set of possible admissions are finite. If the
+weight bounds fail, return a default output after that stage's screen.
+Stop the analytical charge at one on the first failed
+certificate and freeze it at termination otherwise. Iterating the
+one-stage bound gives failure probability at most
+\[
+          2n/n^4+T(3K/n^2+1/n)=o(1).
+\]
+This remains valid when an external rule chooses admissions using
+the observed history. We never condition on future success.
+
+For this lemma take $J=K$ and make the raw paired payoffs available
+to the screen, allowing an extra batch of $K$ reads per stage.
+Both the opponent payoff and the benchmark round down by at most
+$1/K$, so $g_{it}\le g^B_{it}+1/K$. At every successful endpoint
+\[
+ 0\le D_i(t)+t/K\le\frac{128T\log n+T}{K}+\frac1{16}\le\frac18 .
+\]
+The sets are nested. Telescoping on any interval after admission proves
+part 1. Over all stages the number of reads is bounded by
+\[
+ T\bigl[2048\{b(d+2)\}^2+(2N+1)K+K\bigr]=O(NTK)+o(nT^2)
+\]
+since $T\le65\sqrt n$. With the cap in part 2 this is $O(nT^2)$.
+
+\paragraph{Covering all intervals.}
+Fix $A$. For each hypothetical prefix of played pairs, form the set of
+all labels on either side whose gain sum on $A$ exceeds $1/4$ on some
+interval. If this set has more than $H_0=n^{1-\nu}$ labels, a uniform
+pair hits it with probability at least $H_0/(2n)$. The probability that
+the initial draws miss any such set is at most
+\[
+ (T+1)\exp\!\left(2TK\log n-\lceil H_0\rceil H_0/(2n)\right)=o(1),
+\]
+since $TK\log n=O(n^{2\alpha}\log^2(2n))$ and $2\alpha<1-2\nu$.
+Only now substitute the actual adaptive prefix. Part 1 excludes every
+initial label from its set, proving part 2. The draws fit the cap
+for large $n$.
+\end{proof}
+
+\paragraph{Decoding and the full-set case.}
+Write $\bar x,\bar y,\bar h$ for averages over stages. If all row gain
+sums are at most $D_r$ and all column gain sums at most $D_c$, then
+\[
+ \bar h-\frac{D_c}{T}\le\min_j(\bar x^\top A)_j
+ \le\val(A)\le\max_i(A\bar y)_i\le\bar h+\frac{D_r}{T}.
+\]
+Starting with all actions and $N=n$ dispenses with screening.
+Part 1 gives $D_r=D_c=1/8$, so the averaged outputs solve the joint task
+in $O(1/s)$ rounds with $O(ns^{-2}\log(2n))$ queries. We use this option
+for $n^{-1/2}<s<n^{-\alpha}$. For $s\le n^{-1/2}$, or below any fixed
+dimension threshold after enlarging constants, read the whole matrix
+in one batch and solve it exactly. Caching always caps the cost at $n^2$.

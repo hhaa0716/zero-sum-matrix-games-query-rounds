@@ -1,0 +1,17 @@
+{
+  "source_sha256": "daeca1fc62647fd34f338692591be6e7635af86df94ab5cdfcdef20dec830be5",
+  "imports": {
+    "S4Append": "e4009c0dc041a31ca6eb492460770bec850a7f3949df3d60d14bd2eb5332066c",
+    "S4Fibre": "9e198cefe2f47e1343ddb52f72d598c5016cd5814ed16e36b79b1f8003e609b2",
+    "S4Start": "79f6bf6bf3e08a78cab84bb595c858d61f688aea1245fb40360483b574463c03"
+  },
+  "object_sha256": "4752ce3bd02eb2e96e3b33e05cef62a2a48b1f3e3373054b90c7c068d4580a63",
+  "log_sha256": "9029ccbeda23f57c2e7de82002c6092a79093bf84672654134975d3169a94b75",
+  "axioms": {
+    "Thin.Block.many": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

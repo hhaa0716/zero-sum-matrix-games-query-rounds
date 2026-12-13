@@ -1,0 +1,58 @@
+def Review.Manuscript.Ratio.MaximumSeparation : Prop :=
+∃ c C,
+  0 < c ∧
+    0 < C ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task),
+          t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+            have s := ↑n ^ (-(1 / 4));
+            0 < s ∧
+              s < 1 ∧
+                c * Real.log ↑n ≤
+                    Review.Manuscript.Q n D t s / Review.Manuscript.Q n D BinaryReduction.WholeWindow.Task.value s ∧
+                  Review.Manuscript.Q n D t s / Review.Manuscript.Q n D BinaryReduction.WholeWindow.Task.value s ≤
+                      sSup (Review.Manuscript.Ratio.ratios n D t) ∧
+                    sSup (Review.Manuscript.Ratio.ratios n D t) ≤ C * Real.log ↑n ∧
+                      ∀ (r : ℝ),
+                        0 < r →
+                          r < 1 →
+                            Review.Manuscript.Q n D t r /
+                                Review.Manuscript.Q n D BinaryReduction.WholeWindow.Task.value r ≤
+                              C * Real.log ↑n
+def Matched.Center.sharpRate : ℕ → ℝ → ℝ :=
+fun n s => min (↑n ^ 2) (↑n / s ^ 2) * (Real.log (2 + ↑n * s ^ 2) / Real.log ↑n)
+Review.Manuscript.Direct.theorem8 {s : ℝ} (n : ℕ) [NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (hs : 0 < s)
+  (hu : s < 1) :
+  ∃ R, ↑R ≤ 100000000002 * Complexity.Dcost n s ∧ Complexity.Exact n D s R (200000000004 * ↑n * Complexity.Dcost n s)
+Matched.Center.sharp_halting.{u} :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (s : ℝ),
+          0 < s →
+            s < 1 →
+              ∀ {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                [MeasureTheory.IsProbabilityMeasure μ] {Q : ℝ},
+                Matched.Halting n μ s Q → c * Matched.Center.sharpRate n s ≤ Q
+Complexity.sharp_centered_value :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (P : Complexity.Family),
+          Complexity.Between P →
+            ∀ (D : BinaryReduction.WholeWindow.InputClass) (s : ℝ),
+              0 < s →
+                s < 1 →
+                  c * (min (↑n ^ 2) (↑n / s ^ 2) * (Real.log (2 + ↑n * s ^ 2) / Real.log ↑n)) ≤
+                    Complexity.optimum P n D BinaryReduction.WholeWindow.Task.value s
+Review.Manuscript.Ratio.maximum_separation : Review.Manuscript.Ratio.MaximumSeparation
+'Review.Manuscript.Direct.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Manuscript.Direct.theorem8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matched.Center.priors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matched.Center.sepConverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matched.Center.charge_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matched.Center.weighted_hybrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matched.Center.sharpEstimator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matched.Center.sharp_halting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.sharp_centered_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Manuscript.Ratio.maximum_separation' depends on axioms: [propext, Classical.choice, Quot.sound]

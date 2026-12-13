@@ -1,0 +1,2 @@
+'Batch2.Lower.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.Lower.gap_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]

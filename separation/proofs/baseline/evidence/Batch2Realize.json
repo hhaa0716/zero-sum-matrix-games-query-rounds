@@ -1,0 +1,22 @@
+{
+  "source_sha256": "a432013f24d1498475368ed806b916cc496bfed970ac583949002e120ddd1efb",
+  "imports": {
+    "Batch2Compiler": "0fd52c4551d2b4ff0038cbe2cb23e32834ecae128b7da94d495ec21b3773c093",
+    "Batch2Decode": "abfb8bfd210bcb314e219a6a5e65908b31a3ca45335a341be0afa6ec3da27942",
+    "Batch2Minimax": "3727f506152f45225bddd23daab1ae5e90699b294d4fb8e7cf605209af328dc2"
+  },
+  "object_sha256": "ec08212bfb0f9a7783f57417a2e1798a2ef849b687370bd43993c28043a54f3a",
+  "log_sha256": "3296d0fb4babc33965f0d8bb5724faa56410e3d2a3373ee657fcb69d621e0c46",
+  "axioms": {
+    "Batch2.solved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.simulator_loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

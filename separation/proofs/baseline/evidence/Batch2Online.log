@@ -1,0 +1,3 @@
+'Batch2.Online.compare_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.Online.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.Online.min_payoff' depends on axioms: [propext, Classical.choice, Quot.sound]

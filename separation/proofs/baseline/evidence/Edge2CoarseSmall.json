@@ -1,0 +1,21 @@
+{
+  "source_sha256": "462c6abcedd3948f90a0cdaed26240fd2456badba1cd99659753bfc00bdc75e7",
+  "imports": {
+    "Edge2CoarseGrowth": "1328b6b79c3b5dbb4ffa00da0177accba6449740ceee991426e26fb57b2fe2f7",
+    "Edge2CoarseSpread": "70c9c3bddaea2bf5e38fd5dbdb33e94211070dd2e936e134187b05d25cae119e"
+  },
+  "object_sha256": "c8b331f128e4ac5b97b3c1f79f22dc319e1cd92ecce6a97681181eb27b19647a",
+  "log_sha256": "56ce76b806ae0f26a04fc59a9b966a628b2311b3c631d39d97686ccc1641d93c",
+  "axioms": {
+    "Edge2.Coarse.smoothSmall": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.coverSmall": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

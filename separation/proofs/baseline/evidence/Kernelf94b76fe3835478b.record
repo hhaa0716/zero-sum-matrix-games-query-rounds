@@ -1,0 +1,27 @@
+{
+  "group": [
+    "C5Separation",
+    "E3Merge",
+    "E3Public",
+    "Edge2AdviceExact",
+    "Edge2AdviceFit",
+    "Edge2AdviceGroups",
+    "Edge2AdviceNumber",
+    "Edge2AdviceSmall",
+    "Edge2AdviceStatic",
+    "Edge2StairCoverage"
+  ],
+  "keys": {
+    "C5Separation": "7ed62a26c57b633f9ce92faac31d14d3d33dfc70630c9f50c5d9a2e6b6f88c51",
+    "E3Merge": "fc97e0b18b7195b8d64aba57889338ed35eb4a2f8ae5261da246b596a77e7e83",
+    "E3Public": "6d78ebcdb02b1083e32eb9f9c96ef08e48ced75cdc4dbbbcbe0ab8f861289c25",
+    "Edge2AdviceExact": "18bda429e61bfc523339cb781086dd9c48b9618024bedeca7ca173c3d7abd738",
+    "Edge2AdviceFit": "7073e285cd254700ac9db6032da09d97b8ed0d4eb9122803185692c21d7ca9c0",
+    "Edge2AdviceGroups": "e608a16d8cc4725c94d2ab2be1757aaabdd367d4ac793bccfe8d40a12e0ca345",
+    "Edge2AdviceNumber": "fba05ec819fb46860f3cc6b5b89a4db20f8f882bf924b0b989fd3753221a4949",
+    "Edge2AdviceSmall": "90b7c58135f605782b61d3ec118c1c651414042fab1ded4a339198e86f984eb3",
+    "Edge2AdviceStatic": "e6c7bbb6f1395ee054dfe3d4a03efdee61852fa0a826d3332be9c326a7f8c39f",
+    "Edge2StairCoverage": "2ce54beda04c7c6ce8bfc8446adf9abc9a51990527d7a34b495cf12c9d3ce775"
+  },
+  "log": "8406916aa6181c3b44580aa641483c7ee4c9460d1997fc0ef55c6253732bb168"
+}

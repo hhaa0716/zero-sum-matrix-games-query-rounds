@@ -1,0 +1,16 @@
+{
+  "source_sha256": "b46e7283ba40e68c71f843f9efef4aa6edb02fcdcfa2eb14adcd834bd3e6c090",
+  "imports": {
+    "J5Contract": "835be3f8814115613201b4124be76e7eea92efb1617e8d8884e4d14b49fe16b7",
+    "V2Tail": "35adc2797dacee4b4164091bd96a7b0df5a4f3b8a721bfe907f129c3c84375eb"
+  },
+  "object_sha256": "a30464f0efb16255b8a80846ce1800ceff189849a2658673f1bc8b460641b379",
+  "log_sha256": "bf6cd5cdffa045a9f14e0c9dec79fe7dd5fb1ce466f1fe14f78bfc2b5f877769",
+  "axioms": {
+    "J5Hard.Phase.peel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "source_sha256": "7d81dc9c085bb1870c60c49657d75ed226b44f21cdb121ca7581d16bb594a7cd",
+  "imports": {
+    "E3Growth": "19b5ba43e84fbd847fc3dbd2745d2abe61615f4ce81a64d6abb674be8b1ff4b3",
+    "Edge2Coins": "b2a3f1a0cfb8a85bb68054488e2cc3584729ad5d431bfb651c96b8d4078febd0"
+  },
+  "object_sha256": "f7c04eb9a8b5aa99da8c2901aa57c44571940910f94778e9949aeee3ca7e0a2f",
+  "log_sha256": "b4310fdd6d5107430e28b7466faf8f5c1240d85f96e76071d2a9e2504d8b9291",
+  "axioms": {
+    "RangeProof.cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

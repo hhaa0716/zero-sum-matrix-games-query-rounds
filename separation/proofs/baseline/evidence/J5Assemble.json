@@ -1,0 +1,15 @@
+{
+  "source_sha256": "712a7d8bcb18d2ce3add9ffbf35a236b4280c1a29277803e94bbd7aae3bf6006",
+  "imports": {
+    "J5Board": "aaa92d2b4139d0d9aaad4780a7bc79ee7fd00fa284377a2a661b281aeda25a75"
+  },
+  "object_sha256": "09bf39e5d42b7aae8cd8e15b024e75eaf34afd0655b7ea1d7e766745feabc558",
+  "log_sha256": "40cdd0f6fc0ed2b7efe5ea172022fb324ead8b6978fecb04756890e531cd0165",
+  "axioms": {
+    "J5Hard.construct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

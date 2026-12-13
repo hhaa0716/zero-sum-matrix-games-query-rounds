@@ -1,0 +1,4 @@
+'Unified.Mixture.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified.Mixture.row_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified.Mixture.average_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified.Mixture.hybrid_l1' depends on axioms: [propext, Classical.choice, Quot.sound]

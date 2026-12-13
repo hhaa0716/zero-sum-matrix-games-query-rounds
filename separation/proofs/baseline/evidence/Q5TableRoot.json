@@ -1,0 +1,15 @@
+{
+  "source_sha256": "7d8f65ef31e7823e2c40b9337030dff70808d74de3b4c43a3dcbc67ce26c37b6",
+  "imports": {
+    "Q5Table": "fa63d54d900506026e17f6d12c542a0df7b2c7c91e5a74ccf4cea1c73eeda283"
+  },
+  "object_sha256": "6d39d8549230667447a02124580f35fd8da52b8788283283a7c355a9c83baea1",
+  "log_sha256": "aa3637c0b9cb0508332d6574a650f5927e044cbaad66452fe9408449cd9bfa52",
+  "axioms": {
+    "Review.Rows.squareRoot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

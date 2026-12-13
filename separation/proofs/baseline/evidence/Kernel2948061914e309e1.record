@@ -1,0 +1,27 @@
+{
+  "group": [
+    "Batch2Series",
+    "Batch2Session",
+    "Batch2Side",
+    "Batch2Stop",
+    "Batch2Tests",
+    "Batch2Tree",
+    "Batch2View",
+    "Batch2World",
+    "C5Rates",
+    "Edge2Stair"
+  ],
+  "keys": {
+    "Batch2Series": "d9801ea4cd5fa8cef7a4fb7a76bebe4a0d52d64dd9e7c3525902c4d53fd4cbe2",
+    "Batch2Session": "d424d8dee5ea0e11a273c48a5dccd570181181f00f8f2f2963359c0417287f3a",
+    "Batch2Side": "060fac5c8b1b56e7d0e6b5c6b0b884337f97e18b00a0bc9c74b024efe68ba090",
+    "Batch2Stop": "c72dece019d99743ffc0973af0c07cfd183447a5268a728095e5f1ae0325d7c5",
+    "Batch2Tests": "d4ef9136835bb6f0462145117b5f65180f9e6ef11ab3783e752cbf897d5f2cd2",
+    "Batch2Tree": "28967998064e53cf6f9bb05866283240a8ed2131adf1c307d9ef404e3daca25a",
+    "Batch2View": "be6aa8c0bbd88b1363e3dd678c3d3af82613871b670ed6e01463eb9045cdc04c",
+    "Batch2World": "95c4ec55a2a15fc1734d7b676f157b6296a33f9e7d6902b4c533a7268ada9673",
+    "C5Rates": "d8265d97586263d2d70d20b004a2f630e21808746d16f33ab38cbd30b557b72c",
+    "Edge2Stair": "20fca8beef9d831f1b40062dc8fd357d5d187c3a10396d6834fb884defbdab62"
+  },
+  "log": "c038675fed49d89b037bf3f01df243485794d5ecb1f6242990273222d67daa3e"
+}

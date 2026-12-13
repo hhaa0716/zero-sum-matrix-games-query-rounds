@@ -1,0 +1,19 @@
+{
+  "group": [
+    "S4Chain",
+    "S4End",
+    "W4Extend",
+    "W4Pay",
+    "W4Select",
+    "W4Weights"
+  ],
+  "keys": {
+    "S4Chain": "30209df00dcccab7f973db52dfa4527909535fa83d358bd1711ce9d3526e6a47",
+    "S4End": "286495200176387bcb36976e1ab2d3d6efd76cca867ec9aa5faf620cc76a7c2c",
+    "W4Extend": "b7f338dd8bd35ae5a96952bc08ea614715907d4a0a1bfa00b9a8dd97ca43421d",
+    "W4Pay": "d25879c0ae9776cc99df5147e524bb12d99bf7cb338a21588c579994d807ae81",
+    "W4Select": "898210b0fb11976feda17766faf1db51698e950e690c1ca429421d15971e8452",
+    "W4Weights": "f5ebaf2043d547c52b13acb111279b50daf29f4739bc15b156ca32346241db13"
+  },
+  "log": "099c1b4781f3d6cefa309aa62a9481ca61b7934c704763e689cbfbca1faf1a44"
+}

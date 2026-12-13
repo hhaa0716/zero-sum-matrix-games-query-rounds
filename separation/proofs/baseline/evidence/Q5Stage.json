@@ -1,0 +1,21 @@
+{
+  "source_sha256": "d3f3f772585e794c0d404e08534093d29091efebb0c54e28e7035314169870bf",
+  "imports": {
+    "Q5Comparator": "a6ae1e482b5ab407b116b630c6e05f4f1727deb76370d9a64a2e53f6da4d4124",
+    "Q5Design": "0fde9226cafa3cb60d09613eac19bb698b49d22f9a72790615699c3ef41601a6"
+  },
+  "object_sha256": "20557b69053e81a3ec6ed868bdc741f5a9c3e12fdf5259ee73ad1a036dd3d098",
+  "log_sha256": "eea69b0bb2a1343a801b3c83565e50273a4e5a951a2753a1c0ef03225d5fb8cf",
+  "axioms": {
+    "Review.fair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.stage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

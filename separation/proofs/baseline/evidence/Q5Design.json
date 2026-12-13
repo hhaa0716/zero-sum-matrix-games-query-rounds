@@ -1,0 +1,21 @@
+{
+  "source_sha256": "eed43bea0b0d66c808f3076a867da6ac950acd8ec613b7791697708d239d1611",
+  "imports": {
+    "Q5Chain": "fe00402f9b30214602f54a41dd8a30a8be92bc8d74ad0716a89ba2304d6de8e5",
+    "Q5Oracle": "bf65fc83e8bbf53d1a0b5257cd9dda993ab0fc36a1e306a2403bdb92f00ed59a"
+  },
+  "object_sha256": "0fde9226cafa3cb60d09613eac19bb698b49d22f9a72790615699c3ef41601a6",
+  "log_sha256": "2e963eea21be4a59822b0c30ace7be71fe37bd97e119da183d803182fd2c8dee",
+  "axioms": {
+    "Review.designated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.get_center": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

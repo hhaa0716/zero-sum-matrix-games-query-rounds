@@ -1,0 +1,20 @@
+{
+  "source_sha256": "e470e7726faa539f491dd391932c3dfccff4ef08f8c37d5779deaa57ed942ccd",
+  "imports": {
+    "DepthOne": "709d67b06382c91289339325dfd2e055d736650b0be7b5b8ae9d75eae5659ca7"
+  },
+  "object_sha256": "77a06e07e1647c69d45ce4797ecdf793a3090ae4a5b4d5b418de39e85008fe35",
+  "log_sha256": "09aa64616247abac4687c6c2d9a6918590b76ae3b59b7826c3202a8ed52b222a",
+  "axioms": {
+    "Unified.depth_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

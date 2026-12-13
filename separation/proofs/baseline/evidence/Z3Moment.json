@@ -1,0 +1,26 @@
+{
+  "source_sha256": "9e351ddc47b56814041dfe377d332f73736660bffef7c2d45e76589693c6039d",
+  "imports": {
+    "U3Moment": "9a1be8ef11483e5487e04b79527bda627a7727287ce46f3f7d1941b14479ab54",
+    "Z3Facts": "eb6bd8c4cdd3794f6cad69bf6e8d01cc9166e6f57b6609c1eaa9e10c8b364798"
+  },
+  "object_sha256": "fbf810968f9ebad79514ce26d72cec29f72671031e1dce08f9c5be801632d6ee",
+  "log_sha256": "44e4274682afb95cf1dbdb47913d4194f89814a4b1ab41bca650ac7cb4da7105",
+  "axioms": {
+    "Thin.Reach.wt_up": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.err_up": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Reach.neg_up": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

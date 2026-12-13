@@ -1,0 +1,27 @@
+{
+  "group": [
+    "Q5Channel",
+    "Q5Charge",
+    "Q5Check",
+    "Q5Comparator",
+    "Q5Decode",
+    "Q5Design",
+    "Q5Eleven",
+    "Q5Fit",
+    "Q5Flow",
+    "Q5General"
+  ],
+  "keys": {
+    "Q5Channel": "85f0ac453be937c2175dfe5f4a93d14e47c8a800393408fe9a228d4371fabce7",
+    "Q5Charge": "624a82532ed7f31d9d1c396a0b115b2d3a03a37033e1c7b91868f5709f7d568a",
+    "Q5Check": "067d3357fd0bdfd8e8a4c876559c6c327f4aa04c7ed182125ae87c824027ab71",
+    "Q5Comparator": "543278683fd15f5ee574b6228cfdb1690a35c272ded87d015e5d9234af99d886",
+    "Q5Decode": "bf8047f84dca5d66ca99fe93fff41c0c283d0d5962ef064fc9909949e5b14952",
+    "Q5Design": "a10d80b3e226e2930d0ca2027816d6f1e9ac162f4a24b9a89bdb1ebf6a5de187",
+    "Q5Eleven": "0956487ff86be07247666b61646adce83042f12c17ea70e8b036fdc63b34dec9",
+    "Q5Fit": "a843772d7fc472f9309c810cd00480353604bf9f2249ea1c835aee1343ff58c3",
+    "Q5Flow": "d7f2e8da4c6764895b33af3ada1b3cbbff78719eb07a95fb80201e37b42e65a2",
+    "Q5General": "ad64283de5c036b32b3d1b9c6c5d8f002e78a5a3cfa2a1139d99f8d27f860a67"
+  },
+  "log": "7de65778050a6772374ac6bf987cd92cb6380871e70f6decf9612b709c691f68"
+}

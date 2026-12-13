@@ -1,0 +1,3 @@
+'RoundBudget.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.theoremC_strategies' depends on axioms: [propext, Classical.choice, Quot.sound]

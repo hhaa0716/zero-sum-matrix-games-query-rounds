@@ -1,0 +1,17 @@
+{
+  "source_sha256": "28380092bbda35808a898bb30a0edde963767ad8447d0a1ce97c5846e14eead1",
+  "imports": {
+    "R5Lower": "3373d2ecc7f4b7774e803a39fd5c9ceccef4b2279159c89c3f8ad64bcd041972",
+    "RoundTheorems": "1873754f264d3e0cf8734d24fe0f1938d9e43bd08f7e4defae91a9f3e5697e6d",
+    "T4Upper": "47fe74095471a5f4c6d21614f7da192874ff2d3acc78604a4bb27fdd7df325e1"
+  },
+  "object_sha256": "ed1fb879195c0c58c3a8742dc767d186b624f99c4a7f7634608b759ee6b335b9",
+  "log_sha256": "eeceb87064cdc36cef3f6fff7fe32b0d2ab84f7574498ec5131d9a25fae1e738",
+  "axioms": {
+    "RoundBudget.combine13": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

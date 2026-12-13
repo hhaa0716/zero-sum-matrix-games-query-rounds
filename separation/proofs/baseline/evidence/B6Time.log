@@ -1,0 +1,5 @@
+'Complexity.dlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.time_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.time_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.target' depends on axioms: [propext, Classical.choice, Quot.sound]

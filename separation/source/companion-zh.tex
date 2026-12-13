@@ -1,0 +1,89 @@
+\documentclass[11pt,letterpaper]{article}
+\newif\ifChinese\Chinesetrue
+\newcommand{\TitleText}{临界精度下的零和矩阵博弈估值}
+\newcommand{\LeftText}{临界精度下的零和矩阵博弈估值}
+\newcommand{\RightText}{评审稿}
+\newcommand{\DraftText}{配套稿　第十四版}
+\def\hasproofguide{1}
+\input{layout}
+\input{mainlinks}
+\begin{document}
+{\paperheader{附录 H--R}{临界精度下的零和矩阵博弈估值}{只估计博弈值，能否把查询代价降到次二次量级？}
+给定未知的 $n\times n$ 矩阵 $A$，条目为 $[0,1]$ 中的有理数。
+在临界精度 $s=n^{-1/2}$ 下，求鞍点间隙至多为 $s$ 的策略对需要 $\Theta(n^2)$ 次精确条目查询。
+如果只要求把博弈值估计到误差 $s/2$，查询代价是否也必为二次量级？
+
+对每个固定的 $\varepsilon>0$，定理~\ref{thm:coherent} 给出
+\[
+ \Omega_\varepsilon\!\left(\frac{n^2}{(\log\log n)^{5+\varepsilon}}\right)
+ \le \QV(n,n^{-1/2})\le n^2.
+\]
+即使只考虑二元矩阵并允许完全自适应查询，下界仍然成立。
+构造中的一串隐藏高斯方向可以改变博弈值，却让算法很难察觉末端的方向。
+每个中间条目只用两次观测模拟，从而限制可见信号的强度，控制整个自适应实验。
+一般情形能否用 $o(n^2)$ 次查询估值，仍然未知。
+
+\textbf{哪些结构能降低查询代价？}
+如果某个最优行策略在 $o(n)$ 个行动上放置了 $1-o(1)$ 的概率质量，只需给出这两个界，
+即使不告知行动的位置，也能以次二次代价估值（定理~\ref{thm:support}）。
+若双方各有一个最优策略使每个行动的概率均不超过 $(1+\eta)/n$，
+已知该上限且 $\eta=o(1)$ 时也能做到次二次代价。
+
+后一种承诺与对全部可行策略施加概率上限有区别。
+当 $0<\eta\le1$ 时，两个问题都具有
+$O(n\log^2 n+\eta^5n^2\log(\mathrm e/\eta))$ 的上界，
+但现有二元输入下界中 $\eta$ 的指数不同。
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{估值对象} & \textbf{二元博弈上的查询下界} & \textbf{对应结果}\\
+\midrule
+普通值，仅承诺均衡性质 & $\Omega(n+\eta^6 n^2/\log^3 n)$ & 定理~\ref{thm:frame-promise}\\
+双方显式限权后的值 & $\Omega(n+\eta^5 n^2/\log^2 n)$ & 定理~\ref{thm:explicit-cap}\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\artnote{\hyperref[sec:guide]{证明索引\quad 第~\pageref*{sec:guide} 页}\hfill\hyperref[app:eleven]{临界精度下界\quad 第~\pageref*{app:eleven} 页}\hfill\hyperref[app:distinguish]{概率上限\quad 第~\pageref*{app:distinguish} 页}}
+\clearpage}
+\input{compguide-zh}
+\clearpage
+\appendix
+\setcounter{section}{7}
+\setcounter{theorem}{24}
+\renewcommand{\sectionmark}[1]{\markboth{\ifChinese 附录\,\thesection\else Appendix \thesection\fi}{}}
+\input{shifted-zh}
+\clearpage
+
+\input{nested-zh}
+\clearpage
+
+\input{profile-zh}
+\clearpage
+
+\input{witness-zh}
+\clearpage
+
+\input{extended-zh}
+\clearpage
+\input{flat-zh}
+\clearpage
+\input{equalizer-zh}
+\clearpage
+\input{coherent-zh}
+\clearpage
+\input{nearly-zh}
+\clearpage
+\input{support-zh}
+\clearpage
+\input{saddle-zh}
+\clearpage
+\markboth{\refname}{}
+\phantomsection\label{sec:refs}\pdfbookmark[1]{\refname}{bibliography}
+\input{comprefs}
+\Needspace{6\baselineskip}
+\paragraph{生成式人工智能使用说明。}
+OpenAI Codex 参与了本卷各附录的数学推导、证明构造与复核、文献检索、双语写作和有限检验。
+主文的 Lean 核验不涵盖本卷结果。证明、文献及优先权仍待独立的人工复核。
+\end{document}

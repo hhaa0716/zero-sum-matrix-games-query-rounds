@@ -1,0 +1,15 @@
+{
+  "source_sha256": "1cf5285888b5b37b725ac3a3fbf43d07ed7749828ca20afc432c69d2767fc810",
+  "imports": {
+    "Q5Ledger": "60b4791b7c56cedd356ef1837ea7e41fe18e0a3e6a81c4797754c3ffe8913299"
+  },
+  "object_sha256": "9d52226f974d697364268ed09bb719561d4d69f13bcd57ca3e6ebc6415c6ded9",
+  "log_sha256": "c73e2f7bc6f4ea569da2b10cef81a56660a4bb31497c9e05f570dfe933b9e60c",
+  "axioms": {
+    "Review.Ledger.hybrid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

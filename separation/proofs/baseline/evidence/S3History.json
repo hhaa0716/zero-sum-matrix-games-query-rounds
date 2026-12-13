@@ -1,0 +1,20 @@
+{
+  "source_sha256": "1f5b8dce0372bfbd57644a6c88b28f3c231ced79bf4bcdd334e7e9f1c5fb214f",
+  "imports": {
+    "S3Base": "a25f666520c9f69cc9b22ffba6404095cabbbce40766e6b6c89ea5700d4dfab5"
+  },
+  "object_sha256": "f2f5997fa3f409fb4ef2c421169ea579f33ba0a6c1e5525b4e6bf986f692aad6",
+  "log_sha256": "35c02f95e1140e549333739666e901aa1e0195cffd5d62fcdfb826db97833f7d",
+  "axioms": {
+    "Thin.Protocol.select": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Protocol.prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

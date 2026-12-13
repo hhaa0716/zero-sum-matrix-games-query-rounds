@@ -1,0 +1,31 @@
+{
+  "source_sha256": "125bbe94fdd6fa84cc11c9503d98bb773ca16b7eaba5bd0e7a145b75975be40b",
+  "imports": {
+    "R5Constant": "0513e8b68128d92b32595f8623a03dca74fcbda9ff59b3552e721fa6eb06e5ed",
+    "R5Exclusion": "1a9d89009a1d8ba4a9353331e5a923af8d2b2caee35ca8bbd4a06a0c0787b009"
+  },
+  "object_sha256": "d41e18deb8e5751f30a63cbbc5c429dd97278689a4064d2332826d787d503f32",
+  "log_sha256": "a965d9ad56c7bd6e7c9e430c59563f5c3765d89c9a015f548ab7b3d3a76398b0",
+  "axioms": {
+    "RoundBudget.diagonal_low": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.diagonal_high": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.sharp_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.theoremC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

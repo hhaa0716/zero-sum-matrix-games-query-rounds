@@ -1,0 +1,22 @@
+{
+  "source_sha256": "35dd3d9b25d39e5ad92ba83dc35511941fe8ba87682b504faeccd63a58b93876",
+  "imports": {
+    "Edge2CoarseSmall": "c8b331f128e4ac5b97b3c1f79f22dc319e1cd92ecce6a97681181eb27b19647a",
+    "Edge2StairDepth": "e1fa6194fcd8e8f82810a45ccc3f8c5aad18d53514bcbba856aa5329a4e0a491",
+    "Edge2StairTerminal": "cf71c98f4833f5abc39060444282bb662d7bde5965a441dc43c7308bee233033"
+  },
+  "object_sha256": "20dcb8c3d3fabf936c4e9cdcac1c9430e7d95be46624a61c8c175b755ddf96ec",
+  "log_sha256": "02702596e530a6fc2f69ca9126e023e7fc8aab84b1740b664f972561d195da81",
+  "axioms": {
+    "Edge2.Coarse.Stair.allowed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.tiny": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

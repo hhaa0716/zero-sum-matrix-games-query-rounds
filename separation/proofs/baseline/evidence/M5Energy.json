@@ -1,0 +1,15 @@
+{
+  "source_sha256": "48f7c9f4dc76118e40b2bc00f41975750a20f6952aef90ce85301f25c6b391a7",
+  "imports": {
+    "M5Signal": "27f460e01f37edd207abd7f1786a8b0ee535e2688479322c7e6bfb57d6e361c5"
+  },
+  "object_sha256": "70613e094409f4c0d6eb4a80c055ff8b3917e420f5ac4754b65080c48535e390",
+  "log_sha256": "4da12d611a498e04f32d8b59042e2c5ee353ce5953c98c0fae12e8158b732d07",
+  "axioms": {
+    "Review.Scan.energy_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

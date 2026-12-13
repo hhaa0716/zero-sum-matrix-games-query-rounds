@@ -1,0 +1,13 @@
+{
+  "source_sha256": "1c1e6dbac097417674107ccfa42063b46fbaf60ddf77ae0bdc469cb4905c4b55",
+  "imports": {},
+  "object_sha256": "376d99e211285bdb5b252818ce0bfd8b5aa4b03c729050f2896c124cc22e5b1b",
+  "log_sha256": "7c4f861d45dd369a09eac852afc0b2c8f3d2a4b7c28d877f545fe1356e845ab2",
+  "axioms": {
+    "Paper01.SingleLog.PaperSlots.lemma24": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

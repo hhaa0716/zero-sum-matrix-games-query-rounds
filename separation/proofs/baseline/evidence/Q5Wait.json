@@ -1,0 +1,20 @@
+{
+  "source_sha256": "7b6c7db0ef154c12fcfb8a0198b4333c6998ca1168f0a185cc109d8c116919ff",
+  "imports": {
+    "Q5Delay": "f4e3e5d15292f4f9699ebe0fb8576eda5eccf21ef08996a32716489266086516"
+  },
+  "object_sha256": "8f5606b0ae4b8815dca4407e4f332e6e4e4240ced8bcd9b7162237e30cd21666",
+  "log_sha256": "32686260cc8e175982f275306766f802a40c888798dcf7c4bffe4cfe463efd51",
+  "axioms": {
+    "Review.Timed.charge_short": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Timed.wait_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

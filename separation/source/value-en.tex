@@ -1,0 +1,319 @@
+\section{Estimating the value by reviewing cumulative gains}\label{sec:value}
+
+Only two fixed comparators are needed to bound the value, namely the
+optimal strategies of the input game. This permits occasional missed
+gains. We use a short sample at every stage and check a label more
+carefully only when its estimated gain crosses a threshold. The lengths
+of the intervals checked for any one label sum to at most $T$.
+
+\begin{theorem}\label{thm:pilot}
+Fix $0<\alpha<1/2$ and $0<\rho<1$. For all sufficiently large $n$
+and every $n^{-\alpha}\le s<1$, take
+$T,W$ as in Section~\ref{sec:engine} and put $H=\lceil\log W\rceil$.
+For every real $1\le g\le H$ there is a value estimator for rational
+games in $[0,1]$ that on each input has error at most $s/2$ with
+probability at least $1-\rho$. Its query and round bounds on every path are
+\[
+ O_{\alpha,\rho}(ns^{-2}g),\qquad
+ O\!\left(s^{-1}(1+\log^* W-\log^* g)\right),
+\]
+respectively, where $\log^* u$ counts applications of the natural logarithm to $u$
+until the result is at most one. The constants are uniform in $s,g$.
+\end{theorem}
+
+\begin{proof}
+Use part 2 of Lemma~\ref{lem:engine} with exponent
+$\max\{\alpha,1/10\}$, writing $\nu,N$ for its parameters. We describe
+the screening rule for one side. The other side uses fresh randomness.
+Let $C\ge\max\{256,256/\rho\}$, $m=\lceil CT\rceil$, and define
+\[
+ a_0=g,\qquad a_{j+1}=\min\{H,\lceil\exp(a_j)\rceil\},
+ \qquad J=\min\{j:a_j=H\}.
+\]
+The rule has a pilot batch and at most $J+1$ review batches per stage.
+All reviews at the same level in a stage run in parallel. Before the
+last level the iterated logarithm count increases by at least one at
+each step, so $J\le 1+\log^* W-\log^* g$. When $g=H$ we have $J=0$.
+
+\paragraph{Pilot and review.}
+For each unretained row $i$, draw $m$ independent columns from $y_t$
+at the end of stage $t$. Subtract $h_t$ from the average payoff to
+obtain $\widehat g_{it}$. For a column, sample from $x_t$ and subtract
+the average payoff from $h_t$. Start a running sum of these estimates
+at stage one. When it first exceeds one, review the interval $I$ since
+the last reset, including the current stage. A rejected review resets
+the sum to zero for the next stage. An accepted review permanently
+admits the label starting at the next stage.
+
+Write $\ell=|I|$ and $G_I=\sum_{t\in I}g_{it}$. At each review level $j$,
+independently draw $\lceil C\ell^2a_j\rceil$ payoffs. For each draw
+choose a stage uniformly from $I$ and then an opposing action from
+that stage's empirical distribution. Multiply the average payoff by
+$\ell$ and subtract the known $\sum_{t\in I}h_t$ for a row, reversing
+the subtraction for a column. Require this estimate of $G_I$ to exceed
+$1/2$ at every level. Stop at the first rejection. The stages and the
+positions within their $K$ plays are finite sets. Independent uniform
+indices for all possible intervals and levels can be drawn in advance,
+revealing each only when used. This implements a finite private tape
+even for real $g$.
+
+Conditional on the history at the trigger, the interval, all its
+strategies and its true gain are fixed. At each reached level Hoeffding's
+inequality gives an upper bound $\exp(-Ca_j/8)$ on passing when
+$G_I\le1/4$, and on failing when $G_I>3/4$. In particular, for the
+first kind of interval the acceptance probability is at most $W^{-12}$.
+For the second kind the rejection probability is at most
+\[
+             \beta=\sum_{j=0}^J e^{-Ca_j/8}
+                 \le \frac{e^{-C/8}}{1-e^{-C/8}},
+\]
+since $a_j\ge j+1$. These are conditional bounds at individual
+triggers, regardless of the earlier screening decisions.
+
+\paragraph{Cost and the cap on retained sets.}
+First analyze the procedure with the retained-set cap and without
+truncating the query count. Count all decisions at a completed stage
+before checking the retained-set cap. A review with $G_I\le1/4$
+uses at most
+\[
+ O_C\!\left(\ell^2
+       \left(g+\sum_{j<J}a_{j+1}e^{-Ca_j/8}\right)\right)
+             =O_C(\ell^2g)
+\]
+queries in conditional expectation, since $a_{j+1}\le2e^{a_j}$.
+For each label the intervals are disjoint, so their squared lengths
+sum to at most $T^2$. Summing the conditional bounds gives
+$O_C(nT^2g)$ expected queries for these reviews. The pilots cost
+at most $2nTm$. The expected number of admissions from these reviews
+is at most $2nTW^{-12}=o(N)$.
+
+By Lemma~\ref{lem:engine}, except with probability $o(1)$, at most
+$n^{1-\nu}$ distinct labels per side can trigger a review with
+$G_I>1/4$, even on a prefix ending at overflow. Each such label costs
+at most $O_C(T^2 H)$ for all reviews, since $\sum_{j=0}^J a_j=O(H)$
+by geometric growth up to the last level. This part of the cost is
+$o(nT^2)$ as $H=O(\log(2n))$. The initial draws and these labels
+together occupy $o(N)$ places. Markov's inequality for the remaining
+admissions now rules out overflow except with probability $o(1)$.
+To obtain a pathwise query cap, stop before issuing any batch that
+would exceed a sufficiently large multiple of $nT^2g$, returning
+a default output. The engine bound and Markov's inequality for the
+low-gain reviews show that this adds failure probability at most
+$\rho/4+o(1)$. All subsequent probability estimates refer to the run
+before query truncation.
+
+\paragraph{Errors on intervals chosen by the pilot.}
+Fix a label. For its sequence of pilot observations take the disjoint
+intervals ending at triggers and include the final unfinished interval
+if nonempty. Write $E_I=\sum_{t\in I}(\widehat g_{it}-g_{it})$.
+Then
+\[
+                        \E\sum_I E_I^2\le\frac{T}{4m}.
+\]
+Indeed, conditional on the history just before the stage's pilot, its
+error has mean zero and variance at most $1/(4m)$. Add this error to
+the running error on the current interval. The expected increase in
+its square is at most $1/(4m)$. At a trigger move the entire square
+to the sum for completed intervals and start the next square at zero.
+This transfer preserves the total even though the trigger uses the
+current observation. Freeze the total after admission or termination.
+
+Let $F_1$ count triggers with $G_I\le3/4$ and $F_2$ count rejected
+triggers with $G_I>3/4$. Each of the former has $E_I>1/4$, so
+$\E F_1\le 4/C$. Among reviews with $G_I>3/4$ at most
+one can be accepted. Summing the conditional rejection bounds gives
+$\E F_2\le\beta(1+\E F_2)$ and thus $\E F_2\le1/C$.
+Every interval's estimated sum is at most two, since a single pilot
+increment is at most one. Therefore
+\[
+ G_I\le 2+|E_I|\le 9/4+E_I^2.
+\]
+There are at most $1+F_1+F_2$ intervals, since all but possibly the
+last end in rejection. On a completed run satisfying the engine's
+interval guarantee, the total gain of the label is at most
+\[
+      19/8+Z_i,\qquad
+      Z_i=\tfrac94(F_1+F_2)+\sum_I E_I^2,\qquad
+      \E Z_i\le12/C.
+\]
+The $1/8$ beyond $9/4$ pays for the suffix after admission. For an
+initial label take $Z_i=0$. The expectation bound uses the stopped
+pilot and review process without conditioning on engine success.
+
+\paragraph{Two fixed comparators.}
+Fix optimal strategies $x^*,y^*$ of the input. Using superscripts
+to distinguish the two sides, Markov's inequality gives
+\[
+ \Pr\!\left(\sum_i x_i^*Z_i^{\rm r}
+                +\sum_j y_j^* Z_j^{\rm c}>1\right)\le24/C.
+\]
+Outside this event, on successful completion with the engine guarantee,
+\[
+ \val(A)-\bar h\le (x^*)^\top A\bar y-\bar h\le\frac{27}{8T},
+ \qquad
+ \bar h-\val(A)\le\bar h-\bar x^\top A y^*\le\frac{27}{8T}.
+\]
+Thus $z=\bar h$ gives the claimed accuracy. Including simulation failure,
+overflow and truncation, the failure probability is less than $\rho$
+for all sufficiently large $n$. The number of batches is $O(T(1+J))$.
+Bounded dimensions can be handled by a full read.
+\end{proof}
+
+The formal proof also takes $g$ real. For $c=100000/\rho$ it initializes
+the review parameter at $cg$ and tests directly at the cap $cH$ once
+the parameter reaches half that cap. Payoffs are rounded down as read.
+Grid error $6/T$ and rounding error
+at most $s/4$ sum to less than $s/2$. The formal construction selects
+a common distribution of plans for all grid inputs, then enforces the
+budget before each batch. It need not realize the same review schedule.
+
+\begin{lemma}\label{lem:hybrid}
+Fix $0<\delta<1/4$, an integer $j\ge2$ and $0<\rho<1$.
+For any sufficiently large $n$, fix sets of rows and columns before
+drawing the coins. Each set has size at most $n/(\log\log n)^2$,
+with no size restriction when $j=2$.
+There is a rule using $O_{\delta,j,\rho}(1)$ rounds
+and $O_{\delta,j,\rho}(n\log^{(j)}n)$ queries on every path.
+On each input it returns $z,x,y$ satisfying the following bounds
+simultaneously with probability at least $1-\rho$,
+\[
+ |z-\val(A)|\le\delta,\qquad (Ay)_i\le z+\delta,\qquad
+                             (x^\top A)_k\ge z-\delta .
+\]
+The payoff inequalities hold on all prescribed labels and on all
+but at most $n^{0.8}$ other labels per side.
+\end{lemma}
+\begin{proof}
+We prove a more general bound on a finite grid. Let $B$ be the game on
+that grid, $D$ the set of prescribed labels on both sides, and
+$0<\tau<1$ the required grid tolerance. Put
+\[
+ d=\tau/5,\qquad T=\lfloor2/d\rfloor+1,\qquad
+ \varepsilon=\rho/(1+3T),\qquad L=4\log\log n.
+\]
+For real $g\ge1$ and integer $k\ge0$ satisfying
+\[
+ \log^* n<\log^* g+k,\qquad L|D|\le8ng,
+\]
+we obtain all the conclusions on $B$ with $Cng$ queries and
+$T(r+3+k)$ batches. The constants $C,r$ and the dimension threshold
+depend only on $\tau,\rho$. A test of all labels will control missed
+\emph{mass} under two optimal strategies. A separate test on $D$ will
+exclude even a single large miss there.
+
+\paragraph{Restricted games and a common initial sample.}
+Set $m=\lceil n/\log n\rceil$, $a=\lceil n/(\log n)^2\rceil$ and
+$H=(\log n)^6$. For a list $f$ of $M$ played pairs, let $x_f,y_f$
+be its empirical marginals and $z_f$ its mean paired payoff. Define
+\[
+ u_{+,i}(f)=(By_f)_i-z_f,\qquad
+ u_{-,i}(f)=z_f-(x_f^\top B)_i,\qquad E_f=\{\ell:u_\ell(f)>d\},
+\]
+where $+,-$ distinguish row and column labels.
+
+Given at most $m$ retained labels, list their action indices, padding
+to length $m$ by repetitions or an arbitrary index. Use this same list
+on both sides of the restricted game. In $r$ batches and $O(m\log m)$
+queries we can obtain $f$ with a fixed $M=O(\log m)$ and $u_\ell(f)\le d$
+for every retained label, with failure at most $\varepsilon$.
+Indeed, apply part 1 of Lemma~\ref{lem:engine} at precision $d$ with
+all actions retained. Concatenate its $T'=\lceil64/d\rceil$ stages.
+The interval bound gives mean gain at most $1/(8T')$ with failure at
+most $1/8$ for large $m$. Check all gains in the restricted game in
+one batch of at most $2mM$ reads. Retry with fresh coins if no list
+is returned or a gain exceeds $d$. Abort after $h$ failed attempts,
+where $8^{-h}\le\varepsilon$. The formal proof uses \texttt{Thin.blocks}
+for the same checked list guarantee.
+
+Initially retain the distinct labels in $a$ independent uniform draws
+from the $2n$ labels. For fixed $B$, the probability that some list
+with $|E_f|>H$ avoids detection by this sample is at most
+\[
+ n^{2M}\exp(-aH/(2n))\le\varepsilon .
+\]
+Indeed the negative exponent has order $(\log n)^4$ and
+$M\log n=O((\log n)^2)$. Thus every verified list at every stage
+has $|E_f|\le H$ on one event, even for adaptively chosen restrictions.
+
+\paragraph{One test.}
+At each of $T$ stages obtain such a list and use one batch of at most $M$
+reads to compute $z_f$. To test a set $U$ at level $b\ge1$, sample
+$\lceil4b/d^2\rceil$ positions independently and uniformly from $f$.
+Share these positions across $U$ in one batch. Estimate each gain
+using the sampled opposing actions and the exact $z_f$. Keep the set
+$V$ whose estimates exceed $2d$. For any nonnegative weights $\mu$
+of total mass at most two, fixed before this test, we have
+\[
+ |V|\le H+ne^{-2b},\qquad
+ \mu\{\ell\in U\setminus V:u_\ell(f)>3d\}\le e^{-2b}
+\]
+except with probability at most $4e^{-2b}$, provided $|E_f|\le H$.
+Indeed Hoeffding bounds each false inclusion outside $E_f$ and each
+miss above $3d$ by $e^{-6b}$. The expected false count and missed
+mass are at most $2ne^{-6b}$ and $2e^{-6b}$, so Markov gives both
+bounds. Weights are used only for analysis.
+
+\paragraph{Two uses of the test.}
+Let $\mu$ consist of fixed optimal row and column strategies of $B$.
+Start with all labels at $b_0=cg$, with $c\ge1$ large enough that
+$2e^{-2c}\le d$ and $8e^{-2c}\le\varepsilon$. Retest the survivors at
+$b_{p+1}=\exp(b_p)$ until and including the first level $b_p\ge L$.
+Since $\log^* L<\log^* b_0+k$, this takes at most $1+k$ batches.
+The sequence $e^{-2b_p}$ at least halves at each step. Thus the total
+failure probability is at most $8e^{-2b_0}$, and the final survivors
+miss mass at most $2e^{-2b_0}\le d$ among gains above $3d$.
+Abort if a survivor count exceeds $2ne^{-2\min\{b_p,L\}}$.
+This adds no failure on the good events since $H\le ne^{-2L}$.
+After a nonfinal test the next costs $O(ne^{-b_p})$, so this chain
+costs $O(ng)$ including the first test.
+
+Test $D$ separately in one batch at $L$, using weight $1/H$ on each
+member of $E_f$ and zero elsewhere for the analysis. Use all zero
+weights if $|E_f|>H$. On the good events, $He^{-2L}<1$ rules out
+missing any prescribed gain above $3d$. Abort above the count cap
+$2ne^{-2L}$. The failure bound is $4e^{-2L}\le\varepsilon$.
+The cost is $O(L|D|)=O(ng)$. Add both final survivor sets permanently.
+The retained count never exceeds
+$a+4Tne^{-2L}\le m$ on nonaborting paths.
+
+\paragraph{Accounting for newly retained labels.}
+Let $N_t$ be the labels first added after stage $t$, with list $f_t$.
+On success, for every $\ell\in D$,
+\[
+ u_\ell(f_t)\le3d+\ind_{\{\ell\in N_t\}},\qquad
+ |z_{f_t}-\val(B)|\le4d+\mu(N_t).
+\]
+Indeed previously retained labels have gain at most $d$. Outside
+$N_t$, the labels with gain above $3d$ therefore have total optimal
+mass at most $d$. Averaging row gains against the optimal row strategy
+bounds $\val(B)-z_{f_t}$ from above. Averaging column gains gives the
+reverse bound. Each gain is at most one.
+
+Return the averages of $z_{f_t},x_{f_t},y_{f_t}$. The $N_t$ are
+disjoint, so prescribed gains average at most $3d+1/T$ and the value
+error is at most $4d+2/T\le\tau$. Outside $\bigcup_t E_{f_t}$ every
+gain averages at most $d$, and $TH\le n^{0.8}$. Fresh tests conditional
+on the past give total failure at most $\varepsilon+3T\varepsilon=\rho$.
+The restricted solve costs $O(m\log m)=O(n)$ per stage, giving the
+claimed caps. For any prior on grid inputs, averaging gives a fixed
+choice of coins attaining the same failure bound under that prior.
+Group the resulting plans
+by their binary success vectors, counting overspending as failure.
+Finite minimax gives one distribution valid on every input. Stop before
+any batch exceeding the budget, returning a default output on abort.
+Cache repeated reads.
+
+Finally take $g=\log^{(j)}n$ and $k=j+1$. Eventually
+$\log^* n=\log^* g+j$. For $j=2$, $L|D|\le8ng$ even with all labels
+prescribed. For $j>2$, $L|D|\le8n/\log\log n\le8ng$.
+Use $\tau=\delta/2$ and $B=\lfloor JA\rfloor/J$ with integer
+$J\ge2/\delta$, rounding only as entries are read. Values and payoffs
+change by at most $1/J$. Every violation at tolerance $\delta$ on $A$
+was already a violation at tolerance $\tau$ on $B$, so neither
+exceptional set grows.
+\end{proof}
+
+For later calls, fix the input and condition on the earlier history.
+The prescribed sets are then fixed. Fresh coins give the same guarantee
+conditionally, with constants uniform in the sets. This does not permit
+selecting the sets after seeing the output of that call.

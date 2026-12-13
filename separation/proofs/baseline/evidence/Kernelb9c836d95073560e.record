@@ -1,0 +1,27 @@
+{
+  "group": [
+    "M5Frame",
+    "M5Interface",
+    "M5Ladder",
+    "M5Move",
+    "M5Numbers",
+    "M5Pair",
+    "M5Probe",
+    "M5Proposal",
+    "M5Real",
+    "M5Scale"
+  ],
+  "keys": {
+    "M5Frame": "01a3be55a403ff816c3e108899b29376e64883523a01425a1247f2a61df5c598",
+    "M5Interface": "e3c3b84404f84ebe6b50978f3e2bee467a6eb1e9806f998898f3031f22f8febe",
+    "M5Ladder": "cded71d6f76507d1e9b566d27e27816c43681f9cc14cb2f92b60baf7c5d17e74",
+    "M5Move": "02447d3a76e8c2b02a8901872313b0498e0f3189785886f462910d8441fd9005",
+    "M5Numbers": "e0773422360e6db7682d61f01315332fca8f1fb090603266dfd1736abc4d6386",
+    "M5Pair": "4666014ee9a3ac135c50967390405d7bcab0b88643fd8de8f4db1f08fab16cf3",
+    "M5Probe": "6ac437ba18c8f70ad20f7f34c696393b2b72ba060f2472b40b67b6491da3c4c6",
+    "M5Proposal": "ec50665065238a00eb34f5116d2eeb21a8601e0765462e3ea71982e0a73fc592",
+    "M5Real": "04d007d1ced07d48da6556ad918ec68e6c0c55a1f515ac7e7e31ee7ef155591a",
+    "M5Scale": "072a83a8a8db756191a2c4a44a43ea804106a434efc0334deba002c0df807597"
+  },
+  "log": "3914a9e6dfeb33a8f47f42b5a31af602897ca00abb01ff7a4050bdb7652c0288"
+}

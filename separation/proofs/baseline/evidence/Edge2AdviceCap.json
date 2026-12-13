@@ -1,0 +1,15 @@
+{
+  "source_sha256": "92695f70206f4d78d3cc935b011c2885e4e7ee8a3640941b72620eed5a666957",
+  "imports": {
+    "Edge2Tree": "179724a8e273c51eb0ee191f6af57ba5c83c134ee7d03fb14c7294a064fa402e"
+  },
+  "object_sha256": "298fccd6cd7c35f5eff4cee55a81669061073b8401212f088165fdca85c1c37b",
+  "log_sha256": "74459ec8cb55de7854323f7159fc53b806ca32d0f78b410dc8cdf6801a708c8a",
+  "axioms": {
+    "Edge2.Advice.truncate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

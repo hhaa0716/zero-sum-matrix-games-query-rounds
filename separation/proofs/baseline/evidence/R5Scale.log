@@ -1,0 +1,2 @@
+'RoundBudget.small_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.big_scale' depends on axioms: [propext, Classical.choice, Quot.sound]

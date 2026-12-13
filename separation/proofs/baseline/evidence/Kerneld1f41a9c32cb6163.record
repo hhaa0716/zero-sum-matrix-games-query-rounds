@@ -1,0 +1,27 @@
+{
+  "group": [
+    "Q5Terminal",
+    "Q5Test",
+    "R5Advance",
+    "R5Affine",
+    "R5Assemble",
+    "R5Average",
+    "R5Block",
+    "R5Calendar",
+    "R5Chain",
+    "R5Constant"
+  ],
+  "keys": {
+    "Q5Terminal": "c4fc1a06d83134b9b53240ade4213d60c777549b2e6423ca95dac256b74c72d6",
+    "Q5Test": "079419342ca22bfd3d933a35f2b6b99e4e91e10b746e9cb7a38fb1fce3a46980",
+    "R5Advance": "8bdb8bf7afd7067dd49f0cd06ab893adf27aaa554b6ab8c270999a0f3ddde007",
+    "R5Affine": "275d70911b43a65259ddb1c22b4b55f696b898bcc8c3d4d689a7119521539434",
+    "R5Assemble": "8990adff618642bbe7b156906fc42bc21f51574ff969cace951161347cd684b7",
+    "R5Average": "fdaac470b2bc13d13ba0d22d76cc0707091010b6980c07fd9e9ca7f363cc2143",
+    "R5Block": "a9e007eb330862c8424a6cc609983214062c91c80befb588c046d4680f07c121",
+    "R5Calendar": "fe835768e38277d15f0fcdd689f7cfa06e5e7444d1b6184b1787a1d98add900f",
+    "R5Chain": "627e4af78bf14319ecc45dc3eda08a80e29a6572e22a3a791ee782c129abceea",
+    "R5Constant": "913bff3dec0fe48f5858c2e92b15e88d767c50d3ce9a2fe6608e12090cb658e0"
+  },
+  "log": "2b3afa0409a46944280458acd58943b0ee5b574167c19d82838ac9a065ceb7ca"
+}

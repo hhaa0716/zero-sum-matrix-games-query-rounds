@@ -1,0 +1,3 @@
+'Review.Can.random' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Can.bind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Can.mono' depends on axioms: [propext, Classical.choice, Quot.sound]

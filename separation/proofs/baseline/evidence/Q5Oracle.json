@@ -1,0 +1,17 @@
+{
+  "source_sha256": "421c052eb1566b8d25a646dd96b187195958bf9c4417b29f7484a82762ae6d97",
+  "imports": {
+    "Q5Amplify": "c3b093f3d63f6013d5d451d8f77b4bf9946a336ac6d168a5889f42fe9b6bb2c9",
+    "Q5Path": "6ca84578d5f323d9f81ef38a57d6bc57033ead2999fecfef3b1c054277c3f007",
+    "W4Main": "77a03dc63ede22c0c26ff5edcdd0b4cab0010761d399655f42ced5aeacebab26"
+  },
+  "object_sha256": "bf65fc83e8bbf53d1a0b5257cd9dda993ab0fc36a1e306a2403bdb92f00ed59a",
+  "log_sha256": "05a8c2f43b3e351996be5909ab0ae5054675419e04b1a24f6bb7e2c88f542748",
+  "axioms": {
+    "Review.full_oracle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

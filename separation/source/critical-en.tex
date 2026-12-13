@@ -1,0 +1,228 @@
+\section{An online bound for the high-accuracy regime}\label{sec:critical}
+
+At $s=\sqrt{\log n/n}$, a bound of order $ns^{-2}\log n$ would
+cost as much as reading the whole matrix. We obtain
+$O(n^2\log\log n/\log n)$ queries by changing how we extract strategies
+from play. Solve one game on the observed rows and another on the
+observed columns. To certify the answer, it suffices to compare against
+the \emph{minimum} reward of a single mixture over all observed vectors.
+This permits $\log(\mathrm e n/T)$ in place of $\log n$ in the online bound.
+
+\begin{theorem}\label{thm:critical}
+For every $n\ge 1$ and $0<s<1$, put $D=s^{-2}\log(1+ns^2)$.
+The joint task on rational matrices in $[0,1]$ can be solved with
+probability at least $3/4$ on every input using $O(nD)$ entry queries
+in $O(D)$ rounds on every path.
+\end{theorem}
+
+We prove the query bound directly. Two copies of the online rule in
+Lemma~\ref{lem:critical-online} choose one row and one column per round.
+Their expected rewards sum to one, while their two benchmarks sum to one
+plus the width of a certificate. Appendix~\ref{sec:batch} reduces the
+number of rounds in the high-accuracy regime.
+
+\Needspace{15\baselineskip}
+\subsection{A minimum-payoff comparator}
+\begin{lemma}\label{lem:critical-online}
+For $1\le T\le n$, there are deterministic choices
+$x_t=x_t(v_1,\ldots,v_{t-1})\in\Delta_n$ such that every sequence
+$v_1,\ldots,v_T\in[0,1]^n$ satisfies
+\begin{equation}\label{eq:critical-online}
+ \sum_{t=1}^T x_t^\top v_t
+ \ \ge\ T\max_{x\in\Delta_n}\min_{1\le t\le T}x^\top v_t
+      -1000\sqrt{T\log(\mathrm e n/T)} .
+\end{equation}
+The proof also gives the following estimate for general filtrations.
+On any finite probability space let $v_t\in[0,1]^n$ be adapted to
+$\mathcal F_t$ and take any version $P_t$ of its law conditional on $\mathcal F_{t-1}$,
+supported on the finite image of $v_t$.
+For random witnesses $x\in\Delta_n$, $w\in[0,1]$ chosen in hindsight
+with $x^\top v_t\ge w$ for all $t$ on every path,
+\begin{equation}\label{eq:kernel}
+ \E\sum_t\int(w-x^\top v)_+\,dP_t(v)\le962\sqrt{T\log(\mathrm e n/T)} .
+\end{equation}
+The witnesses $x,w$ are held fixed inside the integrals. Neither has to be
+measurable before step $t$.
+\end{lemma}
+\begin{proof}
+Write $L=\log(\mathrm e n/T)$ and $H=\sqrt{L/T}$. The case $H\ge1$
+is immediate since each shortfall is at most one. Conditional laws
+on finite spaces are obtained by normalizing on each positive-mass
+atom of the past. All versions agree there. Replacing the law on null
+atoms by any law on the finite image leaves the expectation unchanged.
+First restrict the vector entries to multiples of $1/T$.
+Consider the finite game between a learner choosing a pure action at
+each possible history and an adversary choosing an entire vector
+sequence. Its payoff to the learner is the sum of rewards minus $T$
+times the comparator on the right of \eqref{eq:critical-online}.
+By finite minimax it suffices to respond to each distribution on
+sequences with expected payoff at least $-962\sqrt{TL}$. A mixed strategy over
+the learner's rules can then be averaged at every history to obtain the
+deterministic distributions $x_t$. This averaging works because a fixed
+vector sequence determines the histories independently of the learner.
+
+Fix any law on sequences, and let $P_t$ be the conditional law of
+$v_t$ given its predecessors. Set $\mu_t=\int v\,dP_t(v)$. The
+hindsight pair $x,w$ maximizes the comparator on each path, with
+fixed tie breaking. At each prefix play the posterior mean
+$x_t=\E[x\mid v_1,\ldots,v_{t-1}]$. This response can be sampled as
+a mixture of pure rules. Its expected reward at step $t$ is
+$\E[x_t^\top v_t]=\E[x_t^\top\mu_t]=\E[x^\top\mu_t]$.
+For each path we have
+\begin{equation}\label{eq:critical-deficit}
+ Tw-\sum_t x^\top\mu_t
+ \ \le\ \sum_t\int (w-x^\top v)_+\,dP_t(v).
+\end{equation}
+The difficulty is that $x,w$ can depend on the entire path. The
+observed vectors have no shortfall, yet a fresh draw from $P_t$ may.
+To prove \eqref{eq:kernel} we first bound this discrepancy for a finite
+family simultaneously, then approximate the witnesses \emph{after}
+seeing the path. This argument works for the general filtration and
+arbitrary real vectors in the lemma.
+
+\paragraph{Counting shortfalls at one scale.}
+Take all $j\ge0$ with $h_j=2^jH\le1$. At scale $j$ abbreviate
+$h=h_j$ and let $r=\lceil8(j+1)/h^2\rceil$. Consider each empirical
+distribution $y$ of $r$ action labels and each multiple $z$ of $h/8$
+in $[0,1]$. Counting multisets of labels instead of ordered samples will
+give the dependence on $n/T$. For each fixed pair put
+\[
+ I_t=\ind\{y^\top v_t<z-h/2\},\qquad
+ p_t=P_t\{v:y^\top v<z-h/2\}.
+\]
+Writing $a=1-\exp(-1)$ gives
+$\E[\exp(a p_t-I_t)\mid\mathcal F_{t-1}]
+=\exp(a p_t)(1-a p_t)\le1$.
+Let $D_j$ be the maximum of $a\sum_t p_t-\sum_t I_t$ over these pairs.
+Iterating the conditional bound, summing the exponentials and applying
+Jensen's inequality gives
+\begin{equation}\label{eq:critical-count}
+ \E D_j\le\log\!\left(\binom{n+r-1}{r}\frac9h\right)
+ \le 40(j+1)^2 L/h^2 .
+\end{equation}
+Indeed the logarithm of the multiset count is at most
+$r\log(\mathrm e(1+n/r))$, where $r\le9(j+1)/h^2$ and
+$\log(\mathrm e(1+n/r))\le\log(\mathrm e(1+nh^2))\le 4(j+1)L$
+since $nh^2=(n/T)L4^j$. Also $\log(9/h)\le3/h^2$.
+
+Now fix the path and a feasible $x,w$. Round $w$ down to a grid
+point $z$ and draw $r$ independent labels from $x$ to form $y$.
+This last randomization is only for the proof. Since $x^\top v_t\ge w$,
+Hoeffding's inequality gives $\E_y I_t\le\exp(-rh^2/2)$.
+For any vector with $x^\top v\le w-h$, the distance from this mean
+to $z-h/2$ is at least $3h/8$. Hence
+\[
+ \Pr_y\{y^\top v<z-h/2\}\ge 1-\exp(-rh^2/4).
+\]
+Averaging the defining inequality for $D_j$ over $y$ and using
+$a(1-\exp(-2))>1/2$ yields the pathwise bound
+\begin{equation}\label{eq:critical-tail}
+ \sum_t P_t\{v:x^\top v\le w-h_j\}
+ \le 2D_j+2T\exp(-4(j+1)).
+\end{equation}
+The maximum defining $D_j$ precedes this rounding argument. This is
+why the witnesses $x,w$ can depend on future observations.
+
+\paragraph{Summing the scales.}
+For $u\in[0,1]$ we have
+$u\le H+\sum_j h_j\ind\{u\ge h_j\}$.
+Apply this to the integrands in \eqref{eq:critical-deficit}, using
+\eqref{eq:critical-tail} and then \eqref{eq:critical-count}. The expected
+right side of \eqref{eq:critical-deficit} is at most
+\[
+ TH+80\frac{L}{H}\sum_{j\ge0}(j+1)^2 2^{-j}
+    +2TH\sum_{j\ge0}2^j\exp(-4(j+1))\le 962TH .
+\]
+Here $L/H=TH$ and the first series sums to $12$. This proves
+\eqref{eq:kernel}. Returning to the prefix filtration and taking expectations in
+\eqref{eq:critical-deficit}, minimax gives the claimed guarantee
+on the grid with constant $962$. For general vectors feed the learner
+entries rounded down to multiples of $1/T$. This lowers the comparator
+by at most $1/T$ and the actual rewards dominate the rounded ones.
+The additive loss of $1$ is absorbed by \eqref{eq:critical-online}.
+
+\paragraph{Finite linear program.}
+Let $M=(T+1)^{nT}$ be the number of grid sequences. Introduce a
+distribution $p_{t,V}$ for each time $t$ and grid sequence $V$, with
+$p_{t,V}=p_{t,W}$ whenever $V,W$ agree strictly before $t$. For each
+$V$ impose
+\[
+ \sum_t p_{t,V}^{\top}v_t\ \ge\
+ T\max_{x\in\Delta_n}\min_t x^\top v_t-b .
+\]
+At fixed $b$ there are $nTM$ scalar variables and $O(nTM^2)$ linear
+constraints, including the simplex conditions. Feasibility at
+$b=963\sqrt{TL}$ follows from the grid bound. Downward rounding
+then gives error at most $964\sqrt{TL}$ on arbitrary vectors.
+To find such a table, minimize the common slack $b$ as one additional variable.
+Compute each grid comparator by a separate rational linear
+program in $n+1$ variables. The resulting master program has rational
+data and an optimal vertex, since one may restrict $b$ to $[-T,T]$.
+It therefore gives a rational table without evaluating the logarithm.
+The size $(T+1)^{O(nT)}$ is exponential in the horizon.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\subsection{One row and one column per round}\label{sec:one-step}
+
+\paragraph{A certificate from two lists.}
+For an input $A_0$ and a positive integer $J$, let
+$A=\lfloor JA_0\rfloor/J$ entrywise. Suppose we have the grid rows and
+columns played at steps $t=1,\ldots,T$, with labels $I_t,J_t$. Define
+\[
+ v_C=\max_{x\in\Delta_n}\min_t x^\top A_{\cdot J_t},\qquad
+ v_R=\min_{y\in\Delta_n}\max_t A_{I_t\cdot}y .
+\]
+By minimax the dual weights on the row list in the second game
+give a row strategy securing $v_R$ against every column. The dual
+weights on the column list in the first give a column strategy bounding
+every row payoff above by $v_C$. Sum the weights of repeated labels. Thus
+$v_R\le\val(A)\le v_C$. Since $A\le A_0\le A+1/J$ entrywise,
+the same strategies certify $[v_R-1/J,v_C+1/J]$ on the input.
+Its midpoint is unchanged. If $v_C-v_R+2/J\le s$, the full gap
+is at most $s$ and the midpoint error at most $s/2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:critical}]
+Set $T=\lceil10^{11}D\rceil$. Concavity gives
+$D\ge\log(1+n)\ge1/2$, so $T\le(10^{11}+2)D$.
+If $T\ge n$, one batch of $n^2$ reads solves the game exactly.
+
+Suppose $T<n$. Choose an integer $J>4/s$ and round each reply as above.
+Use two copies of the deterministic rule in Lemma~\ref{lem:critical-online}.
+At step $t$, each uses its own strict prefix of reward vectors to choose
+a distribution, respectively $x_t,y_t$. Independently given the past, draw
+$I_t\sim x_t$ and $J_t\sim y_t$. Read the indicated row and column in
+one batch and feed the following vectors to the two rules.
+\[
+ v_t^{\rm r}=A_{\cdot J_t},\qquad
+ v_t^{\rm c}=\mathbf1-A_{I_t\cdot}^{\top}.
+\]
+To select each distribution, the rule rounds the past vectors down
+to the $1/T$ grid of its linear program. Keep the $1/J$ grid for the
+two lists and the analysis. The table is rational and finite, so
+independent draws for both sides at every prefix fit on a finite private
+tape. Return the dual strategies and midpoint from the lists.
+
+Write $L=\log(\mathrm e n/T)$. On every realized path the two
+comparators in \eqref{eq:critical-online} equal $v_C$ and $1-v_R$.
+Adding the two inequalities gives
+\[
+ \sum_{t=1}^T \bigl(x_t^\top v_t^{\rm r}+y_t^\top v_t^{\rm c}\bigr)
+ \ge T(1+v_C-v_R)-2000\sqrt{TL}.
+\]
+For a fixed input, conditional on the past, the two rewards in each summand
+have means $x_t^\top A y_t$ and $1-x_t^\top A y_t$. Consequently
+\[
+ 0\le\E(v_C-v_R)\le2000\sqrt{L/T}.
+\]
+Here $x=ns^2>1$, since otherwise $\log(1+x)\ge x/2$ would give $T\ge n$.
+Thus $Ts^2\ge10^{11}\log(1+x)>1$, so $n/T\le x$ and $L\le3\log(1+x)$.
+Markov's inequality for the nonnegative width gives
+\[
+ \Pr\{v_C-v_R>s/2\}
+ \le4000\sqrt{L/(Ts^2)}\le4000\sqrt{3/10^{11}}<1/4 .
+\]
+On the complementary event the certified width on the input is at most
+$s/2+2/J<s$. Caching keeps the number of distinct reads at most
+$\min\{n^2,2nT\}$ in at most $T$ batches on every path.
+\end{proof}

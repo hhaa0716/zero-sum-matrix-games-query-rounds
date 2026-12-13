@@ -1,0 +1,27 @@
+{
+  "source_sha256": "66c51b7783344e6ed9aadee9e8cec1634c4f95f74a964c3ded6857a0c84715b5",
+  "imports": {
+    "S3End": "832704660dcfcded6187c9591e351ee0972c7bc322c3b9a91d8158b975178565",
+    "S4Base": "ef1c1a35b0c7111bc2487b949241dc3f3e2bd7222767ffd43afbb7578af3a727",
+    "Z3Terminal": "f7e4bac3543406439f21b75d295b46f31ecdd08d202944a34d15b9916a36d9f5"
+  },
+  "object_sha256": "e89b6dc1e0a01ad2cb34613953e3ba05c66e6898b4f2c5efeeb3527c6e73efb8",
+  "log_sha256": "089672d97b2f67b0236a8229f61078ad39d45dda3bdbfb2e3d5e068735c300a6",
+  "axioms": {
+    "Thin.FullTree.script": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.FullTree.common": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.FullTree.solve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

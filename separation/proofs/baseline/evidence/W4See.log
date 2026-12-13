@@ -1,0 +1,3 @@
+'Thin.light.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.partialView.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.partialView.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]

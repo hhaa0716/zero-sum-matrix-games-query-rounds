@@ -1,0 +1,15 @@
+{
+  "source_sha256": "204502f62017b26cb033e34e55227c5575bdd31056f4cb1a3633e6113625d456",
+  "imports": {
+    "Edge2StairDepth": "e1fa6194fcd8e8f82810a45ccc3f8c5aad18d53514bcbba856aa5329a4e0a491"
+  },
+  "object_sha256": "80af6d47c6433730c5ca45bc7ac6f16ba3dd4562ae219d72bd7b911d5a275329",
+  "log_sha256": "b0aa7e38b3b693d9eaa7335a3d12aa2ec68b11f39cc7e48e8500385baf09ffd2",
+  "axioms": {
+    "Edge2.Coarse.Stair.Boundary.sizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

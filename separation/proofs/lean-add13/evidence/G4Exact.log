@@ -1,0 +1,4 @@
+'Review.Manuscript.Observed.path_compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Manuscript.Observed.negative_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Manuscript.Observed.exact_algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Manuscript.Observed.exact_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,33 @@
+def Review.Scan.OpenRule.atPrefix : {n K : ℕ} → Team n → Team n → Board n → ℕ → Page n K → Prop :=
+fun {n K} D u A t x => ↑(#u) + ↑(#(tagged D x)) ≤ 32 * ↑(limit n) / log ↑n ∧ ∀ i ∈ D, tally A x.F i 0 t < 8
+def Review.Scan.OpenRule.prefixRisk : {n K N T : ℕ} →
+  {W : ℝ} →
+    [inst : NeZero n] →
+      {Y : Type} → chooser n T K N → External Y n T K W → Team n → Team n → Board n → ℕ → ℕ → Page n K → Y → Prop → ℝ :=
+fun {n K N T} {W} [NeZero n] {Y} C R D u A x x_1 x_2 x_3 x_4 =>
+  Nat.brecOn (motive := fun x => ℕ → Page n K → Y → Prop → ℝ) x (prefixRisk._f C R D u A) x_1 x_2 x_3 x_4
+Review.Scan.OpenRule.lemma7_prefixes {α : ℝ} (hu : α < 1 / 2) :
+  ∀ᶠ (n : ℕ) in atTop,
+    ∀ [inst : NeZero n] (s : ℝ),
+      ↑n ^ (-α) ≤ s →
+        s < 1 →
+          let T := time s;
+          have W := Fine.W n T;
+          let K := Engine.size n T;
+          have m := ⌈quota n⌉₊;
+          ∃ C,
+            ∀ (D init : Team n),
+              #init ≤ 2 * ⌈↑n ^ (1 - (1 / 2 - α) / 2)⌉₊ →
+                ↑T * (↑(samples W T) * ↑(#D)) ≤ 257 * ↑(#D) * ↑T ^ 2 * log W ∧
+                  ∀ (A : Board n),
+                    (∀ (c : Cell n), A c ∈ Set.Icc 0 1) →
+                      ∀ (Ω Y : Type) [inst_1 : Fintype Ω] (μ : Ω → ℝ),
+                        Prob μ →
+                          ∀ (R : Ω → External Y n T K W) (y : Ω → (Fin m → Label n) → Y),
+                            (E μ fun w =>
+                                E (tuple m (lawLabel n)) fun b =>
+                                  prefixRisk C (R w) D (addSeed init b) A T 0 (fresh (addSeed init b) K) (y w b) True) ≤
+                              4100 / log ↑n
+'Review.Scan.OpenRule.lemma7_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.through.prev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.prefixRisk_le' depends on axioms: [propext, Classical.choice, Quot.sound]

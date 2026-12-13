@@ -1,0 +1,15 @@
+{
+  "source_sha256": "8daa06077732847e7e6143ac288938da61965f0d2118501bbbc87581e003a48c",
+  "imports": {
+    "J5Rename": "705d999ebb74543f53d0526e1d46b166a9dd433aa3f5659e2cebe31ae660d041"
+  },
+  "object_sha256": "4efd48073bef6adeec611584e61c8c520da6ef60459e8ae1a60aa52a5c2a4f4a",
+  "log_sha256": "9bca4793923e9400310dd5655655d00b2e8ca02db4f3b078523b8264f185e09a",
+  "axioms": {
+    "Review.Engine.Paired.ready": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

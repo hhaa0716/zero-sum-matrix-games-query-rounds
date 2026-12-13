@@ -1,0 +1,22 @@
+{
+  "source_sha256": "e1d03bef41545faf3e8f8cc503ad754effa2dcb543dfa956bae91cedbb471f19",
+  "imports": {
+    "E3Paper": "d023109b7ce39bbeb16a5d1c7f791e4fd7901bcefc16899963bc66a893a53884",
+    "Edge2CoarseCoins": "80f7c4449bc0074bc478f47f14b3fc706921166a25a8970c3bed60c3e4ada854",
+    "Edge2CoarseSpread": "70c9c3bddaea2bf5e38fd5dbdb33e94211070dd2e936e134187b05d25cae119e"
+  },
+  "object_sha256": "cf1624242a7da677e644485551efe77ee73623440aa2f357b4869dd6ab289bd2",
+  "log_sha256": "7a7b7ddfe68619b06a058e73d0b71b1afb8f550977ffc092d1f0204f0337ff19",
+  "axioms": {
+    "Edge2.Coarse.enough": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.finite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "source_sha256": "895c29d9ab881206bab306ba927ff1133f6cc44b32430ee05f3c7ad138785ddd",
+  "imports": {
+    "Edge2Reward": "643d9d886970e2aed9cf3cab1c6c6ffaf541629d55d7e82d0f7e560cee04dcb1",
+    "R5PublicModel": "330d3a4ab8a5c189b17bc425820039c8bc0f12dc77dbf03f5431a1261b6ed950",
+    "RoundTheorems": "1873754f264d3e0cf8734d24fe0f1938d9e43bd08f7e4defae91a9f3e5697e6d"
+  },
+  "object_sha256": "40359b64dc034348aaee2d730eb24b6714dea149e03289c4a51febc7a59f24fd",
+  "log_sha256": "66e743bfcbc7fb910059a065b092336f839b7a5d409dd6659ac1e1d5015bfb50",
+  "axioms": {
+    "PublicRounds.observed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.ignore": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

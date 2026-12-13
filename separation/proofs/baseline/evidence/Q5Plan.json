@@ -1,0 +1,25 @@
+{
+  "source_sha256": "b627db82f4870ff8ce9a76f8e80d3a2fda6a8b252ffb0075d8d38d77c98ebd80",
+  "imports": {
+    "S4Append": "e4009c0dc041a31ca6eb492460770bec850a7f3949df3d60d14bd2eb5332066c"
+  },
+  "object_sha256": "e309853b620d76c2512188b8026070c6b5fb23d0e8acb3ae5cafdb449bc6cac6",
+  "log_sha256": "282c669851b7976a1d9df5d18e868f2444b1613718debf8a6ffe80b3ae28a75b",
+  "axioms": {
+    "Review.Can.random": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Can.bind": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Can.mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

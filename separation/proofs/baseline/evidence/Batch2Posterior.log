@@ -1,0 +1,4 @@
+'Batch2.of_fibres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.entropy_step' depends on axioms: [propext, Classical.choice, Quot.sound]

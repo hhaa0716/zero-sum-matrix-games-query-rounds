@@ -1,0 +1,25 @@
+{
+  "source_sha256": "8c52987656e7acbdb37a5bc93051265a6da2493b93d51f1cdfa7a2433a7000fb",
+  "imports": {
+    "T4Pair": "19aa32d836fa7c3875f6ebce1ffccb5a8b8454fdfdb55f4005772e3fee0f1ac8"
+  },
+  "object_sha256": "4c1056b6d8703aad2e7bd5cc0f856ca08af22b787ac845dee5f5f2cded650c18",
+  "log_sha256": "c6d55e7413deb2999e6d71dc9fc1ee0376733c9d9d2827f53beba3c3eece4995",
+  "axioms": {
+    "Bandit.forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.finish": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

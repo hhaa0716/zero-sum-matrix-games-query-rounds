@@ -1,0 +1,21 @@
+{
+  "source_sha256": "08406a94b00bec57d4cb472eef671c78f0193390ebee6967c052219e210c023d",
+  "imports": {
+    "B6Polynomial": "b9a72b57ae3d930e2d84ce7a3360afd0329e1b93a4c929881405c6b6b4bea9a8",
+    "U3Choice": "647e85df018a8862764bfbdd99f0484e1ff1460577ba714afb9b20ef081bfa6e"
+  },
+  "object_sha256": "4a3b553b87bbf0ba249e3d1b326ff1d3a69df9b23224926b8d6967b6f87d505e",
+  "log_sha256": "dbf7df484a563551ce6b58a8055a9ec8f511d168da18bd98c817b6f18f583543",
+  "axioms": {
+    "Thin.unified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.fixed_rate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

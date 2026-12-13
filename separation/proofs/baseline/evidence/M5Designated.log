@@ -1,0 +1,3 @@
+'Review.Scan.seeded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.full' depends on axioms: [propext, Classical.choice, Quot.sound]

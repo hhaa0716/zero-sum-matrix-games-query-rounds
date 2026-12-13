@@ -1,0 +1,115 @@
+\subsection{When do more queries buy fewer rounds?}\label{sec:trade}
+
+Fix $0<s<1/2$. With a sufficiently large constant times its own
+optimal query cost, estimation needs $\Theta_s(\log^* n)$ rounds
+(Theorem~\ref{thm:rounds}), while the joint task takes only
+$\Theta(1/s)$ rounds. The budgets here are \emph{different}.
+At a common budget an estimator may simply use the joint algorithm.
+
+Fix a task $\tau$ and input class. For fixed $s,a$, let $B_{a,\tau}(s)$
+be the least integer round cap valid for every input and tape in every
+dimension under a worst-input expected budget $n^{1+a+o(1)}$.
+One family must meet $n^{1+a+\eta}$ eventually for every $\eta>0$.
+Thus $a=0$ permits superlinear costs. An early stop can be padded to
+the cap by empty batches, preserving both output and paid addresses.
+Conversely, a fixed-length rule stops at its prescribed cap.
+All round lower bounds below apply to binary inputs. Unless indicated otherwise, round upper bounds are for rational inputs.
+The algorithms for Theorems~\ref{thm:curve} and~\ref{thm:window} solve the joint task.
+
+\begin{roundthm}[Query exponent and adaptivity]\label{thm:curve}
+For $0<s<1$, $0\le a<1$ and each of the three tasks,
+\[
+ B_{a,\tau}(s)=\Theta\!\left(\frac{1}{\sqrt{s\max\{s,a\}}}\right)
+\]
+with absolute comparison constants. For $s\le s_0<1/2$, the same order is
+necessary even for a column strategy alone under the public promise
+of Section~\ref{sec:advice}. Fix $K$ from $s_0$ before choosing
+the balanced partitions, $s$ or $a$. The constants depend only on $s_0$
+and the cap applies in every dimension $n\ge K$.
+\end{roundthm}
+
+Thus at $s=1/k^2$ a near-linear budget takes order $k^2$ rounds,
+whereas $a=1/k$ gives order $k^{3/2}$ for fixed $k\ge2$.
+The transition has two sources. Small samples buy complete lines
+and larger ones buy only their intersections. A potential bounds
+how often a strategy chosen after a batch escapes these samples.
+Conversely, the number of symbols hidden in a block limits how far
+a batch can look ahead, while the value gap limits how many blocks
+can be linked. Appendix~\ref{app:curve} proves both directions.
+The public-promise reduction is in Section~\ref{sec:public-rounds}.
+
+\begin{roundthm}[A narrow interval for the round count]\label{thm:window}
+Let $r=\lceil1/s\rceil-1$ for fixed $0<s<1$. For $0\le a<1/r$,
+\[
+                  2r\le B_{a,\tau}(s)\le 2r+5 .
+\]
+If $1/s$ is not integral, the upper bound improves to $2r+3$.
+The same intervals hold for the least round cap under budget
+$O_s(n\log(2n))$. Thus $sB_{a,\tau}(s)\to2$ uniformly for $0\le a\le s$
+as $s\downarrow0$, with the dimension asymptotics taken first.
+\end{roundthm}
+
+For every $n$ and $0<\gamma\le1$, Appendix~\ref{app:endpoint}
+uses $2\lceil(1+\gamma)/s\rceil+1$ rounds and
+$O(n\gamma^{-2}s^{-2}\log(2n))$ queries. Protecting played actions
+and threshold witnesses permits deletion of other initial samples.
+This controls the expected area of the adaptive rectangle. The
+converse uses nested sets of columns. Charging an address only to
+the layers where its answer can differ also gives a bound when
+$s$ varies with $n$.
+
+\Needspace{15\baselineskip}
+\begin{roundthm}[A uniform round bound at a specified budget]\label{thm:bridge}
+Write $R_\tau(n,s,nq)$ for the least round cap on all inputs and tapes
+at worst-input expected cost at most $nq$. Put $a=\log q/\log n$.
+There is an absolute $C\ge1$ such that for all sufficiently large $n$,
+uniformly over
+\[
+ \frac{2\log\log n}{\log n}\le s<\frac12,\qquad
+ C f_\tau(n,s)\le q\le ns^2/1000,\quad
+ f_\tau(n,s)=
+ \begin{cases}
+ s^{-2}&\text{value},\\
+ F(n,s)&\text{strategies or joint},
+ \end{cases}
+\]
+the minimum is attained and on either input class
+\begin{equation}\label{eq:frontier}
+ R_\tau(n,s,nq)=\Theta\!\left(
+ \frac{1+\log^* n-\log^*q}{\sqrt{s\max\{s,a\}}}\right).
+\end{equation}
+The constants are absolute. An algorithm attaining this order respects
+the budget on every path. It need not attain the exact minimum under
+the expected budget.
+\end{roundthm}
+
+The numerator accounts for the cost of finding rare rows at a tight
+budget. The denominator measures how far one batch can see.
+For $a\ge s$, the numerator is bounded. Below that transition the
+bound is a product. The lower bound hides one noisy search inside
+each layer of a nested construction. For the matching upper bound,
+we let long reviews continue across stages while short tests monitor
+new gains. The constant $1/1000$ leaves room below a full read.
+
+\paragraph{Separation at the optimal order of rounds.}
+Fix an integer $j\ge3$ and an endpoint $0<s_0<1/2$.
+Uniformly for $2\log\log n/\log n\le s\le s_0$ and sufficiently
+large fixed $C_j,C$, the following budgets suffice,
+with optimal round order $\Theta_j(1/s)$ in each row:
+\[
+\begin{array}{@{}ll@{}}
+ \text{value} & C_j n s^{-2}\log^{(j)} n\\
+ \text{strategies or joint output} & C n s^{-2}\log\log n .
+\end{array}
+\]
+The first budget cannot supply even a column strategy with
+$\max_i(Ay)_i\le v+s$, regardless of the number of rounds. If $s\to0$, each budget requires at least $(2-o(1))/s$
+rounds for its indicated task. At $s\log n\ge3\log\log n$ with
+$s\to0$, all three tasks have optimal round count $(2+o(1))/s$
+at budget $C'ns^{-2}\log n\log\log n$ for each fixed $C'\ge1$.
+
+The first row can save any fixed number of iterated logarithms in
+queries while retaining the optimal order of rounds. It need not
+minimize value queries. Section~\ref{sec:diagonal} proves this result
+and bounds the extra rounds at smaller budgets. The leading constant
+at the optimal strategy price remains open.

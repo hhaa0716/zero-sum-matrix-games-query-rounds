@@ -1,0 +1,17 @@
+{
+  "source_sha256": "dea5cfae8f740bbe583b06e3962e84db2f18014d9eeac3fc0f56a3aa341d328d",
+  "imports": {
+    "S3Cancel": "9fe5bd44dc98c007789dc5b0aa3ec4830573a917c375a5136225b079f6b23d1a",
+    "W4Data": "521fc9a14b1c836ba713238b7bffff268d8eb45a5f7b4e9dd25e54313332cbbb",
+    "Z3Moment": "fbf810968f9ebad79514ce26d72cec29f72671031e1dce08f9c5be801632d6ee"
+  },
+  "object_sha256": "0e22c6100508a35663977ac5eeb786bdeb02f34af07efa608d439d138366baef",
+  "log_sha256": "e13a633f36ca98bc2ce86ad80faa14f67bab478e6a3e6cba784110daeeac94a1",
+  "axioms": {
+    "Thin.BlockParam.g_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "source_sha256": "f413cf142f4e268549f222f6bc7903cfd6811fb28ae7ea2be8ed07e8eef57621",
+  "imports": {
+    "B6Time": "aa036e27f26e3ecdf51e6cfdc47c9a70a16455c8c61003b15a9b6771ee3e4840"
+  },
+  "object_sha256": "dec41835076a3f7f95baf618b67cb6a165ccb7c4798bbdf3cdbe836ac2ef9518",
+  "log_sha256": "00b4d458ffc8bf4cdcfac1c098d09622bfb95ebcf17bc8119fcd28f33a873d5d",
+  "axioms": {
+    "Complexity.blockChoice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.params": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

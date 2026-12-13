@@ -1,0 +1,9 @@
+{
+  "source": "9ea8f689ea162775c6ffe00c827b71e64075faffdf4f1bf7214ce710fd0273e3",
+  "imports": {
+    "RatioMaximum": "189a4180d1819451efaa272eb4ef7cdff5a2469aae2d7509aa316f72934def80",
+    "Sharp20": "e1302e79b2d474beedab94d54104f870c48935e6dc1058b040fb4d4e8fd29767"
+  },
+  "object": "e2abcef360a88ba3e5a3f27b6d9b11ad1f18f6fc60b57e63266019a3f8990a2d",
+  "output": "8325c9e58b95700cf2c51459afefbef15f8bf5ced135c803b3cb160e3c159106"
+}

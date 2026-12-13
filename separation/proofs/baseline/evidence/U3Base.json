@@ -1,0 +1,25 @@
+{
+  "source_sha256": "76a40a26b31f9ca97eb46d2ff8915613521a1064502a655a0b082bc24e24ced9",
+  "imports": {
+    "T4Upper": "47fe74095471a5f4c6d21614f7da192874ff2d3acc78604a4bb27fdd7df325e1"
+  },
+  "object_sha256": "cb293c4a542b3d73b3b500b36aa66dda85f6ce2184c3277509b8c3c6b5cc7c3a",
+  "log_sha256": "1bff12dabff587cb4177f767c559424a366a5b662d162d5da8ce279b6dae222f",
+  "axioms": {
+    "Thin.w_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.hot_next": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.seen_next": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "source_sha256": "a3b5cbb39358e7fa7191dddd76b88e5ee183dbf2e7c5f74161029b8abf21a400",
+  "imports": {
+    "V2Hybrid": "e0093f1f8bf9c555e3733323ad1c840cf89dd1ac56953157ee68875e7a1af1a1",
+    "V2Lines": "8cd7cdc1ceedc398d8888ce98c00891a2a77a7e9b24c0f9fcf8514f6bcaa48a4",
+    "V2Rule": "00058d1218e7ff39cf4ba298356cecc27535add2b31156b5d207f0870d3e1fc6"
+  },
+  "object_sha256": "4ad981b39696410c954bbd55f4b8fa6f50a1f4b20f41225e4a73c4bb33335476",
+  "log_sha256": "f5412ba01e4e5df5931d8cbbf555360f285c9785432a43be0a3efc4b7fd009e5",
+  "axioms": {
+    "Matched.lowValue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.highValue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.weakFixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.strongFixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

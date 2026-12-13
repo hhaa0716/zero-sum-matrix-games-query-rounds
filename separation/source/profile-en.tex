@@ -1,0 +1,235 @@
+\section{Estimating a game when two restrictions preserve its value}\label{app:profile}
+
+We give a one-batch upper bound at the square-root scale for a class
+of deterministic inputs. Its matching lower bound allows arbitrary
+adaptivity. We first prove a sampling result with no game assumptions.
+
+\paragraph{Reading a distribution from a few full columns.}
+Let $B\in[-1,1]^{n\times n}$ have operator norm at most $K\sqrt n$,
+and put $z_i=n^{-1/2}\sum_j B_{ij}$. For fixed $K,\epsilon>0$,
+$O_{K,\epsilon}(n/\log n)$ uniformly sampled full columns suffice
+to estimate
+\[
+ n^{-1}\sum_i f(z_i)
+\]
+to error $\epsilon$ simultaneously for all $1$-Lipschitz $f$ with
+$f(0)=0$, with probability $1-o(1)$.
+The observation needed at a sampled column may itself be any known
+function of the corresponding input column.
+
+Indeed, $n^{-1}\sum_i z_i^2\le K^2$. On $[-R,R]$ extend each test
+to a continuous periodic function on $[-2R,2R]$ by interpolating
+linearly to zero at both ends. This costs at most $2K^2/R$ in the
+average by the second moment bound. Taking $R$ large, uniformly
+approximate the extensions by trigonometric polynomials of fixed
+degree with uniformly bounded coefficients. For example, convolve on
+the circle with the normalized kernel $(1+\cos(\pi t/(2R)))^d$.
+Its mass outside each fixed neighborhood of zero goes to zero
+geometrically by comparison with a smaller neighborhood. The common
+Lipschitz bound gives uniform approximation.
+
+For each of these finitely many frequencies $\omega$, draw the same
+$m=\lceil Cn/\log n\rceil$ independent uniform columns $J_k$. Use
+\[
+ Z_\omega=\frac1n\sum_i\prod_{k=1}^m
+ \left(1+\mathrm i\omega\sqrt n B_{iJ_k}/m\right),\qquad
+ H=\exp(\omega^2 n/(2m))\le n^{1/8}
+\]
+for sufficiently large fixed $C$. Each product has modulus at most
+$H$. Its mean is $(1+\mathrm i\omega z_i/m)^m$.
+Telescoping against $\exp(\mathrm i\omega z_i)$ bounds the bias of
+$Z_\omega$ by $H\omega^2 K^2/(2m)$.
+
+For the variance let $u$ be the vector of products omitting draw $k$.
+Conditionally on the other draws, the variance in this draw is at most
+\[
+ \frac{\omega^2 n}{m^2 n^2}\,\frac{\|B^\top u\|_2^2}{n}
+ \le \frac{\omega^2K^2H^2}{m^2}.
+\]
+Summing over $k$ bounds the variance by $o(1)$ by the Efron--Stein
+inequality applied to both real components. Replacing the Fourier
+averages by these estimates proves the assertion. In particular
+the samples can be shared across all rows, even with deterministic
+dependence among their entries.
+
+\paragraph{A capped game and a column rule.}
+Let $A$ be an $n\times n$ game and $s=n^{-1/2}$. Suppose that
+the sign-scaled matrix $(2A_{ij}-1)_{ij}$ has operator norm at most
+$K\sqrt n$. A public rule applied separately to each whole column
+gives weights $w_j\in[0,1]$ with $W=\sum_jw_j\ge cn$.
+Put $y=w/W$. The rule is known, but the weights can depend on the
+unknown entries.
+For an integer $cn\le k\le n$ set
+\[
+ X_k=\{x\in\Delta_n:\|x\|_\infty\le1/k\},\qquad
+ v_k=\max_{x\in X_k}\min_j (x^\top A)_j,\qquad
+ u_k=\max_{x\in X_k}x^\top Ay.
+\]
+Writing $v=\val(A)$, assume
+\[
+ 0\le v-v_k\le s/8,\qquad 0\le u_k-v_k\le s/8 .
+\]
+Thus limiting row masses costs little, and in this capped game the
+column rule is nearly optimal. We seek the original value to
+error $s/2$ on every input satisfying these promises.
+For fixed $c,K>0$ one batch of $O_{c,K}(n^2/\log n)$ reads suffices.
+For some fixed constants and a rule that thresholds unpadded column
+averages the matching $\Omega(n^2/\log n)$ lower bound holds on binary
+games, even with unlimited adaptivity.
+
+\paragraph{Upper bound.}
+Use $B_{ij}=(2A_{ij}-1)w_j$, which satisfies the same norm bound,
+and $\rho=W/n$. Ordinary maximization with the mass cap takes the
+mean of the $k$ largest row payoffs. Consequently
+\[
+ u_k=\frac12+\frac1{2\rho\sqrt n}
+ \inf_{t\in\R}\left(t+\frac1k\sum_i(z_i-t)_+\right).
+\]
+A minimizing threshold is the $k$th largest $z_i$. Subtract the
+known value at zero from each hinge and use the sampling result
+with $\epsilon\le c^2/8$. Since $n/k\le1/c$, the infimum is estimated
+to error $c/8$. A finite grid adding at most $c/8$ suffices by the
+common Lipschitz bound in $t$ and $|z_i|\le\sqrt n$. The infimum has
+magnitude at most $K/c$ by the second moment bound. Thus estimating
+$\rho$ by the sampled mean of the weights clipped below at $c$
+costs $o(s)$ in the result with probability $1-o(1)$.
+Now use $|u_k-v|\le s/8$. Read bounded dimensions in full.
+
+\paragraph{Lower bound on ordinary binary inputs.}
+Use the two unconditioned laws of Appendix~\ref{sec:centered},
+with $x\ge X_0$ fixed. Put
+\[
+ d=\lceil22x\rceil,\quad m=\lfloor n/(2d)\rfloor,\quad
+ S=\sqrt{x/m},\quad D=\log(2+x),\quad \theta=10^6D/x,\quad p=e^{-D/10}.
+\]
+Use a core game of dimension $m$ at tolerance $S$. Define
+$u_+=1/2$, $u_-=1/2-4S$ and $\delta=1/6$.
+We first localize its value under law $\sigma$ to
+$[u_\sigma-\delta S,u_\sigma+\delta S]$, with the lower endpoint
+secured by a spread row mixture.
+
+For clarity, the multiset argument of Appendix~\ref{sec:centered}
+works at tolerance $S/7$ for independently selected rows of probability
+at least $\theta$, with conditional bit means in $[q,3/4]$ for any
+$q\in[1/4,3/4]$. The fourth moment proof of the $1/24$ bound uses
+only variance at least $3/16$. Use $\lceil4704/S^2\rceil$ samples.
+The exponential bound per selected row is at most $e^{-1/64}$ since
+$1/96-(1-e^{-1})/24<-1/64$. Thus the probability of a bad multiset
+is at most
+\[
+ \exp(5000D/S^2-m\theta/128)\le\exp(-m\theta/400).
+\]
+Here the first term in the exponent bounds the log multiset count.
+On success, if $L$ rows were selected, they secure $q-S/7$ even
+with each mass at most $1/\lfloor L/96\rfloor$ when $L\ge200$.
+Otherwise some column mixture holds the average on every subset
+of $\lfloor L/96\rfloor$ selected rows below $q-S/7$, by minimax.
+Some empirical sample has sum of squared errors over these rows
+at most $L(S/7)^2/384$ by the variance bound. By Cauchy--Schwarz
+fewer than $\lfloor L/96\rfloor$ rows then reach $q$, contradicting
+the multiset guarantee.
+
+In the strong law select rows of parameter zero, in the weak law
+those of parameter $-8S$. Both have probability at least $p$.
+Indeed the interpolation identity in that appendix is exact up
+to one less than the number of distinct nodes. Applying it to
+each Lagrange basis polynomial gives the ordinary product formula.
+At the inner endpoint $-8$ every other inner node contributes a
+factor greater than one, as does each outer pair. Thus before
+normalization the positive weight at this endpoint is at least one.
+With probability $1-o(1)$, $L\ge pm/2$ and the
+preceding bound applies with $q=u_\sigma$.
+
+For the upper endpoint only, keep the latent variables unchanged
+and use $-8S$ in place of $b_i$ in the conditional bit means when
+$|b_i|>16S$.
+The joint relative entropy from the original law to this comparison
+law is at most $8m x^{-3}$ by the twelfth moment and the bit entropy
+bound in Appendix~\ref{sec:centered}. In the strong law the unmarked
+columns now have means at most $1/2+8S\theta/(1-\theta)$.
+In the weak law the marked columns have means at most $1/2-4S$.
+Since $8\theta/(1-\theta)<1/42$, applying the multiset argument
+to the transposed complement and grouping the entropy by failure
+bounds the original failure probability by
+$400(8mx^{-3}+\log 2)/(m\theta)<1/100$.
+
+\paragraph{Scaling without revealing the core.}
+Use $d$ diagonal blocks, each the same core with every row and column
+doubled. For all off-diagonal blocks use the binary matrix of signs
+\[
+ \begin{pmatrix}H&-H\\-H&H\end{pmatrix}
+\]
+converted to bits, where $H$ is an $m\times m$ corner of a Walsh
+matrix of order less than $2m$. Order the copies by halves.
+Pad to $n$ by duplicating distinct rows and columns, at most once each.
+A mixture split equally over blocks and over both copies gives
+payoff $1/2$ off its own block. Thus either player's core guarantee
+$u$ transfers to $1/2+(u-1/2)/d$.
+Use $k=\lfloor pn/1000\rfloor$. The row mixture above respects the cap
+after splitting, since $\lfloor L/96\rfloor\ge pm/200$ for large $n$.
+Hence for $a_\sigma=1/2+(u_\sigma-1/2)/d$,
+\[
+ a_\sigma-\delta S/d\le v_k\le v\le a_\sigma+\delta S/d .
+\]
+The sign matrix satisfies the norm promise with probability $1-o(1)$
+for a sufficiently large fixed $K$. In the core the mean given the
+parameters and marks is $b_iT_j$ with $T_j=(H_j-\theta)/(1-\theta)$,
+and $\sum_i b_i^2=O(x)$ with that probability by the moment bounds.
+For the centered noise, any fixed unit bilinear form exceeds
+$4\sqrt m$ in absolute value with probability at most $2e^{-8m}$ by
+Hoeffding. Two $1/4$-nets of size at most $9^m$ each by ball packing
+give operator norm at most $8\sqrt m$. The off-diagonal sign blocks
+have norm at most $2\sqrt{2m}$. The number of blocks is fixed and
+duplication costs at most a constant factor.
+
+\paragraph{One policy works in both laws.}
+Ignore padding and put weight one precisely on columns whose
+unpadded average sign is at most $-3S/d$. This keeps all copies
+of core columns of average sign at most $-3S$.
+Let $M$ count such core columns. With probability at least $0.999$,
+$M\ge\theta m/2$ and the average $T_j$ over them is at least $0.999$.
+Indeed given its mark alone each core column has independent signs
+of mean at most $-7S$ if marked and nonnegative otherwise.
+The marked loss and unmarked retention probabilities are at most
+$e^{-8x}$ and $e^{-9x/2}$. Use Markov's inequality for both counts
+and concentration for the initial mark count.
+Thus $W=2dM\ge cn$ and $k\ge cn$ for sufficiently small fixed $c$.
+
+Denote this retention event by $E$. Let $R_i$ be the bit average
+on the kept columns of core row $i$, set to zero if $M=0$.
+Condition on parameters, marks and retention decisions.
+Columns remain independent. Retention is decreasing in each sign,
+so conditioning on retention can only decrease its conditional mean.
+On $E$, if $|b_i|\le16S$, the conditional mean of $R_i$ is at most
+$u_\sigma+0.004S$ under either law. Thus for $z\ge0$ Hoeffding gives
+\[
+ \Pr(R_i>u_\sigma+\delta S+z\mid\text{conditioning})
+ \le e^{-M(0.04S^2+z^2)}.
+\]
+For larger amplitudes use the conditional mean upper bound
+$1/2+|b_i|/2$ and standard deviation at most $1/\sqrt M$.
+Integrating and using $MS^2\ge5\cdot10^5D$ on $E$ and the prior
+tail bound yields
+\[
+ \E[\ind_E(R_i-u_\sigma-\delta S)_+]
+ \le 20S(x^{-4}+e^{-10^4D}).
+\]
+Each core row occurs at most $4d$ times after padding and its excess
+is divided by $d$. The capped excess over $a_\sigma+\delta S/d$
+is therefore at most $(4/k)\sum_i(R_i-u_\sigma-\delta S)_+$.
+As $m/k=O(1/(pd))$ and $S/(ds)\in[0.30,0.31]$ for large $n$,
+Markov bounds the probability on $E$ of excess above $s/100$ by
+less than $0.001$. This proves both stability promises since
+$2\delta S/d+s/100<s/8$.
+
+\paragraph{Returning to expected cost.}
+The two laws thus give promised inputs in the stated value intervals
+with probability at least $0.97$ each. Their separation is
+$(4-2\delta)S/d>s$. Each read needs at most one core query.
+For worst promised expected cost $Q$, truncate after $\lceil30Q\rceil$
+distinct reads, defaulting also when no promised input extends the
+record. A midpoint test succeeds under equal priors with probability
+at least $0.97(2/3-1/30)>0.6$. The capped transcript bound of
+Appendix~\ref{sec:centered} implies $Q=\Omega(n^2/\log n)$.
+The two stability promises are essential to the scope of this upper
+bound. We do not have them for arbitrary games.

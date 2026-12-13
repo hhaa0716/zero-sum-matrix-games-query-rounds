@@ -1,0 +1,2 @@
+'RoundBudget.row_ticket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.charge_cell' depends on axioms: [propext, Classical.choice, Quot.sound]

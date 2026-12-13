@@ -1,0 +1,30 @@
+{
+  "source_sha256": "54d5855e902a28a95b0581ca265d48bc13340a0bb16f5656d8a7acf0b72af288",
+  "imports": {
+    "M5Pool": "a11017a4a28e7e9826dccaf4076e784fd476ebea8b3fd411d320e830b84605bd"
+  },
+  "object_sha256": "29f7db8dedde272edade32a27978634a2cb5fd84e5ec7ea350319c9bfc70bbe8",
+  "log_sha256": "d4f83ff587d4317a8ed7c52fec4bf61c5ec1c00b74767793c9b567caf4d030d1",
+  "axioms": {
+    "Review.Scan.Pool.room": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.Pool.prob": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.Pool.workAll": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.Pool.workFull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

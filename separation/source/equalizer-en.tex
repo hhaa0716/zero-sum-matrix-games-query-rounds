@@ -1,0 +1,221 @@
+\section{Estimating the value under near indifference}\label{sec:equalize}
+
+Write $M=(2A-\mathbf1\mathbf1^\top)/\sqrt n$,
+$g=\mathbf1/\sqrt n$, $P=I-gg^\top$ and $v=\sqrt n(2\val(A)-1)$.
+We use Euclidean norms and their induced operator norms.
+
+\begin{theorem}\label{thm:equalize}
+Let $A\in[0,1]^{n\times n}$, $n\ge2$, $c\ge1$ and $0<\epsilon\le1$.
+Suppose there exist $x,y\in\R^n$ with $g^\top x=g^\top y=1$,
+$\max\{\|x\|,\|y\|\}\le c$ and
+\[
+ \max\{\|My-vg\|,\|M^\top x-vg\|\}\le\epsilon/(100c).
+\]
+One batch of
+\[
+ O\!\left(n^2\min\left\{1,\frac{c^4}{\epsilon^2\log^2 n}\right\}\right)
+\]
+entry queries suffices to estimate $\val(A)$ to error
+$\epsilon/(2\sqrt n)$ with probability at least $2/3$.
+The constant is absolute. Neither witness is given.
+\end{theorem}
+
+In particular, this covers any completely mixed equilibrium in which
+each strategy has Euclidean norm at most $c/\sqrt n$. Scaling the
+strategies by $\sqrt n$ then gives both equalities with zero error,
+by indifference. The proof even permits signed witnesses.
+It uses neither a uniform bound on $\|M\|$ nor a lower bound on a
+nonzero singular value.
+
+\begin{proof}
+We estimate $v$ to error $\epsilon$. A preliminary sparse sample
+gives a preconditioner for a polynomial approximation. We evaluate
+the resulting scalar by averaging over all assignments of a pool of
+independent samples to its matrix factors. The order of this averaging
+and the variance bound is important.
+
+\paragraph{Preliminary sample.}
+Take $L=\theta\epsilon\log n/c^2$ with $\theta>0$ a small absolute
+constant to be fixed. We may read all entries if $n$ is bounded or
+$L$ is below a sufficiently large absolute constant.
+Set $q=C_0/L^2$ for a large absolute constant $C_0$ and let
+$(M_0)_{ij}=M_{ij}B_{ij}/q$ with independent $B_{ij}\sim\Bern(q)$.
+We claim that $\|M_0-M\|\le L$ with probability $1-o(1)$.
+
+Here are details of the moment estimate. Take $k=\lceil\log n\rceil$,
+an independent copy $M_0'$ and the symmetric dilation $Y$ of
+$q\sqrt n(M_0-M_0')$ with zero diagonal blocks. Jensen's inequality
+gives $(q\sqrt n)^{2k}\E\|M_0-M\|^{2k}\le\E\operatorname{tr}Y^{2k}$.
+The upper triangular entries are independent and symmetric, of magnitude
+at most one and variance at most $2q$. In the trace expansion each
+contributing walk pattern has no loops, traverses every edge an even
+number of times and visits $b\le k+1$ vertices. Summed over injective
+labelings it contributes at most $2n(4nq)^{b-1}$, since it has at least
+$b-1$ distinct edges. For a symmetric matrix $Z$ of order
+$m=\lceil4nq\rceil+k$ with zero diagonal and independent standard
+Gaussians above it, the same pattern contributes at least $m(m-k)^{b-1}$
+since every positive even Gaussian moment is at least one. Thus
+\[
+ \E\operatorname{tr}Y^{2k}\le (2n/m)\E\operatorname{tr}Z^{2k}
+ \le 2n(C\sqrt m)^{2k}.
+\]
+Indeed, a $1/4$-net of size at most $9^m$ and the variance bound two
+for each unit quadratic form give
+$\Pr(\|Z\|\ge t)\le2\cdot9^m e^{-t^2/16}$. Integrating the tail above
+a large constant times $\sqrt m$ suffices since $k\le m$.
+Now $m=O(nq)$ uniformly. Markov's inequality proves the claim by
+increasing $C_0$. Fix a successful preliminary sample for the analysis.
+
+\paragraph{Preconditioning both sides.}
+Let $x_0$ minimize $\|P M_0^\top z\|$ subject to $g^\top z=1$
+and $\|z\|\le c$, breaking ties by minimum norm. Write
+$\eta=\epsilon/(100c)$ and put
+\[
+ B_0=PM_0P,\qquad D=(L^2 I+B_0 B_0^\top)^{-1/2},\qquad
+ H=DPMP,\qquad h=-DPMg.
+\]
+Then $\|D\|\le1/L$, $\|DB_0\|\le1$ and $\|H\|\le2$.
+Comparing to $x$ gives $\|PM_0^\top x_0\|\le cL+\eta$ and hence
+$\|PM^\top x_0\|\le3cL$. Since $P(x_0-x)=x_0-x$,
+\[
+ \|D^{-1}(x_0-x)\|^2
+ =L^2\|x_0-x\|^2+\|B_0^\top(x_0-x)\|^2
+ \le4c^2L^2+4(cL+\eta)^2\le25c^2L^2 .
+\]
+For $w_*=Py$ we have $\|Hw_*-h\|\le\eta/L$ and $\|h\|\le3c$.
+
+Let $t=\lceil32c^2L/\epsilon\rceil$. Define on $0\le u\le4$,
+by continuity at zero,
+\[
+ r_t(u)=\frac{\sin((2t+1)\arcsin(\sqrt u/2))}
+                  {(2t+1)\sqrt u/2},\qquad
+ p_t(u)=\frac{1-r_t(u)}u,\qquad w=p_t(H^\top H)H^\top h .
+\]
+The multiple-angle formula gives a polynomial $r_t$ of degree at
+most $t$ with $r_t(0)=1$. Its terms before expanding the binomials are
+$(-1)^j\binom{2t+1}{2j+1}(u/4)^j(1-u/4)^{t-j}/(2t+1)$
+for $0\le j\le t$. Thus the absolute coefficient sum of $p_t$ is
+at most $C^t$ for an absolute $C$. For $\alpha=\arcsin(\sqrt u/2)$,
+$r_t(u)$ is the average of $\cos(2j\alpha)$ for $-t\le j\le t$.
+Hence $|r_t|\le1$, $\sqrt u|r_t|\le2/(2t+1)$ and
+$0\le1-r_t\le\min\{2,t^2u/2\}$, using
+$|\sin(j\alpha)|\le |j|\sin\alpha$. In particular
+$\sqrt u|p_t|\le t$. Applying these inequalities to the singular
+values of $H$ and splitting $h=Hw_*+(h-Hw_*)$ gives
+\[
+ \|Hw-h\|\le 2c/(2t+1)+\eta/L,\qquad
+ \|w\|\le2c+t\eta/L\le3c.
+\]
+Set $z=g+Pw$ and $a=x_0^\top Mz$. Since $g^\top z=1$
+and $DPMz=Hw-h$, we obtain
+\[
+ |a-v|\le\|D^{-1}(x_0-x)\|\,\|Hw-h\|+\eta\|z\|
+ \le 5cL(2c/(2t+1)+\eta/L)+4c\eta\le\epsilon/2 .
+\]
+
+\paragraph{A variance bound for ordered products.}
+Let $E_1,\ldots,E_T$ be independent copies of a centered
+$n\times n$ matrix with covariance at most $\sigma^2 I$ after
+vectorization, in positive semidefinite order. For $1\le k\le T$
+and $8T\le\sqrt n$, consider
+\[
+ F(i_1,\ldots,i_k)=
+ u^\top E_{i_1}^{[1]}C_1 E_{i_2}^{[2]}\cdots C_{k-1} E_{i_k}^{[k]} b .
+\]
+Each bracket specifies either identity or transpose at its position.
+Assume the deterministic endpoint vectors and intermediate matrices
+have norms at most one. Let $\overline F$ be the average over the
+$(T)_k=T(T-1)\cdots(T-k+1)$ ordered lists of distinct indices. We claim
+\[
+ \E\overline F^2\le \frac{4\sigma^{2k}n^{k-1}}{(T)_k}.                 \tag{E1}\label{eq:est-E1}
+\]
+
+Write $a_F$ for the coefficient tensor of this multilinear form in
+the vectorized matrices, incorporating the specified transposes.
+For each unordered set of indices its averaged coefficient is
+the symmetrization $a_{\rm sym}$ over the $k$ slots. Distinct sets
+are uncorrelated since some centered matrix occurs only once.
+Writing $\Sigma$ for the covariance of a single matrix yields
+\[
+ \E\overline F^2
+ =\binom Tk^{-1}\langle a_{\rm sym},\Sigma^{\otimes k}a_{\rm sym}\rangle
+ \le\binom Tk^{-1}\sigma^{2k}\|a_{\rm sym}\|^2
+ =\frac{\sigma^{2k}}{(T)_k}\sum_{\pi\in S_k}
+                \langle a_F,\pi a_F\rangle .
+\]
+The last equality uses orthogonal projection onto symmetric tensors.
+Replacing the covariance by a scalar bound at this stage preserves
+the cancellations within each subsequent matrix contraction.
+
+To evaluate a summand, associate two scalar indices to each matrix
+slot. In the first copy of the tensor, the $k-1$ intermediate
+matrices join successive slots into a chain, each using one index
+at each end. The remaining two indices carry endpoint vectors.
+The permuted copy supplies a second chain on the same slots.
+On the $2k$ scalar indices the two sets of matrix edges are matchings.
+Their union consists of alternating cycles and paths, including isolated
+vertices. Summing indices in a cycle gives a trace of a product of
+matrices or transposes, of magnitude at most $n$. A path with its two
+endpoint vectors costs at most one.
+
+If $k-1-j$ edges of the first matching are repeated on the same
+unordered pair of scalar indices, each gives a cycle of length two.
+Every longer cycle uses at least two unrepeated first edges.
+The absolute contraction is thus at most $n^{k-1-j/2}$.
+Deleting the $j$ unrepeated edges in the first chain of slots splits
+it into $j+1$ blocks. In the second chain each block must be consecutive,
+in one of its two orientations. The number of possible permutations
+is at most $\binom{k-1}{j}2^{j+1}(j+1)!\le 2(4k)^j$.
+Summing this bound times $n^{k-1-j/2}$ proves \eqref{eq:est-E1}.
+
+\paragraph{Using a common sample pool.}
+Expand $a$ as $x_0^\top Mg$ plus a linear combination of products
+\[
+                 x_0^\top MP (H^\top H)^j H^\top h,
+                 \qquad 0\le j<t .
+\]
+Each product has at most $T=2t+1$ occurrences of $M$ or $M^\top$.
+Take $T$ independent Bernoulli samples of $M$, independent of the
+preliminary sample, at density $r=1/(TL^2)$, rescaling each by $1/r$.
+In each product assign distinct samples to the occurrences and average
+over all injective assignments. This gives a conditionally unbiased
+estimate. The average can be computed from right to left by storing
+the average suffix vector for each subset of used samples. Condition
+on which member, uniformly chosen, is used for the leftmost factor
+of the suffix, then use the stored vector on the remaining subset.
+Thus the averaging uses only polynomially many matrix operations,
+since $2^T$ is polynomial in $n$.
+
+Write each sample as $M+E_i$. The centered errors have diagonal
+covariance with largest entry at most $\sigma^2=1/(nr)$.
+In the expansion by subsets of error positions, a subset of size
+$k>0$ inherits the uniform injective assignment on those positions.
+Its contribution is therefore of the form in \eqref{eq:est-E1}, up to a product
+of deterministic norms at most
+\[
+                         C^T c^2 L^{1-k}.
+\]
+Indeed each error in $H,H^\top,h$ contributes a factor $1/L$ from
+$D$. An error at the outer $M$ instead starts with $x_0^\top$.
+If that position is exact, $\|x_0^\top MP\|\le3cL$. The other
+exact factors use $\|H\|\le2$, $\|h\|\le3c$, and the scalar
+$x_0^\top Mg$ is handled by its single error term.
+Since $(T)_k\ge(T/\mathrm e)^k$, \eqref{eq:est-E1} bounds the variance for the
+subset by
+\[
+ C^{2T}c^4 L^{2-2k}\frac{4\sigma^{2k}n^{k-1}}{(T)_k}
+ \le C_1^{2T}c^4 L^2/n .
+\]
+Using the triangle inequality in mean square for all subsets and
+the coefficient sum bound, the resulting estimate of $a$ has root
+mean square error at most $C_2^T c^2L/\sqrt n=o(\epsilon)$ for an
+absolute $C_2$ and sufficiently small fixed $\theta$, since
+$T\le64\theta\log n+3$. All estimates are uniform in $c,\epsilon$.
+
+All addresses are chosen in one batch. The expected cost before
+any truncation is at most $n^2(q+Tr)=O(n^2/L^2)$.
+Abort before reading if the number of sampled addresses exceeds
+twelve times this upper bound, at failure cost at most $1/12$.
+The preliminary sample bound and Chebyshev's inequality for the
+untruncated estimate give the stated success guarantee.
+\end{proof}

@@ -1,0 +1,2 @@
+'Review.Scan.OpenRule.add_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,16 @@
+{
+  "source_sha256": "60788b3a9ab534d8ae865d242f30add0bc4d60c1343e1d3d30b0c5078329b262",
+  "imports": {
+    "J5Contract": "835be3f8814115613201b4124be76e7eea92efb1617e8d8884e4d14b49fe16b7",
+    "J5Slice": "b24436e698ffd8088179f4b14c75f315163797f0ccd3688725fa4000996f749e"
+  },
+  "object_sha256": "23c27fb9b577ed4c86f530a5ebb4fb9ee68643470b741a391f1def284a3d6b56",
+  "log_sha256": "bfc8b4e258f2c41cd91769a8e5d53d8181e4cead1b0358fa967259a4466b96e2",
+  "axioms": {
+    "J5Hull.linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

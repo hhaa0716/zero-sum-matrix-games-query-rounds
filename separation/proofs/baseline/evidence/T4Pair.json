@@ -1,0 +1,31 @@
+{
+  "source_sha256": "e63e5de70fda93bea06fe2f64ff62013d3c8b706edf8e007664d0e58dabaa300",
+  "imports": {
+    "Batch2Decode": "abfb8bfd210bcb314e219a6a5e65908b31a3ca45335a341be0afa6ec3da27942",
+    "T4Tape": "7bb33a6e95131989b5dbea189af2af80385b5c54892ffd5eb27ab16293e9376c"
+  },
+  "object_sha256": "19aa32d836fa7c3875f6ebce1ffccb5a8b8454fdfdb55f4005772e3fee0f1ac8",
+  "log_sha256": "1570d8ff10ad0781fd43bb1b2c1331f669d3f9d482dcdd69b8e0d59faf459178",
+  "axioms": {
+    "Bandit.Game.exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.nextInv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.totalStep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.terminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

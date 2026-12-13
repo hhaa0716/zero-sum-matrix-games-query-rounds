@@ -1,0 +1,17 @@
+{
+  "source_sha256": "9eb91bcd8b1267749d0acc0c4e3c3d8149277aaa28a70417d8623c412f2d41b8",
+  "imports": {
+    "Edge2AdviceCoins": "ce3da3313310880bce3b962289f9a465641f47a3e78500b07e5e00ed79e561e7",
+    "Edge2CoarseFinite": "cf1624242a7da677e644485551efe77ee73623440aa2f357b4869dd6ab289bd2",
+    "Edge2StairTree": "11f81a56ffc3ecf0b3c88d0f3a0e3866e7eef42d2ddfc7d84da5d6b6d680a7e1"
+  },
+  "object_sha256": "d4ee8b952973963ed170909cc099ffff1fedc95cc809180a90f5c125f6e86d1d",
+  "log_sha256": "07ce5ef9f8cf57145419c500ac84e91cedca9f7acbd60c1133e88fe8ac57aa43",
+  "axioms": {
+    "Edge2.Coarse.Stair.finite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

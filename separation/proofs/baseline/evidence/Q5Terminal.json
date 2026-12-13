@@ -1,0 +1,15 @@
+{
+  "source_sha256": "fc10ed98b674025aa9c4849648af0a483209a85fa014a44eac11a801eb2997aa",
+  "imports": {
+    "Q5Channel": "4ccda6fa1b3305d4a1ea8f039b761ac33dbe11e5d8d9f39370ca8de2a96310ca"
+  },
+  "object_sha256": "c61b21c44529082fdddd11cdc53abc3ef3f9d5a9ea91f95d950517c26660ab52",
+  "log_sha256": "f66632de62880d23492b5bfc7f2f11a8397bcb7a011fbacee91c614ce27d2b14",
+  "axioms": {
+    "Review.finish_tally": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

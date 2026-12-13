@@ -1,0 +1,25 @@
+{
+  "source_sha256": "dcf6d6d12e308d57ddee02638c1451d2539f3db05efda9e0a9a6e372ab6807cf",
+  "imports": {
+    "Q5Regret": "0caa71afbd32479798fef08682ac2ded8150018878a589eea261a178c082576a"
+  },
+  "object_sha256": "74e448a3d6d925b11ba777eefecb8a3331ad515a461aaec9a604811580e78c1e",
+  "log_sha256": "414a502dd1c7f58c217500b1413be3ff4aeb155d8178faea82ba0fb4805bf4ac",
+  "axioms": {
+    "Review.PaperOnline.LP.dimensions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.PaperOnline.LP.feasible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.PaperOnline.LP.works": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source_sha256": "0ce0a72a49a907bf1e6385f4baebebb65c8b4ccb463ceb0b3de735fbb712bfd3",
+  "imports": {
+    "Batch2Grid": "3feef0bc410f9e01f9578572984b02987673afc452b5cb8b4a08bbdd64104040"
+  },
+  "object_sha256": "9794185a3f2afa71feec42cdbb41831b5f1405b88a372c906346af617fb788c0",
+  "log_sha256": "c42987bc7a566061d39c165b35a745c3c363d3c1a8e97f32ed0ae7955d03312e",
+  "axioms": {
+    "Batch2.query_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

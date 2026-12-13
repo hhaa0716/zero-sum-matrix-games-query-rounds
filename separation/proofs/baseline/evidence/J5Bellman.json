@@ -1,0 +1,16 @@
+{
+  "source_sha256": "2600b9f55cdf1757401c7f195f94498e4620f8081a72888112e8592aadeb2e92",
+  "imports": {
+    "J5State": "3f89269966ca95045859dbaab229c208d744e922582defc1860037f66306f9df",
+    "V2Converse": "d5b2a42c2a4687b10c32735b243c3d735e5c8bc5041ab26b74f4bc4c48b717c2"
+  },
+  "object_sha256": "466620844823ab8b48c1db119302e3adc199083a98a82137eb99338a96e4c64c",
+  "log_sha256": "656ac7f7abf810bfbd5e8543eae1b7fa2aeb16ccec07402781b1c874306433b6",
+  "axioms": {
+    "J5Hard.bellman": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

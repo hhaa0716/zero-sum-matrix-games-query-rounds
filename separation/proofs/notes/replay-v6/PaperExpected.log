@@ -1,0 +1,5 @@
+'Paper01.PaperSix.expected_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.PaperSix.expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.PaperSix.sharp_expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.PaperSix.sharp_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.PaperSix.sharp_eventual_depth' depends on axioms: [propext, Classical.choice, Quot.sound]

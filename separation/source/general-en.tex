@@ -1,0 +1,96 @@
+\section{Value estimation with fixed comparators}\label{sec:general}
+
+With the Tsallis regularizer \cite{TS}, comparison to one optimal strategy per player suffices for the value. A gap guarantee would require best responses chosen after the run.
+
+\begin{proposition}\label{prop:general}
+For every $n\ge1$ and $0<s<1$, one algorithm with a finite random tape
+estimates $\val(A)$ to error $s/2$ with probability at least $2/3$ on every
+$A\in[0,1]^{n\times n}$. It uses at most $T=\lceil 10^6 n/s^2\rceil$ batches and
+at most $3000003\min\{n^2,n/s^2\}$ distinct queries on every run.
+\end{proposition}
+
+\begin{proof}
+First analyze ideal random draws. Set $\eta=T^{-1/2}$. Each player
+maintains a vector $z$, initially zero, and plays the distribution
+\[
+ x(z)=\arg\min_{p\in\Delta_n}\{R(p)+p^\top z\},
+ \qquad R(p)=-2\sum_i\sqrt{p_i}.
+\]
+In each step write $x,y$ for the two distributions and $u$ for the uniform
+distribution. Independently draw
+\[
+ I\sim x,\qquad J\sim y,\qquad K\sim r=(x+u)/2,\qquad L\sim (y+u)/2.
+\]
+Read $A_{IJ},A_{KJ},A_{IL}$ in one batch, reusing cached entries.
+The row losses are $\ell_i=1-A_{iJ}$ and the column losses are $A_{Ij}$.
+The row player uses $g=e_K\ell_K/r_K$ and updates $z\gets z+\eta g$.
+The column player uses the analogous rule with $L$.
+Return the average of the $T$ observed payoffs $A_{IJ}$.
+
+\paragraph{A one-coordinate bound.}
+For any $a>-\min_i z_i$, completing squares gives
+\[
+ R(p)+p^\top z=-a-\sum_i\frac1{z_i+a}
+      +\sum_i\frac{((z_i+a)\sqrt{p_i}-1)^2}{z_i+a}.
+\]
+There is a unique such $a$ with $\sum_i(z_i+a)^{-2}=1$ by continuity
+and strict monotonicity. Then $x_i(z)=(z_i+a)^{-2}$, and the first two
+terms give the minimum $\Phi(z)$. After adding $v e_K$ with $v\ge0$,
+use the old $a$ for a lower bound. Writing $b=z_K+a$ yields
+\[
+ \Phi(z+v e_K)-\Phi(z)\ge\frac{v}{b(b+v)}
+ \ge x_K(z)v-x_K(z)^{3/2}v^2 .
+\]
+Summing with $v=\eta g_K$ gives for any fixed $p\in\Delta_n$
+\[
+ \sum_{t=1}^T (x_t-p)^\top g_t
+ \le \frac{2\sqrt n}{\eta}+\eta\sum_{t=1}^T x_{t,K_t}^{3/2}g_{t,K_t}^2 .
+\]
+Here $\Phi(0)=-2\sqrt n$ and $\Phi(z)\le R(p)+p^\top z\le p^\top z$.
+
+Condition on the past and $J$ in the current step. Then $\E g=\ell$ and
+\[
+ \E[x_K^{3/2}g_K^2]=\sum_i x_i^{3/2}\ell_i^2/r_i
+ \le 2\sum_i\sqrt{x_i}\le2\sqrt n.
+\]
+The difference $D=\ell_I-p^\top\ell-(x-p)^\top g$ has conditional
+mean zero. Independence of $I,K$ and $r_i\ge 1/(2n)$ give
+\[
+ \Var(D)\le 1+\sum_i (x_i-p_i)^2\ell_i^2/r_i
+ \le 1+2n\|x-p\|_2^2\le 5n.
+\]
+The column bound follows by conditioning on $I$ instead of $J$.
+Fix an optimal comparator for each player, used only in the analysis.
+For each side, after any number of steps put
+\[
+ U=2\sqrt n+\eta^2\sum_t x_{t,K_t}^{3/2}g_{t,K_t}^2,\qquad
+ M=\eta\sum_tD_t,\qquad S=U\sqrt n+M^2+n ,
+\]
+using the corresponding column quantities on that side. For the realized
+cumulative excess loss $d$ we have $\eta d\le U+M$. Since
+$M\sqrt n\le M^2+n$, we obtain $\eta d\sqrt n\le S$.
+The first term of $S$ has conditional expected increment at most
+$2\eta^2 n$. The cross term in the increment of $M^2$ has conditional
+mean zero, so the expected increment of $S$ is at most $12\eta^2 n$,
+allowing slack. The sum of both scores starts at $6n$ and hence has
+expectation at most $6n+24T\eta^2 n=30n$.
+
+If the mean payoff misses the value by more than $s/2$, the row or
+column comparator witnesses an excess loss above $Ts/2$. Both scores
+are nonnegative. Their sum thus exceeds $\eta(Ts/2)\sqrt n\ge500n$,
+giving failure probability at most $30/500<1/4$.
+
+\paragraph{A finite random tape.}
+Round the joint law of the four actions at each step to multiples of
+$1/N$, with $N=12Tn^4+1$. Round down first and distribute the missing
+units to distinct outcomes in a fixed order. The one-step total variation
+is at most $n^4/N$. Couple to the ideal process up to the first discrepancy,
+keeping the original denominators in the updates. The probability of any
+discrepancy is at most $Tn^4/N<1/12$. Thus the rounded algorithm fails
+with probability at most $1/4+1/12=1/3$. A tape of $T$ independent
+uniform draws from $[N]$ suffices. Caching bounds the number of distinct
+queries by $\min\{n^2,3T\}$.
+\end{proof}
+
+
+

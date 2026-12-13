@@ -1,0 +1,7 @@
+'Thin.algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.uniform_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.uniform_complexity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.fixed_complexity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.uniform_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.fixed_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]

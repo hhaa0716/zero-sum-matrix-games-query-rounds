@@ -1,0 +1,20 @@
+{
+  "source_sha256": "f2594ab442bd2bb4d19e40aa526b51aaa55bad41d970af355e16a9717388af68",
+  "imports": {
+    "S3History": "f2f5997fa3f409fb4ef2c421169ea579f33ba0a6c1e5525b4e6bf986f692aad6"
+  },
+  "object_sha256": "8ef59039509494dddf69d91f4bff17afe3cf929769598992379b66a4ed902fec",
+  "log_sha256": "9d84f0ce7324f535e5706217a1fc68ba52eb462d0c32e41dc339de8770f30647",
+  "axioms": {
+    "Thin.Protocol.bayes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Protocol.common": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

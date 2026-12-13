@@ -1,0 +1,44 @@
+\Needspace{18\baselineskip}
+\subsection{最大分离比}\label{sec:ratio-proof}
+\phantomsection\label{cor:maximum}
+\paragraph{推论。}
+两类输入均满足
+\[
+ \sup_{0<s<1}\frac{\QS}{\QV}=\Theta(\log n),\qquad
+ \sup_{0<s<1}\frac{\QJ}{\QV}=\Theta(\log n).
+\]
+两个比值均在 $s=n^{-1/4}$ 处达到这一量级。
+
+\begin{proof}
+定理~\ref{thm:critical} 的联合算法适用于两类输入。任何能处理有理矩阵的算法也能处理二元矩阵，
+因此定理~\ref{thm:centered} 对两类输入都给出了严格为正的估值查询下界。
+记 $x=ns^2$。当 $0<x\le1$ 时，用 $\log(1+x)\le x$ 和 $\log 2>1/2$。
+当 $x>1$ 时，用对数的单调性。因此对所有 $x>0$ 都有
+\[
+ \frac n{s^2}\log(1+x)
+ \le 2\min\{n^2,n/s^2\}\log(2+x).
+\]
+左侧乘以一个常数即为 $\QJ$ 的上界。除以估值下界便得关于 $s$ 一致的 $O(\log n)$ 上界，故对上确界也成立。
+
+反过来，取 $s=n^{-1/4}$。由定理~\ref{thm:edge} 得
+$\QS=\Omega(n^{3/2}\log n)$，因为间隙至多为 $s$
+的策略对必满足 $\max_i(Ay)_i\le\val(A)+s$。
+命题~\ref{prop:general} 给出 $\QV=O(n^{3/2})$。
+再由 $\QS\le\QJ$ 即得两项结论。
+\end{proof}
+
+\Needspace{8\baselineskip}
+\phantomsection\label{sec:ratio-band}
+\paragraph{整个精度区间均达到最大分离阶。}
+存在绝对常数 $c,C>0$，使得对任意固定的 $0<\beta\le1/4$，
+只要 $n$ 充分大（门槛可依赖 $\beta$），两类输入都满足
+\[
+ n^{-1/2+\beta}\le s\le n^{-\beta}
+ \quad\Longrightarrow\quad
+ c\beta\log n\le \frac{Q_t}{\QV}\le C\log n
+ \quad(t\in\{\mathrm{str},\mathrm{joint}\}).
+\]
+由 $\beta\le1/4$ 知区间非空。整个区间内都有
+$s\le1/4$ 且 $\log(1+\min\{ns^2,s^{-2}\log n\})\ge 2\beta\log n$。
+对分子以 $s_0=1/4$ 应用定理~\ref{thm:main}，对分母应用命题~\ref{prop:general} 即得下界。
+上界已对所有精度证明。

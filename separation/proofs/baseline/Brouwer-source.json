@@ -1,0 +1,39 @@
+{
+  "upstream": "https://github.com/harfe/fixed-point-theorems-lean4",
+  "revision": "0684d5803ab318f7c02b0878928bc0cd0d655d9d",
+  "license": "MIT",
+  "license_sha256": "4a13a0903dfd7cde7c8558f9cf263c0a13cabc86a34a2a43410cbed517034dbf",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "modules": {
+    "Batch2FPPrep.lean": {
+      "upstream_file": "FixedPointTheorems/cubical_sperner_prep.lean",
+      "upstream_sha256": "d2ce45ea41bfb13453d02b770a4e1dfcb5d8d7868770bc4dbde02cacea8fe49d",
+      "local_sha256": "c71e195ba64c9ceed57cb0367a1cd229b3f83e9915030527c3db0c73a5084ccf",
+      "matched_after_normalization": true
+    },
+    "Batch2FPSperner.lean": {
+      "upstream_file": "FixedPointTheorems/cubical_sperner.lean",
+      "upstream_sha256": "9ba0652cf52d6672cce18704a38fc4f7db42ed8e767ce336277c66768bb1d3eb",
+      "local_sha256": "cb166ddc33a3efb28a6ea0a3784b42e109cb8b609b269bb35e0638a7238249d0",
+      "matched_after_normalization": true
+    },
+    "Batch2FPApply.lean": {
+      "upstream_file": "FixedPointTheorems/apply_cubical_sperner.lean",
+      "upstream_sha256": "1c543a15e29d5613eab1367b4926f041ec853301e3b3f6bd383cde8e74a4e0d9",
+      "local_sha256": "fb77a6a5eb2aa3da418e6806ce9dcd5062f8b46335f500f1c897a96711da2e1d",
+      "matched_after_normalization": true
+    },
+    "Batch2FPHomeo.lean": {
+      "upstream_file": "FixedPointTheorems/convex_homeos.lean",
+      "upstream_sha256": "c690c6b050eaf5038d0c36a09454276dc809a1a9673afae2c6f10b17c72f7b01",
+      "local_sha256": "d87c574b7aeeea5d158c7e99c9c48abf186c3c4e522f3ebf2f20607cc1826be6",
+      "matched_after_normalization": true
+    },
+    "Batch2FPBrouwer.lean": {
+      "upstream_file": "FixedPointTheorems/brouwer.lean",
+      "upstream_sha256": "b014d761a559abbb87eebe4299191571c85de37f2d967ef0ee16e1ec2148d7de",
+      "local_sha256": "990298a58dd0240f934ef879d3a04cfe5b83228f883d1bb783508a48e687ffc4",
+      "matched_after_normalization": true
+    }
+  }
+}

@@ -1,0 +1,2 @@
+'PublicRounds.regular_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicRounds.regular_up' depends on axioms: [propext, Classical.choice, Quot.sound]

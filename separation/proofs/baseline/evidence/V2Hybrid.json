@@ -1,0 +1,27 @@
+{
+  "source_sha256": "be19fad8e7db378e9dd54433f0b0d15215f2a0e3e53682eef9fac9e4485af8d2",
+  "imports": {
+    "TapeTest": "119cf01adc67c14a6998937808475112be30b3c20423e30f4aaa6d5ec0465713",
+    "V2Compiler": "3a0bd8ba9b1eb402da61f89fc20940def45870155f5e51a4bbe4d053ee3a71d7",
+    "V2Priors": "552084207a738eed43f6fb1cb990cfee1b01a81e50d1cb798452b814509dce05"
+  },
+  "object_sha256": "e0093f1f8bf9c555e3733323ad1c840cf89dd1ac56953157ee68875e7a1af1a1",
+  "log_sha256": "4cab39eb85b114eae283858468d2562c7ad8b1ef6a10df7d0c3c6c2ccf7bbf29",
+  "axioms": {
+    "Matched.one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.hybrid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.indistinguishable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

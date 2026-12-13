@@ -1,0 +1,20 @@
+{
+  "source_sha256": "94cac04aa9886139566166316397b229e39c7ccc23bb933cfbe959b766692dfd",
+  "imports": {
+    "Z3Data": "a984516bab29a86756ea99d641c1adf75bae6a7b31f3b7a244447a2641479365"
+  },
+  "object_sha256": "ebaba073b18f966f3cd16999a75ecec6a02a8322bd5b3e36008856d007cb6916",
+  "log_sha256": "b3276ba33dd6a2ce415ae850dfe950f0edbc7bc5fcd48b4c4df17289f0e6a3f0",
+  "axioms": {
+    "Thin.known": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Reach.valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "group": [
+    "E3Full",
+    "E3Growth",
+    "E3Large",
+    "E3Main",
+    "E3Numeric",
+    "E3Paper",
+    "E3Resize",
+    "E3Spread",
+    "Edge2AdviceBoard",
+    "Edge2AdviceCap"
+  ],
+  "keys": {
+    "E3Full": "8f5b8c7cfc350ffb250c84e53401b6dc3c0a433ea94c6379900aa51dfed9888e",
+    "E3Growth": "232c5986068145f955d1c56070a3a3fa9df158521c2d2bfcfec618ad583b5951",
+    "E3Large": "44c77434dbca3655bc4fd5559f103e35bb36e0a56c652f35165db43e7a25e056",
+    "E3Main": "a1cf5bf321584443c0fb9c8999a6aac6efd37b03276501941f1ad4bede043cc6",
+    "E3Numeric": "7aedba97742fac65dd9b48397bb7b02ed8cd649da1a7b13a1a2685f49ec945de",
+    "E3Paper": "253013abbe441923ef5be52815dab90e3463f45c71a05579db3f9be3aceb3508",
+    "E3Resize": "880fb5f63fd20a88117c0e441a0450244fd57c0744023ed65a4797cf6954379f",
+    "E3Spread": "fdc6782d0a8697dff0ff9622a2475fa4c72944d6f8d76219bb83447a1f42092c",
+    "Edge2AdviceBoard": "1c129525446a6ebe7a9afaffa8bf215d2ce290e4e89866f4d3fb8edf0916570b",
+    "Edge2AdviceCap": "a72a39403cc5d4afc66f9236a80d37780a1e33f7d392514699caebc103b60080"
+  },
+  "log": "765bb7d450c0c41d61bf86d653842ff5217371fd1eab5b9082fe4bb4351add75"
+}

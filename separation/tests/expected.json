@@ -1,0 +1,1098 @@
+{
+  "check5.py": {
+    "exponents": {
+      "affine_comparisons": 21,
+      "endpoint_gaps": {
+        "Delta maximum after conjugation": [
+          "0",
+          "371/2000"
+        ],
+        "Delta maximum induction": [
+          "0",
+          "3/25"
+        ],
+        "Delta sum after conjugation": [
+          "1",
+          "2621/2000"
+        ],
+        "Delta sum induction": [
+          "0",
+          "3/25"
+        ],
+        "anchor net": [
+          "1/2",
+          "5/8"
+        ],
+        "center": [
+          "1/2",
+          "1867/2000"
+        ],
+        "centered product": [
+          "1/2",
+          "1617/2000"
+        ],
+        "damping residual": [
+          "1",
+          "5/4"
+        ],
+        "degree sandwich": [
+          "1",
+          "2867/2000"
+        ],
+        "initial layer weight": [
+          "1995",
+          "1994499/1000"
+        ],
+        "inverse tail": [
+          "19",
+          "18"
+        ],
+        "iteration tail": [
+          "41/2",
+          "39/2"
+        ],
+        "light noise": [
+          "0",
+          "117/2000"
+        ],
+        "moment contraction": [
+          "0",
+          "1/20"
+        ],
+        "pure heavy product": [
+          "1",
+          "2367/2000"
+        ],
+        "residual operator term A": [
+          "0",
+          "1/8"
+        ],
+        "residual operator term B": [
+          "1/2",
+          "3/4"
+        ],
+        "second coefficient": [
+          "1/2",
+          "1367/2000"
+        ],
+        "signal": [
+          "0",
+          "367/2000"
+        ],
+        "signal replacement": [
+          "0",
+          "867/2000"
+        ],
+        "third coefficient": [
+          "0",
+          "367/2000"
+        ]
+      },
+      "endpoints": [
+        "0 (limit only)",
+        "1/2"
+      ]
+    },
+    "maximal": {
+      "paths": 32768,
+      "signed_tests": 65536,
+      "wrong_post_read": 27290
+    },
+    "trim": {
+      "final_tests": 10080,
+      "orders": 5040,
+      "prefix_tests": 35280,
+      "wrong_no_diagonal": 30016,
+      "wrong_no_heavy": 6720
+    }
+  },
+  "check_adaptive14.py": {
+    "posterior": {
+      "displacement": "8133792108481073597/118729354598959104000",
+      "hidden_states": 64,
+      "informative": "12922277/14745600",
+      "mass": "1",
+      "transcripts": 512
+    },
+    "retention_cases": 60
+  },
+  "check_adaptive_integral.py": {
+    "14": {
+      "L7": 12,
+      "contour": 12,
+      "reject_omitted_target": 12,
+      "reject_reversed_correction": 12,
+      "reject_truncated_posterior": 12
+    },
+    "18": {
+      "L7": 12,
+      "contour": 12,
+      "reject_omitted_target": 12,
+      "reject_reversed_correction": 12,
+      "reject_truncated_posterior": 12
+    }
+  },
+  "check_adaptive_mask.py": {
+    "adaptive_signed_mean": [
+      "-8/81",
+      "26/81"
+    ],
+    "checks": 614400,
+    "negative": 384,
+    "nonzero": 9984,
+    "omit_delta_EP2E": 10368,
+    "omit_delta_squared_E_squared": 12288,
+    "states": 4096
+  },
+  "check_adaptive_shift.py": {
+    "disclosure_cases": 4,
+    "envelope_cases": 81,
+    "likelihood_normalizations": 9,
+    "reject_ignored_disclosure": 2,
+    "reject_ignored_target": 9,
+    "reject_omitted_cross": 38,
+    "stopped_probabilities": 27
+  },
+  "check_auxiliary.py": {
+    "balanced_blocks": 672,
+    "nonexceptional_fourier_sums": 9360
+  },
+  "check_average.py": {
+    "adaptive_leaves": 8,
+    "multiset_rate_below_chernoff": true,
+    "negative_control_signed": true,
+    "shifted_sums": 2506
+  },
+  "check_barrier.py": "Verified 276 Walsh columns and 1049 representation pairs.",
+  "check_block_posterior6.py": {
+    "blocks": {
+      "configurations": 19683,
+      "dropped_internal_cross_terms_rejected": 3456,
+      "scalar_mixed_rule_rejected": 4608
+    },
+    "budget": {
+      "checked_ceilings": 5120,
+      "contraction_margin": "eta/10",
+      "infty_margin": "1+6 eta/25",
+      "interval": "0 < eta <= 1/2 (affine endpoint certificate)",
+      "mass_margin": "6 eta/25",
+      "negative_controls": 13
+    },
+    "conditional": {
+      "commutation_rejected": 288,
+      "completed_square_tests": 432,
+      "noncontraction_example_Gamma_inverse_D": true,
+      "omitted_D_rejected": 360
+    },
+    "projection": {
+      "dropped_block_entries_rejected": 680,
+      "projected_quadratic_tests": 2187
+    }
+  },
+  "check_block_shift.py": {
+    "bad_midpoint": 4,
+    "both_actions": 768,
+    "degree": 498,
+    "edge_identity": 1,
+    "eta_checks": 256,
+    "exact_contour": 96,
+    "invalid_scalar_shortcuts": 71,
+    "midpoint": 140,
+    "tail_scale": 256
+  },
+  "check_bridge.py": {
+    "gaussian": {
+      "batch_identical": 192,
+      "exact_after_noisy": 36,
+      "naive_sum_rejected": 192,
+      "noisy_after_revelation": 96,
+      "nonorthogonal_exact": 96,
+      "paths": 192
+    },
+    "heat": {
+      "bernstein_positive": 1930,
+      "negative_controls": 3,
+      "normalization": 103,
+      "polynomials": 380,
+      "uncorrected_bias": 276,
+      "words": 6684
+    },
+    "rounding": {
+      "conditionals": 2295,
+      "count_laws": 68,
+      "tail_bounds": 20
+    }
+  },
+  "check_budget24.py": {
+    "checks": {
+      "matrix": 13,
+      "posterior": 18,
+      "priors": 22,
+      "scales": 23,
+      "value": 23
+    },
+    "exceptional_tail_power": "10/7",
+    "powers_T_and_Y": [
+      24,
+      8
+    ],
+    "rejected_substitutions": [
+      "old strong threshold",
+      "terminal amplification by sqrt(d)",
+      "old square-root filter",
+      "old multiset size for four full groups",
+      "too few Neumann terms",
+      "two inverse costs on diagonal",
+      "old remote sup target",
+      "too few correction rounds",
+      "old cutoff exp(-S^5) from Gaussian tail",
+      "old U layer dimension"
+    ],
+    "strict_margins": {
+      "Neumann first-index tail": "3/40",
+      "density": "167/64800",
+      "exceptional precision tail": "3/7",
+      "global sup": "23/25",
+      "initial residual": "1",
+      "moment contraction": "1/2",
+      "preconditioned norm": "1/80",
+      "weighted sup": "119/125",
+      "weighted two-norm": "43/750"
+    },
+    "total": 99
+  },
+  "check_capped.py": {
+    "binary_lines": 544,
+    "fractional_neutral": 512,
+    "removing_caps_rejected": 1024,
+    "saddles": 1024,
+    "scale_checks": 64,
+    "tied_projections": 512,
+    "wrong_sign_rejected": 1024
+  },
+  "check_center14.py": {
+    "centered": {
+      "boards": 16,
+      "tv_by_cap": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "3/128"
+      ]
+    },
+    "endpoint": {
+      "exceeds_sum": true,
+      "one_pair_ratio": "257/255",
+      "pairs": 128
+    }
+  },
+  "check_chain.py": {
+    "L5": {
+      "matrix_coefficients": 576,
+      "omit_compensator": 411,
+      "omit_higher": 387,
+      "omit_middle": 240
+    },
+    "game": {
+      "equal_weights": 1995,
+      "flipped_link": 1596,
+      "strong": 1995,
+      "weak": 96
+    },
+    "posterior": {
+      "diagonal_forms": 48,
+      "omit_clipping_loss": 2,
+      "omit_mean": 48,
+      "wrong_residual": 48
+    }
+  },
+  "check_chain_value.py": {
+    "classes": {
+      "imbalanced_blocks_rejected": 4,
+      "strong": 360,
+      "weak": 1080
+    },
+    "fourth": {
+      "repeated_as_fresh_rejected": 7260,
+      "weighted_sums": 7380
+    },
+    "reverse": {
+      "depths": 372,
+      "missing_last_factor_rejected": 124
+    },
+    "tails": {
+      "strong_exponent": "621941/1568160",
+      "weak_exponent": "15625/8712"
+    }
+  },
+  "check_closure.py": {
+    "project": {
+      "closed": 85,
+      "violations_if_stop_early": 85,
+      "well_conditioned": 90
+    },
+    "pure": {
+      "prefixes": 159,
+      "thresholds": 135,
+      "tied_endpoints": 1985
+    }
+  },
+  "check_core14.py": {
+    "drift_inequalities": 39,
+    "leaves": 10,
+    "posterior_equalities": 184,
+    "prefixes": 23,
+    "terminal_mass": "1",
+    "weighted_instances": 4096
+  },
+  "check_cut.py": "34 rational saddles, 1088 vertex inequalities, violations after flipping each multiplier: [224, 200, 219, 240]\nn=256 exact binary matrix and Gram checks, 136 block identities",
+  "check_dilution.py": {
+    "endpoints": 7,
+    "missing_copies_rejected": 356,
+    "old_dimension_insufficient": 328,
+    "symbolic_scale_checks": 4,
+    "trials": 384
+  },
+  "check_energy.py": {
+    "constants": {
+      "log_scale_cases": 8,
+      "weight_decay_at_least": 6
+    },
+    "poisson": {
+      "cutoff_points": 7056,
+      "missing_complex_correction_rejected": true
+    },
+    "prior": {
+      "exact_moments": 122,
+      "grids": 4,
+      "nodes": 122,
+      "tail_checks": 8
+    },
+    "stopped": {
+      "charged_crossings": 116,
+      "complex_circle_points": 7488,
+      "exact_ratios": 624,
+      "full_paths": 40,
+      "hard_stop_support_changes": 21,
+      "wrong_online_ratios": 492
+    }
+  },
+  "check_equalizer.py": "5600 polynomial evaluations and 1500 conditioned systems passed.",
+  "check_equalizer_pool.py": {
+    "exact_tensor_moments": 12,
+    "mask_states": 49152,
+    "preconditioned_cases": 900,
+    "relative_permutations": 50362,
+    "repeated_index_bias_rejected": true
+  },
+  "check_equilibria.py": {
+    "bbm_high_regret": 2240,
+    "correlated_records": 2835,
+    "crossed_minimizers": 11664,
+    "half_threshold": 23328,
+    "hidden_row_transcripts": 63360,
+    "reject_clipped_gains": 180,
+    "reject_crossed_maximizers": 1,
+    "reject_omitted_pruning": 2,
+    "reject_strict_mass_test": 15940,
+    "reject_unmixed_row": 1296,
+    "tight_half": 2484,
+    "wsne_pruning": 18
+  },
+  "check_flat.py": {
+    "consistent_ranges": 200,
+    "double": 624,
+    "outer": 624,
+    "quarter_failures": 14520,
+    "single": 48,
+    "threshold_pairs": 14520,
+    "word_checks": 34492
+  },
+  "check_flat_upper.py": {
+    "nonlinear": 6300,
+    "regrets": 18688,
+    "reversed_sign_detected": 14384,
+    "vertices": 9344
+  },
+  "check_graph_limits.py": {
+    "code": [
+      4096,
+      16
+    ],
+    "prefixes": 12952,
+    "rank_one": 50
+  },
+  "check_growing_prior.py": {
+    "passed": {
+      "damping": 1,
+      "prior": 5,
+      "residual": 5000,
+      "scale": 6,
+      "value": 7
+    },
+    "rejected": {
+      "multiplied_terminal": true,
+      "old_filter": true,
+      "old_multiset_size": true,
+      "old_read_power": true,
+      "oversized_damping_cutoff": true,
+      "shorter_neumann_truncation": true
+    }
+  },
+  "check_growth.py": {
+    "L5": {
+      "endpoint_degrees": 4608,
+      "reject_missing_middle_gain": 4602,
+      "reject_unspent_degree": 4608
+    },
+    "contraction": {
+      "lengths": 1024,
+      "reject_short_recursion": 1023
+    },
+    "distance": {
+      "chains": 8,
+      "reject_loss_005_at_slope_001": 8
+    },
+    "norms": {
+      "orders": 1024,
+      "reject_narrow_band": 1024,
+      "reject_short_series": 1024
+    },
+    "products": {
+      "allocations": 79528,
+      "degrees": 96,
+      "reject_missing_orientations": 96
+    }
+  },
+  "check_had_balance.py": {
+    "broken_cycle": 72,
+    "columns": 580608,
+    "flip_core": 72,
+    "games": 72,
+    "inactive": 36288,
+    "omit_aux": 72,
+    "rows": 502272,
+    "wrong_normalization": 72
+  },
+  "check_had_lift.py": {
+    "cap_checks": 1242,
+    "core": 30912,
+    "external": 188412312535695360,
+    "flip_shift": 36,
+    "games": 36,
+    "margin_cases": 9,
+    "omit_aux": 36,
+    "reversed_x": 36,
+    "rows": 3297729570336,
+    "unused": 16560
+  },
+  "check_hidden_cut.py": "682 threshold tables, 482 with a protected line, 1516 protected-line losses under reversed deletion\n2761 bisection leaves including all allowed ambiguous answers\n25 rational hidden-action saddles, 800 inequalities, 16 failures without direct term, 302 with wrong sign\n336 filter masks with exact means and variances\n4608 grouped tables preserving both guarantees\n81 perceptron paths, at most 7 updates, 5184 deterministic threshold inclusions",
+  "check_hidden_gate.py": {
+    "gate_cases": 12,
+    "shared_gate_rejected": 12,
+    "uncorrected_diagonal_rejected": 4
+  },
+  "check_hidden_reverse.py": {
+    "calibration": {
+      "cases": 162,
+      "unremoved_diagonal": 160
+    },
+    "deletion": 256,
+    "representatives": 420,
+    "windows": 100
+  },
+  "check_hidden_rows.py": {
+    "counts": {
+      "disclosure_counterexamples": 4974,
+      "paths": 17574
+    },
+    "empirical": {
+      "conjunction_rejected": 360,
+      "decompositions": 635
+    },
+    "scales": 900,
+    "tree": {
+      "disclosure_rejected": true,
+      "natural_terminations": 174,
+      "position_cutoffs": 16,
+      "stopped_leaves": 1490
+    }
+  },
+  "check_hidden_test.py": {
+    "adaptive_tree": {
+      "clipped": 26,
+      "early": 51,
+      "leaves": 783,
+      "mixed": 211,
+      "nodes": 782,
+      "switches": 772
+    },
+    "controls": {
+      "conditional_cost_rejected": true,
+      "posterior_cap_rejected": true,
+      "uncapped_drift_rejected": true
+    }
+  },
+  "check_interpolation13.py": "36 grids, 288 matching moments, 36 first discrepancies, 24 even cases, 36 negative controls and both exponent comparisons passed.",
+  "check_kashin.py": {
+    "balance_needed": 24,
+    "circulant_lines": 144,
+    "copy_profiles": 24,
+    "correction_needed": 19,
+    "couplings": 48,
+    "deleted_row_lps": 192,
+    "nonsingular_bases": 29,
+    "saddles": 24,
+    "shifted_columns": 12288,
+    "walsh_needed": 24
+  },
+  "check_lift.py": {
+    "corner_inequalities": 5184,
+    "interpolation_steps": 2400,
+    "reversed_dual_rejected": 132
+  },
+  "check_lp_obstacle.py": {
+    "kernel_pairs": 512,
+    "lens_tests": 22932,
+    "matched_products": 256,
+    "negative_atoms": 240,
+    "parity_negative_control": [
+      4,
+      2
+    ],
+    "support_gap": 1
+  },
+  "check_midpoint13.py": {
+    "common_caps": 131,
+    "cutoff": {
+      "cases": 192,
+      "degree": 13,
+      "nonzero": 96
+    },
+    "prefix_checks": 2187,
+    "result": "PASS"
+  },
+  "check_mixed.py": {
+    "blocks": {
+      "formal_coefficients": 224,
+      "noncommuting": 32,
+      "rejected_diagonal": 32,
+      "tensor_pairs": 32
+    },
+    "words": {
+      "checks": 1728,
+      "missed_old_edge": 144,
+      "missed_variance": 528
+    }
+  },
+  "check_mixed_noise.py": {
+    "drift_identities": 6561,
+    "reject_joint_variance": 48,
+    "reject_omit_mixed": 648,
+    "reject_zero_drift": 324,
+    "second_updates": 6561,
+    "tensor_checks": 64,
+    "third_updates": 19683
+  },
+  "check_observed.py": {
+    "admission": {
+      "max_unproposed": "15/4",
+      "stages": 16,
+      "transitions": 1289520
+    },
+    "posterior": [
+      {
+        "energy": "220426180990523229793/2619334483340230656000",
+        "hidden_worlds": 64,
+        "informative_mass": "10940023/13107200",
+        "leaves": 64,
+        "nodes": 127,
+        "noise_scale": "1/2"
+      },
+      {
+        "energy": "5718606247940592182567961704458829198134519680549815438868610440273789/120175387602747891336936474452585049823745247794854728319633272602624000",
+        "hidden_worlds": 64,
+        "informative_mass": "9442263547/13421772800",
+        "leaves": 64,
+        "nodes": 127,
+        "noise_scale": "3/8"
+      }
+    ],
+    "result": "PASS"
+  },
+  "check_orientation.py": {
+    "test": {
+      "overlaps_rejected": 936,
+      "split": 1215
+    },
+    "training": {
+      "columns": 1860,
+      "conditional_variance": 1860,
+      "noisy_mean": 465,
+      "omitted_correction_rejected": 456
+    }
+  },
+  "check_p3.py": {
+    "block_identities": 4374,
+    "equal_count_split_fails": 1094,
+    "future_sign_rejected": 1,
+    "omit_centered_square": 4212,
+    "omit_cubic_term": 2916,
+    "prefix_decompositions": 24603,
+    "updates": 4374,
+    "zero_drift": 1458
+  },
+  "check_pilot.py": "Exact block certificates: 135\nExact moment checks: 280",
+  "check_policy.py": {
+    "binary": {
+      "circulant_games": 162,
+      "covered_profiles": 432,
+      "row_responses": 4788
+    },
+    "fourier": {
+      "draw_lists": 4032,
+      "matrices_and_params": 144,
+      "plug_in_bias": 108
+    },
+    "hinges": {
+      "exact": 2500,
+      "wrong_nonnegative_threshold": 1000
+    },
+    "selection": 1296
+  },
+  "check_posterior10.py": {
+    "exponents": {
+      "delta_infty_margin": "839/3000",
+      "delta_l1_margin": "113/1000",
+      "moment_margin": "1/12",
+      "negative_controls": 7
+    },
+    "posterior": {
+      "full_scalar_identities": 32,
+      "reject_indicator_inside_integral": 32
+    }
+  },
+  "check_posterior_budget.py": {
+    "O(U) layers": {
+      "M_checked": 1024,
+      "diagonal_U": "7",
+      "global_l2_gap_U": "1",
+      "global_max_gap_U": "23/25",
+      "mean_U": 9,
+      "negative_controls_rejected": 3,
+      "residual_gap_U": "1/2",
+      "stability_U": "-102/25",
+      "trial_gap_U": 6,
+      "weight_loss_p": "3/125",
+      "weighted_l2_gap_U": "469/125",
+      "weighted_max_gap_U": "119/125",
+      "worst_terminal_gap_U": 5
+    },
+    "O(U^2) layers": {
+      "M_checked": 1024,
+      "diagonal_U": "7",
+      "global_l2_gap_U": "1",
+      "global_max_gap_U": "23/25",
+      "mean_U": 9,
+      "negative_controls_rejected": 3,
+      "residual_gap_U": "1/2",
+      "stability_U": "-102/25",
+      "trial_gap_U": 6,
+      "weight_loss_p": "3/125",
+      "weighted_l2_gap_U": "344/125",
+      "weighted_max_gap_U": "119/125",
+      "worst_terminal_gap_U": "44/5"
+    }
+  },
+  "check_posterior_chain.py": {
+    "halve_gradient": 36,
+    "linear": 9,
+    "omit_delta": 6,
+    "omit_mean_square": 36,
+    "omit_residual": 9,
+    "quadratic": 36,
+    "scores": 9
+  },
+  "check_prior.py": {
+    "exposed_unmatched": 5,
+    "likelihood_paths": 1022,
+    "matches": 130,
+    "priors": 9,
+    "scale_cases": 35
+  },
+  "check_public_correction.py": {
+    "clip": {
+      "pointwise": 1500,
+      "reject_observed_H0": 257,
+      "strong": 672
+    },
+    "validation": {
+      "binomial": 60,
+      "reject_missing_offset": 5
+    },
+    "walsh": {
+      "strong_coordinates": 3072
+    },
+    "weights": {
+      "paths": 3072,
+      "restarts": 696
+    }
+  },
+  "check_public_y_sharp.py": {
+    "middle": {
+      "extreme_mixtures": 242,
+      "individual_rows_may_change_mean": 744,
+      "pairs": 2576,
+      "windows": 5621
+    },
+    "regression": {
+      "clipping_needed": 2592,
+      "fits": 5832
+    },
+    "sampler": 2560,
+    "tails": {
+      "reject_omitted_positive": 22,
+      "tail_checks": 32028
+    },
+    "validation": {
+      "reject_missing_variance_gate": 33
+    }
+  },
+  "check_replica.py": {
+    "adaptive": {
+      "branches": 256,
+      "invalid_fixed_set_factorizations": 192,
+      "symmetric_selection_counterexample": true
+    },
+    "columns": {
+      "exact_schur_cases": 777,
+      "omitted_variance_changes": 518
+    },
+    "posterior": {
+      "marginal_product_errors": 128,
+      "nontrivial_truncations": 4,
+      "omitted_denominator": 128,
+      "posterior_cases": 256
+    },
+    "replicas": {
+      "incorrectly_shared_row_signs": 3648,
+      "integrated_cases": 4096,
+      "masks": 64
+    }
+  },
+  "check_reverse.py": {
+    "decoders": {
+      "conditional_moments": 22,
+      "wrong_offset_scale_sign": [
+        4,
+        6,
+        12
+      ]
+    },
+    "kernel": {
+      "single_uniform": 4,
+      "triangular_integrals": 7
+    },
+    "score": {
+      "missing_baseline": 15,
+      "products": 15
+    }
+  },
+  "check_rms.py": {
+    "dual_identity": 960,
+    "gradient": 960,
+    "last_step": 960,
+    "omit_signed_term_rejected": 953,
+    "preconditioner": 960,
+    "square_completion_and_comparator": 960,
+    "unprojected_rejected": 955
+  },
+  "check_scaling_gate.py": {
+    "constant_product": 45,
+    "dimension_transfers": 28560,
+    "gate_pairs": 9,
+    "independence_failures": 9,
+    "positive_targets": 66429,
+    "strict_inequality": 66384
+  },
+  "check_shift.py": {
+    "constants": 7,
+    "damping": {
+      "exact": 528,
+      "omit_large_amplitude_charge": 328
+    },
+    "filter": {
+      "degree_checks": 256,
+      "matched_moments": 76,
+      "short_grid_failures": 4
+    },
+    "game": {
+      "intervals": 1089,
+      "strong": 1089,
+      "weak": 121,
+      "wrong_equal_row_weights": 385
+    },
+    "posterior": {
+      "exact": 81,
+      "omit_light_coordinates": 45
+    },
+    "powers": {
+      "boundary_loses_slack": true,
+      "loglog_thresholds": 5,
+      "positive_eta": 5,
+      "posterior_charges": 5
+    },
+    "quadrature": 6,
+    "shift": {
+      "drop_damping": 528,
+      "drop_mixed": 192,
+      "drop_target_cross": 576,
+      "exact": 1152
+    }
+  },
+  "check_signal6.py": "conditional maps: 81 direction tests: 6480 incorrect independence fails: 4994\naffine exponents for eta in [0,1/2]: OK",
+  "check_single_cutoff.py": {
+    "exponent_checks": 4000,
+    "extrapolation_rejected": 16,
+    "matched_moments": 104,
+    "node_grids": 16,
+    "outer_checks": 316,
+    "oversized_degree_rejected": 16,
+    "signed_filter_rejected": 16
+  },
+  "check_slack.py": {
+    "certificates": 47285,
+    "corrections": 72,
+    "missing_column_sign": 4,
+    "missing_pin": 1320,
+    "missing_row_sign": 4,
+    "omission_changes_residual": 72,
+    "polarized_words": 15,
+    "signed_off_subspace": 4005,
+    "signed_ok": 37725,
+    "subspace": 4374
+  },
+  "check_smallsaddle.py": {
+    "conditional_halving_checks": 1564,
+    "games_2x2_alphabet_5": 625,
+    "games_2x3_alphabet_3": 729,
+    "games_3x3_alphabet_2": 512,
+    "games_3x3_alphabet_5": 100,
+    "games_4x4_alphabet_3": 12,
+    "rejected_small_bounds": 2370,
+    "smaller_optimal_support": 1338,
+    "subgame_labels": 53622,
+    "verified_full_faces": 1978
+  },
+  "check_stacked.py": {
+    "margin_cases": 4,
+    "projections": 15,
+    "sign_words": 1488,
+    "walsh_vectors": 84
+  },
+  "check_stopped_tree.py": {
+    "conditional_posteriors": 1620,
+    "likelihood_identities": 4050,
+    "local_drift_bounds": 2700,
+    "optimal_tv_by_cap": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "1/6291456"
+    ],
+    "policies": 238145,
+    "rejected_total_charge_stops": 100,
+    "states": 81,
+    "stopped_tree_extrema": 150
+  },
+  "check_strategy.py": {
+    "games": 108,
+    "paired_column_sums": 13608,
+    "primary_guarantees": 14040,
+    "projections": 6106,
+    "reject_noninflated_projection": 2110,
+    "reject_omitted_edits": 108
+  },
+  "check_strong.py": {
+    "changed_points": 50456,
+    "cube_points": 65808,
+    "cubes": 3,
+    "exact_even_moment_checks": 207,
+    "jackson_cases": 10,
+    "lowest_scaled_gap": 0.003618031152169278,
+    "old_frequency_rejected": 10,
+    "scale_checks": 64
+  },
+  "check_superposed.py": {
+    "exponents": {
+      "leading_loss": 24,
+      "old_filter_rejected": true,
+      "tail_power": "10/7",
+      "window_scales": 1001
+    },
+    "interpolation": {
+      "grids": 24,
+      "one_sided_filter_rejected": 24,
+      "translated_moments": 168
+    },
+    "links": {
+      "cases": 360,
+      "wrong_noise_rejected": 360,
+      "wrong_sign_rejected": 355
+    }
+  },
+  "check_superposed_value.py": {
+    "multisets": {
+      "small_multisets": 11661
+    },
+    "priors": {
+      "lower_density_exponent": "10201/64800",
+      "weak_gaussian_exponent": "50/9"
+    },
+    "projections": {
+      "strong": 3276,
+      "unclipped_counterexamples": 1092,
+      "weak": 5460
+    }
+  },
+  "check_support.py": {
+    "column_transitions": 700,
+    "empty_set": 302,
+    "entropy_kl": 398,
+    "entropy_tangents": 12,
+    "low_drift": 11683,
+    "reject_missing_column_step": 7867,
+    "reject_missing_false_positive": 38,
+    "reject_reversed_kl": 92,
+    "reject_unrevealed_retirements": 7533,
+    "sampling_tails": 414
+  },
+  "check_tail_path.py": {
+    "correction": {
+      "added": 3511,
+      "corrections": 7770,
+      "moments": 864,
+      "removed": 3597,
+      "rescale_cap_failures": 1413,
+      "ties": 61,
+      "unchanged": 662,
+      "wrong_direction_failures": 836,
+      "zero_mass": 1087
+    },
+    "integration": {
+      "crossings": 544,
+      "double_integral_checks": 800,
+      "endpoint_rule_failures": 676,
+      "paths": 1600,
+      "segments": 1344,
+      "ties": 500,
+      "zero_support": 166
+    }
+  },
+  "check_tail_transfer.py": {
+    "counterexamples": {
+      "half_width": {
+        "lhs": "3/2",
+        "restricted_rhs": "1"
+      },
+      "negative_shift": {
+        "lhs": "1/2",
+        "restricted_rhs": "0"
+      },
+      "oversized_shift": {
+        "lhs": "2",
+        "restricted_rhs": "3/2"
+      },
+      "strip_edges_only": {
+        "lhs": "3/2",
+        "restricted_rhs": "1"
+      }
+    },
+    "exact": {
+      "clip_high": 151934,
+      "clip_low": 150713,
+      "inside": 474245,
+      "ordered_pairs": 365700,
+      "plateau_laws": 6899
+    }
+  },
+  "check_tail_transport.py": "All exact checks passed.\ncases = 3840\nfailures_without_opponent_error = 649\nintegral_segments = 4990\ninterior_column_optimum = 1170\nmass_adjustment_needed = 3114\nstrict_saddle_upper_bound = 987",
+  "check_trial.py": {
+    "adaptive": {
+      "drift_checks": 101,
+      "increments": 505,
+      "leaves": 405,
+      "nodes": 101,
+      "reject_exact_cancel": 101,
+      "reject_old_diagonal": 101,
+      "reject_post_read": 404
+    },
+    "blocks": {
+      "reject_missing_cross": 192,
+      "reject_missing_field": 1024,
+      "reject_missing_precision": 240,
+      "residual": 384,
+      "sharpened": 256,
+      "trial": 1024
+    },
+    "posterior": {
+      "integrated": 48,
+      "pointwise": 432,
+      "reject_missing_shift": 432,
+      "reject_missing_trace": 432,
+      "reject_wrong_factor": 432
+    }
+  },
+  "check_two_lists.py": {
+    "cases_with_positive_tail": 128,
+    "couplings": 2,
+    "games": 81,
+    "paths": 2592,
+    "repeated_labels": 1944,
+    "result": "PASS"
+  },
+  "check_v7_graph.py": {
+    "projections": 62016,
+    "public_packings": 16,
+    "scalar_certificates": 48
+  },
+  "check_v7_transfer.py": {
+    "changed_row": 171,
+    "groups": 1368,
+    "kernel": 96,
+    "status": "PASS",
+    "verifier": {
+      "cases": 111375,
+      "discarded_best_first_lists": 613,
+      "negative_control_unshifted_failures": 47
+    }
+  },
+  "check_weights.py": "Exact weight examples: 128\nExact certificate identities: 256\nExact heavy-atom checks: 1024",
+  "check_whiten5.py": {
+    "affine_endpoints": [
+      "0",
+      "1/2"
+    ],
+    "failed_commutation_shortcuts": 80,
+    "failed_transpose_shortcuts": 80,
+    "fixtures": 80,
+    "local_frobenius_bounds": 160,
+    "maximal_prefixes": 93750,
+    "omitted_heavy_correction_fails": 509,
+    "trimmed_identities": 9108,
+    "zero_block_fixtures": 40
+  },
+  "check_whiten6.py": {
+    "affine_endpoints": [
+      "0",
+      "1/2"
+    ],
+    "failed_commutation_shortcuts": 80,
+    "failed_transpose_shortcuts": 80,
+    "fixtures": 80,
+    "local_frobenius_bounds": 160,
+    "zero_block_fixtures": 40
+  }
+}

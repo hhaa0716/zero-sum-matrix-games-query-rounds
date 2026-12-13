@@ -1,0 +1,17 @@
+{
+  "source_sha256": "bbacbe724adfbb7e173cc4dfad91f7e02139d223ddd23dbd48543b8fe50343ca",
+  "imports": {
+    "Q5TableLog": "81253c7cd64c6819b4f868883fcce19bddd76541aa5a762e36954418fff5d6d9",
+    "Q5TablePower": "ee64d4433d37cc87a33bf9e13aeccadb16c987fcfb9952a84c77236709909ea5",
+    "Q5TableRoot": "6d39d8549230667447a02124580f35fd8da52b8788283283a7c355a9c83baea1"
+  },
+  "object_sha256": "7266ca4e9d573c63c6fdea563c44a5d6948f56f385523f9f2a299cfb028fd784",
+  "log_sha256": "bb9bc94c3ff227bde3d8c519a584278f471cebea849edf7935007c50fb02b0c0",
+  "axioms": {
+    "Review.Rows.tableOne": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

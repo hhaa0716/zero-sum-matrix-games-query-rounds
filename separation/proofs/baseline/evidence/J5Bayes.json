@@ -1,0 +1,17 @@
+{
+  "source_sha256": "571935c975a7f57212ab12ecd05be85fb51119da895b93b9a1fb4c7d890149c6",
+  "imports": {
+    "AdaptiveMoment": "54c39dfda63aabb42d079183a4fe3d8a3701d06eda5ffee4d13884edd586b2b6",
+    "Mixture": "1647cb8cdbdf509d12dc6e06d2a4a2bb37a7d96079f99ac2b9646490327576c8",
+    "V2Hybrid": "e0093f1f8bf9c555e3733323ad1c840cf89dd1ac56953157ee68875e7a1af1a1"
+  },
+  "object_sha256": "ae5e6fb23cbf10ffc641dcd0ac1e59eb9f0b294fded5aea05b36cd3a8253a9f2",
+  "log_sha256": "64e8d76098574beff46bfa938c5855ec63d2ce6cccdd886f1af41df7bb5f783b",
+  "axioms": {
+    "Matched.Center.step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

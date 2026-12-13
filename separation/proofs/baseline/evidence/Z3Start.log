@@ -1,0 +1,2 @@
+'Thin.initial_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.start_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

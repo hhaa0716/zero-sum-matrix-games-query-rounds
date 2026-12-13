@@ -1,0 +1,3 @@
+'Edge2.Coarse.Stair.superlinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.Coarse.Stair.staircase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.Coarse.Stair.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]

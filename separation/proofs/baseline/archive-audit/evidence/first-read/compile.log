@@ -1,0 +1,3 @@
+'Paper01.FirstReadNormalForm.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.FirstReadNormalForm.expected_count_and_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.FirstReadNormalForm.firstRead_to_original' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,120 @@
+\subsection{Sharpness of the online bound}\label{sec:maxlower}
+
+A comparator can adapt its distribution without changing the payoffs
+it achieved in the past. We exploit this freedom to prove a matching
+lower bound for the online problem. Lower bounds for arbitrary matrix
+queries require a separate argument.
+
+\begin{proposition}\label{prop:maxlower}
+For $n\ge2$ and $1\le T\le n$, consider any randomized rule using only
+the strict prefix of vectors and a private tape. For each fixed prefix
+assume its action coordinates are measurable on the completed tape
+space. There is a fixed sequence $v_1,\ldots,v_T\in[0,1]^n$ on which
+\[
+ T\max_{x\in\Delta_n}\min_{t\le T}x^\top v_t
+ -\E\sum_{t=1}^T x_t^\top v_t
+ \ \ge\ c\min\{T,\sqrt{T\log(\mathrm e n/T)}\}
+\]
+with $c=1/512$. Together with Lemma~\ref{lem:critical-online}
+and the trivial bound $T$, this gives the minimax order.
+\end{proposition}
+\begin{proof}
+For any fixed prefix, let $x_t$ be the learner's expected mixed action
+over its internal randomness. Its coordinates are bounded and integrable.
+For any fixed stream, finite summation shows that this rule earns the
+randomized rule's expected total reward. We use these expectations alone
+to construct the stream, without observing the realized tape.
+If $T<128$, choose a coordinate of $x_1$ of mass at most $1/2$, use
+its unit vector at the first step, and use all ones thereafter.
+The gap is at least $1/2$.
+
+For $T\ge128$ let
+\[
+ d=\lfloor T/64\rfloor,\qquad
+ h=\min\{1,\sqrt{\log(\mathrm e n/T)/T}\},\qquad
+ a=\tfrac12+\tfrac h4 .
+\]
+Start with the uniform comparison distribution $p$. At each $t\le d$
+choose an extreme point $z$ of the nonempty compact set
+\[
+ \left\{z\in[-1,1]^n:
+  \sum_i p_i z_i=\sum_i p_i^2 z_i=0,\quad
+  \sum_i p_i v_{j,i}z_i=0\ (j<t)\right\}.
+\]
+At most $d+2$ coordinates have $|z_i|<1$. Otherwise the homogeneous
+constraints admit a nonzero direction supported on those coordinates,
+allowing small perturbations in both directions.
+Flip the sign of $z$ if needed so that $x_t^\top z\le0$. Set
+\[
+ v_t=(\mathbf1+z)/2,\qquad p_i'=p_i(1+h z_i).
+\]
+Then $p'$ is a distribution and preserves every earlier payoff of $p$.
+The constraint $\sum_i p_i^2 z_i=0$ cancels the cross term, giving
+$\sum_i(p'_i)^2\le(1+h^2)\sum_i p_i^2$.
+Consequently, before each update,
+$\sum_i p_i^2\le \exp(dh^2)/n\le\mathrm e/T$.
+By Cauchy--Schwarz the coordinates with $|z_i|<1$ carry mass at most
+$\sqrt{(d+2)\mathrm e/T}<1/2$. Thus
+\[
+ (p')^\top v_t=\tfrac12+\tfrac h2\sum_i p_i z_i^2
+ \ge a,\qquad x_t^\top v_t\le\tfrac12 .
+\]
+Replace $p$ by $p'$ and continue.
+For $t>d$ use $v_t=a\mathbf1$. The final comparison distribution
+earns at least $a$ at every step. The gap is therefore at least
+$d h/4\ge T h/512$, as claimed.
+\end{proof}
+
+\paragraph{Alternative geometric argument.}
+For comparison, the fat-shattering method of \cite[Proposition~16]{BGM}
+also gives the order above with an unspecified absolute constant.
+The required cube inclusion follows up to constants from
+\cite[Corollary~4.7]{LPRT} by including both signs of each random
+point (or all vertices in small dimension). Here is a direct proof.
+Fix a sufficiently large absolute integer $K$. For any integer
+$1\le d\le n/K$ we claim that $n$ points $z_i\in[-1,1]^d$ can be chosen
+whose convex hull contains $[-h,h]^d$, where
+\[
+ h=\tfrac18\min\{1,\sqrt{\log(\mathrm e n/d)/d}\}.
+\]
+
+For a uniform sign vector $Z$ and $\|u\|_1=1$ we have
+\[
+ \Pr\{u^\top Z\ge h\}\ge p:=\tfrac3{32}\exp(-16dh^2).
+\]
+Indeed, if $\|u\|_2\ge2h$, apply Paley--Zygmund to $(u^\top Z)^2$,
+using symmetry and $\E(u^\top Z)^4\le3\|u\|_2^4$. Otherwise tilt the
+independent signs to have means $4h\,\mathrm{sign}(u_j)$. Under this
+law $u^\top Z$ has mean $4h$ and variance at most $4h^2$, so the event
+has probability at least $5/9$. The likelihood ratio has second
+moment at most $(1+16h^2)^d$ under the uniform law. Cauchy--Schwarz
+gives the claim.
+
+Include the $2d$ points $\pm e_j$ and take the remaining $n-2d$
+points to be independent copies of $Z$. The polar of their convex hull
+is the bounded polytope $\{w:w^\top z_i\le1\ \forall i\}$.
+If containment fails, polarity gives a vertex with $\|w\|_1>1/h$,
+since the maximum of a convex function occurs at some vertex.
+Such a vertex is determined by $d$ independent tight constraints.
+For each choice, condition on its defining points. Whenever it defines
+such a $w$, each of at least $n-3d$ unused random points violates its
+constraint with probability at least $p$, by taking $u=w/\|w\|_1$.
+Thus the failure probability is at most
+\[
+ \binom nd\exp(-(n-3d)p)<1 .
+\]
+Indeed $p\ge(3/32)(\mathrm e n/d)^{-1/4}$, and for $r=n/d\ge K$
+the quantity $(3/32)(r-3)(\mathrm e r)^{-1/4}$ exceeds
+$\log(\mathrm e r)$ once $K$ is large enough.
+
+For $T\ge2K$ set $d=\lfloor T/K\rfloor$ and fix such points.
+For $t\le d$ take independent
+fair signs $\sigma_t$ and put $v_{t,i}=(1+\sigma_t z_{i,t})/2$.
+All later entries equal $(1+h)/2$. Each of the first $d$ rewards has
+conditional mean $1/2$. Yet some $x\in\Delta_n$ satisfies
+$\sum_i x_i z_i=h\sigma$ and hence attains $(1+h)/2$ throughout.
+The expected difference is at least $dh/2$, of the asserted order
+since $d\ge T/(2K)$. For $T<2K$, choose the first vector uniformly
+from $e_1,e_2$ and set all later entries to one. The difference is at
+least $1/2$ in expectation. In both cases averaging fixes a sequence.
+\hfill$\square$

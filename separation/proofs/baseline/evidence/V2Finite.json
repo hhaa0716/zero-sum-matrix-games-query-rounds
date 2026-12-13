@@ -1,0 +1,18 @@
+{
+  "source_sha256": "26e23e143a1687cd6f5bb71964e92cb446a6b79acd874e153ced26b880c8e48a",
+  "imports": {},
+  "object_sha256": "d83e07a0bb6daba3b114107b440d841991aa2090d2927357197787d49a1165d2",
+  "log_sha256": "52ac42e745a961994b4ee37f77a6bfbeebb173002b680a0a21e0a003f4f94b68",
+  "axioms": {
+    "Matched.Law.resample": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Law.independent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

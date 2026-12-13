@@ -1,0 +1,309 @@
+\section{A limit on choosing addresses from a short list}\label{app:masks}
+
+At $s=n^{-1/2}$ consider distinguishing the following two promises on
+binary games, for a sufficiently large absolute constant $B_0$:
+\[
+ \begin{aligned}
+ &\exists\,y\in\Delta_n,\quad\|y\|_\infty\le B_0/n,\quad
+                    \max_i(Ay)_i\le1/2-s,\\
+ &\exists\,x\in\Delta_n,\quad\|x\|_\infty\le B_0/n,\quad
+                    \min_j(x^\top A)_j\ge1/2+s .
+ \end{aligned}
+\]
+The winning side thus has a strategy spread over a linear number of
+actions. A single pivotal cell cannot account for this separation.
+
+\paragraph{Address sets.}
+For each tape, allow a family of at most $\exp(\log^2 n)$ sets of addresses,
+chosen before seeing any answer. The algorithm may choose addresses
+adaptively in any number of rounds, provided that the addresses of
+each run together lie in some one set of the family. The set need not
+be selected in advance. If the rule has success at least $2/3$ on every
+promised input, the largest allowed set has size
+$\Omega(n^2/\log\log n)$. In particular this holds if the final
+address set can be described using $\lfloor\log^2 n\rfloor$ bits
+given the tape and the protocol. In that case we can also use expected
+query cost by truncating before exceeding $30$ times the budget.
+Take the sets of those completed runs within the cap, returning a
+fixed default if a prefix no longer extends to any such run.
+
+We prove more: on the two unconditioned input laws below, every fixed
+set of at most $pn^2$ entries gives total variation distance at most
+$e^{-L/2}$. The first latent array hides column signs by matching
+moments in a Gaussian channel. Even after observing the other rows
+of the second array, two independent posterior draws of the signs
+have small overlap on any fixed target row. This allows a second,
+longer moment comparison.
+
+\paragraph{Two nested moment comparisons.}
+Fix $X_0=\exp(10^6)$ as in Appendix~\ref{sec:centered}. Put
+\[
+ s'=\sqrt{X_0/n},\qquad C=\sqrt{4\pi X_0},\qquad
+ K=\lceil100\log\log n\rceil,\quad L=\lceil40\log^2 n\rceil,\quad p=c/K,
+\]
+where $c>0$ is a sufficiently small absolute constant.
+For each $h\in\{K,L\}$ use the two-sided interpolation there at
+$x=X_0$ and degree $h$, reversing the sign and dividing the nodes by
+the tolerance. Call the resulting laws $\pi_{h,-},\pi_{h,+}$.
+Substitute $h$ for the outer degree parameter. The required
+condition $D=\log(2+X_0)\le h$ eventually holds in both cases.
+The two laws match through degree $h$. For an absolute $B$,
+\[
+ |t|\le Bh,\qquad
+ \E[t^2\ind_{\{|t|>16\}}]\le X_0^{-4},\qquad
+ \pi_{h,+}(\{0\})\ge e^{-D/10}.
+\]
+The remaining support inside $[-16,16]$ lies in $[8,16]$, and the
+minus law has no atom at zero.
+
+Under hypothesis $\sigma\in\{-,+\}$, take independent row variables
+$a_i\sim N(0,1)$, fair signs $R_i$ and $t_i\sim\pi_{L,\sigma}$,
+and put $b_i=R_i(16-t_i)$. Independently draw independent column
+pairs $(v_j,z_j)$, with $v_j$ a fair sign and $z_j$ drawn from
+$\pi_{K,+}$ for $v_j=1$ and $\pi_{K,-}$ otherwise.
+Given the latent variables draw all entries of both arrays independently,
+\[
+ U_{ij}\sim N(Ca_i z_j/\sqrt n,1),\qquad
+ Y_{ij}\sim N(Cb_i v_j/\sqrt n,1),\qquad
+ A_{ij}=\ind_{\{U_{ij}+Y_{ij}\ge12C/\sqrt n\}}.
+\]
+A lower bound that grants both observations at each queried address
+applies to the binary matrix.
+
+\paragraph{Value separation.}
+For this paragraph alone replace every $t_i,z_j$ of absolute value
+greater than $16$ by $8$ in the Gaussian means. For the joint laws
+including the original latent variables, relative entropy from the
+original to the modified experiment is at most
+$4C^2nX_0^{-4}$ by the Gaussian shift formula, independence,
+$\E a_i^2=1$ and $(u-8)^2\le4u^2$ for $|u|>16$.
+
+In the modified minus experiment the columns with $v_j=1,z_j=0$
+satisfy $a_i z_j+b_i v_j-12\le-4$ in every row. In the modified plus
+experiment take rows with $5\le a_i\le6$, $R_i=1$ and $t_i=0$.
+Then $a_i z_j+b_i v_j-12\ge4$ in every column, using $z_j\ge8$
+when $v_j=-1$. Each selection has probability at least
+$\theta=10^6 D/X_0$ by the atom bound and the Gaussian density on
+$[5,6]$. In the first case use the transposed complement. In each case
+the selected entries conditionally dominate independent bits of mean
+$1/2+3s'$ for large $n$, since
+$\Phi(4C/\sqrt{2n})=1/2+4s'+O(n^{-3/2})$
+for the standard normal distribution function $\Phi$.
+A coordinatewise coupling avoids any upper bound on the actual means.
+The selected count $M$ is at least $n\theta/2$ except with probability
+$\exp(-n\theta/8)$. Take $q_0=\lfloor M/96\rfloor$.
+The selected lines can guarantee $1/2+2s'$ with each mass at most
+$1/q_0\le384/(n\theta)$. Indeed, otherwise by minimax a mixture on
+the opposite side makes even the best $q_0$ lines average less.
+Draw $\lceil96/(s')^2\rceil$ actions from it. There is a sample with
+sum of squared errors at most $M(s')^2/384<q_0(s')^2$ over the selected
+lines by the variance bound. Fewer than $q_0$ lines can then reach
+$1/2+3s'$ by Cauchy--Schwarz. The multiset argument in
+Appendix~\ref{sec:centered} excludes this except with probability
+$\exp(-n\theta/512)$. Thus with $B_0=384/\theta$ the respective
+promises hold except with probability $\exp(-n\theta/1024)$ under
+the modified laws, for large $n$. In the original laws the failure
+probabilities are at most $1024(4C^2 n X_0^{-4}+\log 2)/(n\theta)<1/100$
+by grouping outcomes according to failure.
+
+\paragraph{How little the first array reveals.}
+Fix any deterministic address set $\Omega$ of size at most $pn^2$,
+and write $U,Y$ for the observations there. The law of $(v,U)$ is the
+same under both hypotheses. The independence of column pairs gives
+\[
+ I(v;U)\le\sum_j I(v_j;U\mid z_{-j})
+           =\sum_j I(v_j;U_j\mid U_{-j},z_{-j}).
+\]
+Indeed in the chain rule we may reveal all other $z$ coordinates
+for each term, after which the earlier signs add no information.
+Subscripts on $U$ here refer to columns.
+
+Given $z_{-j},U_{-j}$ the $a_i$ have independent normal posteriors
+with means $m_i$ and variances $(1+H_i)^{-1}$, where
+\[
+ H_i=\frac{C^2}{n}\sum_{k\ne j:(i,k)\in\Omega}z_k^2 .
+\]
+Given $z_{-j}$ alone, the $m_i$ are independent centered normals with
+variances $H_i/(1+H_i)$. For a constant $B_1$ independent of $c$,
+\[
+ \Pr\Big\{\sum_i m_i^2>B_1 np\Big\}=o(n^{-3}).
+\]
+In fact $\sum_i H_i$ has mean at most $257C^2np$ and is a sum of at
+most $n$ independent terms bounded by $C^2 B^2 K^2$. Hoeffding bounds
+the probability it exceeds $258C^2np$ by
+$\exp(-\Omega(np^2/K^4))$. On the complementary event the conditional
+moment generating function of $\sum_i m_i^2$ at $1/4$ is at most
+$\exp(\sum_i H_i/2)$, proving the assertion by Markov's inequality.
+
+Given also $z_j=t$, the observed part of column $j$ has distribution
+$N(tw,I+t^2D_j)$, where $w_i=Cm_i/\sqrt n$ on the observed rows
+and $D_j$ is diagonal with entries $C^2/(n(1+H_i))$.
+Replacing this covariance by $I$ costs $O(K^2/\sqrt n)$ in total
+variation uniformly in $t$. Indeed the Gaussian relative entropy
+is at most $t^4\operatorname{tr}(D_j^2)/4$ by
+$u-\log(1+u)\le u^2/2$ for $u\ge0$, and we apply Pinsker's inequality.
+
+Off the exceptional event $\|w\|^2\le C^2 B_1p$. Relative to standard
+Gaussian measure, the two mixtures of $N(tw,I)$ have densities whose
+squared $L^2$ distance is at most
+\[
+ \sum_{\ell>K}\frac{\|w\|^{2\ell}}{\ell!}
+ \left(\E_{\pi_{K,+}}t^\ell-\E_{\pi_{K,-}}t^\ell\right)^2
+ \le4\sum_{\ell>K}\frac{(C^2 B_1 B^2p K^2)^\ell}{\ell!}\le e^{-K}.
+\]
+For the first expression integrate the product of two shift
+likelihoods, obtaining $\exp(tt'\|w\|^2)$, and expand. The last
+inequality follows from $\ell!\ge(\ell/\mathrm e)^\ell$ by choosing
+$c$ small. The total variation distance is at most half the
+$L^2$ distance. A fair sign observed through two laws has mutual
+information at most $\log 2$ times their total variation distance,
+by splitting off their common part independently of the sign.
+Consequently
+\[
+ I(v;U)=O\bigl(n(e^{-K/2}+K^2/\sqrt n+n^{-3})\bigr)
+       =o(n/\log^{16}n).
+\]
+
+\paragraph{Uniformity over many fixed address sets.}
+In fact, for $d=n/\log^{16}n$ and $W=2^n\Pr(v\mid U)$ evaluated at the
+sampled sign vector,
+\[
+ \Pr(\log W>d)\le\exp(-n/\log^{70}n).
+\]
+Here the posterior is computed for the fixed set, before any selection
+among sets. Write $G$ for the Gaussian noise in $U$, setting unobserved
+entries to zero. Project $G$ in Frobenius distance onto the convex set of
+matrices supported on the address set with operator norm at most
+$10\sqrt n$, and project $a$ onto the ball of radius $2\sqrt n$.
+Both maps are nonexpansive. They change the data with probability
+$e^{-\Omega(n)}$ by Gaussian tails. For the matrix, use a $1/4$-net
+of size at most $9^n$ on each unit sphere. Each fixed bilinear form has
+variance at most one, and the maximum on the two nets is at least half
+the operator norm.
+
+Evaluate $F=(\log W)_+$ with the original likelihoods at the projected
+data. Then $0\le F\le n\log2$, and
+$\E F\le I(v;U)+1/\mathrm e+o(1)=o(d)$ by integrating the negative
+part of $\log W$ against the product law before projection.
+To check sensitivity, for a candidate column vector $z$ write
+$H_i=C^2\sum_{k:(i,k)\in\Omega}z_k^2/n$. Its log likelihood relative
+to pure noise after integrating the row Gaussians is
+\[
+ -\tfrac12\sum_i\log(1+H_i)
+ +\frac{C^2}{2n}\sum_i\frac{(Uz)_i^2}{1+H_i}.
+\]
+With zero filling, the projected data have operator norm $O(K\sqrt n)$,
+using the Frobenius bound for the signal. Thus $\|Uz\|=O(nK^2)$.
+The displayed function is $O(\sqrt n K^3)$-Lipschitz in the matrix on
+this ball. Changing $h$ candidate coordinates changes each $H_i$ by
+$O(hK^2/n)$ and $Uz$ in norm by $O(K^2\sqrt{nh})$, hence the log
+likelihood by $O(K^6\sqrt{nh})$. These bounds pass to logs of mixtures,
+coupling candidate vectors identically on unchanged coordinates.
+
+Consequently for fixed true labels $(v,z)$ the function $F$ is
+$O(\sqrt n K^4)$-Lipschitz in the standard Gaussian variables $(G,a)$.
+Changing $h$ true label pairs at fixed noise changes the data by
+$O(K\sqrt h)$ in Frobenius norm and changes at most $h$ signs in the
+conditional mixture. Thus the Gaussian expectation $g$ of $F$ changes
+by at most $O(K^6\sqrt{nh})$. The label set $\{g\le d/3\}$ has
+probability at least $1/2$ by Markov's inequality. Its Hamming distance
+has mean $O(\sqrt n)$ by the bounded differences lower tail, since it
+vanishes with probability at least $1/2$. The upper tail then bounds
+$\Pr(g>2d/3)$ by $\exp(-\Omega(d^4/(n^3 K^{24})))$.
+Finally Gaussian concentration gives
+$\Pr(F>g+d/3)\le\exp(-\Omega(d^2/(n K^8)))$.
+Together with the projection error these bounds prove the claim.
+
+For the fixed set alone discard $\log W>d$ and those $U$ for which
+this event has conditional probability greater than $1/2$.
+This costs at most $3\exp(-n/\log^{70}n)$ in total variation.
+For every retained $U$ the conditional density of $v$ relative to
+fair signs is now at most $2e^d$. The row variables $b_i$ remain
+independent with their original priors.
+
+\paragraph{Two posterior draws after the other rows.}
+Fix a retained $U$. In comparing the two laws of $Y$ change the
+row priors one at a time. For the change at row $i$, reveal
+$t_a$ for $a\ne i$ only for this comparison. These variables are
+independent of $(v,U)$ and common to the adjacent experiments.
+Let $M$ be the zero-one mask of the observed entries outside row $i$,
+with that row set to zero, and put
+\[
+ D_{aj}=C^2(16-t_a)^2 M_{aj}/n \quad(a\ne i),\qquad D_{ij}=0 .
+\]
+Except with probability $\exp(-\Omega(n/L^8))$ we have
+$\|D\|_F^2\le1/16$. Indeed the expected squared Frobenius norm is
+$O(p)$ by the uniform fourth moment in Appendix~\ref{sec:centered}.
+It is a sum of independent row terms bounded by $O(L^4/n)$, so apply
+Hoeffding. In what follows fix such an amplitude vector.
+
+Use independent standard normals as reference law $Q$ on the observed
+entries of $Y$ outside row $i$. Let $f_v$ be their density relative to
+$Q$ given $v$, integrating out the fair row signs. Write $\nu$ for the
+current law of $v$ given $U$ and $f=\E_\nu f_v$.
+For two independent draws $v,v'$ set
+$w_j=v_jv'_j$ and $S=\sum_{j:(i,j)\in\Omega}w_j$.
+Integrating two Gaussian shifts gives
+\[
+ \int f_v f_{v'}\,dQ=\E_\epsilon\exp(\epsilon^\top Dw),
+\]
+where $\epsilon$ consists of independent fair signs (products of the two row signs).
+Under the uniform product law on $v,v'$,
+\[
+ \E_{w,\epsilon}\exp(2\epsilon^\top Dw)
+ \le\E_w\exp(2\|Dw\|_2^2)
+ \le \E_g\exp(2\|D^\top g\|_2^2)
+ =\prod_j(1-4\sigma_j(D)^2)^{-1/2}\le 2.
+\]
+Here $g$ is standard Gaussian, $\sigma_j(D)$ are the singular values,
+and the second inequality linearizes the square with $g$ and uses
+$\cosh u\le e^{u^2/2}$ once more. The last bound follows by summing
+$-\log(1-u)\le 2u$ for $0\le u\le1/4$.
+
+Put $a=n/\log^5 n$. The probability of $|S|>a$ for two independent
+\emph{posterior} draws, averaged over the observed other rows, is at most
+\[
+ e^{-d}+ e^d\iint \ind_{\{|S|>a\}}
+ \left(\int f_v f_{v'}\,dQ\right)d\nu(v)d\nu(v')
+ \le e^{-d}+8\exp(3d-a^2/(4n)).
+\]
+Indeed the event $f<e^{-d}$ has probability at most $e^{-d}$.
+On its complement Bayes' rule leaves a single denominator $f$.
+Use the density bound $2e^d$ twice, then Cauchy--Schwarz and the fair-sign
+tail bound. Since $a^2/n\gg d$, the display is at most $2e^{-d}$ for large $n$.
+
+\paragraph{Changing the last row.}
+Conditional on the observations outside the row, its two possible
+densities relative to standard normals have squared $L^2$ distance
+\[
+ \sum_{\ell>L}\frac{(C^2/n)^\ell}{\ell!}
+ \bigl(\E_+ b_i^\ell-\E_- b_i^\ell\bigr)^2
+ \E_{\rm post} S^\ell .
+\]
+The two expectations in parentheses use the original row priors.
+This identity follows again by integrating two shifts and using
+moment matching. It requires no independence within a posterior draw.
+The absolute series is bounded by $4\exp(O(L^2))$. On $|S|\le a$,
+the tail is at most
+$4\sum_{\ell>L}(O(L^2 a/n))^\ell/\ell!\le e^{-2L}$
+for large $n$. The other event contributes at most
+$8\exp(O(L^2)-d)$ in expectation. Cauchy--Schwarz therefore gives
+an average conditional total variation distance at most $2e^{-L}$.
+The exceptional amplitude vectors, the row sum over $n$ changes
+and the initial truncation together cost at most $e^{-L/2}$ for all
+large $n$. Taking signs to form the requested bits cannot increase
+this distance.
+
+\paragraph{Returning to an adaptive record.}
+Fix the tape. Assign each terminal record to the first set in its
+cover containing all its addresses. For each set the event of a given
+decision assigned to it can be tested using just that set: simulate
+the rule and reject this assignment if it ever requests another address.
+Hence the difference of decision probabilities is at most the cover size
+times $e^{-L/2}$, which tends to zero. Averaging over tapes preserves
+the bound. Yet a successful value algorithm distinguishes the laws
+by comparison with $1/2$, with success bounded away from $1/2$.
+The same reasoning works for the promised decision problem, extending
+the finite tree by a default when the record has no promised completion.
+This is a bound on the size of the sets in a cover. A bound on the
+number of queries alone does not bound that size for a small cover.

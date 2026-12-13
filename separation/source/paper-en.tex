@@ -1,0 +1,54 @@
+\documentclass[11pt,letterpaper]{article}
+\newif\ifChinese\Chinesefalse
+\newcommand{\TitleText}{Separating Value Estimation from Strategy Computation in Zero-Sum Matrix Games}
+\newcommand{\LeftText}{Value estimation and strategy computation in zero-sum games}
+\newcommand{\RightText}{Review manuscript}
+\newcommand{\DraftText}{Review manuscript \enspace / \enspace Version 14}
+\def\hasproofguide{1}
+\input{layout}
+\begin{document}
+\input{intro-en}
+\clearpage
+\input{guideindex-en}
+\clearpage
+\input{edge-en}
+\input{engine-en}
+\input{screen-en}
+\input{critical-en}
+\input{value-match-en}
+\input{value-en}
+\input{rounds-en}
+\input{trade-en}
+\input{frontier-en}
+\input{unify-en}
+\input{public-en}
+\input{ratio-en}
+\input{stairs-en}
+\input{closing-en}
+\clearpage
+\appendix
+\renewcommand{\sectionmark}[1]{\markboth{\ifChinese 附录\,\thesection\else Appendix \thesection\fi}{}}
+
+\input{batch-en}
+\input{general-en}
+\input{value-lb-en}
+\input{centered-en}
+\input{apps-en}
+\input{curve-en}
+\input{endpoint-en}
+\clearpage
+\input{transfer-en}
+\input{online-en}
+\clearpage
+\markboth{\refname}{}
+\phantomsection\label{sec:refs}\pdfbookmark[1]{\refname}{bibliography}
+\input{references}
+\Needspace{7\baselineskip}
+\paragraph{AI methodology.}
+OpenAI Codex contributed to the integration of the earlier preprint,
+mathematical derivations, proof construction and review, literature searches,
+the English and Chinese texts, finite tests and Lean formalization.
+This use affected all sections and appendices. The scope of machine
+checking is described in Section~\ref{sec:limits}. Independent human
+review of correctness, references and priority remains pending.
+\end{document}

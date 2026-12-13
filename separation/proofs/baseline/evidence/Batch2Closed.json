@@ -1,0 +1,15 @@
+{
+  "source_sha256": "dabcad997d7d6511467ef9432f8ce3953bb11e102aa739f7667a253479442318",
+  "imports": {
+    "Batch2Exists": "b354a511b46953670a7ad766052eb624bdea93c29b480666ec1f125d442a0b66"
+  },
+  "object_sha256": "2ffdea00340b2b3a862b60c73fff29d48ef7b020dcf78907f31a827f2abdf0f4",
+  "log_sha256": "f7766f0d546fe4e199be21ef089888c0af222e9d27f231956c4ce68233523757",
+  "axioms": {
+    "Batch2.unconditional_query_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

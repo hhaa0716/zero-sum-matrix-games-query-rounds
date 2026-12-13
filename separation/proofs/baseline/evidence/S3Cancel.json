@@ -1,0 +1,25 @@
+{
+  "source_sha256": "26903967c4837845653c53f49c06936e0dc7050cb7b86d00933ce230ae31fbe3",
+  "imports": {
+    "Z3Play": "ebaba073b18f966f3cd16999a75ecec6a02a8322bd5b3e36008856d007cb6916"
+  },
+  "object_sha256": "9fe5bd44dc98c007789dc5b0aa3ec4830573a917c375a5136225b079f6b23d1a",
+  "log_sha256": "0d9b3ead0c8536199b4d4098573ef38636b45fb8d4c658bfff6c265e43160049",
+  "axioms": {
+    "Thin.paired_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.cell_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.cancel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

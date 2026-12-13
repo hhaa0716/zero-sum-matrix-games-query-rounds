@@ -1,0 +1,20 @@
+{
+  "source_sha256": "cf6e451b83efcc0e2e03c32801bbcec88daa49648de5a741b36ee401f7da3370",
+  "imports": {
+    "M5Staircase": "fbc4d779283cb9a9cdb1ea7199a0ebefd12fc496357f05a0895ff049241822c2"
+  },
+  "object_sha256": "c4bcc56bba5bb8b74f1759f06795896c7bdf7b30e3c3767ed5d55fc08a54e3c2",
+  "log_sha256": "e22a335b5cc47b8fdb4448e9b32b5364b9384380111f89d4e3f904e62245fa82",
+  "axioms": {
+    "RoundBudget.stair_merge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.theorem14_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

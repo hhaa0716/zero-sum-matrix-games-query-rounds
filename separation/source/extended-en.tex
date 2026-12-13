@@ -1,0 +1,783 @@
+\section{Value bounds across accuracies}\label{app:extended}
+
+This appendix sharpens Theorem~\ref{thm:grow} in two steps.
+First we use a cancellation for three consecutive noise factors.
+We then place a critical instance at hidden addresses in a larger game.
+All lower bounds use the same model as Theorem~\ref{thm:main}.
+
+\subsection{Improving the loss by a third-order estimate}\label{app:ten}
+
+\begin{theorem}\label{thm:ten}
+Let $S=\log\log N$. Uniformly for sufficiently large $N$ and
+$0<s<1$, any algorithm estimating the value of every binary
+$N\times N$ game within $s/2$ with probability at least $2/3$
+requires worst-input expected distinct query cost
+\[
+ \Omega\!\left(\frac{N^2}{(1+Ns^2)^2}
+          \left(\frac{\log S}{S}\right)^{10}\right)
+\]
+even with unlimited adaptivity.
+\end{theorem}
+\begin{proof}
+We change the analysis of the superposed chain from
+Theorem~\ref{thm:grow}. Instead of estimating a product of three
+noise blocks by their individual norms, we identify it inside
+the third coefficient of the inverse series. We then track the
+diagonal correction in two norms on each layer.
+
+First suppose $Ns^2\le1$. Fix any constant $X_*\ge\exp(10^{10})$.
+Use the same two interpolation laws, damping and conditional means
+as in Appendix~\ref{app:grow}, with the following parameters replacing
+the earlier choices.
+\[
+ R=X_*(S/\log S)^{3/2},\qquad p=R^{-20/3},\qquad
+ M=\left\lceil\frac{4S}{\log(1/p)}\right\rceil,\qquad d=10^6 M.
+\]
+Keep $n=\lfloor N/3\rfloor$, $m=d+1$, $a=\sqrt{X_*/n}$,
+$k=\lceil10MS\rceil$ and $L=\lceil40\log n\rceil$.
+Write $f\preceq g$ for $f\le C(\log S)^C g$ with $C$ allowed to
+depend on this fixed $X_*$. We have $p e^{-4S}\le p^M\le e^{-4S}$,
+$M=\Theta(S/\log S)$ and $m=O(R^{2/3})$.
+The value proof in Appendix~\ref{app:grow} applies unchanged.
+The prior bounds depend only on $X_*,L$ and
+$(Ck/R^2)^k\le e^{-c S^2}$, the count of multisets uses only
+$X_*$, and $.11a>2s$. In particular each value event holds with
+probability at least $.99$. The simulation coefficient
+$8\sqrt2\,d\sqrt{m X_*}$ is at most $R$ eventually, since
+$m\le10^6S/\log S$. Revealing rows with
+$\sqrt{X_*}|\tau_i|>R$ has the same precision guarantee.
+The expected sum of $X_*\tau_i^2\sigma_i^2$ on them is at most
+$nS^C\exp(-c(S/\log S)^{10/7})=o(np^{10M})$, so the same truncation
+and Hoeffding estimate apply. Read components in fixed order,
+caching repeats, with a budget of $pn^2$ per adjacent pair and
+on the anchor. Use the same augmented record, the same $P(u),F(z)$
+and $t_0=4a C_*LR$. We give new designated conditions below.
+
+\paragraph{A sparse estimate for the third coefficient.}
+We work first on the joint space under the zero target. All matrix
+events below fail with probability at most $\exp(-\log^{90} n)$
+for each predictable rule. Put
+\[
+        b=R^{-7/3},\qquad \rho=p/b=R^{-13/3}.
+\]
+Here $b$ is a relative degree threshold. In matrix estimates use the
+original filtration on a rectangle of at most a constant number of
+consecutive layers, setting other increments to zero. The sizes on
+both sides are $O(n)$, and the rectangle contains $O(pn^2)$ reads.
+Thus \eqref{eq:est-L3} and \eqref{eq:est-L4} hold on it for any of the fractions from $p$ to
+one used below, including their dyadic scales. Local operator bounds
+for fixed bandwidth give global bounds up to a constant by block row
+and column sums. For products of up to three factors, enlarge each
+rectangle by three layers on both sides before restricting the result,
+to include every intermediate index and all incident edges.
+
+Write $Z$ in symmetric form unless a rectangular block is specified.
+Put $P_2=Z^2-D$ and $P_3=Z^3-ZD-DZ$, the coefficients in \eqref{eq:est-L5}.
+We claim that, simultaneously for sets $H$ of at most $O(n\rho)$
+indices in each layer, with coordinate projector $\Pi_H$,
+\[
+            \|\Pi_H P_3\Pi_H\|_{\rm op}\preceq R^3\rho .             \tag{S1}\label{eq:est-S1}
+\]
+We give the stopping argument in detail because the query mask
+depends on previous observations.
+
+\emph{A maximal projection bound.}
+Use a rectangular block $Z$ and row vectors $Z_i^\top$ as in \eqref{eq:est-L3}.
+For every unit $z$ and all coordinate deletion times $\tau_j$,
+put $z_j(t)=z_j\ind_{\{t\le\tau_j\}}$. Simultaneously,
+\[
+             \sum_i\sup_t |Z_i(t)^\top z(t)|^2\le C R^2.             \tag{S2}\label{eq:est-S2}
+\]
+To see this, fix a level $k\ge0$ and consider at most $2^{k+1}$
+disjoint coordinate blocks with one vector of norm at most
+$2^{-k/2}$ per block. Assign each row any one of the vectors or
+zero. For fixed blocks, vectors and assignment, the row martingales
+have disjoint updates and variances at most $R^2 2^{-k}/n$.
+The threshold argument of \eqref{eq:est-L3} bounds the sum of their squared
+maxima by $C R^2(k+1)2^{-k}$ with failure $\exp(-C'n(k+1))$
+for arbitrarily large $C'$ by increasing $C$. The log number of
+partitions and assignments is $O(n(k+1))$, and product half-nets
+on the blocks have size at most $5^{O(n)}$. The square root of the
+sum of squared maxima is subadditive in the vector tuple, so the
+nets extend by a factor two in the maximum of the block norms.
+
+Order coordinates by decreasing deletion time. Recursively split
+each interval at a weighted median of the masses $z_j^2$, leaving
+the median as a singleton and recursing on the two strict sides.
+At depth $k$ each surviving interval has mass at most $2^{-k}$.
+Any prefix consists, at each depth, of at most one full child
+interval and one median singleton, with the rest passed to the next
+depth. For each row use its maximizing prefix and apply the preceding
+block bounds separately to the full children and singletons.
+Sum in Euclidean norm over at most $O(n)$ depths, using
+$\sum_{k\ge0}\sqrt{k+1}\,2^{-k/2}<\infty$. This proves \eqref{eq:est-S2}.
+The deletion times need not be predictable for this pathwise bound.
+
+\emph{Stopping the second coefficient.}
+Fix a vertex $i$. For each vertex $j$ stop the $j$th coordinate of
+$P_2 v$ immediately before the read of edge $ij$, or at the end if
+it is never read. Write $t_{ij}^-$ for this prefix. Uniformly for
+all such $i$ and unit vectors $v$ of support size $O(n\rho)$,
+\[
+          \sum_j |(P_2(t_{ij}^-)v)_j|^2\preceq R^4\rho .            \tag{S3}\label{eq:est-S3}
+\]
+The stopping indicators are predictable since the next address is
+chosen before its noise. For the diagonal of $P_2$ use the same
+maximal centered-square estimate as in \eqref{eq:est-L4}. For the off-diagonal
+part of $Z^\top Z-D_R$ in rectangular notation, project each
+increment in the proof of \eqref{eq:est-L4} onto the coordinates still active.
+This only reduces its covariance trace, giving total trace
+$\preceq R^4\rho$ as there. Testing the covariance against any
+unit $z$ now uses $z(t)$ instead. The first variance term is bounded
+by $(2R^2/n)\sum_l\sup_t|Z_l(t)^\top v|^2$ since
+$|z_j(t)|\le|z_j|$. The other is bounded by
+$(2R^2/n)\sum_l\sup_t|Z_l(t)^\top z(t)|^2$ since $\|v\|=1$.
+Both are $O(R^4/n)$ by \eqref{eq:est-S2}. Apply the vector martingale inequality
+in \eqref{eq:est-L4} at exponent $C n\rho\log(\mathrm e/\rho)$ and take the
+union over sparse supports, half-nets and the $O(n)$ choices of
+$i$. Include the transpose block as well. This proves \eqref{eq:est-S3} for
+the required stopping rules, without taking a union over arbitrary
+stopping rules for the vector tail estimate.
+
+\emph{The third coefficient.}
+At a fresh edge, using \eqref{eq:est-L5} notation and $EZE=0$, the increment is
+\[
+ \xi(EP_2+P_2 E+ZEZ)
+ +(\xi^2-\delta)(E^2 Z+ZE^2)+(\xi^3-2\delta\xi)E .
+\]
+Sandwich by fixed sparse unit vectors $u,v$ as in \eqref{eq:est-S3}. The
+$EP_2$ and $P_2E$ terms have predictable variance
+$\preceq R^6\rho/n$ by \eqref{eq:est-S3}, after summing first over incident
+edges of a given vertex and using $\sum_i u_i^2=\sum_i v_i^2=1$.
+For $ZEZ$ put $x_i=\sup_t|(Z(t)u)_i|^2$ and define $y$ using $v$.
+By \eqref{eq:est-L3}, the sum of the largest $\lceil n\rho\rceil$ entries of
+each is $\preceq R^2\rho$ and the total is $O(R^2)$.
+In particular
+\[
+    x_{(l)},y_{(l)}\preceq R^2/n\qquad(l\ge\lceil n\rho\rceil)
+\]
+for decreasing rearrangements, by averaging the leading
+$\lceil n\rho\rceil$ entries. Hence the edges incident to the top
+$\lceil n\rho\rceil$ of either list contribute $\preceq R^4\rho$
+by the total bounds. All remaining edges contribute $\preceq R^4p$.
+Thus the linear martingale has variance $\preceq R^6\rho/n$.
+For the centered squares, each coefficient is $\preceq R\sqrt\rho$
+by \eqref{eq:est-L3}, and their squared sum is $\preceq nR^2\rho$ by the unit
+norms and the maximum degree bound. The variance proxy is
+$\preceq R^6\rho/n$ and the Bernstein scale $\preceq R^3\sqrt\rho/n$.
+The cubic matrix has Frobenius norm $O(R^3\log^{180}n/\sqrt n)$
+on the maximum-noise event of \eqref{eq:est-L5}. The two martingale bounds at
+exponent $C n\rho\log(\mathrm e/\rho)$ and the sparse-net union
+therefore give \eqref{eq:est-S1}. All variance estimates bound intersections
+with the corresponding good events, without conditioning on the
+selected supports.
+
+\paragraph{Whitening on degree classes.}
+The following estimates are simultaneous for the allowed diagonal
+perturbations. Mark a coordinate heavy if its interaction count or
+its anchor count exceeds $bn$. Each layer has $O(n\rho)$ heavy
+coordinates. Use $H,L$ for heavy and light subscripts locally,
+$C=Z_{HL}$, and put $\lambda_i=N_i/n+p$ as in \eqref{eq:est-L7}.
+On each layer $\sum_i\lambda_i=O(np)$ and $\lambda_i=O(1)$.
+The sum of the largest $\lceil pn\rceil$ latent squares in each
+layer is $\preceq np$ by Gaussian domination and a union over
+subsets, using the exponential moment at $1/4$. The same bound for
+fourth powers follows by splitting at $C'\sqrt{\log S}$ and
+truncating at $\log^{55}n$ as in \eqref{eq:est-L4}, since the tail expectation
+is $o(p)$ for a large enough constant $C'$. In particular
+$\sum_i\lambda_i u_i^2\preceq np$ per layer. The degree argument
+following \eqref{eq:est-L4} gives a Frobenius bound $\preceq R^2\sqrt p$ on
+each interaction block of $B$.
+
+As in the fixed chain we have $\|Z\|_{\rm op}\preceq R$. Also
+\[
+ \|Z_{HH}\|_{\rm op}\preceq R\sqrt\rho,\quad
+ \|D_H-CC^\top\|_{\rm op}+\|CZ_{LL}\|_{\rm op}\preceq R^2\sqrt\rho,\quad
+ \|Z_{LL}\|_{\rm op}\preceq R\sqrt b .
+\]
+Indeed, \eqref{eq:est-L4} bounds the first block row of $Z^2-D$ by
+$\preceq R^2\sqrt\rho$. For the light block split each unit test
+vector within a local rectangle into the leading $\lceil bn\rceil$
+coordinates and successive groups of twice the previous size in
+decreasing absolute order, padding the last group with zeros.
+For the two leading groups use \eqref{eq:est-L3}. For any other pair the larger
+nominal size $k'$ is attained by a noninitial group with maximum
+entry at most $\sqrt{2/k'}$. On light support of the opposite
+vector, the predictable variance of this bilinear form is at most
+$2R^2 b/k'$. Use $p$-nets of the constrained unit balls on every
+support, with log size $O(k'\log S)$. The variance event enters
+by intersection with the Gaussian tail event. Net extension costs
+$O(p\|Z\|_{\rm op})$. Sum over $O((\log S)^2)$ pairs of groups.
+
+Most importantly, \eqref{eq:est-S1} gives
+\[
+ \|C Z_{LL} C^\top\|_{\rm op}\preceq R^3\rho .
+\]
+In fact, its difference from the heavy block of $P_3$ consists up
+to signs of $Z_{HH}^3$ and the two products of $Z_{HH}$ with
+$CC^\top-D_H$. Bounding the three factors separately in the
+displayed product would lose a power of $R$.
+
+For any set $J'$ of light coordinates in one layer, \eqref{eq:est-L3} gives
+$\|C\Pi_{J'}\|_{\rm op}^2\preceq R^2(\rho+|J'|/n)$
+by rounding the size up to dyadic scales starting at $\rho n$.
+Integrating this bound on the level sets of a nonnegative diagonal
+$T'$ gives, for $T'$ on those light coordinates,
+\[
+ \|CT'C^\top\|_{\rm op}\preceq
+ R^2(\rho\|T'\|_\infty+\operatorname{tr}T'/n).
+\]
+The same bound holds globally with the maximum layer trace,
+by bounded overlap. In particular, since $D_L$ and $(E_0)_L$
+are bounded by $O(R^2 b)$ and have layer traces $O(R^2np)$,
+their contributions here are $\preceq R^4p$.
+The anchor coefficient in units of $1/\sqrt n$ is now constant,
+so $\|E_0\|_{\rm op}=O(1)$ and $\operatorname{tr}E_0=O(np)$.
+
+Use the comparison matrix $\widehat K$ from \eqref{eq:est-L1} with
+$J=I+(E_0)_H$ and write
+\[
+ Q=\begin{pmatrix}J^{-1/2}&J^{-1/2}C\\0&I\end{pmatrix},\qquad
+ Q\widehat KQ^\top=I,\qquad K_\Delta=H+\operatorname{diag}\Delta .
+\]
+For every diagonal vector $v$ supported on a single layer,
+\[
+ \|Q\operatorname{diag}(v) Q^\top\|_{\rm op}\preceq
+ \|v\|_\infty+R^2\|v\|_1/n .                                      \tag{S4}\label{eq:est-S4}
+\]
+Apply the preceding level-set bound to $|v|$, using $R^2\rho=o(1)$.
+Also $\|Q\|_{\rm op}\preceq R$ and $\|Qe_i\|\preceq1$.
+We use $Q_0$ for $Q$ with $J=I$.
+
+For the interaction signal, the mixed products with one factor $C$
+cost $\preceq R^3\sqrt p$. To bound $C B_{LL}C^\top$ locally,
+write $x=C^\top z$, $y=C^\top z'$ for two unit test vectors.
+The sum on the read addresses of $x_i^2y_j^2$ is
+$\preceq R^4\rho$ by \eqref{eq:est-L3} and the top-set argument in \eqref{eq:est-S1}.
+Cauchy--Schwarz with the Frobenius bound on $B$ therefore gives
+$\|C B_{LL}C^\top\|_{\rm op}\preceq R^4\sqrt{p\rho}$.
+
+Suppose $\|\Delta\|_\infty\le R^{-1/4}$ and
+$\|\Delta_l\|_1\le R^{2+1/8}np$ on each layer $l$, where a layer
+subscript means restriction. Using \eqref{eq:est-S4} for the perturbation,
+direct block multiplication now gives
+\[
+ \|QK_\Delta Q^\top-I\|_{\rm op}
+ \preceq R\sqrt b+R^2\sqrt\rho+R^3\rho+R^4p+
+ R^3\sqrt p+R^4\sqrt{p\rho}+R^{-1/4}+R^{4+1/8}p\le R^{-1/8}.
+\]
+For the off-diagonal products with $D_L+(E_0)_L$, use the geometric
+mean of its norm and its bound after multiplication by $C,C^\top$.
+The two largest powers in the display are $R\sqrt b=R^{-1/6}$
+and $R^2\sqrt\rho=R^{-1/6}$.
+
+For the pure noise inverse set $E_0,B,\Delta$ to zero, replace
+$Z,D,C$ by $zZ,z^2D,zC$, and work with the sum of coefficient
+operator norms. The same expansion applies since $D_H-CC^\top$
+occurs at degree two and $CZ_{LL}C^\top$ at degree three.
+Each term in the whitened error has degree at most four.
+Keeping $240M$ Neumann terms, including the two outer whitening
+factors, gives degree at most $1000M$ and the sum of omitted norms
+is $\preceq R^2 R^{-30M}=o(p^{2M})$. In \eqref{eq:est-L2} take
+$T=\sum_{r=0}^{1000M}P_r$, error $p^{2M}$, and
+$\mathcal P=(\log n)^{10^7M}$.
+
+\emph{Extending the coefficient induction.}
+Use \eqref{eq:est-L5} with $\mathcal L=\log n$ and the induction from
+Appendix~\ref{app:grow} through $1000M$ instead of $96M$.
+The bound $\mathcal L^{1000r+60(\eta(a)+\eta(b))}N_aN_b/\sqrt n$
+still follows with the same exponents. Indeed $1000M=o(S)$, so
+$C_1^{1000M}\le\mathcal L$ eventually for any fixed $C_1$.
+The dimension is at most $S^2n$ and the edge variance is at most
+$R^2/n\le\mathcal L^2/n$, exactly the inputs used in the induction.
+Summing gives the stated $\mathcal P$ and in particular the
+$2p^{2M}$ diagonal error for $H_0^{-1}$.
+
+\paragraph{Posterior correction in layer norms.}
+Use the same recursion as in \eqref{eq:est-L6}, with $J=120M+2$. Here and below
+the layer subscript on a vector is separate from the iteration index.
+For any perturbation allowed above we have
+\[
+ K_\Delta^{-1}=Q^\top L_\Delta Q,\qquad
+ L_\Delta=(QK_\Delta Q^\top)^{-1}.
+\]
+The whitened error has bandwidth at most four. By the Neumann series
+$\|(L_\Delta)_{ij}\|_{\rm op}\le2R^{-|i-j|/32}$ for layer blocks
+$i,j$. This holds for $H_0^{-1}$ with $Q_0$ as well. For book-keeping
+put $\theta=1/1000$ and
+\[
+       w_l=R^{-\min\{(20/3)M,\,\theta(d-l)_+\}},\qquad
+       |v|_{w,q}=\max_l w_l\|v_l\|_q .
+\]
+In particular $w_0=p^M$, and $w_l=1$ for $l\ge d$.
+The same arguments work for all weights one. Moving the weight
+through a bandwidth-one factor costs at most $R^\theta$ up to
+constants. The displayed decay kernel has bounded row and column
+sums even after multiplication by $R^{\theta|i-j|}$.
+
+\emph{The field.}
+We claim $\|Qh\|\preceq\sqrt{np}$ on the joint good event.
+The contribution of $E_0u$ follows from \eqref{eq:est-S4} applied to $E_0$
+and $\|E_0^{1/2}u\|\preceq\sqrt{np}$. The exceptional field on
+$W$ has norm $\preceq\sqrt n\,p^{5M}$ as before. For the anchor
+noise vector $r$ we have $\sum_j\sup_t r_j(t)^2\preceq np$.
+Indeed group its coordinates by final anchor count fraction rounded
+up to dyadic levels $s'$ starting at $p$. At level $s'$ there are
+$O(np/s')$ coordinates. Predictably retain only the first
+$\lceil ns'\rceil$ updates per coordinate, bounding coordinate
+variance by $O(s')$. The disjoint-update argument of \eqref{eq:est-L3} on all
+subsets of that size proves the assertion after summing levels.
+
+Restrict $Z$ now to $V_1$ against $U_0$. For fixed unit $z$ supported
+on $O(n\rho)$ rows, $z^\top Z r$ is a scalar martingale since the
+two factors have disjoint Gaussian updates. Its predictable variance is bounded by
+\[
+ \frac{R^2}n\sum_j\sup_t r_j(t)^2+
+ \sum_j (E_0)_{jj}\sup_t |(Z(t)^\top z)_j|^2\preceq R^2\rho .
+\]
+For the second term use \eqref{eq:est-L3} on the largest $\lceil pn\rceil$
+coordinates and the precision bounds. Sparse nets give
+$\|\Pi_H Zr\|\preceq R\rho\sqrt n=\sqrt{np}$, and removing the
+heavy columns costs at most $\|Z_{HH}\|_{\rm op}\|r\|$.
+This proves the field claim.
+
+\emph{Induction on the joint event.}
+Put $g_t=\operatorname{dg}(K_t^{-1})-\mathbf1$ here.
+We maintain
+\[
+ |\Delta_t|_{w,\infty}\le p^M R^{-1/4},\qquad
+ |\Delta_t|_{w,1}\le p^M R^{2+1/8}np .                         \tag{S5}\label{eq:est-S5}
+\]
+These imply the global perturbation assumptions. Since $h$ is supported
+at the two ends, the field claim gives $|Qh|_{w,2}\preceq
+R^\theta p^M\sqrt{np}$. By \eqref{eq:est-S4} applied to $\lambda$ on each
+layer, $\|Q\operatorname{diag}(\sqrt\lambda)\|_{\rm op}\preceq1$.
+Hence for $m=m_t$, using the block decay and then $Q^\top$,
+\[
+ |m|_{w,2}\preceq R^{1+2\theta}p^M\sqrt{np},\qquad
+ |\sqrt\lambda\circ m|_{w,2}\preceq R^{2\theta}p^M\sqrt{np}.
+\]
+With unit weights the corresponding bounds are $\preceq R\sqrt{np}$
+and $\preceq\sqrt{np}$.
+
+Decompose $g_t$ via
+\[
+ K_t^{-1}-H_0^{-1}
+   =K_t^{-1}(B-\operatorname{diag}v)H_0^{-1},
+ \qquad v=\operatorname{dg}(E_0)+\Delta_t .
+\]
+The diagonal term $x=\operatorname{dg}(K_t^{-1}\operatorname{diag}v H_0^{-1})$
+satisfies
+\[
+ |x|_{w,1}\preceq R^{2+4\theta}|v|_{w,1},\qquad
+ |x|_{w,\infty}\preceq R^{4\theta}
+       (|v|_{w,\infty}+R^2|v|_{w,1}/n).
+\]
+For the first bound sum over source coordinates, applying Cauchy--Schwarz
+to the two inverse columns on a destination layer. Each column has
+norm $\preceq R$ by the column bounds on $Q,Q_0$ and costs the
+decay kernel above with distance reduced by at most two.
+For the second bound use one source layer at a time. The middle
+factor $Q\operatorname{diag}(v_l)Q_0^\top$ has norm
+$\preceq\|v_l\|_\infty+R^2\|v_l\|_1/n$ by \eqref{eq:est-S4} and
+Cauchy--Schwarz, with zero extension understood. At each end
+the whitening column has norm $\preceq1$. Summing the same kernels
+proves both assertions. Thus
+\[
+ |x|_{w,1}\preceq R^{4+1/8+4\theta}p^M np,\qquad
+ |x|_{w,\infty}\preceq R^{4\theta}p^M
+\]
+using the two endpoint precision bounds. The contribution involving
+$B$ has unweighted diagonal $\ell^1$ norm at most $\sqrt n\,R^{O(1)}$
+by the Frobenius estimate and dimension bound. The pure diagonal
+error of $H_0^{-1}$ is at most $2p^{2M}$ entrywise by \eqref{eq:est-L2}.
+
+For one source layer the two bounds on $\mathcal D$ needed here
+are
+\[
+ \|\mathcal D y\|_\infty\le R^2\|y\|_1/n,\qquad
+ \|\mathcal D y\|_1\le R^2\sum_i\lambda_i|y_i|.
+\]
+Apply them to $g_t+m_t^{\circ2}$, using
+$\|\mathcal D\|_{\infty\to1}=O(R^2np)$ per layer for the
+contributions of $x$ and of the pure error in the second bound.
+For the squared mean use the products of its weighted and unweighted
+bounds, with $\sqrt\lambda$ included for the second estimate.
+Since $R^{O(1)}/\sqrt n=o(p^{3M})$, this gives
+\[
+ |\Delta_{t+1}|_{w,\infty}\preceq R^{6+1/8+5\theta}p^{M+1},
+ \qquad
+ |\Delta_{t+1}|_{w,1}\preceq R^{2+5\theta}n p^{M+1}.
+\]
+Both bounds preserve \eqref{eq:est-S5} starting from zero. In particular
+$\|(m_t)_{\{s_i\ge d\}}\|\le\sqrt n\,p^M$ since $\sqrt d=O(R^{1/3})$.
+
+\emph{Which conditions can be imposed on the record.}
+For the remainder of the argument designate records as follows.
+Require the bounds on $E_0$ including the exceptional precision,
+the concentration requirement on $g$, and $\|H\|_{\rm op}\le R^4$.
+At every step require \eqref{eq:est-S5}, positive definiteness of $K_t$,
+$\|K_t^{-1}\|_{\rm op}\preceq R^2$, and the two unweighted per-layer
+bounds on $m_t$ and $\sqrt\lambda\circ m_t$. Also require
+$\|v^0\|\preceq R^2\sqrt n$ and
+$\|(v^0)_{\{s_i<d\}}\|\le\sqrt n\,p^{2M}$ for $v^0=H^{-1}g$.
+These follow on the joint good event by the preceding estimates.
+For the last bound use the block decay of $L_0$ at zero perturbation,
+the bandwidth of $Q$, and $d=10^6M$. The thresholds in $\preceq$
+are fixed in advance. In particular $Q$ and all conditions involving
+the unobserved noise are excluded from designation.
+
+The estimates on the joint space, including the latent and damping
+bounds of \eqref{eq:est-L7}, can fail with probability at most $\exp(-\log^{50}n)$
+under each real target $|\beta|\le t_0$ by the same second-moment change of measure,
+since $nt_0^2=O(S^3L^2)$. The damping estimate uses
+$(Ck/R^2)^k\le e^{-cS^2}$ and the same truncation as before.
+In using \eqref{eq:est-L7} below, first integrate over the entire posterior on
+each designated record. Only then restrict the norms on the right
+to the joint good event. Prior to any whitening these expressions
+on designated records have crude $2\kappa$ moment norms at most
+$\exp(O(k\log n))$ by the product prior and the observable bounds.
+Cauchy--Schwarz thus makes the discarded cost $o(n^{-10})$ even
+after taking roots and summing over polynomially many coordinates.
+This applies also to the initial normalized residual, the linear
+forms and their moment bounds. No estimate conditional on the
+success of an unobservable test is needed.
+
+\emph{Moment contraction.}
+Use \eqref{eq:est-L7} with the same $\kappa$. For coordinate $i$ set
+\[
+ \mu_i=\sqrt{\lambda_i}+R\lambda_i,\qquad
+ P_{jj}=d_{ij}/\mu_i,\qquad
+ L_t'=\max_i |f_i-\Delta_{t+1,i}|/\mu_i .
+\]
+On the joint good event
+\[
+ \|QP(u+m_t)\|+\|QPu\|\preceq R^2/\sqrt n .
+\]
+Indeed the supports in the two adjacent layers have total size at
+most $n\lambda_i$. There the norm of $u$ is
+$\preceq\sqrt{n\lambda_i}$ by the top-square estimate. For $m_t$
+it is $\preceq(1+R\sqrt{\lambda_i})\sqrt{np}
+\preceq\sqrt{n\lambda_i}$ by \eqref{eq:est-S4} applied to the support projector
+and the formula for $m_t$. The norm of $Q$ restricted to the same
+support is $\preceq1+R\sqrt{\lambda_i}$, proving the claim.
+
+Put $L_{-1}'=\max_i |f_i|/\mu_i\preceq R^2$ there by the same
+top-square estimate. By factoring $\mu_i=\sqrt{\lambda_i}
+(1+R\sqrt{\lambda_i})$ and using \eqref{eq:est-S4} on $\lambda$,
+\[
+ \max_l\|(Qr_t)_l\|\preceq R\sqrt{np}\,L_{t-1}'+R\sqrt n\,p^{3M},
+\]
+where $r_t$ is the posterior residual in \eqref{eq:est-L7}. Use $\|Q\|_{\rm op}\preceq R$ on the $\sqrt\lambda$ term and $\|Q\operatorname{diag}(\sqrt\lambda)\|_{\rm op}\preceq1$ on the $R\lambda$ term. The weighted latent squares sum to $\preceq np$ per layer and the same damping
+estimate gives $\|e\|\le\sqrt n\,p^{3M}$.
+The two whitened factors in \eqref{eq:est-L7} are joined by $L_{\Delta_t}$,
+whose block sums are bounded. The factor involving $P$ occupies
+at most five layers. Consequently
+\[
+ \|L_t'\|_{\kappa,*}\preceq
+ R^3\sqrt p\,\|L_{t-1}'\|_{\kappa,*}
+          +R^3p^{3M}+R^2\sqrt{\kappa/n}.
+\]
+Here the maximum costs at most $(S^2n)^{1/\kappa}\le2$.
+Since $R^3\sqrt p=R^{-1/3}$, the contraction is at most
+$R^{-1/4}$ and the additive term at most $p^{5M/2}$.
+Thus $\|L_{J-1}'\|_{\kappa,*}\le p^{2M}$.
+The linear-form estimate following \eqref{eq:est-L7}, using
+$\|K_J^{-1}\|_{\rm op}\preceq R^2$ and
+$\|r_J\|\preceq R^{O(1)}\sqrt n\,(L_{J-1}'+p^{3M})$
+on the joint event, now controls the centered terminal forms
+to $o(\sqrt n\,p^M)$ in this norm.
+
+\emph{The trial bound.}
+Markov's inequality at twice the moment bounds and the union over
+the polynomial list of terminal vectors in
+Appendix~\ref{app:post} give, on designated records with joint
+failure at most $\exp(-\log^{15}n)$,
+\[
+       \max_{s_i\ge d}|f_i|\le p^M,\qquad
+       |q^\top u|\le 2\sqrt n\,p^M .
+\]
+Here use \eqref{eq:est-S5}, $\mu_i=O(R)$ and the weighted bound on $m_J$.
+The vectors with coordinates $d_{ij}v_j^0\ind_{\{s_j\ge d\}}$
+have norms $\preceq R^4/\sqrt n$ before normalization.
+Since $\|u\|\preceq R\sqrt n$ and $\|B\|_{\rm op}\preceq R^2\sqrt p$,
+the trial argument after \eqref{eq:est-L7} yields
+$\|Bv^0\|+\|E_0v^0\|\preceq R^5\sqrt n\,p^M$ and
+$\|v^0-Tg\|\preceq R^7\sqrt n\,p^M$.
+Clip $v^0$ at $\mathcal P$ as before. Using $\|f\|_\infty\preceq R^2$
+globally on the same event gives
+\[
+ 2g^\top v-v^\top H v\ge\|g\|^2-R^{100}np^M,\qquad
+ \sum_i v_i^2|f_i|+|v^\top Bv|\le R^{100}np^M .
+\]
+The whitening notation $Q$ is no longer needed. In the contour
+argument $Q$ again denotes the scalar exponent correction.
+
+\paragraph{From the contour to the lower bound.}
+We can now use the contour argument of Appendices~\ref{app:contour}
+and~\ref{app:grow} with the new uniform bounds. To verify the scales,
+$nt_0^2=O(S^3 L^2)$, $k t_0\mathcal P=o(1)$,
+$(.51)^{2k-2}\le e^{-13MS}$ and $R^2\ge(S/\log S)^3$.
+The sum of the damping-tail variables there is at most
+$n e^{-S^{5/2}}$ except with probability $\exp(-n^{.1})$.
+As $\mathcal P^2=\exp(O(MS))$, the crude moment for that exception
+is still at most $\exp\{\exp(O(MS))\}$, and the other exceptions
+cost a second moment at most $\exp(O(\log^3 n))$.
+All remaining polynomial factors in $R$ cost at most a fixed
+power of $S$. Hence, for some constant $C$,
+\[
+ \sup_{|z|=t_0}\E_0[\ind_{\mathcal E}|F(z)|]
+ \le \exp\!\left(O(S^C L^2 e^{-4S})\right)+o(1)=1+o(1).
+\]
+The same Taylor cancellation and $n$ replacements give total variation
+$o(1)$ for each capped rule. Truncating as in Theorem~\ref{thm:grow}
+gives a lower bound $\Omega(pn^2)=\Omega(N^2(\log S/S)^{10})$.
+Fixing $X_*=\exp(10^{10})$ suffices for an absolute constant.
+Applying the same copying reduction with
+$N_0=\min\{N,\lfloor s^{-2}\rfloor\}$ gives the stated result,
+since $\log x/x$ decreases for $x\ge\mathrm e$ and the all-zero
+and all-one games handle bounded $N_0$.
+\end{proof}
+
+\clearpage
+
+\subsection{Hiding chain rows among biased auxiliary rows}\label{app:hide-rows}
+
+Each original chain row is placed at a uniformly random position
+within its own group. The remaining rows contain independent bits
+with a slightly lower mean. A single sampling rate for both kinds
+of rows would lose too much in counting multisets. We sample them
+separately and use the lower mean to reduce the second sample size.
+We then bound the cost of locating original entries adaptively.
+
+\begin{theorem}\label{thm:hide-rows}
+Put $Y=Ns^2$, $D_\circ=\log(\mathrm e+Y)$, $S=\log\log N$ and
+$\ell=\log S$. Under the assumptions of Theorem~\ref{thm:ten},
+uniformly for $0<s<1$ the worst-input expected number of distinct
+queries is at least
+\[
+ \Omega\!\left(
+ \min\{N^2,N/s^2\}\,\frac{(\ell/S)^{10}}{S^3/\ell^2+D_\circ}
+ \right).
+\]
+In particular, combining with Theorem~\ref{thm:centered} gives the
+uniform lower bound
+\[
+ \Omega\!\left(
+ \min\{N^2,N/s^2\}\,\frac{(\ell/S)^{5}}{\sqrt{\log N}}
+ \right).
+\]
+\end{theorem}
+
+\begin{proof}
+For $Y<2$ the first claim follows from Theorem~\ref{thm:ten}.
+For $Y>\exp(\sqrt{\log N})$ it follows from
+Theorem~\ref{thm:centered}, since
+$D_\circ/\log N\ge 1/D_\circ$. In the remaining range set
+\[
+ n=\left\lfloor1/(3s^2)\right\rfloor,\qquad
+ N'=3n,\qquad T=\lfloor N/N'\rfloor .
+\]
+Then $T\ge2$, $T=\Theta(Y)$, $n=N^{1-o(1)}$,
+$S'=\log\log N'=S+o(1)$ and $N's^2\le1$.
+Use the direct construction in the proof of Theorem~\ref{thm:ten}
+with dimension $N'$ and accuracy parameter $s$. Take its original
+$3n$ rows and $n$ columns, before duplication. Retain its notation
+with $S'$ in place of $S$. Writing $A_0=\exp(10^{10})$, we have
+\[
+ X_*=A_0,\qquad
+ a^2=X_*/n,\quad d=\Theta(S/\ell),\quad p=\Theta((\ell/S)^{10}).
+\]
+At most $\lfloor pn^2\rfloor$ distinct reads of this rectangle
+give $o(1)$ total variation between the two transcript laws.
+This is the capped-test conclusion before the final dimension transfer.
+
+Replace row $i$ by a group of $T$ rows. At an independent uniform
+position $I_i$ put the original row. Fill the other positions with
+independent bits of mean $1/2-b$, independently of the game and
+positions, where
+\[
+                    b=\sqrt{A_0\log(\mathrm e T)/n}=o(1).
+\]
+Call these rows auxiliary. Pad by duplication to dimension $N$.
+Reveal the groups and the duplication map but keep the $I_i$ hidden.
+Cache answers after mapping copies to the enlarged rectangle.
+
+\paragraph{Two samples for the weak value bound.}
+Adding rows cannot decrease the value, so the strong lower bound
+$1/2+.13a$ holds with probability at least $.99$.
+For the clipped weak experiment of Theorem~\ref{thm:ten}, fix
+the positions and row latents. Fix also one multiset of original
+rows and one of auxiliary rows, of respective sizes
+\[
+        q=\lceil10^{12}/a^2\rceil,\qquad q'=\lceil10^{12}/b^2\rceil .
+\]
+For the first multiset each original column qualifies independently
+with probability at least $1/100$ by the projection argument with
+column target $\omega$. With failure at most $\exp(-n/800)$ at
+least $n/200$ qualify. On the latent good event, conditional on all
+latents and positions, call a column successful if its average bit
+payoffs on the two multisets are respectively at most
+$1/2+.01a$ and $1/2-b/2$. For a qualifying column the two tests are
+independent, and each succeeds with probability at least $1/24$
+by the fourth-moment argument on complemented bits, pooling repeats.
+Indeed the two conditional means are at most $1/2+o(a)$ and
+$1/2-b$, and each bit variance is at least $3/16$. The columns
+are conditionally independent. Hence except with additional failure
+at most $\exp(-10^{-6}n)$, the success fraction among all $n$ columns
+is at least $10^{-6}$, by Chernoff's inequality since
+$1/(8\cdot200\cdot24^2)>10^{-6}$.
+
+The log count of pairs of multisets is at most
+\[
+\begin{aligned}
+ &q\log\big(\mathrm e(1+3n/q)\big)
+ +q'\log\big(\mathrm e(1+3nT/q')\big)\\
+ &\le\frac{2\cdot10^{12}n}{A_0}
+ \left(\log\big(\mathrm e(1+6A_0)\big)
+ +\frac{\log\big(\mathrm e(1+3TA_0\log(\mathrm eT))\big)}
+ {\log(\mathrm eT)}\right)\le10^{-8}n.
+\end{aligned}
+\]
+The failure probability intersected with the latent good event is
+therefore at most $\exp(-10^{-7}n)$ after the union.
+
+If the realized value exceeded $1/2+.02a$, decompose an optimal
+row mixture into its original and auxiliary parts, normalizing each
+separately and choosing an arbitrary law for a missing part. At every
+column either the first part would give more than $1/2+.02a$ or the
+second would give more than $1/2$. Sample independently from these
+two laws with the respective sample sizes above. By Chebyshev's
+inequality applied to the offending part, the expected success
+fraction is at most
+\[
+          \max\{1/(4q(.01a)^2),\,1/(q'b^2)\}<10^{-6},
+\]
+a contradiction. The relative entropy cost of clipping is still
+at most $nX_*^{-2}$, as the added positions and bits use the same
+independent law. Binary event contraction and discarding the latent
+bad event therefore give value at most $1/2+.02a$ with probability
+at least $.99$ in the original weak experiment.
+
+\paragraph{Information before a row has been read deeply.}
+Let $z_{ij}$ be the original table entries in the direct construction.
+Conditional on its latents, the original signs have means
+$\mu_{ij}=2\Phi(az_{ij})-1$, where $\Phi$ is the standard normal
+distribution function. In particular $|\mu_{ij}|\le a|z_{ij}|$.
+Fix a sufficiently small absolute $c_0>0$ and set
+\[
+ h=4\left\lfloor\frac{c_0 n}{4A_0(d^3\ell+D_\circ)}\right\rfloor,\qquad
+ \epsilon=1/64 .
+\]
+Call group $i$ regular if for every subset $J$ of at most $h$ columns
+\[
+       \sum_{j\in J}(\mu_{ij}+2b)^2\le
+       (\epsilon/3)(|J|/h+p^2).
+\]
+For each group under either law, irregularity has probability $o(p)$.
+Indeed the middle row latent vector has norm at most $2\sqrt d$
+except with probability $\exp(-\Omega(d))$. In a terminal row,
+$|t|\le d$ and $|\sigma_i|\le\sqrt d$ except with probability
+$o(p)$ by the filtered tail and Gaussian domination, so
+$|B_i|=O(d^{3/2})$. Conditional on these row latents, the table
+entries in the row are independent Gaussians of bounded means
+and variances $O(d^3)$. For the middle row, use the operator norm
+bound $2\sqrt{d+1}$ for the weighted difference matrix. Set
+$r_0=\lceil p^2 h\rceil=n^{1-o(1)}$. By the Gaussian square moment
+and a union over at most $(\mathrm e n/r)^r$ subsets of size $r$,
+\[
+ \max_{|J|=r}\sum_{j\in J}z_{ij}^2
+ \le C d^3 r\log(\mathrm e n/r)
+ \qquad(r_0\le r\le h)
+\]
+except with probability at most $\sum_{r\ge r_0}\exp(-r)=o(p)$. Here
+\[
+ \log(\mathrm e n/r_0)\le C\ell+\log(1+D_\circ/(d^3\ell))
+                     \le C\ell+D_\circ/(d^3\ell)
+\]
+for all sufficiently large $N$, with absolute $C$ independent
+of fixed $c_0$. Enlarge smaller subsets to size $r_0$.
+Since $r_0\le 2p^2 h$, the regularity sum is bounded by
+$C A_0(|J|+p^2 h)(d^3\ell+D_\circ)/n$. Taking $c_0$ small enough
+proves the claim.
+
+\paragraph{Charging an adaptive search.}
+Fix the random tape and condition on all original latents under
+either law. Consider one regular group $i$ at a time. Compare the
+actual experiment $P$ with $Q$, in which only this group's original
+position is also filled with auxiliary bits. Both experiments choose
+all positions independently and uniformly. Include the positions in
+the analyst's record but do not reveal them to the algorithm.
+Stop the comparison at the first occurrence of
+$h$ reads at position $I_i$, $Th/4$ reads in the group, or termination.
+For this stopped prefix set
+\[
+      W=\frac{\#\text{ reads at the original position}}{h},
+      \qquad X=\frac{\#\text{ group reads}}{Th}.
+\]
+The rules count distinct reads only. All other groups continue
+to use their original conditional laws until this stop.
+
+Under $Q$ one may first run up to the group limit or termination,
+omitting the position limit. The resulting path is independent of
+$I_i$. If its counts in the group are $m_1,\ldots,m_T$, at least
+$3T/4$ positions have fewer than $h$ reads. For those choices of
+$I_i$, $X$ equals $\sum_j m_j/(Th)$. For every choice,
+$W\le m_{I_i}/h$. Averaging gives
+$\E_Q W\le(4/3)\E_Q X$.
+
+Write $K=D_{\rm KL}(Q\Vert P)$ for the stopped records. Regularity
+on singletons gives $|\mu_{ij}|\le1/2$ eventually. Conditional on
+the positions, only the reads at $I_i$ contribute to the chain rule
+for $K$. Each costs at most $3(\mu_{ij}+2b)^2$ by the Bernoulli
+relative entropy bound. All choices and the stopping decision
+are fixed by the past and positions. Applying regularity to the
+actual set of at most $h$ columns gives
+\[
+              K\le\epsilon(\E_Q W+p^2).
+\]
+For $0\le F\le1$ the reverse triangle inequality for the square
+roots of the densities multiplied by $\sqrt F$ gives
+\[
+  (\sqrt{\E_Q F}-\sqrt{\E_P F})^2
+  \le\int(\sqrt{dQ}-\sqrt{dP})^2\le K ,
+\]
+where the last inequality follows from $-\log x\ge 2(1-\sqrt x)$.
+First apply this to $X$, then to $W$. Thus
+\[
+ \E_Q X\le 2\E_P X+2K\le 3\E_P X+p^2,\qquad
+ \E_P W\le 2\E_Q W+2K\le 9\E_P X+4p^2 .
+\]
+For the first bound substitute $\E_Q W\le(4/3)\E_Q X$ and absorb
+the term in $\E_Q X$ using $\epsilon=1/64$.
+
+In the full run under $P$ the number of reads at the original
+position in this group is at most $n(W+4X)$. Indeed a cutoff before
+termination gives either $W=1$ or $4X=1$, and otherwise the count
+is $hW$. Let $Z$ be the number of original entries read over all
+groups, and $Q_{\rm all}$ the total number of reads. For each group
+the stopped group count is at most its full count on the same path.
+Summing the bounds under the actual law, charging at most $n$ per
+irregular group and removing the conditioning, gives
+\[
+       \E Z\le \frac{13n}{Th}\E Q_{\rm all}+o(pn^2).
+\]
+
+\paragraph{Simulation.}
+A simulator given the original rectangle samples the positions and
+auxiliary bits independently. It queries its input only on original reads.
+It uses no latents. If the worst-input expected cost on enlarged games
+were at most $pnTh/2000$, the last estimate would give
+$\E Z\le .01pn^2$ under either law for large $N$. Capping the simulator
+at $\lfloor pn^2\rfloor$ would cost at most $.01$ in success probability.
+Since $.11a>s$, thresholding the estimate halfway between the two
+value bounds would then distinguish the original laws with probability
+at least $2/3-.01-.01$ on each side, contradicting the capped-test
+bound. Since $nT=\Theta(N)$ and $d=\Theta(S/\ell)$, the quantity
+$pnTh$ has the order in the first assertion.
+
+For $D_\circ\le S^3/\ell^2$ the first bound alone implies the second,
+as $\log N=\exp S$. For larger $D_\circ$ take the geometric mean
+with the bound of Theorem~\ref{thm:centered}, using
+$\log(2+Y)=\Theta(D_\circ)$.
+\end{proof}

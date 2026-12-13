@@ -1,0 +1,21 @@
+{
+  "source_sha256": "4b97c58f4cf931b69a2a7f87f12e51349d6b130af9831f8854f0412073b331bc",
+  "imports": {
+    "J5Games": "024541fe6952ce5cb999feed5f7a6e3f4caa9cdf70433461812cf24b5f814519",
+    "V9Weak": "c185b7fdd78ebed7aa9a23942e69ce3bf175472a6d1a692f32bc307ce6931250"
+  },
+  "object_sha256": "29540f8ff280b1bdbc81b9564f5d1b232ce4eaf8cfa6e9d0b3c04cb8b70ce041",
+  "log_sha256": "6105159a105e68ebe6bd5e63969648b443e3fc6bb77b06dc398bdb451f30d600",
+  "axioms": {
+    "Matched.Center.multiset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.finite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

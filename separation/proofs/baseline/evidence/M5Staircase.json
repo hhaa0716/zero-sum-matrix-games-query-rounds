@@ -1,0 +1,32 @@
+{
+  "source_sha256": "e679386606462b20e85c51b4a81b9923201e32ed282d8219ef0f797eb79598d1",
+  "imports": {
+    "Edge2BoundaryOptimum": "d36b123bfaf7e5dbb2caccaf05caea4c524a55df8d30f6071dd617b9ef692fb0",
+    "M5Formula": "9c8eae0ea931a1cfa5864882fce0c8834003a66c194555c7075e4e78b180778a",
+    "Q5Bounds": "f4cb74811bd02a59a91d6a68dd20a243e90dbf0825f28370bde2f77dd70ddcf1"
+  },
+  "object_sha256": "fbc4d779283cb9a9cdb1ea7199a0ebefd12fc496357f05a0895ff049241822c2",
+  "log_sha256": "f4079186572530cb34b38e8e8155d8c807819b93bbdf77f2807d1a4c27154f71",
+  "axioms": {
+    "Review.Stair.theorem14": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Stair.theorem14_boundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.staircase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.Boundary.critical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

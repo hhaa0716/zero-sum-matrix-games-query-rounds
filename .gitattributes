@@ -3,3 +3,5 @@
 *.pdf binary
 *.zip binary
 proofs/**/evidence/** linguist-generated
+separation/proofs/**/evidence/** linguist-generated
+separation/proofs/notes/replay-v6/** linguist-generated

@@ -1,0 +1,23 @@
+{
+  "source_sha256": "00c5fd0599b47b57180a50818cffeb6ba21b96006a9a9ce80d5d4a3a5ff895e1",
+  "imports": {},
+  "object_sha256": "62ecc41ffdc5a0bc9f25d273859170be4bc2b3414942182678bce6eb7d254dc1",
+  "log_sha256": "2b9f4c68931e242ce0eecda962b3978596ed38517328106d5fa5797290e886d8",
+  "axioms": {
+    "Unified.DecisionAudit.output_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.DecisionAudit.transcript_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.DecisionAudit.decision_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

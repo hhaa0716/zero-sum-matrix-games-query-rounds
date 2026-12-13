@@ -1,0 +1,25 @@
+{
+  "source_sha256": "d001c667f2483836fe924b225ae82c025f8b245c596c1dbfdaafd8908ae0916f",
+  "imports": {
+    "R5Public": "dd7cf770cf07b5c100994b5813c32bfac1176703e8e0f6f5f2c62f4b8275e482"
+  },
+  "object_sha256": "33c2eaadd2ef44f676f8264e72eb2673aa0070ea858919dd05b2009673f06395",
+  "log_sha256": "a16c3b7fb8041189203d3bc34d42922c62b83be1d4ef4599bc39f1bd0757b880",
+  "axioms": {
+    "PublicRounds.rebate_grid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.shifted_up": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.shifted_back": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

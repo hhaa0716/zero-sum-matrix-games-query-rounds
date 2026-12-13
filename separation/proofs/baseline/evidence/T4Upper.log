@@ -1,0 +1,2 @@
+'Bandit.Limited.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandit.value_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

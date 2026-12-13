@@ -1,0 +1,9 @@
+{
+  "source": "ba1c7430ac50bedb0ace9c62978f20a97d6c93235f48047e76f9df3b1413236d",
+  "imports": {
+    "RatioCompile": "ab3d378d2449b4668bc663987cd82af260f21c30dd2ea71d7957c01aa2440716",
+    "RatioLists": "a64ad5eec6b02bb2a2df5829f9e68cee843d95be8d9a0c4b46b4cc15311b404d"
+  },
+  "object": "dd33a38851f0fa6ea0df8c4a87c4f2dc48b8586e7d1dfe5fd8bd5becd9b312c3",
+  "output": "0c877821f1eb2679103bb901a12568eaf78f8900b3cc30316b1999dc01c7d071"
+}

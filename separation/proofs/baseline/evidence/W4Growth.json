@@ -1,0 +1,26 @@
+{
+  "source_sha256": "83aa86c55ed676912b84b775a6e735ea59140a5390bbf2d4f7297f6d538463c0",
+  "imports": {
+    "W4Base": "0e22c6100508a35663977ac5eeb786bdeb02f34af07efa608d439d138366baef",
+    "W4Walk": "1c494ab762e70cc5d6a4276f40b4c5eaf0deeca431e3294d85e4b8cb04262629"
+  },
+  "object_sha256": "caf1835f5ba889c4521394fd2e792ecc99440bf08b4b67979f837b070aed7908",
+  "log_sha256": "2e8fd58920175c9eed2b0f4faf520ac529cd06094f55eaff43e99407fc9f64ba",
+  "axioms": {
+    "Thin.weight_step_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Walk.follow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Walk.weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

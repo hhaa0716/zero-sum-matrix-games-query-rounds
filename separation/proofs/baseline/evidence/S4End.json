@@ -1,0 +1,21 @@
+{
+  "source_sha256": "234d0c311f497b6370e6507112775f6728be8338fa9f16fd314a934772ff2459",
+  "imports": {
+    "S4Chain": "4752ce3bd02eb2e96e3b33e05cef62a2a48b1f3e3373054b90c7c068d4580a63",
+    "S4Finish": "e89b6dc1e0a01ad2cb34613953e3ba05c66e6898b4f2c5efeeb3527c6e73efb8"
+  },
+  "object_sha256": "feaf34a4e16ac3aabd4280c97d301c2110e00e11e5bd2cf4bdb35f61bcd22711",
+  "log_sha256": "cc3585b5c998c718c6e215f8cb6299226ff5f66b45ea354ad4a5a70273e8a6f2",
+  "axioms": {
+    "Thin.Block.full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Block.solve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

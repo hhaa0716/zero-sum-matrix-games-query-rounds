@@ -1,0 +1,2 @@
+'Thin.chooseLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.lottery' depends on axioms: [propext, Classical.choice, Quot.sound]

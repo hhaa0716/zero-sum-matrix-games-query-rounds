@@ -1,0 +1,27 @@
+{
+  "group": [
+    "AdaptiveMoment",
+    "Batch2Block",
+    "Batch2Clock",
+    "Batch2Compiler",
+    "Batch2Count",
+    "Batch2Decode",
+    "Batch2Delayed",
+    "Batch2FPApply",
+    "Batch2FPBrouwer",
+    "Batch2FPHomeo"
+  ],
+  "keys": {
+    "AdaptiveMoment": "f5bb82b58c12bf4a8280deb40facf5032b85a1f4641892e18f208ae701cb15da",
+    "Batch2Block": "c3622e123495a067ae7e56254c6f8d5c47b1adb4553aaccdfd5dde411186c23f",
+    "Batch2Clock": "4a855c23af506e1acfe63e236b1009eb2a6cc3340890fa28c9d9cfb9c1a20f8c",
+    "Batch2Compiler": "3313dfe3fc43123c99041f5d29416c02320b0dd660295b2cc1f07ed102371c66",
+    "Batch2Count": "031594f84cc279287d6e957082490687723b05fe89fbc4f3fa8a3b41f3a13ed1",
+    "Batch2Decode": "1239523c4dffb92efc966cfabe4a48ef5335669feed9176ca7dc70c0b5c112f9",
+    "Batch2Delayed": "7aae9855d3f387eec2105514364e14ec9881bf2c8c6eca0835f780b39f7bce5a",
+    "Batch2FPApply": "236d10dc71eedaf0df73b1a9a5de49dc22436f87e3f1e8a501af0bf2ab4d58dd",
+    "Batch2FPBrouwer": "83e6e7de1e6a167c962fa6e0f8130d772fb06a077309e3745c9b0fdfb3df4d8f",
+    "Batch2FPHomeo": "461a51698bf57e69eaaa78f6561302f8a557eb17cdd00356161727e01c21932b"
+  },
+  "log": "8be1f6417a161f9165c57838c2b5fefeb48918393542336dd358816d5c6beb7b"
+}

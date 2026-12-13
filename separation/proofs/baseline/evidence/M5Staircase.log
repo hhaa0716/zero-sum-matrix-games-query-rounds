@@ -1,0 +1,4 @@
+'Review.Stair.theorem14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Stair.theorem14_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.Coarse.Stair.staircase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.Coarse.Stair.Boundary.critical' depends on axioms: [propext, Classical.choice, Quot.sound]

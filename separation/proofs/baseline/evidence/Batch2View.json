@@ -1,0 +1,26 @@
+{
+  "source_sha256": "b6dfcd5103375f3946b5e28abf4ba3c3ac26e0e490dd25a60dc3061f10b0944f",
+  "imports": {
+    "Batch2Compiler": "0fd52c4551d2b4ff0038cbe2cb23e32834ecae128b7da94d495ec21b3773c093",
+    "Batch2Raw": "115540b5e84bedc3b407bc6c3511673f14ec7bd3282f17265d02f981f2dcd1b6"
+  },
+  "object_sha256": "819000fe38e3d5f72a5d86ca1324b0b07d4b0502ce9c2f4ce73eb5292c0c2949",
+  "log_sha256": "7b69ebc8d89b2194813f020996d7f4701faec351f7e001fef2747d1e99e9d7a2",
+  "axioms": {
+    "Batch2.Run.nested": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.pub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.same_addr": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

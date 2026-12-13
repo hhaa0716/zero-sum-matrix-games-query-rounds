@@ -1,0 +1,3 @@
+'Batch2.Run.side_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.Run.turn_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.Run.refresh' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,364 @@
+\section{A value bound from concentration of one strategy}\label{app:support}
+For $A\in[0,1]^{n\times n}$ let $v=\val(A)$ and
+\[
+ V_{k,\alpha}=\max_{x\in\Delta_n:\,\exists I,\ |I|\le k,\ x(I)\ge 1-\alpha}
+                       \min_j x^\top A e_j .
+\]
+Here the rows maximize. We can also use the column version by applying
+the result to $\mathbf 1\mathbf 1^\top-A^\top$.
+
+\begin{theorem}\label{thm:support}
+Fix $0<c\le1$, set $s=c/\sqrt n$ and let $1\le k\le n$, $0\le\alpha\le1$.
+Given $k,\alpha$, put $h=\max\{k,\alpha^4 n\}$ and $L=\log(\mathrm e n/h)$.
+An adaptive algorithm uses at most
+\[
+       O_c\!\left(n^{3/2}\sqrt h\,L^{3/2}\right)
+\]
+entry queries and returns $\widehat v$ satisfying
+$V_{k,\alpha}-s/2\le\widehat v\le v$ with probability at least $2/3$.
+In particular, if one optimal row strategy puts mass $1-o(1)$
+on $o(n)$ coordinates, with the corresponding parameters supplied,
+the value can be estimated to error $s/2$ using $o(n^2)$ queries.
+\end{theorem}
+
+The set $I$ is unknown. The tail may have full support and its mass
+may be much greater than the target error. No condition is imposed
+on the column strategy, the spectrum or the equilibrium slacks.
+The proof uses unbounded computation. Its key step is to measure the
+remaining uncertainty about a strategy through the entropies of samples
+at several resolutions. A single revealed column can reduce this
+uncertainty at all resolutions simultaneously.
+
+\begin{proof}
+We first test a threshold $\tau\in[0,1]$ with tolerance $s/8\le d\le1$.
+We always answer high if $V_{k,\alpha}\ge\tau+d$. If $v\le\tau-d$,
+we answer low except with a prescribed failure probability.
+
+\Needspace{5\baselineskip}
+\paragraph{Candidates and sample distributions.}
+Each admissible strategy has the form $x=(1-\alpha)p+\alpha q$,
+where $p,q\in\Delta_n$ and $p$ is supported on at most $k$ rows.
+Indeed one can allocate mass $1-\alpha$ within $I$ first.
+Take all such pairs on the grid of denominator $\lceil 4n/d\rceil$
+for each distribution. Rounding down and distributing the missing
+units among distinct positive coordinates changes each distribution by at most
+$d/4$ in $\ell_1$. A revealed column $j$ removes candidates with
+$x^\top A e_j<\tau$. In the high case at least one candidate always
+survives. Let $S$ denote the current set of surviving pairs.
+
+Use the scales $\lambda=2^i d/8\le1$ for integers $i\ge0$ and write
+\[
+  b_\lambda=\log(2+\lambda/d),\qquad
+  m_\lambda=\lceil C b_\lambda/\lambda^2\rceil,\qquad
+  r_\lambda=\max\{1,\lceil C\alpha^2 b_\lambda/\lambda^2\rceil\}.
+\]
+The kernel $K_\lambda$ maps a pair to the law of two count vectors
+from $m_\lambda$ independent draws from $p$ and $r_\lambda$
+independent draws from $q$. A label (the two count vectors) determines
+the strategy $z$ obtained by substituting the empirical distributions
+in the formula for $x$. It needs at most
+$u_\lambda=\min\{k,m_\lambda\}+r_\lambda$ full rows for its evaluation
+against every column. For every fixed pair and column, Hoeffding's
+inequality applied to the two parts gives, for a large absolute $C$,
+\[
+   \Pr\{|(z-x)^\top A e_j|\ge\lambda\}
+     \le \epsilon_\lambda=2^{-20}(d/\lambda)^2,\qquad
+   \sum_\lambda\lambda\epsilon_\lambda\le 2^{-16}d .
+\]
+For example require the error in each weighted part to be less than
+$\lambda/2$. The second part has weight $\alpha$ and is exact if
+$\alpha=0$.
+
+\Needspace{5\baselineskip}
+\paragraph{Entropy decrease from a column.}
+For nonempty $S$ put
+\[
+       F(S)=2+\max_{\mu\in\Delta(S)}
+             \sum_\lambda\lambda H(K_\lambda\mu),\qquad
+       F(\varnothing)=0 ,
+\]
+where $H$ denotes entropy in nats. Fix a maximizer for each possible
+finite set. Write $P_\lambda=K_\lambda\mu$ for the maximizing laws and
+\[
+ B_{\lambda j}=\{z:z^\top A e_j<\tau-\lambda\},\qquad
+ D_j=\sum_\lambda\lambda P_\lambda(B_{\lambda j}).
+\]
+Here an event in $z$ denotes the corresponding event of labels.
+If revealing $j$ gives $S'$, then
+\[
+       F(S)-F(S')\ge (1-\mathrm e^{-1})D_j-2^{-16}d .                 \tag{E}\label{eq:est-E}
+\]
+Indeed for $S'\ne\varnothing$ write $P'_\lambda$ for its maximizing
+laws. The right derivative of the weighted entropy from $\mu$ toward
+the new maximizer is nonpositive. No new positive atom can appear,
+since this would make that derivative infinite. Expanding the
+derivative gives $F(S)-F(S')\ge\sum_\lambda\lambda
+\KL(P'_\lambda\Vert P_\lambda)$. For any event $B$,
+\[
+ \KL(P'\Vert P)\ge-P'(B)-\log(1-(1-\mathrm e^{-1})P(B))
+                  \ge(1-\mathrm e^{-1})P(B)-P'(B),
+\]
+by tilting $P$ by $\exp(-\ind_B)$ and using nonnegativity of relative
+entropy. Surviving pairs give $P'_\lambda(B_{\lambda j})\le
+\epsilon_\lambda$. If $S'$ is empty use $D_j\le\sum_\lambda\lambda\le2$.
+
+\Needspace{5\baselineskip}
+\paragraph{Revealing rows and columns.}
+Initialize active weights $w_j=1/n$ on all columns. Set
+\[
+        a=\max\{1/h,d/\sqrt h\},\qquad
+        \kappa=\sqrt h+\sum_\lambda\lambda u_\lambda .
+\]
+While $S$ is nonempty perform one of the following mutually exclusive
+actions, one choice per active column or scale, with any unused
+probability assigned to doing nothing.
+\begin{itemize}
+\item With probability $w_j/2$ reveal column $j$ and remove the
+violating candidates as above. Leave the weights unchanged.
+\item With probability $\lambda/(16\kappa)$ sample a label from
+$P_\lambda$, read its rows and let $B$ consist of active columns
+with $z^\top A e_j<\tau-\lambda$. Put $b=\sum_{j\in B}w_j$ and update
+all active weights to $w_j(1+\ind_{\{j\in B\}})/(1+b)$.
+Reveal every active column whose new weight is at least $a$,
+remove violating candidates and retire these columns permanently.
+\end{itemize}
+The active weights sum to at most one. Each is at most $a$ before
+a step and at most $2a$ just before retirement. The procedure returns
+low if $S$ empties and high if the next operation would exceed its budget.
+
+\Needspace{5\baselineskip}
+\paragraph{Drift in the low case.}
+Fix an optimal column strategy $y$ under $v\le\tau-d$. For every
+surviving $x$, the active columns alone satisfy
+\[
+       \sum_{j\ {\rm active}}y_j(\tau-x^\top A e_j)_+\ge d ,
+\]
+since all retired columns give payoff at least $\tau$.
+For a deficit $g=\tau-x^\top A e_j\ge d/2$, the largest scale
+$\lambda\le g/2$ exceeds $g/4$ and the label violates the test
+with probability at least $1-\epsilon_\lambda$. Its contribution
+is at least $g/8$. Averaging gives
+$\sum_{j\ {\rm active}} y_jD_j\ge d/16$.
+
+Use the potential
+\[
+       \Psi=F(S)+\kappa\sum_{j\ {\rm active}}
+                       y_j\log(2a/w_j),\qquad
+       R=\sum_{j\ {\rm active}} w_jD_j .
+\]
+On a row action the second term increases by at most
+$\kappa(b-(\log 2)y(B))$, as retirement can only decrease it.
+By \eqref{eq:est-E} and the action probabilities, the conditional expected change
+per live step satisfies
+\[
+ \E[\Delta\Psi\mid\text{past}]
+     \le-\tfrac12(1-\mathrm e^{-1})R+2^{-16}d
+             +R/16-(\log 2)d/256
+     \le -R/8-d/512 .
+\]
+Thus, without a budget cap, the expected number of steps is at most
+$512\Psi_0/d$ and $\E\sum R\le8\Psi_0$, where $\Psi_0$ is the
+initial potential. These bounds follow by summing up to any finite
+horizon and taking limits, using nonnegativity.
+
+The expected number of full lines per step before retirement costs
+is at most $1/2+\sum_\lambda\lambda u_\lambda/(16\kappa)\le1$.
+If $N$ columns retire, then $aN\le1+\sum b$, summing over row actions,
+since each update increases the total weight before retirements
+by at most $b$. Consequently
+\[
+       \E N\le a^{-1}(1+\Psi_0/(2\kappa))=O(\Psi_0/d)
+\]
+by $a\kappa\ge d$ and $\Psi_0\ge\kappa\log 2$.
+
+\Needspace{5\baselineskip}
+\paragraph{Bounding the initial potential.}
+We claim
+\[
+ \kappa=O_c(\sqrt{hL}),\qquad
+ F(S_0)=O_c(\sqrt h\,L^{3/2}),\qquad
+ \Psi_0=O_c\!\left(\sqrt{hL}\,(L+\log_+(d\sqrt n))\right),
+\]
+where $\log_+ t=\max\{0,\log t\}$. The last estimate follows from
+the first two by $\log(2na)\le L+\log 2+\log_+(d\sqrt n)$.
+
+For detail, split at $\lambda_0=\sqrt{L/h}$. For scales
+$\lambda\le\lambda_0$ we have $b_\lambda=O_c(L)$ by $d\ge c/(8\sqrt n)$.
+The first count vector has support at most $h$, so its log cardinality is
+\[
+ O\!\left(h\left[L+\log(1+m_\lambda/h)\right]\right)
+       =O_c\!\left(h[L+\log(\lambda_0/\lambda)]\right).
+\]
+Indeed choose a support of size $\lfloor h\rfloor$ and use
+stars and bars. Multiplying by $\lambda$ and summing gives
+$O_c(\sqrt h\,L^{3/2})$ by geometric decay. Its contribution to
+$\kappa$ is at most $2h\lambda_0$. For the second vector use
+\[
+ \sum_\lambda\lambda r_\lambda=O(1+\alpha^2/d)=O_c(\sqrt h),
+ \qquad
+ r\log(\mathrm e(1+n/r))=O(r L+h)\quad(r>0).
+\]
+The first bound uses $\sum_{i\ge0}(1+i)2^{-i}<\infty$.
+The second follows by considering $r\ge h$ and $r<h$ separately.
+It bounds the log number of count vectors of total $r$ by
+stars and bars. This gives the required estimates on the lower scales.
+
+For $\lambda>\lambda_0$ put $z_0=\lambda/\lambda_0>1$. Both counts
+are at most $m_\lambda=O_c((L+\log z_0)/\lambda^2)$ and
+$m_\lambda\ge1/\lambda^2$. The log cardinality of the pair is at most
+$2m_\lambda\log(\mathrm e(1+n/m_\lambda))=
+O_c((L+\log z_0)^2/\lambda^2)$ since $n\lambda^2=(n/h)Lz_0^2$.
+Multiplying by $\lambda$ and summing gives
+$O_c(L^2/\lambda_0)=O_c(\sqrt h\,L^{3/2})$.
+The corresponding sum of $\lambda u_\lambda$ is
+$O_c(L/\lambda_0)=O_c(\sqrt{hL})$. This proves the claims.
+
+\Needspace{5\baselineskip}
+\paragraph{From tests to a number.}
+Start with $[0,1]$ and at stage $t$ use its current midpoint $\tau$
+and $d=w_t/4$ for width $w_t=(3/4)^t$. A high answer raises the
+lower endpoint to $\tau-d$, a low answer lowers the upper endpoint
+to $\tau+d$. Stop at width at most $s/2$ and return the lower endpoint.
+Use fresh randomness at each stage and cap its total number of steps
+plus line reads at
+\[
+    C_c\sqrt{hL}\,(L+\log_+(d\sqrt n))/(d p_t),
+                  \qquad p_t=\sqrt{s/w_t}/64 .
+\]
+Abort before exceeding the cap. By the low-case expectation bounds
+and Markov's inequality a sufficiently large $C_c$ gives conditional
+error at most $p_t$ in that case. The high case never errs. Summing
+the geometric series gives $\sum_t p_t<1/3$.
+On success the upper endpoint stays at least $V_{k,\alpha}$ and
+the lower endpoint stays at most $v$. This proves the guarantee.
+The caps sum to $O_c(\sqrt h\,L^{3/2}/s)$, since counting stages
+backward gives terms bounded by a constant times
+$(1+i)(3/4)^{i/2}$ times this quantity at distance $i$ from the last
+test. Each line costs at most $n$ queries.
+\end{proof}
+
+\Needspace{5\baselineskip}
+\paragraph{Sharp bound with a pure optimal row.}
+If some row is optimal by itself, for every $0<s<1$ the cost of estimating
+$v$ to error $s/2$ is
+\[
+                  \Theta\!\left(\min\{n^2,n/s\}\right).
+\]
+In particular the critical cost is $\Theta(n^{3/2})$. For the upper
+bound use the same interval search with a different threshold test.
+Start each test with all rows alive. A bad entry is one below $\tau$.
+While the set $R$ of live rows is nonempty, choose a uniform column
+and inspect its entries on $R$ in fresh uniform random order.
+Stop this scan if the first entry is good. Otherwise continue to the
+successive cumulative lengths
+\[
+       m_r=\min\{|R|,\lceil 64\cdot 2^r/d\rceil\},\qquad r=0,1,\ldots
+\]
+until the column is exhausted on $R$ or the observed bad fraction
+falls below $d/4$ at a checkpoint. Delete every row in which a bad
+entry was seen, even if the scan stopped early. Answer low when no
+row remains and high upon hitting the budget. A pure row guaranteeing
+at least $\tau$ is never deleted.
+
+The first inspection costs one per scan. All further inspections
+together cost $O(n/d)$ deterministically. Indeed the first bad entry
+pays for reaching $m_0$. To reach any later final checkpoint $m_r$,
+at least $dm_{r-1}/4$ bad entries must already have appeared, and
+$m_r\le2m_{r-1}$. Charge the entire scan to the distinct rows it deletes.
+
+Suppose $v\le\tau-d$, and fix an optimal column strategy $y$.
+For each column $j$ write $u_j$ for its bad fraction on the current $R$.
+Every live row has bad mass at least $d$ under $y$, hence
+$\sum_{j:u_j\ge d/2}y_j u_j\ge d/2$.
+For such a column, conditional on a bad first entry, the probability
+that its random prefix of length $m_r<|R|$ has bad fraction below
+$d/4$ is at most $4/(m_r u_j)$. Indeed conditioning can only increase
+the prefix count stochastically, and the unconditioned count has mean
+$m_r u_j$ and variance at most $m_r u_j$ by sampling without replacement.
+Chebyshev's inequality and a union bound give total failure probability
+at most $\sum_{r\ge0}8/(64\cdot 2^r)=1/4$.
+Once fully scanned on the live rows, a column has no remaining bad
+entries there. Thus each live scan adds at least $d/(4n)$ in conditional
+expectation to the $y$-mass of columns fully scanned for the first time.
+This mass is at most one, so the uncapped low case needs at most $4n/d$
+scans in expectation. Capping stage $t$ at $O(n/(d p_t))$ inspections
+as above yields $O(n/s)$ total queries with failure probability at most
+$1/3$. Caching gives the quadratic cap.
+
+For the converse put $t=\lfloor sn\rfloor+1$ and let the first row
+be constant $1-t/n$. In the low distribution every other row independently
+has zeros on a uniform $t$-subset and ones elsewhere. The uniform column
+strategy certifies value $1-t/n$. In the high distribution change a
+uniformly selected nonfirst row to all ones. The value becomes one.
+Both cases have a pure optimal row. Couple the runs with identical coins.
+They agree until the low run reads a zero in the selected row.
+Let $Q$ count queries in the low run and $Z$ count nonfirst rows in
+which it sees a zero. The selected index is independent of this run.
+Before the first zero and with fewer than $n/2$ distinct entries
+previously read in that row, a fresh query hits a zero with conditional
+probability at most $2t/n$. At most $2Q/n$ rows reach $n/2$ distinct
+reads. Since $t/n>s$, successful estimates in the two runs must differ.
+For $n\ge2$ this gives
+\[
+      1/3\le \E Z/(n-1)\le (2t+2)\E Q/[n(n-1)],
+\]
+as required.
+
+
+
+\Needspace{5\baselineskip}
+\paragraph{A lower bound depending on the support size.}
+For $\alpha=0$, at error $s/2=c/(2\sqrt n)$ the worst-case expected
+cost is also $\Omega(nk/\log n)$, uniformly for $1\le k\le n$.
+For $k\le 4C_0\sqrt n\log n$ this follows from the pure-row lower bound,
+where $C_0=4\exp(10^6)$ is fixed. Otherwise take
+\[
+ N=n-1,\qquad r^2=C_0\log(\mathrm e n/k)/k,\qquad
+ X=Nr^2,\qquad D=\log(2+X).
+\]
+For large $n$, $\exp(10^6)\le X\le\sqrt N$ and
+$D=\Theta(\log(\mathrm e n/k))$. Use the two priors for the
+$N\times N$ game in Theorem~\ref{thm:centered} with parameter $r$.
+Their expected mark count is $M=10^6D/r^2\le k/4$ since
+$D\le\log(2+C_0)+2\log(\mathrm e n/k)$.
+
+On the strong side, independently thin the zero-parameter rows to
+selection probability $M/N$ per row, possible by the interpolation
+bound. With probability $1-o(1)$ the selected set has size at most
+$k$ by Chernoff, and its rows alone guarantee $1/2-r$ by the multiset
+test in that proof, which applies directly to this selection. On
+the weak side the value is at most $1/2-3r$ with probability at least
+$.99$. Choose public rationals
+\[
+ u\in[1/2-3r,1/2-11r/4],\qquad w\in[1/2-5r/4,1/2-r].
+\]
+Append a column paying $w$ against the original rows, then a row paying
+$u$ everywhere. On the strong event the new value is $w$, attained
+by the selected rows. On the weak event it is $u$, attained by the
+new pure row. Since $w-u\ge3r/2>s$, an estimator with promised-input
+expected cost $Q$ tests the priors. Truncate at
+$q=\lfloor\gamma ND/(\lceil40\log N\rceil r^2)\rfloor$ for a sufficiently
+small absolute $\gamma>0$, within the transcript budget of that proof.
+Default if the record has no promised completion among the finite
+family with a binary core and these fixed public entries.
+If $Q\le q/100$, Markov's inequality on each
+promised input gives success at least $.98(2/3-1/100)$ under each
+prior for large $n$, contradicting the capped transcript comparison.
+No guarantee on other inputs is used. This proves the bound.
+
+There is a sharper estimate when $2\le n/k\le\exp(\sqrt{\log n})$.
+Use the construction of Theorem~\ref{thm:hide-rows} at parameter
+$1/\sqrt k$ with the improvement in Appendix~\ref{sec:coherent-transfer}.
+It has only $\lfloor k/3\rfloor$ column positions before
+duplication. An extreme optimal row strategy against $m$ columns uses
+at most $m$ rows, by counting the tight constraints in the linear
+program with the value as an extra variable. The construction thus
+respects the support promise on every input. With
+$S=\log\log n$, $\ell=\log S$ and fixed $0<\varepsilon\le1/2$ it gives
+\[
+ \Omega_\varepsilon\!\left(nk\,
+            \frac{S^{-5-\varepsilon}}{S^3/\ell^2+\log(\mathrm e+n/k)}\right).
+\]
+For $n/k<2$, duplicating a $k\times k$ hard game from
+Theorem~\ref{thm:coherent} gives $\Omega_\varepsilon(nk S^{-5-\varepsilon})$.
+These estimates leave a gap for intermediate support sizes.

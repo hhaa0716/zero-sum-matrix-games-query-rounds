@@ -1,0 +1,205 @@
+\section{高精度区间的在线学习界}\label{sec:critical}
+
+当 $s=\sqrt{\log n/n}$ 时，$ns^{-2}\log n$ 阶的查询上界与读取全表同阶。
+改变从对弈记录中提取策略的方法，即可把用量降至 $O(n^2\log\log n/\log n)$。
+分别求解限制在已观测行和已观测列上的两个博弈。要验证所得策略，
+只需比较同一混合策略在该侧全部观测向量上的\emph{最低}收益。
+这就允许用 $\log(\mathrm e n/T)$ 代替在线界中的 $\log n$。
+
+\begin{theorem}\label{thm:critical}
+对任意 $n\ge 1$ 和 $0<s<1$，记 $D=s^{-2}\log(1+ns^2)$。
+对于元素为 $[0,1]$ 内有理数的矩阵，存在算法在每个输入上以至少
+$3/4$ 的概率完成联合任务。每条执行路径至多用 $O(D)$ 轮、
+$O(nD)$ 次条目查询。
+\end{theorem}
+
+下面直接证明查询上界。双方各运行引理~\ref{lem:critical-online} 的在线规则，
+每轮共选出一行一列。双方的期望收益之和为一，两个比较基准之和则等于一加上
+证书的宽度。附录~\ref{sec:batch} 进一步减少高精度区间所需的轮数。
+
+\Needspace{8\baselineskip}
+\subsection{以最低收益为比较基准}
+\begin{lemma}\label{lem:critical-online}
+设 $1\le T\le n$。存在确定性规则
+$x_t=x_t(v_1,\ldots,v_{t-1})\in\Delta_n$，使得每个向量序列
+$v_1,\ldots,v_T\in[0,1]^n$ 都满足
+\begin{equation}\label{eq:critical-online}
+ \sum_{t=1}^T x_t^\top v_t
+ \ \ge\ T\max_{x\in\Delta_n}\min_{1\le t\le T}x^\top v_t
+      -1000\sqrt{T\log(\mathrm e n/T)} .
+\end{equation}
+证明还给出以下一般滤过下的估计。在任一有限概率空间上，设过程
+$v_t\in[0,1]^n$ 适应于 $\mathcal F_t$，令 $P_t$ 为给定
+$\mathcal F_{t-1}$ 后该步向量在 $v_t$ 的有限值域上的条件分布的任一版本。
+若事后选出的随机变量 $x\in\Delta_n$ 和 $w\in[0,1]$
+逐路径满足 $x^\top v_t\ge w$ 对所有 $t$ 成立，则
+\begin{equation}\label{eq:kernel}
+ \E\sum_t\int(w-x^\top v)_+\,dP_t(v)\le962\sqrt{T\log(\mathrm e n/T)} .
+\end{equation}
+在每个积分内固定该路径上的 $x,w$。它们无须在第 $t$ 步前可测。
+\end{lemma}
+\begin{proof}
+记 $L=\log(\mathrm e n/T)$ 和 $H=\sqrt{L/T}$。当 $H\ge1$ 时，
+每步缺口至多为一，结论直接成立。对过去信息的每个正质量原子，
+把概率限制到该原子上再归一化，即得所需条件分布，各版本在此相同。
+在零质量原子上改用有限值域上的任一分布都不改变期望。
+先将向量的每个分量限制为 $1/T$ 的整数倍。考虑一个有限博弈，其中
+学习者为每个可能的历史指定一个纯行动，对手选择整个向量序列。学习者
+的收益等于各轮收益之和减去式~\eqref{eq:critical-online} 右侧比较
+基准的 $T$ 倍。由有限博弈的极小极大定理，只需对序列上的任意分布
+给出期望收益至少为 $-962\sqrt{TL}$ 的应对规则。随后，将学习者在纯规则上的
+混合策略按历史分别取平均，即可得到确定性分布 $x_t$。这一操作成立，
+因为给定向量序列就确定了历史，与学习者的行动无关。
+
+固定序列上的任意概率分布，记 $P_t$ 为给定前缀后 $v_t$ 的条件分布。
+令 $\mu_t=\int v\,dP_t(v)$。在每条路径上选取使比较基准最大的事后见证
+$x,w$，用固定规则打破平局。在每个前缀上按后验均值
+$x_t=\E[x\mid v_1,\ldots,v_{t-1}]$ 行动。这种应对可用纯规则的混合实现。
+第 $t$ 步的期望收益为
+$\E[x_t^\top v_t]=\E[x_t^\top\mu_t]=\E[x^\top\mu_t]$。
+逐路径有
+\begin{equation}\label{eq:critical-deficit}
+ Tw-\sum_t x^\top\mu_t
+ \ \le\ \sum_t\int (w-x^\top v)_+\,dP_t(v).
+\end{equation}
+难点在于 $x,w$ 可依赖完整路径。实际观测的每个向量都没有收益缺口，
+从 $P_t$ 重新抽取的向量却可能有缺口。为证明式~\eqref{eq:kernel}，
+先同时控制有限多个候选的这种差异，再在\emph{看到整条路径后}逼近见证。
+下面的论证适用于引理中的一般滤过和任意实向量。
+
+\paragraph{单个尺度上的收益缺口计数。}
+取所有满足 $h_j=2^jH\le1$ 的整数 $j\ge0$。在尺度 $j$ 上，简记
+$h=h_j$，令 $r=\lceil8(j+1)/h^2\rceil$。考虑由 $r$ 个行动标号构成
+的每个经验分布 $y$，以及 $[0,1]$ 内 $h/8$ 的每个整数倍 $z$。
+按标号的多重集计数可以保留 $n/T$ 依赖，若按有序样本列计数就会多付代价。
+对任意固定的这一对参数，令
+\[
+ I_t=\ind\{y^\top v_t<z-h/2\},\qquad
+ p_t=P_t\{v:y^\top v<z-h/2\}.
+\]
+记 $a=1-\exp(-1)$，则
+$\E[\exp(a p_t-I_t)\mid\mathcal F_{t-1}]
+=\exp(a p_t)(1-a p_t)\le1$。
+令 $D_j$ 为 $a\sum_t p_t-\sum_t I_t$ 在上述参数对上的最大值。
+迭代使用条件期望界，对各参数对的指数项求和，再用 Jensen 不等式得
+\begin{equation}\label{eq:critical-count}
+ \E D_j\le\log\!\left(\binom{n+r-1}{r}\frac9h\right)
+ \le 40(j+1)^2 L/h^2 .
+\end{equation}
+事实上，多重集个数的对数至多为 $r\log(\mathrm e(1+n/r))$，其中
+$r\le9(j+1)/h^2$。由于 $nh^2=(n/T)L4^j$，有
+$\log(\mathrm e(1+n/r))\le\log(\mathrm e(1+nh^2))\le 4(j+1)L$。
+此外 $\log(9/h)\le3/h^2$。
+
+现在固定路径及可行的 $x,w$。将 $w$ 向下舍入到网格点 $z$，再从
+$x$ 独立抽取 $r$ 个标号形成 $y$。这一步随机化仅用于证明。由于
+$x^\top v_t\ge w$，由 Hoeffding 不等式得
+$\E_y I_t\le\exp(-rh^2/2)$。
+对任何满足 $x^\top v\le w-h$ 的向量，该均值至少比 $z-h/2$ 低
+$3h/8$。因此
+\[
+ \Pr_y\{y^\top v<z-h/2\}\ge 1-\exp(-rh^2/4).
+\]
+对定义 $D_j$ 的不等式关于 $y$ 取平均，再利用
+$a(1-\exp(-2))>1/2$，得到逐路径成立的界
+\begin{equation}\label{eq:critical-tail}
+ \sum_t P_t\{v:x^\top v\le w-h_j\}
+ \le 2D_j+2T\exp(-4(j+1)).
+\end{equation}
+定义 $D_j$ 时已经对所有参数对取了最大值，随后才作上述舍入。
+因此可行的 $x,w$ 可以依赖未来的观测。
+
+\paragraph{对各尺度求和。}
+对 $u\in[0,1]$ 有
+$u\le H+\sum_j h_j\ind\{u\ge h_j\}$。
+对式~\eqref{eq:critical-deficit} 的被积函数使用该式，依次应用
+式~\eqref{eq:critical-tail} 和式~\eqref{eq:critical-count}，得到
+式~\eqref{eq:critical-deficit} 右侧的期望至多为
+\[
+ TH+80\frac{L}{H}\sum_{j\ge0}(j+1)^2 2^{-j}
+    +2TH\sum_{j\ge0}2^j\exp(-4(j+1))\le 962TH .
+\]
+这里 $L/H=TH$，第一个级数的和为 $12$。式~\eqref{eq:kernel} 得证。
+回到由向量前缀生成的滤过，对式~\eqref{eq:critical-deficit} 取期望。
+由极小极大定理，网格上的结论成立，常数为 $962$。
+对于一般向量，将分量向下舍入到 $1/T$ 的整数倍后交给学习者。
+这使比较基准至多降低 $1/T$，而实际收益至少为舍入后的收益。
+式~\eqref{eq:critical-online} 的常数足以吸收额外损失 $1$。
+
+\paragraph{有限线性规划。}
+网格序列共有 $M=(T+1)^{nT}$ 条。为每个时刻 $t$ 和网格序列 $V$
+引入分布 $p_{t,V}$，若 $V,W$ 在第 $t$ 步之前相同，
+则要求 $p_{t,V}=p_{t,W}$。对每个 $V$ 还要求
+\[
+ \sum_t p_{t,V}^{\top}v_t\ \ge\
+ T\max_{x\in\Delta_n}\min_t x^\top v_t-b .
+\]
+固定 $b$ 时有 $nTM$ 个标量变量和 $O(nTM^2)$ 条线性约束，
+其中包括单纯形约束。网格界保证 $b=963\sqrt{TL}$ 时可行，
+向下舍入后对任意向量序列的误差至多为 $964\sqrt{TL}$。
+求表时可增加一个公共松弛变量 $b$ 并将其最小化。
+用有 $n+1$ 个变量的独立有理线性规划算出网格上的每个比较基准。
+所得主规划只含有理数据，且可将 $b$ 限制在 $[-T,T]$，故有最优顶点。
+这样就能得到有理分布表，无须计算对数。显式规划的规模为 $(T+1)^{O(nT)}$，随步数呈指数增长。
+\end{proof}
+
+\Needspace{8\baselineskip}
+\subsection{每轮只读一行一列}\label{sec:one-step}
+
+\paragraph{由两张列表构造证书。}
+给定输入 $A_0$ 和正整数 $J$，逐条目取 $A=\lfloor JA_0\rfloor/J$。
+假设已知第 $t=1,\ldots,T$ 步双方实际选取的网格行和网格列，
+相应的行动标签为 $I_t,J_t$。令
+\[
+ v_C=\max_{x\in\Delta_n}\min_t x^\top A_{\cdot J_t},\qquad
+ v_R=\min_{y\in\Delta_n}\max_t A_{I_t\cdot}y .
+\]
+由极小极大定理，第二个博弈在行列表上的对偶权重给出一个行策略，
+对每一列都保证收益至少为 $v_R$。第一个博弈在列列表上的对偶权重给出
+一个列策略，使每一行的收益至多为 $v_C$。
+重复行动的权重合并求和。于是 $v_R\le\val(A)\le v_C$。
+由逐条目不等式 $A\le A_0\le A+1/J$，这对策略在原输入上保证
+区间 $[v_R-1/J,v_C+1/J]$，其中点不变。
+若 $v_C-v_R+2/J\le s$，则全间隙至多为 $s$，中点的估值误差至多为 $s/2$。
+
+\begin{proof}[定理~\ref{thm:critical} 的证明]
+取 $T=\lceil10^{11}D\rceil$。由凹性得 $D\ge\log(1+n)\ge1/2$，
+所以 $T\le(10^{11}+2)D$。若 $T\ge n$，用一批查询读出全部 $n^2$
+个条目并精确求解。
+
+设 $T<n$。选取整数 $J>4/s$，按上文对每次应答取整。
+双方各运行引理~\ref{lem:critical-online} 中的确定性规则。
+在第 $t$ 步，各自只根据此前收到的收益向量，分别选出分布 $x_t,y_t$。
+给定过去的历史，独立抽取 $I_t\sim x_t$ 和 $J_t\sim y_t$。
+用一批查询读取相应的行和列，将以下向量分别交给两个规则。
+\[
+ v_t^{\rm r}=A_{\cdot J_t},\qquad
+ v_t^{\rm c}=\mathbf1-A_{I_t\cdot}^{\top}.
+\]
+选择分布时，规则把此前的向量向下舍入到线性规划的 $1/T$ 网格上。
+两张列表和后续分析仍采用 $1/J$ 网格。有理分布表是有限的，故可在
+有限私有随机带上为双方的每个前缀独立预抽行动。
+最后由两张列表求出对偶策略和区间中点，一并输出。
+
+记 $L=\log(\mathrm e n/T)$。沿每条实际路径，式~\eqref{eq:critical-online}
+中双方的比较基准分别为 $v_C$ 和 $1-v_R$。将两个不等式相加得
+\[
+ \sum_{t=1}^T \bigl(x_t^\top v_t^{\rm r}+y_t^\top v_t^{\rm c}\bigr)
+ \ge T(1+v_C-v_R)-2000\sqrt{TL}.
+\]
+固定输入，给定每步之前的历史，该步两项收益的条件期望分别为
+$x_t^\top A y_t$ 和 $1-x_t^\top A y_t$。因此
+\[
+ 0\le\E(v_C-v_R)\le2000\sqrt{L/T}.
+\]
+此时 $x=ns^2>1$，否则由 $\log(1+x)\ge x/2$ 将得到 $T\ge n$。
+故 $Ts^2\ge10^{11}\log(1+x)>1$，从而 $n/T\le x$ 且 $L\le3\log(1+x)$。
+对非负的区间宽度使用 Markov 不等式得
+\[
+ \Pr\{v_C-v_R>s/2\}
+ \le4000\sqrt{L/(Ts^2)}\le4000\sqrt{3/10^{11}}<1/4 .
+\]
+在其补事件上，原输入的证书宽度至多为 $s/2+2/J<s$。
+缓存重复地址后，每条路径至多读取 $\min\{n^2,2nT\}$ 个不同条目，
+所需批数至多为 $T$。
+\end{proof}

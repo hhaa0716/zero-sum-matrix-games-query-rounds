@@ -1,0 +1,18 @@
+{
+  "source_sha256": "f40955450398e602f03492e39fa184db3f5d844039fd32d89e7f620c3816115a",
+  "imports": {},
+  "object_sha256": "2b73de13707cb94fd29e44c6a2920fd6ad5057dc00d678402527f3d9d01ad902",
+  "log_sha256": "25794a3ff23c53d446d0c5d92eaf298330c898521a896895d48423583588c368",
+  "axioms": {
+    "RoundBudget.draw_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.coeff_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

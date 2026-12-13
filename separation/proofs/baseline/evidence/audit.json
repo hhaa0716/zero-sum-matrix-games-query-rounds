@@ -1,0 +1,5495 @@
+{
+  "source_modules": 526,
+  "lines": 49993,
+  "no_axioms": 1,
+  "checks": 1101,
+  "unique_checks": 1093,
+  "modules": 1352,
+  "frontier": "raw frontier OK: 1352 modules, 20099 declaration occurrences, 19941 distinct names, 4618 external constants, 118 unsafe or partial occurrences",
+  "kernel": "PASS replay 1352 modules, 19981 safe declaration occurrences, 13384 theorem occurrences, 158 renamed duplicate theorems, 118 unsafe or partial entries excluded",
+  "unsafe_in_src": [
+    "OUTSIDE\tAdaptiveMoment\tPosterior.avg._unsafe_rec",
+    "OUTSIDE\tBatch2Clock\tBatch2.Clock.start._unsafe_rec",
+    "OUTSIDE\tBatch2Compiler\tBatch2.Machine.execute._unsafe_rec",
+    "OUTSIDE\tBatch2Policy\tBatch2.Plan.run._unsafe_rec",
+    "OUTSIDE\tBatch2Route\tBatch2.Run.roll._unsafe_rec",
+    "OUTSIDE\tBatch2Tree\tBatch2.Run.tree._unsafe_rec",
+    "OUTSIDE\tEdge2AdviceCap\tEdge2.Advice.stop._unsafe_rec",
+    "OUTSIDE\tEdge2Compile\tEdge2.compile._unsafe_rec",
+    "OUTSIDE\tEdge2Compile\tEdge2.batch._unsafe_rec",
+    "OUTSIDE\tEdge2StairDepth\tEdge2.Coarse.Stair.logN._unsafe_rec",
+    "OUTSIDE\tEdge2Tree\tEdge2.answer._unsafe_rec",
+    "OUTSIDE\tEdge2Tree\tEdge2.cells._unsafe_rec",
+    "OUTSIDE\tJ5Bellman\tJ5Hard.bill._unsafe_rec",
+    "OUTSIDE\tJ5Memory\tReview.Engine.Paired.Controller.history._unsafe_rec",
+    "OUTSIDE\tM5FirstStop\tReview.Manuscript.cut._unsafe_rec",
+    "OUTSIDE\tM5Open\tReview.Scan.OpenRule.fail._unsafe_rec",
+    "OUTSIDE\tM5Real\tBandit.RealInput.requests._unsafe_rec",
+    "OUTSIDE\tR5Cross\tRoundBudget.limit._unsafe_rec",
+    "OUTSIDE\tR5Log\tRoundBudget.tower._unsafe_rec",
+    "OUTSIDE\tT4Causal\tBandit.requests._unsafe_rec",
+    "OUTSIDE\tT4Tape\tBandit.Tape._unsafe_rec",
+    "OUTSIDE\tT4Tape\tBandit.play._unsafe_rec",
+    "OUTSIDE\tV2Tree\tMatched.eval._unsafe_rec",
+    "OUTSIDE\tZ3Track\tThin.trace._unsafe_rec"
+  ],
+  "statements_sha256": "24bf0cd0898c1b6b5453c17aec12954aef4f78d3e7a44ad450d83431e90f0862",
+  "toplevel_dependencies": {
+    "Posterior.normalized": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.moment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.productMoment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.blockChoice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.params": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.everything": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.scales": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.appendixA": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.compare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.polynomial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.sameScale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.public_ae": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.dlow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.time_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.time_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.comparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.target": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.Exact.forget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.chance3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Apps.learner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Apps.margins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Apps.optimization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.count_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.drift_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.entropy_total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Clock.capped": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Clock.cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Clock.used_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.unconditional_query_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Machine.execution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Machine.compile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.choose_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.family_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.log_sq_control": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.singleton_params": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.critical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.restricted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Saddle.opt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.decode_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.all_counts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.all_motion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.end_pay": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.delayed_total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.implementation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.for_prior": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.board_unit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.exists_simulator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.identical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.policy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.projection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.query_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2FP.fixed_point_unit_cube": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2FP.brouwer_fixed_point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2FP.homeo_unit_cube_of_convex_compact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2FP.parent_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2FP.strong_cubical_sperner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Machine.result_grid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.approx": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Machine.execute_map": [],
+    "Batch2.kernel_from_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.kernel_of_history": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.table_to_post": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Lower.direction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Lower.energy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Lower.increment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.hell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.dist_sq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.ent_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.deficit_path": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.kernel_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.side_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.turn_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.refresh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Lot.resample": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Lot.pos_E": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Lot.pos_prob": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Lower.scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Lower.first_move": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Lower.maxlower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.Replay.prefix_forced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.Replay.aligns": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.Replay.machine_result": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.remove_prior": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.integer_weights": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.truncate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.finite_tape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.mark_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.labels": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.chance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Online.compare_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Online.sample": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Online.min_payoff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Online.rule": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Online.prior": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Online.compact_rules": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.project_ordinary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.ordinary_total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.variance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.orthogonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Lot.correction_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Lot.ordinary_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.reward_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.gap_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.performance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Play.legal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.block_expectation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.flag_prob": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Plan.cont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.fixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.posterior_table": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.of_fibres": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.weighted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.entropy_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Clock.post_blocks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Clock.known_reveal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Clock.reindex_odds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Lower.build": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Lower.gap_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.pure_program": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.finite_program": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.two_drafts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.flags": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.accept": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.residual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.delay_kl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.continuous_flags": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Lower.randomized": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.cut_interval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.solved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.simulator_loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.Replay.sync_of": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.Replay.in_proposal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.vec_known": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.vec_unit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.result_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.step_path": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.past": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.coupled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.false_hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.true_hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Lower.saturate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.path_round": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.tail_mean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Lot.scene_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Lot.covered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Lot.label_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.dyadic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.scale_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.hidden_mask": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.strategy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.session": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.split_steps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.expected_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.expected_delays": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Clock.begin_stop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Clock.slot_stop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Clock.sampled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.finite_tests": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.renew": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.future_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.continuation_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.nested": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.pub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.same_addr": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.integral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.world_public": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.drift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.spread": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.meanPhi": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.standard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.opt_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.opt_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.estimate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.value_rate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.strategy_rate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.quadratic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.separated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.divergence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.fixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.allow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.asValue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.asColumn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.toValue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.toColumn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.PathSolves.forget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.ComplexBound.circle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.ComplexBound.half_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.ComplexBound.circle_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.ComplexBound.real_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.curve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.DecisionAudit.output_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.DecisionAudit.transcript_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.DecisionAudit.decision_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Paper01.NearExpectedModel.unified_comparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BinaryReduction.WholeJointLower.unified_cost_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.strongNumeric": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.strategy_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.strategy_paper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.floor_depth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.large_cutoff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.large": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.actual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.column": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.tinyScale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.merge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.numeric": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.through_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.precise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.coarseSize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.given_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.public_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.resize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.spread": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.decoded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.lowerHalf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.truncate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.coarseEnd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.coarse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.promised": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.optimalRow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.toSolver": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.toColumn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.hardFine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.pairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.fineEnd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.guard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.original": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.lift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.back": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.blockBad": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.arrange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.pick": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.groupTiny": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.promise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.sendE": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.sendDist": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.bothDist": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.small": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.geometry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.fullBlocks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.balanceNumeric": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.independent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.productE": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.Boundary.lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.Boundary.sizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.Boundary.select": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.Boundary.finite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.Boundary.critical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.Boundary.optimum_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.Boundary.scalar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.Boundary.scaleLarge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.Boundary.rateBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.Boundary.terminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.Boundary.adaptive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.Boundary.expectedCost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.coarseLower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.privateCoins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.weightMoment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.weightedResidual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.enough": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.finite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.allow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.growth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.branchE": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.boardUpdate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.conditional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.mixBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.rowBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.smoothSmall": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.coverSmall": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.mgf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.smoothBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.coverBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.coverSpread": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.terminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.adaptive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.expectedCost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.privateCoins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.weightMoment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.weightedResidual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.transcriptTree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.fairSimple": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.spreadSimple": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.fairBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.few": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.fineLower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.strategyLower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.decodeFit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.hullBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.branchE": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.boardUpdate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.conditional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.mixBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.moments": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.inverseStep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.riskStep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.gapRewards": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.jointRewards": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.uniformReward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.rowBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.cheb": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.empirical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.countPatterns": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.strictSigns": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.smoothExp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.mgf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.smoothBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.diffusion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.coverage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.depth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.finite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.allowed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.tiny": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.grow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.superlinear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.staircase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.rowBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.terminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.adaptive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.expectedCost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.staticLower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.bothSides": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.terminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.tiltedChance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.rowChance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.adaptive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.expectedCost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.uniformLower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.removeRow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.energy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.endpoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.endpointCap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.bimatrix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.bimatrix_loglog": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.sumGap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.costSame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.answers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.distinct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.grid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Rare.row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Rare.ledger": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Rare.payment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Rare.hidden": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Rare.avoid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Rare.strong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Rare.mild": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.hidden_zeros": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.micro": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Rare.total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Rare.swap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Rare.single": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.actor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.construct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.Controller.stopped": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.Controller.paid_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.bellman": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.maxrow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.mincol": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.localize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.centered_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.Plan.close": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.Plan.high": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.Controller.lemma5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.Controller.finish": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.Controller.compute": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.Controller.realize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Exact.fine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Exact.coarse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hull.contract": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.cost_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.error_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.under_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.credit_top": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.distinguish": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.rare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Exact.depthBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Exact.diffuse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.Direct.bind_bill": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.Direct.pay_bill": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Exact.lemma3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Exact.lemma4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Exact.Good.parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.stopping": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.exceptional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.execute": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.multiset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.finite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.weakProb": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.strongProb": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hull.symmetrize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hull.hull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.hybrid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.Controller.interactive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.lemma5a": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.lemma5b": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.Plan.lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.Controller.advance_history": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hull.positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Net.witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Net.union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.Node.Ready.jump": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.Node.Jump.rawEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.net": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.weak": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.strong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.Phase.peel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.Controller.lemma5a": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.Controller.lemma5b": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.Node.Ready.capStep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.Trace.protect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.Protect.hot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hull.linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.ready": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.cache": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.realized": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.cert": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.growth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.markOK": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.largeN": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.draws": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.supply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.Controller.send_out": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.Controller.send_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hull.vector": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.service": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.seeded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.enough": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.inflate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hull.Unit.lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hull.Unit.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.Node.estimate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.Node.Ready.tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.vital": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.Trace.valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.debt_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.common": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.run": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.coarse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.value_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.invert": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.wide": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.supply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.cheap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.blocks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.Trusted.next": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.History.protect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.RunAt.bind": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.RunAt.random": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Manuscript.models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Manuscript.theorem13": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Manuscript.theoremC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Plan.hard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Can.common": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Can.solve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Can.toHybrid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Can.toBoth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Can.toValue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.safeguards": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.thermal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.compile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.seeded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.alone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperChecks.lemma22": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperChecks.lemma23": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.theorem11": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.energy_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.Pool.room": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.Pool.prob": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.Pool.workAll": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.Pool.workFull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Filtration.finite_kernel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Manuscript.stopped": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Manuscript.len": [
+      "propext"
+    ],
+    "Review.Stair.openCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Stair.stepPoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.sheet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Manuscript.sandwich": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.fixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.healthy_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Stair.ladder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Stair.ready": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.PaperOnline.LP.dimensions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.PaperOnline.LP.feasible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.PaperOnline.LP.works": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.cost_avg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.track": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.Data.accuracy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.available": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.OpenRule.cascade": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.OpenRule.charge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.OpenRule.tip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.OpenRule.bills": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.OpenRule.build": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.OpenRule.fail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.OpenRule.lemma7_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.OpenRule.failure_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.OpenRule.add_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.OpenRule.guarantee": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Stair.joint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Stair.build": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.Pool.load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.Pool.count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Stair.probe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.proposal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.Legal.nested": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.before": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.RealInput.len": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.RealInput.causal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.RealInput.realizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.RealInput.proposition17": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.play_engine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.Legal.alone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Manuscript.theoremA": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Manuscript.theoremB": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Manuscript.uniform_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.read_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.batch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.run": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Stair.sample": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.miss_union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.seeding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.lemma7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.fraction_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Stair.side": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Stair.rightGood": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Stair.leftGood": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.mgf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.theorem6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.vanishing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Paper01.SingleLog.PaperSlots.lemma24": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.report": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.stage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.staged": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.at_time": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Stair.theorem14": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Stair.theorem14_boundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Manuscript.tableOne": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.Data.pass_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.Data.small_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.Data.high_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Manuscript.theoremOne": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Manuscript.strategies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Manuscript.fixed_batches": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Stair.small": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.OpenRule.common": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.Data.count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.Data.charge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.start": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.History.advance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Run.same": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Run.interval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.Mixture.cancel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.Mixture.row_l1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.Mixture.average_l1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.Mixture.hybrid_l1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.Records.likelihood": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.Records.integrated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.Records.oneRow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.Records.sumMarks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.Records.Policy.realize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.Records.sumProb": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.Records.policy_l1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Can.map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Can.pad": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Can.trivial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Can.subgame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Can.of_prob": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Aim.random": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Aim.bind": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Aim.truncate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Aim.parallel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Can.repeatCheck": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Can.boost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Timed.boundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.lemma12": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.rational12": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.upper13": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.assemble": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.stage_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.large_start": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Seen.extend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Seen.shift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Channel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Tuning.reset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.last_fee": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.early_fee": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.cmp_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Timed.reviewRange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Timed.long_risk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.pilotC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Ledger.hybrid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Timed.short_risk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Timed.reserve_return": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.designated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.get_center": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.lemma22_sampling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.lemma23_centers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.pilot11": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.room": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.slots_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.seed_exponent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.small_exceptions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Channel.move2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Channel.move1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Timed.ready_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.general": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.hybridFull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.PaperOnline.canonical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.PaperOnline.lemma9_conditional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.ledger": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Ledger.step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Line.admissible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Line.solve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.backup_kept": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.backup_final": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.reset_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.pilot_second": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.test_tails": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.On.bind": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.On.parallel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.On.truncate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.full_oracle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.review_past": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.dev_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.dev_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.visited_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Tuning.pilot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Can.random": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Can.bind": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Can.mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Quest.bind": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Quest.then_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Timed.bill_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Timed.risk_end": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.PaperOnline.benchmark_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.PaperOnline.lemma9": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.PaperOnline.proposition21": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Timed.charge_long": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.review": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.screen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Channel.solve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Channel.run": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Channel.finishRun": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.seed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Tuning.move": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.theorem16": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.oracle_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.slots_lim": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.actual_slots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.common_max": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.lemma24_slots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.fair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.stage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Rows.regime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Rows.faster": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Rows.logarithmic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Rows.quadratic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Rows.tableOne": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Rows.polynomial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Rows.squareRoot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Tuning.tax_reset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.finish_tally": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.keep_known": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.tails": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Timed.multi": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Timed.charge_short": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Timed.wait_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.pay_next": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.advance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.theoremA_balanced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.all_public_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.Every.forget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.rebate_grid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.shifted_up": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.shifted_back": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.combineC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.avg_digit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.avg_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.family_E": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.cyclic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.supply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.arrange_any": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.same_guess": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.blind": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.enough_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.bit_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.Settings.labels": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.Settings.short_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.Settings.total_rounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.row_ticket": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.charge_cell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.roll": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.Settings.slow_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.Settings.rapid_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.Settings.rapid_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.near_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.diagonal_high": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.weakTail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.smallTail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.strongRow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.units": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.trial_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.cross_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.cross_total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.uniform_curve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.shallow_curve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.history_cyl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.Cyl.ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.deep_aux": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.deep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.short": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.tiny": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.diagonal_low": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.sharp_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.theoremC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.difference": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.capped_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.draw_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.coeff_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.all_strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.all_coarseEnd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.all_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.ignore_every": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.no_column": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.no_strategies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.hidden_charge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.avg_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.expose": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.floor_keeps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.blocked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.grid_condition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.draw_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.paid_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.growth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.end_growth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.hardTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.hard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.past_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.diff_fake": [
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.covered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.estimate_close": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.leafTail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.buildLeaf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.leafStrong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.separate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.tapeBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.star_exp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.star_log": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.star_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.logsF": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.logs_separate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.iter_runs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.lower_thirteen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.theorem13_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.single_margin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.sharp_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.weight_E": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.weight_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.nohit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.switch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.combine13": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.theoremC_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.theorem13_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.between_constants": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.PilotC.risk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.order_from": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.row_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.certify": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.exterior": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.theoremC_strategies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.exponent_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.large_grid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.near_grid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.Path.model": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.full_path": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.grid_path": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.plant_E": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.dual_E": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.factor_unit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.low_square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.price_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.high_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.cost_map": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.promise_copy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.security_copy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.advice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.theoremA_public": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.public_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.necessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.observed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.ignore": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.regular_down": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.regular_up": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.firstPair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.rounds_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.small_scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.big_scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.second": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.fixed_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.sharp_core": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.wide_fit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.wide_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.stair_merge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.theorem14_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.exact_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.terminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.make_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.settings": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.rounds_actual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.weak_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.strong_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.tail_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.tail_digit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.theorem13": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.threshold_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.converseC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.theoremC_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.Settings.exact_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.Settings.less": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.Settings.growth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.Settings.counters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.path_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.path_digit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.mismatch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.Settings.assembled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.parametersC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.zone_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.zone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.Records.splitMass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.Records.Run.integrate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.Records.start": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.theoremA": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.theoremB": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.theoremB_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.hardA": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.hardB": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Protocol": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.paired_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.cell_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.cancel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.empirical_mean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.decode_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Script.hard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Script.win": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Protocol.fixedGrid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Protocol.solve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Protocol.select": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Protocol.prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.seed_single": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.seed_good": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Protocol.bayes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Protocol.common": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.avoid_fixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.avoid_large": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.path_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Script.stop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Script.causal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Script.cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.splice_paid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.splice_causal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.FullTree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Block.many": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Block.full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Block.solve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Block.fuse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.FullTree.script": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.FullTree.common": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.FullTree.solve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.initial_cheap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.start_cheap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.accuracy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.len": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.causal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.realizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.center": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.second": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.variance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.penalty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.normal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.optimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.initial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.start": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.extend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.safe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.chance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.Game.exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.nextInv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.totalStep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.terminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.drift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.pr": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.ws": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.finish": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.sampler": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.splitTape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.pd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.Limited.model": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.value_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.Records.finite_scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.Records.tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.Records.test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.w_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.hot_next": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.seen_next": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.chosen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.choice_large": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.initial_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.gain_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.w_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.e_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.d_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.matched_ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.fixed_separation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.planSpan": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.false_alarm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.dark_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.cold_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.unified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.fixed_rate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.compile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.fromPaper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.decision": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.converse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.weakProb": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.strongProb": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.smallTail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.fine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Law.resample": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Law.independent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.lowValue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.highValue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.weakFixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.strongFixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.hybrid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.indistinguishable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.couple": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.weakLine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.strongLine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.interp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.variation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.polyMoment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.construct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.matched_priors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.truncate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.scales": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.mgf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.random_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.halting": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.core": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.value_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.paper_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.stepLikelihood": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.nearQuadratic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.nearOpt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.narrow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.relaxed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.smallError": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.accept_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.BlockParam.g_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.blockLength": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.candidates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.block_choice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.rate_maximum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.each_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.all_dimensions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.BlockParam": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Frame.grow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Frame.causal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Frame.paid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Walk.backwards": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.from_frames": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.rate_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.batched_finite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Frame.empty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Frame.predict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.weight_step_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Walk.follow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Walk.weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.missing_bridge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.column_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Reach.average": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.back": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.chooseLevel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.lottery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.blocks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.machine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.full_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.full_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.strategies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.fixed_batches": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.heavy_missing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.missing_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.theoremOne": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.finite_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.rectangle_charge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.light.move": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.partialView.move": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.partialView.ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.make_frames": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.clip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.extend_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.blockStart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.batched_pathwise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.batched": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Walk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Reach.live_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.eligible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.depth_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.scaled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.coefficient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Reach.spend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.discounted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Reach.enough": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.cost_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Param": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Reach.exclusion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Reach.pieces": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.algorithm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.joint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.uniform_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.uniform_complexity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.fixed_complexity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.uniform_ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.fixed_ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Reach.wt_up": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.err_up": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Reach.neg_up": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.known": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Reach.valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Reach.credit_up": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.progress_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.initial_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.start_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Reach.terminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Reach.totals": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Reach.total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Reach.few": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

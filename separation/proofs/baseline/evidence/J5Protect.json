@@ -1,0 +1,20 @@
+{
+  "source_sha256": "875ef479bdffbd5946924bb4ad1c6ae811cc9e67a2e614f96227b74df6ff6c54",
+  "imports": {
+    "J5Credit": "9152e79455c1360637e48c86f009b7ba4a711f3204dba79dfd16deb022e36a6e"
+  },
+  "object_sha256": "7a7710b3ec3964aa652233e96a58f6b8781487563f2fc7a1a722928046943784",
+  "log_sha256": "70f19a4882bdbe0470a73e727cd18b48bc8737f687cf104b71775e025f2c5590",
+  "axioms": {
+    "Review.Engine.Paired.Trace.protect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.Paired.Protect.hot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+'Review.Manuscript.Observed.pot_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Manuscript.Observed.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,21 @@
+{
+  "source_sha256": "88201121034d2a39dcaeb38d276cddcb8a09b2b1a790624b476a1ddb5c5e726b",
+  "imports": {
+    "Z3Cap": "db092214af3602ce394b7aa6375911ed7ea8d7a5cb13af8314dc223b3e5f78ca",
+    "Z3Moment": "fbf810968f9ebad79514ce26d72cec29f72671031e1dce08f9c5be801632d6ee"
+  },
+  "object_sha256": "1293661917df728682cc6236e138a36c7f1772dbee2dce3c67b426bb108e70b0",
+  "log_sha256": "70b045321eb5e879100da6697efbbcdaa2447db903edc3d6851e3d8e2225e65b",
+  "axioms": {
+    "Thin.Reach.spend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.discounted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

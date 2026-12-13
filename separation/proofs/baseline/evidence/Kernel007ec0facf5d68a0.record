@@ -1,0 +1,27 @@
+{
+  "group": [
+    "Batch2Online",
+    "Batch2OnlineBayes",
+    "Batch2OnlineChoice",
+    "Batch2Saturate",
+    "Edge2Boundary",
+    "Edge2BoundaryDepth",
+    "Edge2BoundaryErrors",
+    "Edge2BoundaryFinite",
+    "Edge2BoundaryOptimum",
+    "Edge2BoundaryParams"
+  ],
+  "keys": {
+    "Batch2Online": "9642de3a07e970f207f8b3ebd0d26c154016ce2d1da5dd8d5dfd661ff2738bb7",
+    "Batch2OnlineBayes": "0b698156b7ce5d9b03d99f4589915771818f323a7f3028f808d1dc37df76a0af",
+    "Batch2OnlineChoice": "469b8db731af3c5a98d2832b17e48a77a192256d97d63eee12866072e39d0377",
+    "Batch2Saturate": "5c54eba251019c484dae26be5256465dd11653d33698c427a8ffc399562198c5",
+    "Edge2Boundary": "c75da3e3a69fa75ca5ea256eabcd77634a14fc62239660d539c82688a1b5a80b",
+    "Edge2BoundaryDepth": "dad88813676e7029329596d770af7bb6e163a8bd262a0db0ead7a76d641e688d",
+    "Edge2BoundaryErrors": "1bff74903e87f33a7a62349a87707722d474946419ed251b14a5f8ee1f8db5d9",
+    "Edge2BoundaryFinite": "2434434d2f8d7d29bd5a78092084c4b54a578eb56851d2a09d23ecbcea201b77",
+    "Edge2BoundaryOptimum": "b63785612e5f1ea86595676b083d3552edefce4ec55f11f4eed59ad3b8f41126",
+    "Edge2BoundaryParams": "f6639f9def22a56072a0486a1fd98011645dc45c747ab8466eb46cd309ec02a6"
+  },
+  "log": "c2f051e1ff149f933863fb540bd9420f72640a044974cae13ca0601c34ca7878"
+}

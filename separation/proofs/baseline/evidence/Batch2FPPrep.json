@@ -1,0 +1,13 @@
+{
+  "source_sha256": "c71e195ba64c9ceed57cb0367a1cd229b3f83e9915030527c3db0c73a5084ccf",
+  "imports": {},
+  "object_sha256": "f85ec4c30c827816b96082bcf3b462140f1319af7dae7e7619be568a70a1dcb3",
+  "log_sha256": "acc27770ce7d5a7d9bcfbbaae5dd8375b5a2c8de7055655c927f293ca1cad461",
+  "axioms": {
+    "Batch2FP.parent_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

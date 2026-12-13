@@ -1,0 +1,16 @@
+{
+  "source_sha256": "44a36fb441ba8be7f0d9498ee76d12a1f58e2f3fb12136d77f4e82cc86b8f4eb",
+  "imports": {
+    "M5TheoremOne": "c5e4789acdff43edd0c468d1b76db1399b2525c0bad8725ebaa01271c9b82596",
+    "Q5TableOne": "7266ca4e9d573c63c6fdea563c44a5d6948f56f385523f9f2a299cfb028fd784"
+  },
+  "object_sha256": "67883afcc9bd579bd7fabba43f2d5d938925ff5a29db24b5c3711f59b16bc1a6",
+  "log_sha256": "a6d2d8d9891d98ee027d92a57f5382db7a283b31c24bb7b6b519fd106884d001",
+  "axioms": {
+    "Review.Manuscript.tableOne": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

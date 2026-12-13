@@ -1,0 +1,1042 @@
+OUTSIDE	AdaptiveSuccess	Paper01.Upper.AdaptiveSuccess.runPlain._unsafe_rec
+OUTSIDE	AdaptiveSuccess	Paper01.Upper.AdaptiveSuccess.pathFits._unsafe_rec
+OUTSIDE	AdaptiveSuccess	Paper01.Upper.AdaptiveSuccess.capped._unsafe_rec
+MODULE	AdaptiveSuccess	36
+OUTSIDE	AdaptiveTranscript	Paper01.Adaptive.follows._unsafe_rec
+OUTSIDE	AdaptiveTranscript	Paper01.Adaptive.run._unsafe_rec
+OUTSIDE	AdaptiveTranscript	Paper01.Adaptive.queryCount._unsafe_rec
+MODULE	AdaptiveTranscript	77
+MODULE	BatchGapAudit	0
+OUTSIDE	BatchListPlan	Paper01.Upper.BatchListPlan.total._unsafe_rec
+MODULE	BatchListPlan	28
+MODULE	BudgetMatch	3
+OUTSIDE	CachedCompiler	Paper01.Upper.CachedCompiler.seen._unsafe_rec
+MODULE	CachedCompiler	32
+MODULE	CachedRandomizedCompiler	1
+OUTSIDE	CausalCompiler	Paper01.Upper.CausalCompiler.rounds._unsafe_rec
+MODULE	CausalCompiler	33
+OUTSIDE	CausalComposition	Paper01.Upper.CausalCompiler.stateAt._unsafe_rec
+OUTSIDE	CausalComposition	Paper01.Upper.CausalCompiler.composedPlan._unsafe_rec
+MODULE	CausalComposition	34
+MODULE	CenterObjectives	9
+MODULE	CertLowerMixture	12
+MODULE	CoinAveraging	3
+MODULE	CollisionBound	12
+MODULE	ColumnSampling	16
+MODULE	CommonSubgradient	23
+MODULE	CostPadding	13
+MODULE	CrossAsymptotic	10
+MODULE	CrossAverage	12
+MODULE	CrossBudget	13
+MODULE	CrossCells	24
+MODULE	CrossCoins	12
+MODULE	CrossCompleteAudit	0
+MODULE	CrossCompress	9
+OUTSIDE	CrossExplicitCompiler	BinaryReduction.CrossExplicitCompiler.complete._unsafe_rec
+OUTSIDE	CrossExplicitCompiler	BinaryReduction.CrossExplicitCompiler.overlay._unsafe_rec
+MODULE	CrossExplicitCompiler	35
+MODULE	CrossGoodCost	1
+OUTSIDE	CrossHistory	BinaryReduction.CrossHistory.ideal._unsafe_rec
+OUTSIDE	CrossHistory	BinaryReduction.CrossHistory.capped._unsafe_rec
+MODULE	CrossHistory	74
+MODULE	CrossHit	11
+MODULE	CrossLocal	15
+MODULE	CrossLogSize	1
+MODULE	CrossMain	11
+MODULE	CrossNearLinear	1
+MODULE	CrossOptimal	12
+MODULE	CrossOracleCompiler	8
+MODULE	CrossOriginalModel	6
+MODULE	CrossParameters	25
+MODULE	CrossPlan	24
+MODULE	CrossPlanBase	17
+REPEATED	CrossPlanCost	BinaryReduction.CrossPlan.cells.congr_simp	_ClosureDuplicate.copy0
+MODULE	CrossPlanCost	6
+MODULE	CrossRun	53
+MODULE	CrossTrimmed	15
+MODULE	CrossTrimmedRun	28
+MODULE	DegreeOne	56
+MODULE	DegreeOneAlgorithm	21
+MODULE	DegreeOneCompiled	20
+REPEATED	DegreeOneCounting	Paper01.ValueQueryModel.observe.eq_1	_ClosureDuplicate.copy1
+MODULE	DegreeOneCounting	16
+MODULE	DegreeOneHard	15
+MODULE	DegreeOneOptimal	8
+MODULE	DegreeOneProtocol	8
+MODULE	DegreeOneSaddle	16
+MODULE	DegreeOneSelection	15
+MODULE	DegreeTwoExecutor	4
+MODULE	DegreeZero	30
+MODULE	DenseBasicAsymptotic	4
+MODULE	DenseBasicCost	6
+MODULE	DenseBasicSchedule	21
+OUTSIDE	DenseBasicTrace	Paper01.Upper.DenseBasicTrace.instrument._unsafe_rec
+OUTSIDE	DenseBasicTrace	Paper01.Upper.DenseBasicTrace.spent._unsafe_rec
+MODULE	DenseBasicTrace	40
+MODULE	DenseCenterParameters	4
+MODULE	DenseCenters	18
+MODULE	DenseConfidence	19
+MODULE	DenseCounts	10
+MODULE	DenseDrawRound	5
+MODULE	DenseExplicit	11
+MODULE	DenseLocalLaw	18
+MODULE	DenseLowerAdapters	13
+MODULE	DenseLowerMatch	6
+MODULE	DenseMain	9
+MODULE	DenseMainSeed	9
+MODULE	DenseMatching	6
+MODULE	DenseOuter	24
+MODULE	DensePairCausal	18
+MODULE	DensePairStep	6
+MODULE	DensePathCost	11
+MODULE	DensePotential	17
+MODULE	DensePrefix	17
+MODULE	DensePrivateCausal	9
+MODULE	DenseQueryUpper	4
+MODULE	DenseRun	51
+MODULE	DenseSampling	11
+REPEATED	DenseSchedule	Paper01.Upper.StageBudget.trialBatches.eq_1	_ClosureDuplicate.copy2
+MODULE	DenseSchedule	15
+MODULE	DenseSeedCausal	18
+MODULE	DenseSeedSlot	11
+MODULE	DenseSeedStage	16
+OUTSIDE	DenseStage	Paper01.Upper.DenseStage.branchRows._unsafe_rec
+MODULE	DenseStage	77
+OUTSIDE	DenseStageAnswer	Paper01.Upper.DenseStageAnswer.loop._unsafe_rec
+MODULE	DenseStageAnswer	25
+MODULE	DenseStageCausality	11
+MODULE	DenseStageLaw	9
+MODULE	DenseStateKernel	29
+REPEATED	DenseTapeTrace	Paper01.Upper.DenseOuter.advance.eq_1	_ClosureDuplicate.copy3
+REPEATED	DenseTapeTrace	Paper01.Upper.DenseMainSeed.sample.congr_simp	_ClosureDuplicate.copy4
+REPEATED	DenseTapeTrace	Paper01.Upper.DenseOuter.advance.congr_simp	_ClosureDuplicate.copy5
+MODULE	DenseTapeTrace	29
+MODULE	DenseTransfer	13
+MODULE	DenseTrialOutcome	14
+MODULE	DenseTrialPaths	11
+MODULE	DenseUniformLaw	17
+MODULE	DenseUniformPath	22
+MODULE	DeterministicGuarantees	11
+MODULE	DiagActualDraws	8
+MODULE	DiagAlgorithm	5
+MODULE	DiagCoarseCost	11
+MODULE	DiagCoarseStage	11
+MODULE	DiagCompose	10
+MODULE	DiagFine	8
+MODULE	DiagFiniteUpper	4
+MODULE	DiagFrontBridge	4
+MODULE	DiagGoodHistory	5
+MODULE	DiagGridProb	8
+MODULE	DiagParamFacts	15
+MODULE	DiagParameter	19
+MODULE	DiagParams	23
+MODULE	DiagPolicyRound	1
+MODULE	DiagProduct	3
+MODULE	DiagSpeed	2
+MODULE	DiagTotals	4
+MODULE	DiagTrialEnd	11
+MODULE	DiagTrialProbability	2
+MODULE	DiagTwoRate	5
+MODULE	DiagWindowDecode	31
+MODULE	DiagWindowExecution	14
+MODULE	DiagonalBinaryLower	3
+MODULE	DiagonalBudgetArithmetic	1
+MODULE	DiagonalCoarse	3
+MODULE	DiagonalConfidence	4
+MODULE	DiagonalDraws	10
+MODULE	DiagonalGateParameters	3
+MODULE	DiagonalInterpolate	8
+MODULE	DiagonalValueMain	4
+MODULE	DrawApplications	5
+MODULE	DrawCounts	36
+MODULE	DyadicCount	7
+MODULE	DyadicParameters	10
+MODULE	EarlyPublic	25
+MODULE	EarlyPublicCausal	5
+OUTSIDE	EarlyPublicDecision	Paper01.Upper.EarlyPublicDecision.exec._unsafe_rec
+MODULE	EarlyPublicDecision	17
+MODULE	EarlyPublicMeasured	3
+MODULE	EarlyPublicPlan	11
+MODULE	EarlyPublicProbability	9
+MODULE	EarlyPublicRaw	4
+MODULE	EarlyPublicRun	5
+MODULE	EarlyPublicStage	8
+MODULE	EmpiricalStep	4
+MODULE	EstimatorBound	23
+MODULE	EstimatorLower	7
+MODULE	FiniteImageLaw	6
+OUTSIDE	FirstReadNormalForm	Paper01.FirstReadNormalForm.addresses._unsafe_rec
+MODULE	FirstReadNormalForm	21
+MODULE	FixedDenseBudget	2
+MODULE	FloorUpper	4
+MODULE	FrontAllPrecision	3
+MODULE	FrontBatchOpt	3
+MODULE	FrontBitAllPrecision	2
+MODULE	FrontBitBlocks	9
+MODULE	FrontBitCell	5
+MODULE	FrontBitDeadline	8
+MODULE	FrontBitDeadlineCost	2
+MODULE	FrontBitFinite	2
+MODULE	FrontBitFiniteCore	5
+MODULE	FrontBitGrid	6
+MODULE	FrontBitPay	33
+MODULE	FrontBitRateCore	6
+MODULE	FrontBitRates	9
+MODULE	FrontBitRegular	2
+MODULE	FrontBitSpec	5
+MODULE	FrontBitTransfer	3
+MODULE	FrontBitWitness	5
+MODULE	FrontBlind	10
+MODULE	FrontBudget	7
+MODULE	FrontCellMeasure	4
+MODULE	FrontCenterSampling	6
+MODULE	FrontCert	30
+MODULE	FrontCirculant	9
+MODULE	FrontCoarseCount	1
+MODULE	FrontCoarsePay	10
+MODULE	FrontCoarseZero	5
+MODULE	FrontConcreteCore	7
+MODULE	FrontConcreteK	4
+MODULE	FrontCover	3
+MODULE	FrontCritical	8
+MODULE	FrontDeadlineCost	2
+MODULE	FrontDigitBoard	27
+MODULE	FrontDigitCoupling	5
+MODULE	FrontDigitLocal	14
+MODULE	FrontDigitTrace	5
+MODULE	FrontEncoding	28
+MODULE	FrontExponentFloor	3
+MODULE	FrontFeasible	3
+MODULE	FrontFiber	11
+MODULE	FrontFineDeadline	7
+MODULE	FrontGame	10
+MODULE	FrontGameSearch	1
+MODULE	FrontGeneral	5
+MODULE	FrontGlobalRate	2
+MODULE	FrontGoodHistory	5
+MODULE	FrontGrid	26
+MODULE	FrontGridExecution	13
+MODULE	FrontGridProbability	3
+MODULE	FrontGridRate	9
+MODULE	FrontHistCost	11
+MODULE	FrontHistInvariant	13
+MODULE	FrontHistLocal	15
+OUTSIDE	FrontHistPolicy	Paper01.FrontHistPolicy.history._unsafe_rec
+MODULE	FrontHistPolicy	41
+MODULE	FrontHistRandom	13
+MODULE	FrontHistory	44
+MODULE	FrontInverse	6
+MODULE	FrontInverseMain	5
+MODULE	FrontLargePremium	2
+REPEATED	FrontLocalGame	Paper01.FrontBlind.pay.eq_1	_ClosureDuplicate.copy6
+MODULE	FrontLocalGame	31
+MODULE	FrontLocalSets	9
+MODULE	FrontMain	4
+MODULE	FrontMainAll	2
+MODULE	FrontMainCore	6
+MODULE	FrontMass	2
+MODULE	FrontPadNative	4
+MODULE	FrontPadSize	2
+MODULE	FrontPointwise	2
+MODULE	FrontPointwiseCore	7
+MODULE	FrontPolicyRound	1
+MODULE	FrontPositiveBatch	7
+MODULE	FrontPowerCurve	1
+OUTSIDE	FrontPrivatePath	_private.FrontPrivatePath.0.Paper01.FrontPrivatePath.reach._unsafe_rec
+OUTSIDE	FrontPrivatePath	Paper01.FrontPrivatePath.forward._unsafe_rec
+MODULE	FrontPrivatePath	41
+MODULE	FrontProbe	54
+MODULE	FrontProbeRandom	23
+MODULE	FrontQuadraticOpt	5
+REPEATED	FrontQuadraticRead	Paper01.ValueQueryModel.observe.eq_1	_ClosureDuplicate.copy7
+MODULE	FrontQuadraticRead	7
+MODULE	FrontQueryRate	16
+MODULE	FrontRates	4
+MODULE	FrontRatesAll	5
+MODULE	FrontRoundRandom	8
+MODULE	FrontSearchCore	10
+MODULE	FrontSearchMass	2
+MODULE	FrontSearchTransfer	4
+REPEATED	FrontSearchWitness	Paper01.FrontSearchCore.mass.eq_1	_ClosureDuplicate.copy8
+MODULE	FrontSearchWitness	8
+MODULE	FrontSingleLayer	2
+MODULE	FrontSquareRoot	1
+MODULE	FrontStageRandom	20
+MODULE	FrontSurvivor	5
+MODULE	FrontTerminal	2
+MODULE	FrontTransfer	6
+REPEATED	FrontTrialEnd	Paper01.FrontHistory.center.congr_simp	_ClosureDuplicate.copy9
+REPEATED	FrontTrialEnd	Paper01.FrontHistory.Ycenter.eq_1	_ClosureDuplicate.copy10
+REPEATED	FrontTrialEnd	Paper01.FrontHistory.Xcenter.eq_1	_ClosureDuplicate.copy11
+REPEATED	FrontTrialEnd	Paper01.FrontBlind.pay.eq_1	_ClosureDuplicate.copy12
+MODULE	FrontTrialEnd	11
+MODULE	FrontTrialProbability	2
+OUTSIDE	FrontTwoBatch	BinaryReduction.FrontTwoBatch.state._unsafe_rec
+MODULE	FrontTwoBatch	61
+MODULE	FrontTwoRate	33
+MODULE	FrontUpperBridge	12
+MODULE	FrontUpperBroad	4
+MODULE	FrontUpperMain	7
+MODULE	FrontUpperParameters	15
+MODULE	FrontUpperSetup	18
+MODULE	FrontWitness	3
+MODULE	FrontWord	21
+MODULE	FrontWorld	28
+MODULE	FrontierOverlayAudit	0
+MODULE	FrontierPay	48
+MODULE	FrontierPaySearch	20
+MODULE	FullAdaptiveUnion	2
+MODULE	FullAudit	0
+MODULE	GameAlternative	9
+MODULE	GapBoundedCramer	3
+MODULE	GapCertAccuracy	9
+MODULE	GapCertActual	9
+MODULE	GapCertCount	3
+MODULE	GapCertGap	20
+MODULE	GapCertMain	8
+MODULE	GapCertQueries	27
+MODULE	GapCertSampling	20
+REPEATED	GapCut	Paper01.FrontBlind.pay.eq_1	_ClosureDuplicate.copy13
+MODULE	GapCut	41
+MODULE	GapCutFit	5
+MODULE	GapCutIndex	18
+MODULE	GapCutIndexedFit	8
+MODULE	GapCutLocal	37
+MODULE	GapCutProgress	5
+MODULE	GapCutRepresent	8
+MODULE	GapEndBudget	2
+MODULE	GapEndDual	7
+MODULE	GapEndDualPaid	11
+MODULE	GapEndDualReport	7
+MODULE	GapEndFinitePhase	14
+MODULE	GapEndHistoryMeas	6
+OUTSIDE	GapEndImplemented	Paper01.GapEndImplemented.outer._unsafe_rec
+MODULE	GapEndImplemented	72
+MODULE	GapEndLaw	6
+MODULE	GapEndLowerBand	6
+MODULE	GapEndLowerBlock	32
+MODULE	GapEndLowerCost	5
+OUTSIDE	GapEndLowerEmulate	Paper01.GapEndLowerEmulate.restore._unsafe_rec
+REPEATED	GapEndLowerEmulate	Paper01.ValueQueryModel.observe.eq_1	_ClosureDuplicate.copy14
+MODULE	GapEndLowerEmulate	20
+MODULE	GapEndLowerFinite	10
+MODULE	GapEndLowerMain	6
+MODULE	GapEndLowerMatched	2
+MODULE	GapEndLowerParam	52
+MODULE	GapEndLowerTrivial	7
+OUTSIDE	GapEndManyBound	Paper01.GapEndManyBound.many._unsafe_rec
+MODULE	GapEndManyBound	16
+MODULE	GapEndMargin	2
+MODULE	GapEndModel	12
+MODULE	GapEndModelCap	4
+MODULE	GapEndObservable	7
+MODULE	GapEndPaidBridge	20
+OUTSIDE	GapEndPaidMany	Paper01.GapEndPaidMany.prefixRun._unsafe_rec
+MODULE	GapEndPaidMany	24
+OUTSIDE	GapEndPhase	Paper01.GapEndPhase.short._unsafe_rec
+MODULE	GapEndPhase	15
+MODULE	GapEndPhaseConfidence	7
+REPEATED	GapEndPhaseMany	Paper01.GapEndPhaseMany.kernel.eq_1	_ClosureDuplicate.copy15
+MODULE	GapEndPhaseMany	6
+MODULE	GapEndPhaseManyCore	8
+MODULE	GapEndPhasePotential	6
+MODULE	GapEndPhaseRisk	7
+OUTSIDE	GapEndPhaseRun	Paper01.GapEndPhaseRun.phaseMean._unsafe_rec
+MODULE	GapEndPhaseRun	24
+OUTSIDE	GapEndPhaseStop	Paper01.GapEndPhase.stalled._unsafe_rec
+MODULE	GapEndPhaseStop	16
+MODULE	GapEndPick	5
+MODULE	GapEndPotential	20
+REPEATED	GapEndProposal	Paper01.GapEnd.ev.eq_2	_ClosureDuplicate.copy16
+REPEATED	GapEndProposal	Paper01.GapEnd.ev.eq_1	_ClosureDuplicate.copy17
+REPEATED	GapEndProposal	Paper01.GapEnd.ev.eq_def	_ClosureDuplicate.copy18
+MODULE	GapEndProposal	36
+OUTSIDE	GapEndProtocol	Paper01.GapEndProtocol.iterate._unsafe_rec
+MODULE	GapEndProtocol	48
+MODULE	GapEndPublic	4
+MODULE	GapEndRates	11
+MODULE	GapEndRead	13
+MODULE	GapEndResult	11
+MODULE	GapEndResultMeas	5
+MODULE	GapEndScore	4
+MODULE	GapEndSelect	45
+MODULE	GapEndSymmetry	11
+MODULE	GapEndTerminal	11
+MODULE	GapEndUniform	22
+MODULE	GapEndUniformBridge	4
+REPEATED	GapEndUniformMany	Paper01.GapEndUniform.runDraw.eq_1	_ClosureDuplicate.copy19
+REPEATED	GapEndUniformMany	Paper01.GapEndUniform.runDraw.eq_def	_ClosureDuplicate.copy20
+REPEATED	GapEndUniformMany	Paper01.GapEndUniform.runDraw.eq_2	_ClosureDuplicate.copy21
+OUTSIDE	GapEndUniformMany	Paper01.GapEndUniform.manyDraw._unsafe_rec
+REPEATED	GapEndUniformMany	Paper01.GapEndUniform.nextDraw.congr_simp	_ClosureDuplicate.copy22
+MODULE	GapEndUniformMany	35
+OUTSIDE	GapEndUniformPhase	Paper01.GapEndUniform.runDraw._unsafe_rec
+MODULE	GapEndUniformPhase	16
+OUTSIDE	GapEndWeights	Paper01.GapEnd.ev._unsafe_rec
+MODULE	GapEndWeights	41
+MODULE	GapEntropy	13
+MODULE	GapEntropyPath	1
+MODULE	GapEntropyTail	14
+OUTSIDE	GapExecCenter	Paper01.GapExecCenter.domain._unsafe_rec
+REPEATED	GapExecCenter	Paper01.DensePotential.feasible.eq_1	_ClosureDuplicate.copy23
+MODULE	GapExecCenter	37
+MODULE	GapExecCenterActual	6
+MODULE	GapExecCenterCut	6
+MODULE	GapExecCenterPath	11
+MODULE	GapExecCenterTree	19
+MODULE	GapExecDraw	26
+MODULE	GapExecLayout	14
+MODULE	GapExecMarginal	2
+MODULE	GapExecProtocol	23
+MODULE	GapExecSolver	21
+OUTSIDE	GapExecTree	Paper01.GapExecTree.restore._unsafe_rec
+MODULE	GapExecTree	28
+MODULE	GapExtremeMax	2
+MODULE	GapGameDenominator	2
+MODULE	GapGameLP	35
+MODULE	GapInterCost	12
+MODULE	GapInterDefs	8
+MODULE	GapInterFinite	19
+MODULE	GapInterMain	2
+MODULE	GapMaskAdaptive	1
+MODULE	GapMaskAverage	2
+MODULE	GapMaskCube	33
+MODULE	GapMaskExpected	1
+MODULE	GapMaskGuard	17
+MODULE	GapMaskGuardMain	2
+MODULE	GapMaskLocalValueBoard	19
+MODULE	GapMaskLocalValueCount	4
+MODULE	GapMaskLocalValueGap	3
+MODULE	GapMaskLocalValueMain	41
+MODULE	GapMaskMain	10
+MODULE	GapMaskOccupancy	29
+MODULE	GapMaskOracle	11
+MODULE	GapMaskPoolScale	7
+MODULE	GapMaskProbe	12
+REPEATED	GapMaskRandomBoard	Paper01.FrontHistLocal.mat.eq_1	_ClosureDuplicate.copy24
+MODULE	GapMaskRandomBoard	17
+MODULE	GapMaskRandomLaw	2
+MODULE	GapMaskRandomMain	35
+MODULE	GapMaskRandomRead	8
+MODULE	GapMaskRandomScheduled	1
+MODULE	GapMaskRandomTier	10
+MODULE	GapMaskRandomTwo	35
+MODULE	GapMaskSchedule	2
+MODULE	GapMaskWeightCost	4
+MODULE	GapMaskWeighted	1
+MODULE	GapNoise	22
+MODULE	GapNoiseCoupled	33
+MODULE	GapNoiseEmpirical	12
+MODULE	GapNoiseJoint	38
+MODULE	GapNoiseMain	1
+OUTSIDE	GapNoiseTree	Paper01.GapNoiseTree.acc._unsafe_rec
+OUTSIDE	GapNoiseTree	Paper01.GapNoiseTree.product._unsafe_rec
+OUTSIDE	GapNoiseTree	Paper01.GapNoiseTree.mean._unsafe_rec
+MODULE	GapNoiseTree	55
+MODULE	GapProbeFitLaw	6
+MODULE	GapProbeMarginal	50
+MODULE	GapProbeRepresent	1
+MODULE	GapRadBoost	3
+MODULE	GapRadBoth	1
+MODULE	GapRadClass	2
+MODULE	GapRadConcentration	20
+MODULE	GapRadDeviation	1
+OUTSIDE	GapRadGhost	Paper01.GapRadGhost.centered._unsafe_rec
+OUTSIDE	GapRadGhost	Paper01.GapRadGhost.iid._unsafe_rec
+OUTSIDE	GapRadGhost	Paper01.GapRadGhost.signed._unsafe_rec
+MODULE	GapRadGhost	53
+MODULE	GapRadGhostProduct	4
+MODULE	GapRadHinge	2
+MODULE	GapRadLayer	5
+MODULE	GapRadLayerFit	24
+MODULE	GapRadLinear	7
+MODULE	GapRadListProduct	1
+MODULE	GapRadMax	14
+MODULE	GapRadOpponent	2
+MODULE	GapRadProduct	10
+MODULE	GapRadPush	1
+MODULE	GapRadRadius	14
+MODULE	GapRadScale	1
+MODULE	GapRadShell	9
+MODULE	GapRadSign	30
+MODULE	GapRadUniform	1
+MODULE	GapRationalDirectional	2
+MODULE	GapRationalMinor	1
+MODULE	GapRationalProtocol	10
+MODULE	GapRationalReadout	12
+MODULE	GapRationalScale	2
+MODULE	GapRationalSparse	8
+MODULE	GapRationalSparseGeometry	5
+MODULE	GapRationalSupport	1
+MODULE	GapRationalSupportBridge	8
+MODULE	GapRationalVertex	1
+MODULE	GapScalarBoard	13
+MODULE	GapScalarMain	11
+MODULE	GapScalarMask	6
+MODULE	GapScalarMoment	28
+REPEATED	GapScalarNative	Paper01.ValueQueryModel.observe.eq_1	_ClosureDuplicate.copy25
+MODULE	GapScalarNative	9
+MODULE	GapScalarRisk	3
+MODULE	GapScalarScale	9
+MODULE	GapScalarSquare	73
+MODULE	GapScalarTail	12
+MODULE	GapScalarTailLaw	13
+MODULE	GapScalarTest	14
+OUTSIDE	GapThresholdCoverTree	Paper01.GapThresholdCoverTree.allGood._unsafe_rec
+MODULE	GapThresholdCoverTree	26
+MODULE	GapThresholdGood	2
+MODULE	GapThresholdHistory	11
+OUTSIDE	GapThresholdIndex	Paper01.GapThresholdHistory.edgeAt._unsafe_rec
+MODULE	GapThresholdIndex	15
+MODULE	GapThresholdLeaf	6
+MODULE	GapThresholdNoise	1
+MODULE	GapThresholdOne	13
+MODULE	GapThresholdPay	2
+MODULE	GapThresholdProbability	5
+MODULE	GapThresholdTransfer	4
+MODULE	GapTierBalance	2
+MODULE	GapTierCompose	1
+MODULE	GapTierCost	19
+MODULE	GapTierFirst	8
+MODULE	GapTierFirstUse	5
+MODULE	GapTierLevels	8
+MODULE	GapTierLog	1
+MODULE	GapTierMain	2
+MODULE	GapTierMeas	10
+MODULE	GapTierMeasured	2
+MODULE	GapTierMeasuredCore	4
+MODULE	GapTierMeasuredSum	12
+MODULE	GapTierNumbers	2
+REPEATED	GapTierNumerics	Paper01.GapTierParams.D.eq_1	_ClosureDuplicate.copy26
+MODULE	GapTierNumerics	20
+MODULE	GapTierParams	54
+MODULE	GapTierPartition	14
+MODULE	GapTierPhysical	12
+MODULE	GapTierPilotScale	30
+MODULE	GapTierPrecision	2
+MODULE	GapTierProbe	11
+MODULE	GapTierReliability	1
+MODULE	GapTierRisk	3
+MODULE	GapTierSum	10
+MODULE	GapTierTransfer	3
+MODULE	GapTierTrial	32
+MODULE	GapTierWidth	11
+REPEATED	GapTierWindow	Paper01.GapExecProtocol.history.congr_simp	_ClosureDuplicate.copy27
+MODULE	GapTierWindow	13
+MODULE	GapTightPilot	5
+MODULE	GapTightPilotDefs	25
+MODULE	GeoRectangle	7
+MODULE	GeoShell	11
+MODULE	GridDecoderBase	6
+MODULE	GridIsolated	5
+MODULE	GridMasses	4
+MODULE	GridPromiseRule	6
+MODULE	GridRigidity	9
+MODULE	GridStreamCompiler	5
+OUTSIDE	GroupMarks	Paper01.Upper.GroupMarks.tally._unsafe_rec
+MODULE	GroupMarks	29
+REPEATED	GroupedCausality	Paper01.Upper.GroupedPrivateTrial.sample.congr_simp	_ClosureDuplicate.copy28
+MODULE	GroupedCausality	22
+MODULE	GroupedCoupleStep	1
+MODULE	GroupedCutoff	13
+MODULE	GroupedDraws	11
+OUTSIDE	GroupedEarlyExit	Paper01.Upper.GroupedEarlyExit.loop._unsafe_rec
+MODULE	GroupedEarlyExit	17
+MODULE	GroupedEarlyLaw	1
+OUTSIDE	GroupedEarlyResources	Paper01.Upper.GroupedEarlyExit.issued._unsafe_rec
+MODULE	GroupedEarlyResources	20
+REPEATED	GroupedFinalRates	Paper01.Upper.DenseOuter.unsuccessful.congr_simp	_ClosureDuplicate.copy29
+MODULE	GroupedFinalRates	15
+MODULE	GroupedKernel	11
+MODULE	GroupedMain	11
+MODULE	GroupedOuter	3
+MODULE	GroupedParameters	30
+OUTSIDE	GroupedPathBudget	Paper01.Upper.GroupedPathBudget.trace._unsafe_rec
+OUTSIDE	GroupedPathBudget	Paper01.Upper.GroupedPathBudget.position._unsafe_rec
+MODULE	GroupedPathBudget	32
+OUTSIDE	GroupedPathQueries	Paper01.Upper.GroupedPathQueries.instrument._unsafe_rec
+MODULE	GroupedPathQueries	20
+MODULE	GroupedPrefix	37
+REPEATED	GroupedPrivateAtom	Paper01.Upper.DenseStateKernel.rows.eq_1	_ClosureDuplicate.copy30
+REPEATED	GroupedPrivateAtom	Paper01.Upper.DenseStateKernel.asMix.congr_simp	_ClosureDuplicate.copy31
+REPEATED	GroupedPrivateAtom	Paper01.Upper.DenseStateKernel.cols.eq_1	_ClosureDuplicate.copy32
+MODULE	GroupedPrivateAtom	24
+MODULE	GroupedPrivateMain	9
+MODULE	GroupedPrivateTrial	11
+MODULE	GroupedQueryUpper	35
+MODULE	GroupedReadState	19
+MODULE	GroupedRoundQueries	21
+MODULE	GroupedRowDraw	24
+MODULE	GroupedSafeTrial	3
+MODULE	GroupedSeedStage	9
+MODULE	GroupedSingleton	12
+MODULE	GroupedStageAnswer	7
+REPEATED	GroupedStageCompiler	Paper01.Upper.GroupedOuter.step.eq_1	_ClosureDuplicate.copy33
+MODULE	GroupedStageCompiler	17
+MODULE	GroupedStageLaw	9
+MODULE	GroupedSurveyCode	21
+MODULE	GroupedTransition	9
+MODULE	GroupedTrial	17
+MODULE	GroupedUniformRates	17
+MODULE	GuardCollision	6
+MODULE	GuardExpected	1
+MODULE	GuardForced	11
+MODULE	GuardGeometry	47
+MODULE	GuardGeometryScale	8
+MODULE	GuardHardRisk	8
+MODULE	GuardNoisePayoffs	21
+MODULE	GuardNoiseRisk	9
+MODULE	GuardPairPayoffs	1
+MODULE	GuardPayoffs	23
+MODULE	GuardReplay	27
+MODULE	GuardScale	24
+MODULE	GuardTraceRisk	18
+MODULE	HardClass	1
+MODULE	HiddenPathValues	145
+MODULE	HingeOptimality	5
+MODULE	HingeRational	25
+MODULE	InitialRows	9
+MODULE	IntervalQueryProtocol	17
+OUTSIDE	IntervalSolver	Paper01.Upper.IntervalSolver.run._unsafe_rec
+MODULE	IntervalSolver	72
+MODULE	InverseMix	28
+REPEATED	LasVegasActual	Paper01.Upper.GroupedMain.initial.congr_simp	_ClosureDuplicate.copy34
+REPEATED	LasVegasActual	Paper01.Upper.DenseOuter.unsuccessful.congr_simp	_ClosureDuplicate.copy35
+OUTSIDE	LasVegasActual	Paper01.Upper.LasVegasActual.expectation._unsafe_rec
+REPEATED	LasVegasActual	Paper01.Upper.DenseOuter.unsuccessful.eq_2	_ClosureDuplicate.copy36
+REPEATED	LasVegasActual	Paper01.Upper.DenseOuter.unsuccessful.eq_1	_ClosureDuplicate.copy37
+MODULE	LasVegasActual	43
+OUTSIDE	LasVegasEntries	Paper01.Upper.LasVegasEntries.runCharge._unsafe_rec
+REPEATED	LasVegasEntries	Paper01.Upper.GroupedMain.reply.congr_simp	_ClosureDuplicate.copy38
+REPEATED	LasVegasEntries	Paper01.Upper.GroupedMain.base.congr_simp	_ClosureDuplicate.copy39
+MODULE	LasVegasEntries	53
+MODULE	LasVegasRates	6
+MODULE	ManuscriptBudgets	2
+MODULE	ManuscriptIdentities	5
+REPEATED	ManuscriptMixing	Paper01.Upper.IntervalSolver.fullGap.congr_simp	_ClosureDuplicate.copy40
+MODULE	ManuscriptMixing	37
+MODULE	ManuscriptSampleSizes	38
+MODULE	MarkCounts	4
+MODULE	MixtureObstruction	56
+MODULE	NearAnswers	2
+MODULE	NearAsymptotics	22
+MODULE	NearBoardGame	1
+MODULE	NearBoards	27
+MODULE	NearCeil	16
+MODULE	NearExpected	1
+MODULE	NearExpectedModel	10
+MODULE	NearExpectedRates	18
+MODULE	NearMain	6
+MODULE	NearModel	39
+MODULE	NearOracle	8
+MODULE	NearPolylog	1
+MODULE	NearPrefix	8
+REPEATED	NearRates	Paper01.NearModel.factor.eq_3	_ClosureDuplicate.copy41
+REPEATED	NearRates	Paper01.NearModel.factor.eq_1	_ClosureDuplicate.copy42
+REPEATED	NearRates	Paper01.NearModel.factor.eq_2	_ClosureDuplicate.copy43
+MODULE	NearRates	29
+MODULE	NearRisk	6
+MODULE	NearRiskCore	2
+MODULE	NearRiskTrace	10
+MODULE	NearSampling	15
+MODULE	NearSamplingAggregate	2
+MODULE	NearSamplingColumns	24
+MODULE	NearSamplingNested	15
+MODULE	NearSamplingRows	32
+MODULE	NearSimulation	13
+MODULE	NearStrong	15
+MODULE	NearUnion	1
+MODULE	NearWeak	13
+MODULE	NearWeakIdentities	2
+MODULE	NeedleBoard	7
+MODULE	NeedleOptimal	4
+REPEATED	NeedleSharp	Paper01.ValueQueryModel.observe.eq_1	_ClosureDuplicate.copy44
+MODULE	NeedleSharp	21
+MODULE	NeedleTwo	31
+MODULE	NeedleWing	1
+MODULE	NeedleWingMain	8
+MODULE	NoiseConcentration	10
+OUTSIDE	NoiseExploreBase	Paper01.NoiseExposure.seen._unsafe_rec
+MODULE	NoiseExploreBase	22
+MODULE	NoiseExponential	2
+MODULE	NoiseExposure	5
+MODULE	NoiseFiber	1
+MODULE	NoiseLaplace	11
+MODULE	NoiseWorld	15
+MODULE	NoisyTerminalCharge	3
+MODULE	ObservedAdaptive	18
+MODULE	ObservedRange	29
+REPEATED	ObservedRule	BinaryReduction.CrossMain.queryRule.congr_simp	_ClosureDuplicate.copy45
+REPEATED	ObservedRule	BinaryReduction.CrossMain.Good.congr_simp	_ClosureDuplicate.copy46
+MODULE	ObservedRule	19
+MODULE	ObservedStop	5
+REPEATED	OriginalQueryUpper	Paper01.Upper.StageBudget.trialBatches.eq_1	_ClosureDuplicate.copy47
+MODULE	OriginalQueryUpper	16
+MODULE	OriginalStageCost	5
+MODULE	OriginalStageProtocol	19
+MODULE	OutputMatch	8
+MODULE	Pair201Audit	0
+MODULE	PairAdaptive	17
+MODULE	PairBase	19
+REPEATED	PairBoardFacts	Paper01.PairBase.board.eq_1	_ClosureDuplicate.copy48
+REPEATED	PairBoardFacts	Paper01.PairBase.shell.eq_1	_ClosureDuplicate.copy49
+REPEATED	PairBoardFacts	Paper01.PairBase.U.eq_1	_ClosureDuplicate.copy50
+REPEATED	PairBoardFacts	Paper01.PairBase.term.eq_1	_ClosureDuplicate.copy51
+MODULE	PairBoardFacts	13
+MODULE	PairCouple	5
+MODULE	PairDeterministic	8
+MODULE	PairEndToEnd	5
+MODULE	PairEnvelope	14
+MODULE	PairExpected	8
+MODULE	PairFinite	1
+MODULE	PairFiniteInput	23
+MODULE	PairFirst	2
+MODULE	PairGeneralDeterministic	7
+MODULE	PairHardRisk	3
+MODULE	PairHiddenMass	6
+REPEATED	PairLabelRisk	Paper01.PairAdaptive.rowcol.eq_1	_ClosureDuplicate.copy52
+MODULE	PairLabelRisk	9
+MODULE	PairLabels	3
+OUTSIDE	PairMappedQuery	Paper01.PairMappedQuery.restore._unsafe_rec
+MODULE	PairMappedQuery	16
+MODULE	PairNoiseRisk	3
+REPEATED	PairPadGame	Paper01.Upper.OutputMatch.upperModelStrategy.eq_1	_ClosureDuplicate.copy53
+MODULE	PairPadGame	26
+MODULE	PairPadTransfer	1
+MODULE	PairPowerExtend	11
+MODULE	PairRiskCore	4
+MODULE	PairRiskCount	6
+MODULE	PairScale	49
+MODULE	PairScaleLimit	14
+MODULE	PairScaleReady	18
+MODULE	PairSharperGeometry	19
+REPEATED	PairSharperHardRisk	Paper01.PairAdaptive.labelBad.congr_simp	_ClosureDuplicate.copy54
+REPEATED	PairSharperHardRisk	Paper01.PairAdaptive.noiseBad.congr_simp	_ClosureDuplicate.copy55
+MODULE	PairSharperHardRisk	3
+MODULE	PairSharperPointwise	3
+MODULE	PairSharperScale	31
+MODULE	PairSharperTransfer	20
+REPEATED	PairShell	Paper01.PairBase.shell.eq_1	_ClosureDuplicate.copy56
+REPEATED	PairShell	Paper01.PairBase.term.eq_1	_ClosureDuplicate.copy57
+MODULE	PairShell	33
+MODULE	PairUniform	1
+MODULE	PairUniformBase	5
+MODULE	PairVisible	7
+REPEATED	PairWholeWindow	Paper01.NearModel.Good.congr_simp	_ClosureDuplicate.copy58
+MODULE	PairWholeWindow	6
+MODULE	Paper01WindowAudit	0
+MODULE	PathCollision	39
+MODULE	PathTranscript	42
+MODULE	PathValueBridge	76
+MODULE	PrecisionBudget	6
+MODULE	ProductBad	4
+MODULE	PromisedFamily	11
+MODULE	RandomTransfer	5
+MODULE	RandomizedCompiler	1
+REPEATED	RationalCenterDomain	Paper01.Upper.RestrictedSolve.feasible.eq_1	_ClosureDuplicate.copy59
+REPEATED	RationalCenterDomain	Paper01.DensePotential.feasible.eq_1	_ClosureDuplicate.copy60
+MODULE	RationalCenterDomain	37
+MODULE	RationalCenters	7
+MODULE	RationalDenseCharge	8
+MODULE	RationalFaceTest	4
+MODULE	RationalGame	2
+MODULE	RationalLP	8
+MODULE	RationalRestricted	3
+MODULE	RationalTestGame	2
+MODULE	RationalTrialThresholds	2
+MODULE	RealPromise	25
+MODULE	Relabel	16
+MODULE	RestrictedSolve	31
+MODULE	RoundBound	9
+MODULE	RowSampling	9
+MODULE	RowSelector	11
+MODULE	SamplingHit	11
+MODULE	SamplingNet	29
+MODULE	SamplingSeparation	9
+MODULE	SamplingWeights	2
+MODULE	ScannerWholeBridge	29
+MODULE	SearchAggregation	31
+MODULE	SearchBound	14
+MODULE	SearchLower	20
+REPEATED	SearchOracle	Paper01.PathCollision.labels.congr_simp	_ClosureDuplicate.copy61
+MODULE	SearchOracle	8
+MODULE	SearchQueryModel	15
+MODULE	SearchWitness	48
+MODULE	SectionEight	0
+OUTSIDE	SeededStages	Paper01.Upper.SeededStages.plan._unsafe_rec
+OUTSIDE	SeededStages	Paper01.Upper.SeededStages.span._unsafe_rec
+MODULE	SeededStages	28
+MODULE	SingleLog	0
+MODULE	SingleLog.AdaptiveBallotBlocks	12
+MODULE	SingleLog.Area	13
+OUTSIDE	SingleLog.BallotDeletion	Paper01.SingleLog.BallotPhase.picks._unsafe_rec
+MODULE	SingleLog.BallotDeletion	57
+MODULE	SingleLog.BallotUpdate	10
+MODULE	SingleLog.BatchPadding	13
+MODULE	SingleLog.BlockScale	1
+OUTSIDE	SingleLog.BlockStage	Paper01.SingleLog.BlockStage.stepAt._unsafe_rec
+OUTSIDE	SingleLog.BlockStage	Paper01.SingleLog.BlockStage.occurs._unsafe_rec
+MODULE	SingleLog.BlockStage	33
+REPEATED	SingleLog.BlockStopped	Paper01.SingleLog.RoundedTrajectory.step.congr_simp	_ClosureDuplicate.copy62
+OUTSIDE	SingleLog.BlockStopped	Paper01.SingleLog.BlockStopped.micro._unsafe_rec
+OUTSIDE	SingleLog.BlockStopped	_private.SingleLog.BlockStopped.0.Paper01.SingleLog.BlockStopped.stoppedAux._unsafe_rec
+MODULE	SingleLog.BlockStopped	53
+MODULE	SingleLog.CorrectedZeroOutput	5
+MODULE	SingleLog.CumulativeBounds	14
+MODULE	SingleLog.CumulativeOutput	69
+MODULE	SingleLog.CumulativeScan	100
+OUTSIDE	SingleLog.DriftBridgeReview	Paper01.SingleLog.DriftBridgeReview.crosses._unsafe_rec
+MODULE	SingleLog.DriftBridgeReview	22
+MODULE	SingleLog.ExactBranch	21
+MODULE	SingleLog.FallbackPair	9
+MODULE	SingleLog.FirstHit	12
+MODULE	SingleLog.FloorExpectation	5
+MODULE	SingleLog.FloorPairUpdate	2
+MODULE	SingleLog.GroupedTickets	25
+MODULE	SingleLog.GuardBallot	4
+MODULE	SingleLog.GuardedMain	11
+MODULE	SingleLog.GuardedReplay	27
+REPEATED	SingleLog.GuardedScanner	Paper01.SingleLog.RoundedTrajectory.step.congr_simp	_ClosureDuplicate.copy63
+OUTSIDE	SingleLog.GuardedScanner	Paper01.SingleLog.GuardedScanner.runMicro._unsafe_rec
+MODULE	SingleLog.GuardedScanner	34
+MODULE	SingleLog.HeldPairSum	4
+MODULE	SingleLog.HeldSlots	18
+OUTSIDE	SingleLog.IndexedTape	Paper01.SingleLog.IndexedTape.indexed._unsafe_rec
+MODULE	SingleLog.IndexedTape	15
+MODULE	SingleLog.MeasureProtocol	3
+MODULE	SingleLog.PairCover	4
+MODULE	SingleLog.Parameters	30
+MODULE	SingleLog.PermTicketLaw	16
+OUTSIDE	SingleLog.PermutationSampler	Paper01.SingleLog.PermutationSampler.weightedIterate._unsafe_rec
+MODULE	SingleLog.PermutationSampler	50
+MODULE	SingleLog.PrefixLogWeight	4
+OUTSIDE	SingleLog.PrivateTape	Paper01.SingleLog.PrivateTape.replay._unsafe_rec
+OUTSIDE	SingleLog.PrivateTape	Paper01.SingleLog.PrivateTape.iterate._unsafe_rec
+OUTSIDE	SingleLog.PrivateTape	Paper01.SingleLog.PrivateTape.Tape._unsafe_rec
+MODULE	SingleLog.PrivateTape	32
+MODULE	SingleLog.Protocol	4
+MODULE	SingleLog.RawAffordable	4
+MODULE	SingleLog.RawDecoder	2
+MODULE	SingleLog.RawMean	7
+MODULE	SingleLog.RawWeightBounds	4
+MODULE	SingleLog.RectangleMean	9
+OUTSIDE	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.position._unsafe_rec
+OUTSIDE	SingleLog.RectangleRun	Paper01.SingleLog.RectangleRun.Algorithm.stage._unsafe_rec
+MODULE	SingleLog.RectangleRun	96
+MODULE	SingleLog.RoundedTrajectory	61
+MODULE	SingleLog.ScanCostMeasure	1
+MODULE	SingleLog.ScanCounting	5
+MODULE	SingleLog.ScanDecoder	27
+MODULE	SingleLog.ScanDeletion	14
+MODULE	SingleLog.ScanWealthGate	8
+MODULE	SingleLog.ScanWitness	13
+MODULE	SingleLog.ScannerCrossTest	2
+REPEATED	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerSpecialists.pick.congr_simp	_ClosureDuplicate.copy64
+REPEATED	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerSpecialists.chosen.eq_1	_ClosureDuplicate.copy65
+REPEATED	SingleLog.ScannerDeletion	Paper01.SingleLog.ScannerSpecialists.trace.congr_simp	_ClosureDuplicate.copy66
+MODULE	SingleLog.ScannerDeletion	92
+MODULE	SingleLog.ScannerJointMoment	10
+MODULE	SingleLog.ScannerMain	21
+REPEATED	SingleLog.ScannerMicroGain	Paper01.SingleLog.RoundedTrajectory.step.congr_simp	_ClosureDuplicate.copy67
+REPEATED	SingleLog.ScannerMicroGain	Paper01.SingleLog.ScannerSpecialists.phase.congr_simp	_ClosureDuplicate.copy68
+REPEATED	SingleLog.ScannerMicroGain	Paper01.SingleLog.ScannerSpecialists.trace.eq_1	_ClosureDuplicate.copy69
+REPEATED	SingleLog.ScannerMicroGain	Paper01.SingleLog.ScannerSpecialists.micro.congr_simp	_ClosureDuplicate.copy70
+REPEATED	SingleLog.ScannerMicroGain	Paper01.SingleLog.ScannerSpecialists.scanner.eq_1	_ClosureDuplicate.copy71
+MODULE	SingleLog.ScannerMicroGain	30
+REPEATED	SingleLog.ScannerOverflow	Paper01.SingleLog.Parameters.threshold.eq_1	_ClosureDuplicate.copy72
+REPEATED	SingleLog.ScannerOverflow	Paper01.SingleLog.ScannerSpecialists.micro.eq_2	_ClosureDuplicate.copy73
+REPEATED	SingleLog.ScannerOverflow	Paper01.SingleLog.ScannerSpecialists.micro.congr_simp	_ClosureDuplicate.copy74
+REPEATED	SingleLog.ScannerOverflow	Paper01.SingleLog.ScannerSpecialists.micro.eq_def	_ClosureDuplicate.copy75
+REPEATED	SingleLog.ScannerOverflow	Paper01.SingleLog.ScannerSpecialists.micro.eq_1	_ClosureDuplicate.copy76
+MODULE	SingleLog.ScannerOverflow	22
+MODULE	SingleLog.ScannerPrefixAccum	2
+MODULE	SingleLog.ScannerProtocol	18
+MODULE	SingleLog.ScannerQuietBounds	3
+MODULE	SingleLog.ScannerRawTape	23
+MODULE	SingleLog.ScannerSampleCounting	6
+MODULE	SingleLog.ScannerSampleMoment	13
+REPEATED	SingleLog.ScannerSeedSets	Paper01.SingleLog.ScannerSpecialists.pick.congr_simp	_ClosureDuplicate.copy77
+REPEATED	SingleLog.ScannerSeedSets	Paper01.SingleLog.ScannerSpecialists.chosen.eq_1	_ClosureDuplicate.copy78
+REPEATED	SingleLog.ScannerSeedSets	Paper01.SingleLog.CumulativeScan.Local.update.eq_1	_ClosureDuplicate.copy79
+REPEATED	SingleLog.ScannerSeedSets	Paper01.SingleLog.ScannerSpecialists.phase.congr_simp	_ClosureDuplicate.copy80
+REPEATED	SingleLog.ScannerSeedSets	Paper01.SingleLog.ScannerSpecialists.controller.congr_simp	_ClosureDuplicate.copy81
+REPEATED	SingleLog.ScannerSeedSets	Paper01.SingleLog.ScannerSpecialists.trace.eq_1	_ClosureDuplicate.copy82
+REPEATED	SingleLog.ScannerSeedSets	Paper01.SingleLog.ScannerSpecialists.micro.congr_simp	_ClosureDuplicate.copy83
+REPEATED	SingleLog.ScannerSeedSets	Paper01.SingleLog.ScannerSpecialists.scanner.eq_1	_ClosureDuplicate.copy84
+REPEATED	SingleLog.ScannerSeedSets	Paper01.SingleLog.ScannerSpecialists.phase.eq_1	_ClosureDuplicate.copy85
+MODULE	SingleLog.ScannerSeedSets	15
+OUTSIDE	SingleLog.ScannerSpecialists	Paper01.SingleLog.ScannerSpecialists.micro._unsafe_rec
+MODULE	SingleLog.ScannerSpecialists	37
+MODULE	SingleLog.SingleLogCap	3
+MODULE	SingleLog.SpecialistPrefix	1
+MODULE	SingleLog.SpecialistRates	9
+REPEATED	SingleLog.StagePayoffSum	Paper01.SingleLog.CumulativeBounds.colDelta.eq_1	_ClosureDuplicate.copy86
+REPEATED	SingleLog.StagePayoffSum	Paper01.SingleLog.CumulativeBounds.rowDelta.eq_1	_ClosureDuplicate.copy87
+MODULE	SingleLog.StagePayoffSum	27
+MODULE	SingleLog.ZeroBranchPublic	11
+MODULE	SingleLog.ZeroModel	10
+MODULE	SparseAlgorithm	22
+MODULE	SparseBaseline	51
+OUTSIDE	SparseCost	Paper01.Upper.SparseCost.newCost._unsafe_rec
+OUTSIDE	SparseCost	Paper01.Upper.SparseCost.endCache._unsafe_rec
+MODULE	SparseCost	54
+MODULE	SparseCostScale	20
+MODULE	SparseDual	26
+REPEATED	SparseExample	Paper01.Upper.StageBudget.trialBatches.eq_1	_ClosureDuplicate.copy88
+MODULE	SparseExample	28
+MODULE	SparseFeasible	14
+MODULE	SparseInput	34
+MODULE	SparseInputUpper	9
+MODULE	SparseLocality	41
+MODULE	SparseMass	11
+MODULE	SparseMatching	23
+MODULE	SparseMix	8
+OUTSIDE	SparseOuter	Paper01.Upper.SparseOuter.trace._unsafe_rec
+MODULE	SparseOuter	59
+MODULE	SparsePayoff	24
+MODULE	SparsePrivateWitness	3
+REPEATED	SparseProtocol	Paper01.Upper.SparseRun.sparseStage.eq_1	_ClosureDuplicate.copy89
+MODULE	SparseProtocol	22
+MODULE	SparseProtocolCost	5
+MODULE	SparseRates	15
+REPEATED	SparseRun	Paper01.SparseMass.rowPayoff.eq_1	_ClosureDuplicate.copy90
+MODULE	SparseRun	83
+MODULE	SparseSchedule	40
+MODULE	SparseScheduleCost	11
+MODULE	SparseTerminal	7
+REPEATED	SparseUpper	Paper01.Upper.SparseRun.sparseStage.eq_1	_ClosureDuplicate.copy91
+REPEATED	SparseUpper	Paper01.Upper.SparseRun.sparseStage.congr_simp	_ClosureDuplicate.copy92
+REPEATED	SparseUpper	Paper01.Upper.StageBudget.trialBatches.eq_1	_ClosureDuplicate.copy93
+MODULE	SparseUpper	13
+MODULE	StageBudget	21
+MODULE	TerminalCompletion	1
+MODULE	ThresholdCounts	6
+REPEATED	TightActualBinary	Paper01.ValueQueryModel.observe.eq_1	_ClosureDuplicate.copy94
+MODULE	TightActualBinary	2
+OUTSIDE	TightBatchMachine	Paper01.TightBatchMachine.decode._unsafe_rec
+OUTSIDE	TightBatchMachine	Paper01.TightBatchMachine.iterate._unsafe_rec
+MODULE	TightBatchMachine	62
+MODULE	TightBinaryModel	6
+MODULE	TightBinaryReader	12
+OUTSIDE	TightBlock	Paper01.TightBlock.exec._unsafe_rec
+MODULE	TightBlock	46
+MODULE	TightBudgetLower	1
+MODULE	TightBudgetModel	2
+MODULE	TightCompression	12
+OUTSIDE	TightCross	Paper01.TightCross.states._unsafe_rec
+REPEATED	TightCross	BinaryReduction.FrontTwoBatch.state.eq_def	_ClosureDuplicate.copy95
+REPEATED	TightCross	BinaryReduction.FrontTwoBatch.budget.eq_1	_ClosureDuplicate.copy96
+REPEATED	TightCross	BinaryReduction.FrontTwoBatch.state.eq_1	_ClosureDuplicate.copy97
+REPEATED	TightCross	BinaryReduction.FrontTwoBatch.state.eq_2	_ClosureDuplicate.copy98
+MODULE	TightCross	51
+MODULE	TightFamilyCertificate	6
+MODULE	TightFamilyLargeRun	8
+MODULE	TightFamilySparseRun	9
+REPEATED	TightFamilyValue	Paper01.FrontGame.board.eq_1	_ClosureDuplicate.copy99
+MODULE	TightFamilyValue	31
+MODULE	TightFlat	12
+MODULE	TightFullTable	6
+MODULE	TightGeneralParams	20
+MODULE	TightGeometric	3
+MODULE	TightImplemented	8
+MODULE	TightLargeBinaryCost	5
+OUTSIDE	TightLineRule	Paper01.TightLineRule.unpack._unsafe_rec
+MODULE	TightLineRule	21
+OUTSIDE	TightMWBasic	Paper01.TightMW.ev._unsafe_rec
+MODULE	TightMWBasic	33
+MODULE	TightMWIdeal	5
+MODULE	TightMWMarkov	15
+REPEATED	TightMWPotential	Paper01.TightMW.step.eq_1	_ClosureDuplicate.copy100
+REPEATED	TightMWPotential	Paper01.TightMW.phi.eq_1	_ClosureDuplicate.copy101
+REPEATED	TightMWPotential	Paper01.TightMW.ev.eq_def	_ClosureDuplicate.copy102
+REPEATED	TightMWPotential	Paper01.TightMW.ev.eq_2	_ClosureDuplicate.copy103
+REPEATED	TightMWPotential	Paper01.TightMW.ev.eq_1	_ClosureDuplicate.copy104
+MODULE	TightMWPotential	24
+MODULE	TightMWReadout	22
+MODULE	TightMWScalar	4
+MODULE	TightNativeProbe	10
+OUTSIDE	TightOuter	Paper01.TightOuter.outer._unsafe_rec
+MODULE	TightOuter	18
+MODULE	TightParamBounds	15
+MODULE	TightParams	13
+OUTSIDE	TightPool	Paper01.TightPool.first._unsafe_rec
+MODULE	TightPool	40
+REPEATED	TightPoolLaw	Paper01.TightPool.coinDist.eq_1	_ClosureDuplicate.copy105
+REPEATED	TightPoolLaw	Paper01.TightPool.successRate.eq_1	_ClosureDuplicate.copy106
+MODULE	TightPoolLaw	31
+MODULE	TightPoolPair	6
+MODULE	TightPrefixCost	13
+REPEATED	TightPrefixRead	Paper01.FrontGame.board.eq_1	_ClosureDuplicate.copy107
+REPEATED	TightPrefixRead	Paper01.FrontGame.colTag.eq_1	_ClosureDuplicate.copy108
+MODULE	TightPrefixRead	32
+MODULE	TightPrefixSearch	25
+MODULE	TightProbability	11
+REPEATED	TightPublicFamily	Paper01.TightFamilyLargeRun.queryRule.congr_simp	_ClosureDuplicate.copy109
+REPEATED	TightPublicFamily	Paper01.TightFamilyLargeRun.host.congr_simp	_ClosureDuplicate.copy110
+MODULE	TightPublicFamily	16
+MODULE	TightSmallOracle	5
+OUTSIDE	TightSparsePolicy	Paper01.TightSparsePolicy.run._unsafe_rec
+MODULE	TightSparsePolicy	91
+MODULE	TightState	38
+MODULE	TightTails	3
+REPEATED	TightTape	Paper01.TightMW.step.eq_1	_ClosureDuplicate.copy111
+REPEATED	TightTape	Paper01.TightMW.ev.eq_def	_ClosureDuplicate.copy112
+REPEATED	TightTape	Paper01.TightMW.ev.eq_2	_ClosureDuplicate.copy113
+REPEATED	TightTape	Paper01.TightMW.ev.eq_1	_ClosureDuplicate.copy114
+MODULE	TightTape	19
+MODULE	TightTerminalRead	7
+MODULE	TightValueBounds	12
+MODULE	TightValueMain	4
+REPEATED	TightWeights	Paper01.TightMW.z.eq_1	_ClosureDuplicate.copy115
+REPEATED	TightWeights	Paper01.TightMW.w.eq_1	_ClosureDuplicate.copy116
+MODULE	TightWeights	15
+MODULE	TightWholeWindow	11
+OUTSIDE	TrialPaths	Paper01.Upper.TrialPaths.pathWeight._unsafe_rec
+OUTSIDE	TrialPaths	Paper01.Upper.TrialPaths.leaf._unsafe_rec
+MODULE	TrialPaths	26
+OUTSIDE	TrialTree	Paper01.Upper.TrialTree.probability._unsafe_rec
+MODULE	TrialTree	16
+MODULE	Truncation	5
+MODULE	TunedOriginal	10
+MODULE	TunedUpper	9
+MODULE	UniformBlocks	9
+MODULE	UniformCompletion	45
+OUTSIDE	UniformTree	Paper01.Upper.UniformTree.run._unsafe_rec
+MODULE	UniformTree	17
+OUTSIDE	UniformTreePath	Paper01.Upper.UniformTreePath.path._unsafe_rec
+MODULE	UniformTreePath	16
+MODULE	UniformTriple	13
+MODULE	Upper201Audit	0
+MODULE	UpperAudit	0
+MODULE	ValueQueryModel	24
+MODULE	VanishingSlack	12
+OUTSIDE	VaryingReplay	Paper01.Upper.VaryingReplay.replayState._unsafe_rec
+MODULE	VaryingReplay	7
+OUTSIDE	VaryingSeed	Paper01.Upper.VaryingSeed.run._unsafe_rec
+MODULE	VaryingSeed	17
+OUTSIDE	VaryingTree	Paper01.Upper.VaryingTree.probability._unsafe_rec
+MODULE	VaryingTree	18
+MODULE	VerifiedWindow	3
+MODULE	VirtualRow	18
+MODULE	WholeJointLower	10
+MODULE	WholeModel	65
+MODULE	WholeWindow	8
+MODULE	WindowLimit	3
+MODULE	WindowLimitAll	4
+REPEATED	ZeroError	Paper01.Upper.IntervalSolver.fullGap.congr_simp	_ClosureDuplicate.copy117
+MODULE	ZeroError	26
+MODULE	ZeroErrorSampling	21
+MODULE	ZeroPublicCausal	30
+MODULE	ZeroPublicFinal	3
+MODULE	ZeroPublicMeas	14
+MODULE	ZeroPublicProduct	2
+REPEATED	ZeroPublicRisk	Paper01.Upper.EarlyPublicProbability.outcome.congr_simp	_ClosureDuplicate.copy118
+MODULE	ZeroPublicRisk	16
+MODULE	ZeroPublicSampler	39
+MODULE	ZeroPublicScale	17
+MODULE	ZeroPublicSchedule	4
+MODULE	ZeroPublicSingleton	8
+MODULE	ZeroPublicSolver	20
+READY 12198 declaration occurrences, 8246 theorems, 119 duplicate theorems
+BASE 106 direct external imports, no local modules
+PASS replay 826 modules, 12198 safe declaration occurrences, 8246 theorem occurrences, 119 renamed duplicate theorems, 94 unsafe or partial entries excluded

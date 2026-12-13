@@ -1,0 +1,26 @@
+{
+  "source_sha256": "8ca787f3c613f140bd57693832b32d121c3d141434e1c80b6c720db40574daf3",
+  "imports": {
+    "C5Rates": "944005ad8dc3787d77bb71bc6423788672bc94e4d3dfbf22a03888a9679c4408",
+    "Edge2Stair": "0d8a94fc3cf1ca8eb012a1df3445eeba0334764815d330a0b49fcc3077708179"
+  },
+  "object_sha256": "b014bf49d4178165a466676a952fef8c401d6c326df3823a1ad467341a1105dc",
+  "log_sha256": "8e0d0374de3389cfaa6c6ed24f868855db0b402994407a18bb4c309b97f55302",
+  "axioms": {
+    "Edge2.Coarse.Stair.superlinear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.staircase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.Stair.ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

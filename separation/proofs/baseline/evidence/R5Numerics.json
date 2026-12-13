@@ -1,0 +1,17 @@
+{
+  "source_sha256": "d8e34b04391e1f3305c1628cb7ebecd804070c6fe4bda88a2b88431c43881e1a",
+  "imports": {
+    "M5Asymptotic": "d3eabaf2af6696d6d2cdfb04b063267b6f1a21edae039afb34b6ddc31a35f7e7",
+    "Q5Tax": "23f169d0101554e3168621ad62aa272d5f6ca340cec7b48469edec1a451591fc",
+    "R5Log": "89cb74b621bb25305941d518fa0b8b71ce28c5aa6124182ddd380594c42c9d8d"
+  },
+  "object_sha256": "b61c14f5f2b3975d19d94d4826484aab2bd7a1b3db972089ca5f8b756ff6d181",
+  "log_sha256": "94a521991769bdbff01e947ea1dd550310f5573e42fb28bcd2c1b75dda0071c5",
+  "axioms": {
+    "Review.PilotC.risk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

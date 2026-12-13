@@ -1,0 +1,3 @@
+'Thin.w_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.hot_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.seen_next' depends on axioms: [propext, Classical.choice, Quot.sound]

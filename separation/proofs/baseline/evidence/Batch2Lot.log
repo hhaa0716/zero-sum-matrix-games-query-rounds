@@ -1,0 +1,3 @@
+'Batch2.Lot.resample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.Lot.pos_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.Lot.pos_prob' depends on axioms: [propext, Classical.choice, Quot.sound]

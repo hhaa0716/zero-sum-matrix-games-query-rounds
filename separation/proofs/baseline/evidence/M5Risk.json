@@ -1,0 +1,21 @@
+{
+  "source_sha256": "d1635758f07e15aba452906046553c66daf2bb1df968bbe51e619414dfeb40a3",
+  "imports": {
+    "M5Bound": "90e1e5157f592b096e8727e9cfb54f55e243236324f6601dd141a70704ec1baf",
+    "M5Valid": "da6538e414a80e36e6bc147cfce41e216e195435f51dc3dba7779f50674f22d0"
+  },
+  "object_sha256": "393a4750fe488195040ff7485c3b75af4d7bcaf254340f41cca2bd127f898f46",
+  "log_sha256": "6f2e1b81607162152c2de342389997828544aba73c21a20ed19ff155d08261ce",
+  "axioms": {
+    "Review.Scan.play_engine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.Legal.alone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

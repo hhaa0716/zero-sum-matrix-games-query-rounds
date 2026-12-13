@@ -1,0 +1,20 @@
+{
+  "source_sha256": "101f2e0d442b0614f4c0769deba5a4ccdd04e2312179985b9c4ea88a0c8a5782",
+  "imports": {
+    "Q5Queue": "a80d3523adc3c0afcc5dcb19bca5e2447f5420f278e540479d219ec5f77b7c8e"
+  },
+  "object_sha256": "f4e3e5d15292f4f9699ebe0fb8576eda5eccf21ef08996a32716489266086516",
+  "log_sha256": "e8b233129d06d88fbfd4d3f11765ee92d914c21d2a8c7f96d42d30f3d7de1ed6",
+  "axioms": {
+    "Review.Timed.short_risk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Timed.reserve_return": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

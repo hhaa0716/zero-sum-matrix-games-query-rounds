@@ -1,0 +1,20 @@
+{
+  "source_sha256": "d5ebe06ccfa7d891f8f0f91ba8f7915e83121f8c70c387fd69fd4b179c877410",
+  "imports": {
+    "Batch2Posterior": "cc1e8c4ee14fd38f14891d11f4bc0eff58af149e9e322ab55b89fc46d42ff839"
+  },
+  "object_sha256": "e901584ddd42e30f6818a86da2717e8e991b6670254283322418456823e73809",
+  "log_sha256": "2d3efe4b3a2030224ad10673acab13c5480c7d0d6adb4bec2a5fbb185009aabe",
+  "axioms": {
+    "Thin.chooseLevel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.lottery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

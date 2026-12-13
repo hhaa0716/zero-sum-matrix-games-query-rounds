@@ -1,0 +1,26 @@
+{
+  "source_sha256": "cc9b03864ca6d212d553fff58a525b682bd83b05d9a8f05044ed5790bbb53092",
+  "imports": {
+    "S4Base": "ef1c1a35b0c7111bc2487b949241dc3f3e2bd7222767ffd43afbb7578af3a727",
+    "W4Base": "0e22c6100508a35663977ac5eeb786bdeb02f34af07efa608d439d138366baef"
+  },
+  "object_sha256": "e0f0c73b47f67abca4510d964e32b497f2cd420c4b84c17f61c57f978139b892",
+  "log_sha256": "97e193089a4ca0a2b2b94fb3eea87e6f11f73a94ad32b1f7180a965b49c4c97a",
+  "axioms": {
+    "Thin.light.move": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.partialView.move": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.partialView.ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

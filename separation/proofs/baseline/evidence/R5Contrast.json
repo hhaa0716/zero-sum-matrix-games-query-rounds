@@ -1,0 +1,25 @@
+{
+  "source_sha256": "3661f709955d00f0be3464431b92b4a89752cb7b57574decda7a729ea35bb155",
+  "imports": {
+    "R5Plant": "74a50617cc496cfed41e70de302df7e331e027bfea015924412d349db33ec495"
+  },
+  "object_sha256": "e330f1209aade853c08ef9424d3d71be20b6d11aaf079d0742bf9918dc777222",
+  "log_sha256": "ad844095e81d5170e9f5d44546b029f3656cc0f9050e57499dd486f67aae46ce",
+  "axioms": {
+    "RoundBudget.weakTail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.smallTail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.strongRow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

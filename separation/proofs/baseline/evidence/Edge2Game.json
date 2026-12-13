@@ -1,0 +1,21 @@
+{
+  "source_sha256": "5e191db834748144f6f49f1d57831c906f5b74385e255a69e5032cc96792bd73",
+  "imports": {
+    "Edge2Coins": "b2a3f1a0cfb8a85bb68054488e2cc3584729ad5d431bfb651c96b8d4078febd0",
+    "Edge2Compile": "a06eb61dd9af0096183c6e86644f1fde7f8fe90f97d995e448df51f1f40169d1"
+  },
+  "object_sha256": "370f76d71de42871af3bac51cdf92a8859caa3421dfaeeffb5fc45770fd2c9dd",
+  "log_sha256": "424dc6a8e98922456930cec4cc54bfa1776684fcb482b5d3dbd91a5472bdefe5",
+  "axioms": {
+    "Edge2.strategyLower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.decodeFit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

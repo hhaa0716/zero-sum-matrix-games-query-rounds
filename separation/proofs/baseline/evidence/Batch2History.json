@@ -1,0 +1,26 @@
+{
+  "source_sha256": "caa1536e29d69d2ce33feeb41eba185649eed6a2ec94cbd006355d87366200b3",
+  "imports": {
+    "Batch2Policy": "53ab5c3fcd8620aac4b3158dea658a15b32366f4737a0c9c2afe206386dcdc5a",
+    "Batch2Tests": "086cbce2629b5eaf0d8b442f7ed08b762db23a129d8f441dd34107295eece6ca"
+  },
+  "object_sha256": "7f29aaf766b81d810ac039139d109f38e3533f7532b6afc4bc22aa7b2e871e88",
+  "log_sha256": "6df78ffe528bce774905811b3f6702fc84c46e63060bd54e78a4ed5784173eb8",
+  "axioms": {
+    "Batch2.kernel_from_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.kernel_of_history": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.table_to_post": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

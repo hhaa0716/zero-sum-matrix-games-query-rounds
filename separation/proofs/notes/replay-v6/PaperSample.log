@@ -1,0 +1,22 @@
+Review.lemma22_uniform (n : ℕ) [NeZero n] {D δ ξ : ℝ} (hD : 1 ≤ D) (hd : 0 < δ) (hd1 : δ < 1) (hf : 0 < ξ)
+  (hf1 : ξ < 1) :
+  ∃ N,
+    N = sampleSize n n D δ ξ ∧
+      0 < N ∧
+        ↑N ≤ 2100 * (D / δ) * (δ⁻¹ ^ 2 * log (2 * ↑n) ^ 2 + log (2 / (δ * ξ))) ∧
+          ∀ (A : Fin n → Fin n → ℝ),
+            (∀ (i j : Fin n), A i j ∈ Set.Icc 0 1) →
+              ∀ (p : Fin n → ℝ),
+                (∀ (j : Fin n), 0 ≤ p j) → ∑ j, p j = 1 → 1 - ξ ≤ ∑ w, if Covers A p D δ w then ∏ i, p (w i) else 0
+'Review.lemma22_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.lemma23_any_centers {n T : ℕ} [NeZero n] (K : ℕ → Set (Fin n → ℝ)) (nested : ∀ t < T, K (t + 1) ⊆ K t)
+  (convex : ∀ t ≤ T, Convex ℝ (K t)) (prob : ∀ t ≤ T, ∀ v ∈ K t, (∀ (j : Fin n), 0 ≤ v j) ∧ ∑ j, v j = 1)
+  (p : ℕ → Fin n → ℝ) (center : ∀ t ≤ T, p t ∈ K t ∧ IsMinOn (potential (potentialDepth n)) (K t) (p t)) :
+  have L := potentialDepth n;
+  ∀ (θ : ℝ),
+    0 < θ →
+      have D := 2 ^ clippingExponent n θ;
+      have r := fun t j => (p t j + 1 / ↑n) / 2;
+      ∑ t ∈ range T, ∑ j, max (p (t + 1) j - D * r t j) 0 ≤ 2 * (↑L + 1) / (logb 2 D - 4) ∧
+        2 * (↑L + 1) / (logb 2 D - 4) ≤ 8 / θ
+'Review.lemma23_any_centers' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'Review.PaperOnline.LP.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.PaperOnline.LP.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.PaperOnline.LP.works' depends on axioms: [propext, Classical.choice, Quot.sound]

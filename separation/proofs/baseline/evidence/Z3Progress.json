@@ -1,0 +1,21 @@
+{
+  "source_sha256": "0b0424c99f0a0596bf5c0531b5064011e1c7c2ab0b37ac0728e8504ba8b33efc",
+  "imports": {
+    "S3Cancel": "9fe5bd44dc98c007789dc5b0aa3ec4830573a917c375a5136225b079f6b23d1a",
+    "Z3Bill": "1293661917df728682cc6236e138a36c7f1772dbee2dce3c67b426bb108e70b0"
+  },
+  "object_sha256": "e7767dbd0f31a2b921c54ccecec52433cad09037519bc3df212c1006627089bb",
+  "log_sha256": "143284e8ef95b5d38eef07fe9217a9df263412d5314ea924a2972bd3c84929b5",
+  "axioms": {
+    "Thin.Reach.credit_up": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.progress_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

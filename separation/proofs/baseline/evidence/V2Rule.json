@@ -1,0 +1,20 @@
+{
+  "source_sha256": "8f34b51ed5e6378967d4da4b1185aa701f818b72aac7f5bbd146c621e40c492a",
+  "imports": {
+    "V2Tree": "7b9a07e23f76876b93ac7c5d37fe8c67ad3ff90c4ea9bf03548b0adff43cb24c"
+  },
+  "object_sha256": "00058d1218e7ff39cf4ba298356cecc27535add2b31156b5d207f0870d3e1fc6",
+  "log_sha256": "e985b9e5cda96dba41b14bbef559b85a13767eef64e1af8c5cfd71508f68c9e6",
+  "axioms": {
+    "Matched.block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.truncate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

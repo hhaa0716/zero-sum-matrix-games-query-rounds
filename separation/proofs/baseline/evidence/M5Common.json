@@ -1,0 +1,21 @@
+{
+  "source_sha256": "b768c56dcdc0de0000c86bfbff64f88d422eba0735306b3c9705cf68ebf3d391",
+  "imports": {
+    "M5Cap": "4eae551ee2a2a39765e8989e858b8410db08ca378da8de48f2fefa2613a47fd1",
+    "Q5Hybrid": "96fdb1974ec93359bf7f689ab6e62ec03394ace84ee539be5237c33007957be4"
+  },
+  "object_sha256": "367cfd9679edc4702a2776614006591a614b995e5731b8fb77f7aaf79ac2064e",
+  "log_sha256": "71482f458ac797c7eabcfa5275d3ab0dcfa0de00e0cf839c6bd9ccb5be033a81",
+  "axioms": {
+    "Review.Can.common": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Can.solve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

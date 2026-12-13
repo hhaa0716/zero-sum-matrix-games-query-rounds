@@ -1,0 +1,4 @@
+'Batch2.all_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.all_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.end_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.delayed_total' depends on axioms: [propext, Classical.choice, Quot.sound]

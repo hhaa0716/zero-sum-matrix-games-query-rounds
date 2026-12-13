@@ -1,0 +1,533 @@
+\clearpage
+\subsection{A uniform value lower bound within one logarithm}\label{sec:centered}
+
+Theorem~\ref{thm:vm} fixes a polynomial distance from the scale $s=n^{-1/2}$.
+Here $ns^2$ can stay bounded. We allow a small positive tail in the weak
+law to shorten the support needed for moment matching. This creates two
+risks. A few exceptional rows can raise the value, and the algorithm can
+concentrate its queries on precisely those rows. We address the first
+by changing measure and the second by stopping separately for each row.
+
+\begin{theorem}\label{thm:centered}
+For all sufficiently large $n$, uniformly over $0<s<1$ on binary inputs, without a round limit,
+\[
+ \QV=\Omega\!\left(\min\{n^2,n/s^2\}
+              \frac{\log(2+ns^2)}{\log n}\right).
+\]
+\end{theorem}
+\begin{proof}
+
+\paragraph{Two-sided interpolation.}
+Put $x=ns^2$, $D=\log(2+x)$ and first suppose $X_0\le x\le\sqrt n$,
+where $X_0=\exp(10^6)+10^{16}$. Set $k=10^6D/s^2$, $\theta=k/n$ and
+$L=\lceil40\log n\rceil$. We need the strong prior to have an atom of
+mass at least $\theta$ at zero. On the weak side we allow a small tail
+above $-8s$. This permits a support radius of order $sL/D$.
+The outer nodes match many moments, while the inner nodes suppress
+the weight of the outer ones. The proof uses only the support bound,
+matching through degree $L$, the atom at zero and the tail estimates
+below. Readers may take these properties as given on a first pass.
+
+Use units of $s$ and put
+\[
+ d=\lceil D/1000\rceil,\qquad \nu=\frac{D}{1000L},\qquad
+ C=e^{8000},\qquad B=\frac{e^{12000}L}{2D}.
+\]
+Set $u=4\log n/D$ and $K=100e^{12000}$. Here $10^6\le D\le L$ and $r=Kus=o(1)$ uniformly, with $r\ge 2Bs$.
+At the Chebyshev nodes $c_{m,j}=\cos(j\pi/m)$, $0\le j\le m$,
+write $\lambda_{m,j}(z)$ for the Lagrange weights at $z>1$.
+Their signs are $(-1)^j=T_m(c_{m,j})$, so interpolating $T_m$ gives
+$\sum_j|\lambda_{m,j}(\cosh t)|=\cosh(mt)\le e^{mt}$ for $t>0$.
+
+The inner nodes $a_i=8(c_{d,i}-\cosh 2)/(\cosh 2-1)$ lie in $[-16,-8]$.
+Their Lagrange basis polynomials $\ell_i$ satisfy
+$\sum_i|\ell_i(0)|\le e^{2d}$ by the affine change of variable.
+For the outer nodes interpolate in the squared coordinate. With $q=(j,\pm)$ set
+\[
+ u_q=\pm C\sqrt{\frac{\cosh \nu-c_{L,j}}{\cosh \nu-1}},
+ \qquad w_q=\tfrac12\lambda_{L,j}(\cosh \nu).
+\]
+Then $C\le|u_q|\le10C/\nu\le B$ since $\cosh \nu-1\ge \nu^2/2$ and $\nu\le1$,
+and $\sum_q|w_q|\le e^{D/1000}$.
+We have $\sum_q w_q f(u_q)=f(0)$ through degree $2L+1$.
+Odd terms cancel and even terms become polynomials of degree at most $L$
+in the Chebyshev coordinate.
+
+Let $\mathcal U$ contain both sets of nodes and put $A(y)=\prod_i(1-y/a_i)$.
+Give the nodes weights
+\[
+ \omega(u_q)=\frac{w_q}{A(u_q)},\qquad
+ \omega(a_i)=\ell_i(0)-\sum_q\omega(u_q)\ell_i(u_q).
+\]
+For $\deg f\le 2L+d+2$, the polynomial $f-\sum_i f(a_i)\ell_i$
+vanishes at every $a_i$. Dividing by $A$ leaves a polynomial of
+degree at most $2L+1$. Applying the outer formula to this quotient
+and using $A(0)=1$ gives $\sum_{u\in\mathcal U}\omega(u)f(u)=f(0)$.
+
+Each factor satisfies $|1-u_q/a_i|\ge |u_q|/32\ge1$.
+Since $\ell_i(u_q)/A(u_q)=\ell_i(0)/(1-u_q/a_i)$, we obtain
+\[
+ \begin{aligned}
+  1+\sum_i|\omega(a_i)|&\le1+(1+e^{D/1000})e^{2d}\le e^{D/10},\\
+  \sum_q|\omega(u_q)|\,|u_q|^{12}
+    &\le e^{D/1000}32^{d+1}C^{12-(d+1)}\le e^{-6D}.
+ \end{aligned}
+\]
+The last inequalities use $|d-D/1000|\le1$ and $D\ge10^6$.
+Divide the positive and negative parts of
+$\sum_u\omega(u)\delta_{su}-\delta_0$ by their common mass
+$Z=(1+\sum_u|\omega(u)|)/2$. The resulting priors $P_-$ and $P_+$,
+respectively, are supported on $[-r/2,r/2]$ and agree through degree $L$.
+As $1\le Z\le e^{D/10}$,
+\[
+ P_+(\{0\})=1/Z\ge e^{-D/10}\ge\theta,\qquad
+ \max_{\sigma\in\{-,+\}}\E_{P_\sigma}
+ \left[(|b|/s)^{12}\ind_{\{|b|>16s\}}\right]\le e^{-6D}\le x^{-4}.
+\]
+The tail bound also holds for powers $2$ and $4$, so both priors
+satisfy $\E b^2\le10^4s^2$. Only positive outer nodes of $P_-$ exceed
+$-8s$, giving $\E_{P_-}(b+8s)_+^2\le4s^2x^{-4}$.
+
+\paragraph{A multiset test for value separation.}
+Select rows independently with probability $\rho\ge\theta$.
+Given the selection and all latent parameters, suppose the selected
+entries are independent bits with means in $[p,3/4]$, where $p\ge1/2$.
+Write $M$ for the number selected. We bound the probability that some
+column mixture holds every row to at most $p-s$.
+
+Given such a mixture and the matrix, draw $a=\lceil96/s^2\rceil$
+independent columns from it. The empirical payoff of each row has
+variance at most $1/(4a)$, so the probability it reaches $p$ is at
+most $1/(as^2)\le1/96$. Hence some multiset of columns has at most
+$M/96$ selected rows reaching $p$, also when $M=0$.
+
+Now fix a multiset before drawing the bits. Given the selection and
+parameters, the indicator $I$ that a selected row reaches $p$ has
+mean at least $1/24$ by the two-sided estimate preceding
+Lemma~\ref{lem:edge-spread}. Thus
+$\E e^{1/96-I}\le\exp(1/96-(1-e^{-1})/24)\le e^{-1/128}$.
+By independence across rows and Markov's inequality, the count event
+above has conditional probability at most $e^{-M/128}$. Averaging gives
+\[
+ \E e^{-M/128}=(1-\rho+\rho e^{-1/128})^n
+ \le e^{-n\rho/256}\le e^{-k/256}.
+\]
+The log of the number of multisets is at most
+$\log\binom{n+a-1}{a}\le a\log(\mathrm e(1+n/a))\le194D/s^2$,
+while $k/256=(10^6/256)D/s^2$. A union bound gives failure
+probability at most $\exp(194D/s^2-k/256)\le\exp(-k/512)/100$.
+
+\paragraph{Value separation despite the positive tail.}
+Draw row parameters independently from the relevant prior, independently
+of the column marks, which are independent with probability $\theta$.
+Write $H_j$ for the indicator of a mark. Given the latent variables, use independent signs with mean
+$b_i(H_j-\theta)/(1-\theta)$ and set $A_{ij}=(1+X_{ij})/2$.
+All conditional bit means lie in $[1/4,3/4]$ for large $n$.
+Under $P_+$ the rows with zero parameter have selection probability at
+least $\theta$ and bit mean $1/2$. The preceding multiset estimate bounds $\Pr_+(v<1/2-s)$ by
+$1/100$.
+
+Under $P_-$ let $P$ be the joint law of parameters, marks and bits.
+Define $P^\circ$ by changing the sign mean on marked columns alone
+to $\min\{b_i,-8s\}$. In the transposed complement the corresponding rows
+now have bit means at least $1/2+4s$. Its value is $1-v$, so the estimate at $p=1/2+4s$ gives
+$P^\circ(E)\le\exp(-k/512)/100$ for $E=\{v>1/2-3s\}$.
+For bit means $p,q\in[1/4,3/4]$ their relative entropy is at most
+$(p-q)^2/(q(1-q))$. Conditional independence and the unchanged latent
+law therefore give
+\[
+ D_{\rm KL}(P\Vert P^\circ)
+ \le 2nk\,\E_{P_-}(b+8s)_+^2\le 8k x^{-3}.
+\]
+For $t=k/512$, Jensen's inequality for the logarithm of
+$e^{t\ind_E}\,dP^\circ/dP$ under $P$ gives
+\[
+ D_{\rm KL}(P\Vert P^\circ)
+ \ge tP(E)-\log\E_{P^\circ} e^{t\ind_E}
+ \ge tP(E)-e^tP^\circ(E).
+\]
+Thus $tP(E)\le 8kx^{-3}+1/100$ and $P(E)\le1/100$.
+The record comparison below always uses the original laws.
+
+\paragraph{Which reads reveal a row?}
+Fix the private tape, order fresh reads within each batch and cap their number at
+$q=\lfloor R\rfloor$, where
+\[
+ H=\frac{n}{10^{12}K^2u},\qquad T=\frac H4,\qquad R=\frac{H}{10^{20}s^2}.
+\]
+At a prefix $\tau$, write the set of columns read in row $i$ as $Q_i$ and put
+\[
+ N_i=|Q_i|,\qquad h=\sum_i N_i b_i^2,\qquad h_{-i}=h-N_i b_i^2.
+\]
+The algorithm does not see this charge. Even with $q$ fixed, the counts
+$N_i$ can depend on the biases through the answers. We will control
+only $\E\min\{h,T\}$, enough to downweight expensive records.
+Two identities explain the scale of $H$.
+\[
+ r^2\theta H=4\cdot10^{-6}\log n,\qquad
+ \delta:=\frac{nr^2}{H}=10^{12}K^4\frac{xu^3}{n}
+ =O\!\left(\frac{\log^3 n}{\sqrt n}\right).
+\]
+In particular $\delta\le1$ and $n\delta^4=o(1)$ uniformly.
+
+Fix all row parameters with $|b_a|\le r$, including any auxiliary values.
+In column $j$ denote the current posterior mark probability by $w_j$.
+A fresh sign $X$ in row $a$ updates that column by
+\[
+ w'=\frac{w(1+b_aX)}{1+b_aX(w-\theta)/(1-\theta)},\qquad
+ |w'-w|=\frac{w(1-w)|b_a|}{(1-\theta)|1+b_aX(w-\theta)/(1-\theta)|}
+ \le 2|b_a|w .
+\]
+We used $\theta\le1/4$ and $r\le1/8$. The marks remain conditionally independent
+because the likelihood on a fixed path factors by columns. Substituting $b_a^2$
+for $r^2$ in \eqref{eq:vm-drift} shows that the potential $V$ of
+Section~\ref{sec:vm} satisfies
+\[
+ \E[V'\mid\mathcal F]\le(1+16\theta b_a^2)V,\qquad
+ \E[V e^{-16\theta h}]\le 1 .
+\]
+The second bound holds at every bounded stopping time, since the discounted
+potential is a nonnegative supermartingale starting at one.
+
+\paragraph{One row on a common tree.}
+Fix $i$ and $b_{-i}$. A stopping rule may use these data and the
+observed prefix but has no direct access to $b_i$ or the marks.
+Each leaf $\tau$ then specifies the same cylinder of sign arrays for every
+choice $b_i=b$. Write $\pi_b(\tau)$ for its probability and $w_j^0$ for
+the posterior on that leaf computed with $b_i=0$.
+Incorporating the row's factor last in each column gives
+\[
+ F_\tau(b):=\frac{\pi_b(\tau)}{\pi_0(\tau)}
+ =\prod_{j\in Q_i}(1+b a_j),\qquad
+ a_j=X_{ij}\frac{w_j^0-\theta}{1-\theta},\qquad
+ A_i=\sum_{j\in Q_i}a_j^2.
+\]
+In fact the marked and unmarked factors are $1+bX_{ij}$ and
+$1-bX_{ij}\theta/(1-\theta)$. Their mixture gives the displayed identity,
+even if later reads in other rows revisit the column.
+As $|w_j-w_j^0|\le2r w_j^0$, we have
+$(1-2r)|w_j^0-\theta|\le |w_j-\theta|+2r\theta$.
+Consequently \eqref{eq:vm-posterior} gives
+\[
+ A_i\le8\sum_j(w_j-\theta)^2+32r^2n\theta^2
+ \le32\log V+32r^2n\theta^2 .
+\]
+
+\paragraph{A midpoint comparison.}
+On this tree, any fixed leaf statistic $0\le W\le1$ satisfies
+the following bound for $b,c\in[-r,r]$ and $m=(b+c)/2$.
+\[
+ \E_b W\le 2\E_c W+4(b-c)^2\E_m A_i .
+\]
+Indeed put $Z=(b-c)^2 A_i$. On each leaf,
+\[
+ \pi_b\pi_c=\pi_m^2\prod_{j\in Q_i}
+ \left(1-\frac{(b-c)^2 a_j^2}{4(1+m a_j)^2}\right)
+ \ge \pi_m^2(1-Z),
+\]
+since $|a_j|\le1$ and $r\le1/8$. Thus
+$\sqrt{\pi_b\pi_c}\ge \pi_m(1-Z)$, also for $Z>1$. Set
+\[
+ \Delta=\pi_b+\pi_c-2\pi_m+2Z\pi_m
+ \ge(\sqrt{\pi_b}-\sqrt{\pi_c})^2,\qquad
+ \pi_b\le2\pi_c+2\Delta.
+\]
+Multiply by $W$ and sum. The error is at most $2\sum_\tau\Delta$,
+and all three leaf laws have mass one, giving the claim.
+
+\paragraph{Controlling the adaptive charge.}
+For each $i$ stop separately at the first prefix with $h_{-i}>T$,
+including the crossing read, or at the end if there is no crossing.
+Write $N_i^*$ for the number of reads in row $i$ by then. On every path,
+\[
+ \sum_i N_i^*\le q,\qquad \min\{h,T\}\le\sum_i b_i^2 N_i^*,
+\]
+where $h$ is the final charge. All stops are prefixes of the same run.
+The first inequality counts each read only in its own row. For the second,
+every stop includes the prefix through the first crossing by $h$, or the
+whole run if $h$ never crosses $T$. Omitting row $i$ from the stopping
+criterion keeps the tree fixed when $b_i$ varies.
+On this tree $h\le T+(n+1)r^2$ for every replacement in $[-r,r]$,
+allowing one read of overshoot and the entire row $i$.
+Jensen's inequality applied to the discounted potential gives
+$\E_m\log V\le16\theta\E_m h$, hence
+\[
+ \E_m A_i\le B_*:=512\theta\bigl(T+(n+1)r^2\bigr)+32r^2n\theta^2
+ \le 2000H .
+\]
+
+Take either actual prior $P_\sigma$ and keep $b_{-i}$ fixed.
+Put $W_b=\E_b N_i^*$ and $\bar W=\E_{b\sim P_\sigma} W_b$.
+Apply the midpoint bound to $N_i^*/n$ and average $c$ over that prior.
+Since $\E c^2\le10^4s^2$,
+\[
+ W_b\le2\bar W+8n B_*(b^2+10^4s^2).
+\]
+Use this bound only for $|b|>16s$. Elsewhere $b^2W_b\le256s^2 W_b$.
+By the second and fourth tail moments,
+\[
+ \E_{b\sim P_\sigma} b^2 W_b
+ \le 258s^2\bar W+8n B_*(1+10^4)s^4 x^{-4}.
+\]
+Average the other rows and sum, using $n^2s^4=x^2$.
+Since $x\ge10^{16}$ and $q\le H/(10^{20}s^2)$,
+\[
+ \E_\sigma\min\{h,T\}\le 258s^2q+160016000H/x^2\le H/1000+H/1000\le H/200 .
+\]
+Thus the weight $g(h)=(1-h/H)_+^4$ has small loss under each original law.
+Indeed $1-g(h)\le(4/H)\min\{h,T\}$, so $\E_\sigma[1-g(h)]\le1/50$.
+
+\paragraph{A polynomial on each leaf.}
+Return to the full tree capped only at $q$. For any fixed terminal test
+$0\le f\le1$, compare $f g(h)$ by replacing one row prior at a time.
+With the other parameters fixed, put $h_0=h_{-i}$ on a leaf.
+If $h_0\ge H$ both contributions vanish. Otherwise replace
+$g(h_0+N_i b^2)$ by the polynomial
+\[
+ P_\tau(b)=\left(1-\frac{h_0+N_i b^2}{H}\right)^4 .
+\]
+For $|b|\le r$ the error is at most $\delta^4$, since it arises
+only when $h_0+N_i b^2>H$. On $|z|=r$ we have
+$|P_\tau(z)|\le(1+\delta)^4\le16$.
+By the endpoint comparison in Section~\ref{sec:vm},
+\[
+ \max_{|z|=r}|F_\tau(z)P_\tau(z)|
+ \le16\bigl(F_\tau(r)+F_\tau(-r)\bigr)e^{2r^2 A_i}.
+\]
+At either real endpoint the charge is $h_r=h_0+N_i r^2$.
+On the contributing leaves $h_r\le H+nr^2$.
+The bound on $A_i$ and concavity for $64r^2\le1$ give
+\[
+ \begin{aligned}
+ \E_{\pm r}\!\left[\ind_{\{h_0<H\}}e^{2r^2 A_i}\right]
+ &\le e^{G}\bigl(\E_{\pm r}[Ve^{-16\theta h_r}]\bigr)^{64r^2}
+ \le e^{G},\\
+ G&=64r^4n\theta^2+1024r^2\theta(H+nr^2)\le\log n .
+ \end{aligned}
+\]
+The last inequality uses $nr^2\le H$ and $r^2\theta H=4\cdot10^{-6}\log n$.
+
+Apply Cauchy's coefficient bound to the product $F_\tau P_\tau$.
+On $|b|\le r/2$ its Taylor remainder after degree $L$ is at most
+$2^{-L}$ times the displayed maximum. The two priors integrate the
+lower degrees identically. Sum against $\pi_0$ and change measure
+using $F_\tau(\pm r)$. The cutoff replacement costs $\delta^4$ under
+each of the two mixtures, since each has mass one.
+Summing the resulting bounds over the rows gives
+\[
+ \big|\E_- [f g(h)]-\E_+ [f g(h)]\big|
+ \le n\bigl(64\cdot 2^{-L}e^G+2\delta^4\bigr)=o(1).
+\]
+Every comparison used the same weight as a function of the full
+latent vector and the leaf. The intermediate weighted expectations
+therefore cancel. Removing the weight only at the two original laws
+costs $2/50$ in total, so the unweighted difference is at most $1/10$.
+
+\paragraph{Expected cost and the remaining scales.}
+With value failure probabilities at most $1/100$, the score comparison
+from Theorem~\ref{thm:vm} yields
+\[
+ 2\left(\frac23-\frac{2Q}{q+1}\right)\le 1+\frac1{10}+\frac2{100},
+ \qquad Q\ge R/20=\Omega\!\left(\frac{n D}{s^2\log n}\right).
+\]
+For $x<X_0$ use the same hard inputs at $s'=\sqrt{X_0/n}$, since
+the required accuracy is finer. This gives $\Omega(n^2/\log n)$
+with an absolute constant, sufficient as $\log(2+x)\le\log(2+X_0)$.
+For $x>\sqrt n$ we have $s>n^{-1/4}$ and $D/\log n\le2$.
+Apply Theorem~\ref{thm:vm} with $\alpha=1/4$.
+\end{proof}
+
+\paragraph{A limit of the interpolation argument.}
+Return to $X_0\le x\le\sqrt n$ and take $B>0$. The support radius above is optimal up to constants for these moment
+conditions. Suppose two laws on $[-Bs,Bs]$ agree through degree $L$,
+with $P_+(\{0\})\ge e^{-D}$ and $\E_{P_-}(b/s+8)_+^2\le4x^{-4}$.
+Let $k'=\lceil D\rceil$ and take the largest odd integer $a$ with
+$2k'(a-1)\le L$. Then $a=\Theta(L/D)$. The function
+\[
+ p(t)=\frac{\sin(a\arcsin(t/B))}{at/B},\qquad p(0)=1,
+\]
+is a polynomial of degree at most $a-1$ by the multiple-angle formula.
+On $[-B,B]$ we have $|p(t)|\le1$, since $|\sin(av)|\le a|\sin v|$,
+and $|p(t)|\le B/(4a)$ when $|t|>4$.
+Matching the polynomial $p(b/s)^{2k'}$ gives
+\[
+ e^{-D}\le P_-(|b/s|\le4)+(B/(4a))^{2k'}
+ \le x^{-4}/4+(B/(4a))^{2k'}.
+\]
+Hence $B\ge4a(e^{-D}/2)^{1/(2k')}\ge4a/\mathrm e$.
+Shrinking the radius alone therefore cannot remove the logarithmic loss under these conditions.
+
+\paragraph{Exact testing cost of the two input laws.}
+For $X_0\le x\le\sqrt n$, distinguishing the two matrix laws above
+with equal prior odds and error at most $1/3$ has expected cost
+$\Theta(nD/(Ls^2))$. Indeed the capped transcript bound limits success
+to $1/2+1/50+o(1)$ with cap $q$. Assigning a default answer at
+truncation shows that any successful test must exceed $q$ with constant
+probability. We now give a matching test for these unconditioned laws.
+
+Put $t_i=b_i/s$, $T_j=(H_j-\theta)/(1-\theta)$ and $a=\lceil D\rceil$.
+Both priors have the same $\E t_i\le-7$, by the weak tail bound and
+moment matching. Consider $p_0=\lceil nD/L\rceil$ fixed candidate columns.
+In stage $\ell=1,\ldots,a$, extend each surviving column's prefix to
+$\lceil\ell/s^2\rceil$ rows, keeping it if its average sign is at most
+$-3s$. Under either law, given its mark alone, each column consists of independent signs
+with mean at most $-7s$ if marked and nonnegative otherwise. By
+Hoeffding's inequality, a marked column fails at some stage with
+probability at most $\sum_{\ell\ge1} e^{-8\ell}<0.001$. An unmarked
+one survives stage $\ell$ with probability at most $e^{-9\ell/2}$.
+As $\theta a=O(1)$, this costs $O(p_0/s^2)$ in expectation.
+
+Take $N=\lfloor10^5 D^2/(Ls^2)\rfloor$. With probability at least
+$0.99$, at least $N$ columns survive and at most $Ne^{-2D}$ survivors
+are unmarked. Indeed the initial marked count has mean
+$p_0\theta=(10+o(1))N$ and concentrates by independence. For marked losses and unmarked survivors, apply Markov's
+inequality at $5N$ and $Ne^{-2D}$ to their respective means bounded
+by $0.001p_0\theta$ and $p_0 e^{-9a/2}$.
+The second failure probability is $O(e^{-3D/2}/D)$.
+Use the first $N$ survivors as a set $J_0$, returning a default if too few.
+On this event $\bar T=N^{-1}\sum_{j\in J_0}T_j\ge1-2e^{-2D}$.
+
+Read $J_0$ on $\lceil n/D\rceil$ new rows, disjoint from the training
+prefix since $(a+1)/x+1/D<1/2$. For each such row take the real part of
+the average of
+\[
+ \prod_{j\in J_0}(1+\mathrm i\omega X_{ij}/(sN))
+\]
+over $\omega$ distributed as the sum of $2a$ independent uniforms on
+$[-1,1]$. This is deterministic polynomial integration. The product
+has modulus at most $\exp(2a^2/(Ns^2))\le n^{1/8}$. Under each fixed law, conditional on
+the training data and marks, the row statistics are independent.
+Given also $t_i$, the product has conditional mean
+\[
+ \prod_{j\in J_0}(1+\mathrm i\omega t_iT_j/N)
+ =\exp(\mathrm i\omega t_i\bar T)+O(L^2/N),
+\]
+by log expansion since $|\omega t_i|=O(L)$. The error is
+$o(e^{-D/10})$ uniformly as $x\le\sqrt n$ and $L^2/N=O(\log^3 n/\sqrt n)$. Thus the row statistic has
+conditional mean $\E[(\sin(t_i\bar T)/(t_i\bar T))^{2a}]+o(e^{-D/10})$,
+taking the ratio to be one at zero. The expectation is at least
+$e^{-D/10}$ under the strong prior and at most $7^{-2a}$ under the weak
+prior, where $|t_i|\ge8$. The average has conditional variance
+$O(Dn^{-3/4})=o(e^{-D/5})$. Declare the strong law above $e^{-D/10}/2$.
+Chebyshev's inequality gives conditional error $o(1)$ on the stated event.
+The total expected cost is $O(p_0/s^2+nN/D)$ as claimed. For fixed $x$,
+one batch reading all $p_0$ columns in full suffices at cost
+$O_x(n^2/\log n)$. This test does not estimate values on arbitrary inputs.
+
+\paragraph{The first nonzero discrepancy.}
+Here is an exact finite check on the role of centering.
+For this finite calculation take $d=2\lfloor D/2000\rfloor+1$.
+This preserves $|d-D/1000|\le1$ and makes the number of interpolation
+nodes $h=2L+d+3$ even. Write $\mu_\pm=\E_{P_\pm} b^h$.
+The priors match through degree $h-1$ and $\mu_+\ne\mu_-$.
+Indeed the interpolation error at zero for any monic polynomial of
+degree $h$ is $\prod_{u\in\mathcal U}(-su)\ne0$.
+With fewer than $2h$ distinct reads on every path the two record laws
+agree exactly. At a cap of $2h$ the maximum total variation distance is
+\[
+ \frac12\left(\frac{\theta}{1-\theta}\right)^{h}
+          \left|\mu_+^2-\mu_-^2\right|.
+\]
+One batch on a rectangle of two rows and $h$ columns achieves this distance.
+
+Fix the tape. For a feasible leaf with address set $E$, its probability is
+$2^{-|E|}\E\prod_{(i,j)\in E}(1+X_{ij}b_i T_j)$,
+where the signs are fixed by the leaf and $T_j=(H_j-\theta)/(1-\theta)$.
+In the expansion, a discrepancy requires some row of degree at least $h$.
+Every used column must occur at least twice since $\E T_j=0$.
+At the cap this forces the full edge set, with $h$ columns of degree two
+and a common row of degree $h$. Each column contributes
+$\E T_j^2=\theta/(1-\theta)$.
+If the remaining edges use one row, the row contribution differs
+by $\mu_+^2-\mu_-^2$. Otherwise their row moments agree and the
+absolute value of their product is at most $\min\{\mu_+,\mu_-\}$
+by H\"older's inequality, since $h$ is even and their degrees sum to $h$.
+Thus the difference is no larger in absolute value.
+Sum over leaves using $\sum 2^{-|E|}=1$ under fair independent signs.
+Averaging over the tape cannot increase this bound, and the rectangle
+attains equality at every leaf. This detects a nonzero discrepancy,
+which need not yield constant testing advantage.
+
+\paragraph{A one-batch obstruction for rank-one experiments.}
+At fixed $x\ge X_0$, the same order of reads suffices for \emph{any}
+two priors satisfying the hypotheses of the interpolation
+bound, provided they give valid sign means. We do not need their
+moment matching or a bound on the radius beyond validity.
+
+Here is a more general statement. Under either law let the latent
+$T\in[-1,1]^n$ satisfy $a=n^{-1}\sum_j T_j^2\ge d$ with probability
+$1-o(1)$. Draw independent, identically distributed row pairs $(t_i,W_i)$
+independently of $T$, with $|t_i|\le\sqrt n$, $|W_i|\le1$.
+Given these variables draw independent signs with means $t_iT_j/\sqrt n$.
+A score $W_i$ can be obtained by $O(n)$ predetermined extra reads in its
+row, or simply set to one. Suppose for constants $d,\kappa,b,\eta>0$,
+\[
+ \E_-[(Wt+\kappa)_+]\le\kappa/4,\qquad
+ \Pr_-(|t|\le b)\le\eta/4,\qquad \Pr_+(t=0)\ge\eta .
+\]
+One batch of $O(n^2/\log n)$ reads distinguishes the laws with error
+$o(1)$. For the priors above take the same $T_j$,
+$t_i=\sqrt n\,b_i$, $W_i=1$, $\kappa=8\sqrt x$, $b=4\sqrt x$
+and $\eta=e^{-D}$. The first two conditions follow by
+Cauchy--Schwarz and Markov from the weak tail condition.
+Here $a$ converges to $\theta/(1-\theta)>0$.
+
+Read two disjoint groups of $h=\lceil A n/\log n\rceil$ full rows
+and the first group's scores. For the first group put
+\[
+ m=h^{-1}\sum_{i\le h}W_it_i,\quad
+ S_j=h^{-1}\sum_{i\le h}W_iX_{ij},\quad
+ R=\sum_j S_j^2-nh^{-2}\sum_{i\le h}W_i^2.
+\]
+If $R<d\kappa^2/8$, declare the strong law. To justify this check,
+condition on the first group's parameters and $T$. The residuals
+$U_j=S_j-mT_j/\sqrt n$ are independent and centered, with variance at
+most $1/h$ and fourth moment $O(h^{-2})$ by expansion. Hence
+\[
+ \E R=a\left(m^2-h^{-2}\sum_{i\le h}W_i^2t_i^2\right),\qquad
+ \operatorname{Var} R=O(n/h^2+m^2/h).
+\]
+Thus $R=\E R+o(1+m^2)$ and $\|U\|_2^2\le2n/h$ with probability
+$1-o(1)$. Under the weak law, the empirical mean of $(W_it_i+\kappa)_+$
+is at most $\kappa/2$ with probability $1-o(1)$, since its variance
+is at most $(\sqrt n+\kappa)\kappa/(4h)$. Then
+$m\le-\kappa/2$ and
+$h^{-2}\sum_{i\le h}W_i^2t_i^2\le\sqrt n(|m|+\kappa)/h=o(m^2)$.
+Consequently the check continues with probability $1-o(1)$ under the
+weak law. Under either law, on the stated events continuation implies
+$|m|\ge\sqrt d\,\kappa/4$.
+
+Split the columns independently and uniformly into two classes.
+Write $Z=S/\max\{1,\sqrt{h/n}\|S\|_2\}$.
+In each class $J$, with probability $1-o(1)$,
+$n^{-1}\sum_{j\in J}T_j^2\ge d/3$ and
+$n^{-1/2}\sum_{j\in J}U_jT_j=o(1)$ by the variance bounds above.
+Put $\gamma_J=n^{-1/2}\sum_{j\in J}Z_jT_j$. Thus on continuation both projections satisfy
+\[
+ |\gamma_J|
+ \ge \frac{d|m|/3-o(1)}{1+\sqrt2+|m|}\ge c
+\]
+for a constant $c>0$. Choose $K$ with $(Kbc)^{-2}\le\eta/4$
+and $A\ge\max\{2,16K^2\}$.
+
+Under each fixed law condition on the split, the first group and $T$.
+For each new row, use the first class $J$ to test
+$|\sum_{j\in J} Z_j X_{ij}|\le\log n$. Take score zero if this fails.
+Given $t_i$, the sum has mean $\gamma_J t_i$.
+By Hoeffding the test rejects $t_i=0$ or accepts
+$|t_i|>2\log n/c$ with probability at most $2n^{-A/2}$
+in each case. Upon acceptance integrate
+$\prod_{j\in J'}(1+\mathrm i\omega Z_j X_{ij})$ over the sum
+$\omega$ of two independent uniforms on $[-K,K]$, using the second
+class $J'$, and take the real part. The modulus is at most
+$\exp(2K^2 n/h)\le n^{1/8}$.
+For $|t_i|\le2\log n/c$ the conditional expectation given $t_i$
+of this integral is
+$(\sin(K\gamma_{J'}t_i)/(K\gamma_{J'}t_i))^2+o(1)$
+by the same log expansion, with error $O(\log^2 n/h)$.
+The integral and the acceptance decision are conditionally independent.
+Larger amplitudes contribute $o(1)$ by the rejection bound.
+Thus the mean score is at least $\eta-o(1)$ under the strong law
+and at most $\eta/2+o(1)$ under the weak law on the stated events.
+The average has conditional variance at most $n^{1/4}/h=o(1)$.
+Threshold at $3\eta/4$.

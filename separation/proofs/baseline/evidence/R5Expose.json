@@ -1,0 +1,25 @@
+{
+  "source_sha256": "426ab5d3614e3f63ad59172584039b05717352b3d40869240d60700d59bcd9f8",
+  "imports": {
+    "R5Advance": "5487cfc7dcc66ea7c28878977f8b4af4143ffa1a39b9e2cd11ccd838b71a2d02"
+  },
+  "object_sha256": "91f2b8c0e8b3c5a07ce2da4ea1dafae463294930fcc519efbb3cba468c825621",
+  "log_sha256": "a4c7ca08c45fe2ebeb16ad6ec88f5c0d957c894e7d09221c94231914842ed82f",
+  "axioms": {
+    "RoundBudget.hidden_charge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.avg_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.expose": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

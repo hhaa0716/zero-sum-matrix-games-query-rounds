@@ -1,0 +1,28 @@
+{
+  "source_sha256": "d89628f2c100e8e38c3d7b9c8554a851e250276ac415dbd71b4e4643c46a3d38",
+  "imports": {
+    "Batch2Samples": "4919002e56f71d4887e73060849937f064ed899a592fe1e3a05e30eeb1e36196",
+    "Q5Action": "500aea9e9cb5a9bed39f71a289a12156c04e572335059b126046212e36e0dd22",
+    "S3Decode": "bd0ac9a87c93ab4d21053c6bc973569caa3cedec3a4356359a591ebf0c68b1b9",
+    "Z3Terminal": "f7e4bac3543406439f21b75d295b46f31ecdd08d202944a34d15b9916a36d9f5"
+  },
+  "object_sha256": "6ca84578d5f323d9f81ef38a57d6bc57033ead2999fecfef3b1c054277c3f007",
+  "log_sha256": "46cb00e8077e475586e8c8829954ddb130c34c5f7737bd019e6fd4ec667f5764",
+  "axioms": {
+    "Review.dev_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.dev_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.visited_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

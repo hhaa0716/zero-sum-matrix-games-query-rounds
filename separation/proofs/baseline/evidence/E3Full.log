@@ -1,0 +1,2 @@
+'RangeProof.strategy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeProof.strategy_paper' depends on axioms: [propext, Classical.choice, Quot.sound]

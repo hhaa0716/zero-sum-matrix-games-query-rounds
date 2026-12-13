@@ -1,0 +1,137 @@
+\section{Exact values and complete equilibrium sets under support bounds}
+\label{app:smallsaddle}
+
+Two support parameters lead to different guarantees. For the value, it
+suffices that each player has one optimal strategy of small support. For
+the entire equilibrium set, we bound the union of the optimal supports
+on each side. Maiti, Boczar, Jamieson and Ratliff~\cite{MBJR} introduced
+the matrix of subgame values and a tie rule using local optimal supports.
+Their algorithm for all equilibria uses
+$O(nK^5\operatorname{polylog}(n/p))$ queries at failure probability $p$.
+We reuse their reduction. The changes are a search that halves the
+expected number of unresolved pairs and a single ordering that handles
+all support sizes up to a given bound. Computation between exact entry
+queries is unrestricted. Enumerating the supports can take exponential time.
+
+\paragraph{A search using whole rows and columns.}
+Let $B$ be a finite nonempty matrix with entries in a totally ordered
+set. Write $N$ for its number of cells. For each row $I$ keep the minimum
+$U_I$ over the columns read so far, initially $+\infty$. For each column
+$J$ keep the maximum $L_J$ over the rows read so far, initially $-\infty$.
+While $P=\{(I,J):U_I>L_J\}$ is nonempty, draw a uniform pair $(I,J)$
+from $P$, read row $I$ and column $J$ in parallel, and update all bounds.
+
+Condition on the history and take an independent uniform pair
+$(I',J')$ from the same $P$. The update removes this second pair whenever
+\[
+ U'_{I'}\le B_{I',J}\le B_{I,J'}\le L'_{J'} .
+\]
+The outer inequalities are automatic. By exchangeability the middle
+inequality holds with probability at least $1/2$, including ties.
+No removed pair returns. Thus the expected number of remaining pairs
+at most halves in each round. With $T$ the stopping time,
+\[
+ \Pr(T>t)\le N2^{-t},\qquad
+ \E T\le \lceil\log_2 N\rceil+2 .
+\]
+The sampled pair itself always disappears. At termination,
+\begin{equation}\label{eq:saddle-bracket}
+ \max_I\min_J B_{I,J}\ \le\ \max_I U_I
+ \ \le\ \min_J L_J\ \le\ \min_J\max_I B_{I,J}.
+\end{equation}
+If $B$ has a pure saddle point, all four entries agree. If its cells
+have distinct labels, the common label also identifies the saddle cell.
+
+\begin{proposition}[Value from one small support on each side]
+\label{prop:smallvalue}
+Suppose some row strategy supported on at most $k$ actions guarantees
+$v-a$ and some column strategy supported on at most $\ell$ actions
+guarantees $v+b$, where $v=\val(A)$ and $a,b\ge0$. Given $k,\ell$, a
+zero-error randomized algorithm returns a number in $[v-a,v+b]$ using
+at most
+\[
+ \min\left\{n^2,\ n(k+\ell)
+ \left(\left\lceil\log_2\left(\binom nk\binom n\ell\right)\right\rceil+2\right)\right\}
+\]
+expected queries. In particular, $a=b=0$ gives the exact value.
+\end{proposition}
+\begin{proof}
+Use $B_{I,J}=\val(A[I,J])$ for all $k$-element row sets and
+$\ell$-element column sets, as in~\cite{MBJR}. Pad the promised supports
+to sets $I_0,J_0$ of these sizes. Then $B_{I_0,J}\ge v-a$ for every $J$
+and $B_{I,J_0}\le v+b$ for every $I$. Return $\max_I U_I$ in
+\eqref{eq:saddle-bracket}. Reading row $I$ and column $J$ of $B$ costs
+at most $n(k+\ell)$ entries of $A$. Cache every queried entry.
+\end{proof}
+
+\begin{theorem}[All exact equilibria without known support sizes]
+\label{thm:smallsaddle}
+Let $I_*,J_*$ be the respective unions of supports of all optimal row
+and column strategies, and set $K=\max\{|I_*|,|J_*|\}$. A Las Vegas
+algorithm returns both optimal strategy polytopes using
+\[
+ O\!\left(\min\{n^2,\ nK^2\log(en/K)\}\right)
+\]
+expected queries. With probability at least $1-p$, $0<p<1$, its query
+count is $O(\min\{n^2,\ nK[K\log(en/K)+\log(1/p)]\})$.
+\end{theorem}
+\begin{proof}
+\emph{Strict inequalities off the optimal supports.}
+There are optimal $x_*,y_*$ with supports $I_*,J_*$ and
+\[
+ (Ay_*)_i<v\quad(i\notin I_*),\qquad
+ (A^\top x_*)_j>v\quad(j\notin J_*).
+\]
+Indeed, averaging optimizers first gives full support on each union.
+For $i\notin I_*$ the maximum of $x_i$ over
+$x\in\Delta_n$ with $A^\top x\ge v\mathbf1$ is zero. Linear programming
+duality gives $z\ge0$ and $t\in\R$ with $t\mathbf1-Az\ge e_i$ and
+$t=v\mathbf1^\top z$. Necessarily $z\ne0$, so its normalization is an
+optimal column strategy strict at $i$. Average these witnesses with the
+full-support optimizer on $J_*$ and apply the same argument to $-A^\top$.
+
+\emph{One ordering for all sizes.}
+At a trial bound $h$, use all nonempty sets $I,J$ of sizes at most $h$.
+Let $f_{I,J},g_{I,J}$ indicate whether the subgame $A[I,J]$ admits an
+optimal row or column strategy, respectively, positive on every action
+of that side. Fix an injective numbering $d$ of the pairs and use
+lexicographically ordered labels
+\[
+ B_{I,J}=\bigl(\val(A[I,J]),\, f_{I,J}-g_{I,J},\,
+                  |I|-|J|,\, d(I,J)\bigr).
+\]
+The first two coordinates adapt the construction of~\cite{MBJR}.
+Assume $h\ge K$. At $(I_*,J_*)$ the first two coordinates are $(v,0)$.
+Against $J_*$ every $I$ has subgame value at most $v$ by $y_*$. In
+case of equality, $y_*$ is locally optimal, so $g_{I,J_*}=1$. If
+$f_{I,J_*}=1$, a positive local row optimizer earns $v$ against $y_*$,
+forcing $I\subseteq I_*$ by strictness. Every proper subset loses on
+the third coordinate. Thus $B_{I,J_*}<B_{I_*,J_*}$ for $I\ne I_*$.
+The symmetric argument gives $B_{I_*,J}>B_{I_*,J_*}$ for $J\ne J_*$.
+The final coordinate preserves both strict comparisons.
+
+\emph{Verification and doubling.}
+Run the search and decode the cell $(I,J)$ attaining $\max_I U_I$.
+Read $A[I,[n]]$ and $A[[n],J]$. Check for strategies positive exactly
+on $I,J$ and a common payoff $u$ with $Ay=u\mathbf1$ on $I$ and
+$Ay<u\mathbf1$ elsewhere, and $A^\top x=u\mathbf1$ on $J$ and
+$A^\top x>u\mathbf1$ elsewhere. This is a linear program maximizing
+a common lower bound on all required positive probabilities and strict
+slacks. Accept only a positive bound. Such a pair certifies $u=v$ and
+forces every optimizer to stay within $I,J$ by complementary slackness.
+Return the two polytopes defined on these supports by
+$A^\top x\ge u\mathbf1$ and $Ay\le u\mathbf1$ in their respective
+simplices. Their product is the full equilibrium set.
+
+Start at $h=1$ and double on rejection, capping $h$ at $n$. The first
+trial with $h\ge K$ must succeed by \eqref{eq:saddle-bracket}.
+Each round and the verification cost at most $2nh$ queries each.
+There are $N_h=(\sum_{i=1}^h\binom ni)^2\le(en/h)^{2h}$ cells.
+Conditionally on reaching a trial, the probability of more than
+$\lceil\log_2 N_h\rceil+h+\lceil\log_2(1/p)\rceil$ rounds is at most
+$p2^{-h}$. Sum these probabilities over the trials. The geometric
+schedule gives $\sum h=O(K)$ and
+$\sum h^2\log(en/h)=O(K^2\log(en/K))$. This yields the stated tail
+bound. Summing the conditional expectations gives the expectation
+bound, with the $n^2$ cap from caching throughout.
+\end{proof}

@@ -1,0 +1,4 @@
+'Matched.Rare.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matched.Rare.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matched.Rare.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matched.Rare.hidden' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,26 @@
+{
+  "source_sha256": "75c6c73bc291ffbaf728d9a93fb4135601da4079e282c50d0df194c30fedeba0",
+  "imports": {
+    "R5Diagonal": "d41e18deb8e5751f30a63cbbc5c429dd97278689a4064d2332826d787d503f32",
+    "R5Theorem13": "184e45a46a7384d6a7bd8a00c2034af7a4feaa80a657a3ae529463bdd6c42634"
+  },
+  "object_sha256": "c04c768fe1783d121a3735f0e2259f04ff40c4734730f6a268ae200f52b3c10e",
+  "log_sha256": "fe8fa1c5319e3902608e56e65dc1b13282821c289c488cdb72ebd935ae4c69d4",
+  "axioms": {
+    "RoundBudget.theoremC_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.theorem13_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.between_constants": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

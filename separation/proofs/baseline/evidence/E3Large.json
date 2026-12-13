@@ -1,0 +1,15 @@
+{
+  "source_sha256": "f8a997489351109d625e60a1770cdf78fb41d1322555241b4b9be1659ed5fd4c",
+  "imports": {
+    "E3Resize": "9d517d77861608a13d41d6ff86c94d5f9642183a4737cb3cb9cb3afa402dae44"
+  },
+  "object_sha256": "53fecf2a2b6a66bb44c8ac039cc9f3a0f96a1704894f9cde7f127f48e0cdfdfe",
+  "log_sha256": "6797c4946eb3ffd2f637f7a1c47b5abc4317d4d02203fbe03f7f97c0765d2d98",
+  "axioms": {
+    "RangeProof.large": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

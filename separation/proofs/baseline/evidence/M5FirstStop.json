@@ -1,0 +1,18 @@
+{
+  "source_sha256": "fa487bc7ead6786a43bfe6261d4311d08f55cbf4af1a4a495bc59b5059b988f6",
+  "imports": {
+    "W4Paper": "e3c18aae06fd17f55b2e34d0315e1ef418a489cf74a5857feb1ae77532523791"
+  },
+  "object_sha256": "65ead0aa2a5c5c18f241b6122fcbf7199501acc8561da9f61fac6646bf7f5545",
+  "log_sha256": "5ac2c6525d0d4e081f406ab2d5c5bd19d4d2d73ec898c728ed78d0c344369bda",
+  "axioms": {
+    "Review.Manuscript.stopped": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Manuscript.len": [
+      "propext"
+    ]
+  }
+}

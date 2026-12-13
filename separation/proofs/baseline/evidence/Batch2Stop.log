@@ -1,0 +1,3 @@
+'Batch2.Clock.begin_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.Clock.slot_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.Clock.sampled' depends on axioms: [propext, Classical.choice, Quot.sound]

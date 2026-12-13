@@ -1,0 +1,20 @@
+{
+  "source_sha256": "39c92dc9a503bac5c2ce01a0a50c567bb10c226ee8f76e80c8c6a4c328639e67",
+  "imports": {
+    "M5OSeed": "449d9243dc402765e08f305a79e00279808343c0cedc02bec5761a08fc4904cf"
+  },
+  "object_sha256": "cf8bdf493aeaf553d0106c1ad9c3e314b3ffde9797864244991c96e680f46fcc",
+  "log_sha256": "033525027a530144677f81994756a46c888471ef51d0f1954329d9515693cf36",
+  "axioms": {
+    "Review.Scan.OpenRule.lemma7_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Scan.OpenRule.failure_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "source_sha256": "11e622ecd497823e57240a2422eb44cf9753addaec56438a2c32b7dc8f3e0a18",
+  "imports": {
+    "W4Extend": "12921b6b6123566004213b33bafc319f05c0e2e0893cb4b70a27d54602bfd044",
+    "W4Growth": "caf1835f5ba889c4521394fd2e792ecc99440bf08b4b67979f837b070aed7908",
+    "W4Loss": "faddfe55ba7ba0ffb773711aa52460c6801d9ddfdc328069cfb990d78f90eb45",
+    "W4Pay": "29ae4428a1cd773f7f52045a5da5d3ded58a06ec911bd1f9fea1c581f7a60395"
+  },
+  "object_sha256": "6cab1004cc1d6a5438536107c6bda2cf59294c4fc25bf0ac03b66589d55c30d7",
+  "log_sha256": "6af6bc8e38020f52e6ebcfcd1830aa7490f8b8d9ea54fb1a905d3e6faa1168ba",
+  "axioms": {
+    "Thin.Walk.backwards": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.from_frames": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

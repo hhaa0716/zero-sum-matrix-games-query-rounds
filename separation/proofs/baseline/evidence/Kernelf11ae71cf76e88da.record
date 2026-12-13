@@ -1,0 +1,27 @@
+{
+  "group": [
+    "R5PublicUpper",
+    "R5Regular",
+    "R5Rounds",
+    "R5Scale",
+    "R5Second",
+    "R5Space",
+    "R5Strong",
+    "R5Theorem13",
+    "R5TheoremC",
+    "R5Tuner"
+  ],
+  "keys": {
+    "R5PublicUpper": "5ec2e8085a5d3a5f2a916c7409876178f2f6f171a557feee23759c342103f83a",
+    "R5Regular": "6f20ed2708c7d5434fa9ba4e9c4e61b75159e3fa1bca5ad628a471aaa0e663fc",
+    "R5Rounds": "37df3e1a843b031a1199e64766a781142993d49e12a02c22bee8b4d00f2c2372",
+    "R5Scale": "815497ab96adaed38dfffd3a7c2b78d06666d7e51bca203c1d33d3acf264a0b2",
+    "R5Second": "dfaba1f57418a4835d96aecac11c3d3dfda9f5ab55d557f3c124b7dffca58551",
+    "R5Space": "13383ed0fd8c91e0c8e2789edf16f09eacaaf7d1e26505b7ead0a3ff9549a512",
+    "R5Strong": "33bb990cc557b6281c616ac41242cf1dcf84027a62e073b2d99117446e30b590",
+    "R5Theorem13": "ffb847626d79fec0fe2272924ba4acf5cc449e5dee40cc0b4742e81a25854632",
+    "R5TheoremC": "2ea0fbe6d8d67d3df46c2bb1a667bce6baf342cbfd42e349a6b4bd6d46387ca4",
+    "R5Tuner": "58767f33e2d6c355e1d425eea638626aa0225bc3ea86b159c871b5b69aefcecc"
+  },
+  "log": "db3e30fa6038c0fd58be7552d1337370e901aab73363b6dcdbb0fe73275485f6"
+}

@@ -1,0 +1,20 @@
+{
+  "source_sha256": "6ef9465bbb7078f2413cfa19bba63548a2c3527d256a8545fb88710d0eac15ea",
+  "imports": {
+    "W4Finite": "b4d9994817ca45e8aa29ded89fd7354398f70662a2d9e56bbb33e506957be25e"
+  },
+  "object_sha256": "88b51f9df33d9637806d0dfaa8593234e5cfefcd8a4cd5f0ba16f055d70d3fca",
+  "log_sha256": "ab87d1adc6db125f452e1001cd6708e3197bc1a68183aca6e5ac33a6a7aaeb4a",
+  "axioms": {
+    "Thin.heavy_missing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.missing_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

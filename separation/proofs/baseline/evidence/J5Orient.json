@@ -1,0 +1,27 @@
+{
+  "source_sha256": "87b619d435697d02784814a94242b2c8e33eef092271831c3735638c5ef8e486",
+  "imports": {
+    "J5Hybrid": "1c93ea612b4aeff515dcc6f625cae10dd1820ea014796f496fb9f80b62f47686",
+    "J5Net": "f374ae60a8a68fc4e4254fff02f9af658b635ad71040eae3a767b6d931fb6ba8",
+    "T4Pair": "19aa32d836fa7c3875f6ebce1ffccb5a8b8454fdfdb55f4005772e3fee0f1ac8"
+  },
+  "object_sha256": "2a1325340927a95754ee723190d3ab7c5b39c1e61dab2faa1e8dbab3f5685be5",
+  "log_sha256": "f6912ee8ae186ecd9c08013df1b134a92048e23ebe39642da256738cb2a3055d",
+  "axioms": {
+    "Matched.Center.net": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.weak": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.strong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "source_sha256": "39e1bd6a03601fb6341103b947a3fec75289179a9f9c03596ed6cb5384024a8a",
+  "imports": {
+    "Edge2Coins": "b2a3f1a0cfb8a85bb68054488e2cc3584729ad5d431bfb651c96b8d4078febd0"
+  },
+  "object_sha256": "02f957f99b4ebc881f63aa72e7cced0945208f9f26206790d66d61b099810c1e",
+  "log_sha256": "e62590e1c7b86c1dc2eb89f8eb43b86bec1323b90bb8619a6c2d216fd3f48c6d",
+  "axioms": {
+    "Edge2.Advice.sendE": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.sendDist": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.bothDist": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

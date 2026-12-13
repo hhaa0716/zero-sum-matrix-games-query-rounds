@@ -1,0 +1,17 @@
+Review.Scan.OpenRule.Spent.designated {n K T : ℕ} {W : ℝ} {Y : Type} {j N r : ℕ} {D : Team n}
+  {L : List (Frame Y n T K W)} (self : Spent j N r D L) : designatedCharge L D ≤ j * (samples W T * #D)
+Review.Scan.OpenRule.Spent.shared {n K T : ℕ} {W : ℝ} {Y : Type} {j N r : ℕ} {D : Team n} {L : List (Frame Y n T K W)}
+  (self : Spent j N r D L) :
+  (List.flatMap (fun e => e.raw D) L).length =
+    (List.flatMap (fun e => e.obs.stage) L).length + L.length + (List.flatMap (fun e => e.own) L).length
+Review.Scan.OpenRule.Spent.external {n K T : ℕ} {W : ℝ} {Y : Type} {j N r : ℕ} {D : Team n} {L : List (Frame Y n T K W)}
+  (self : Spent j N r D L) : (List.flatMap (fun e => e.own) L).length ≤ j * r
+Review.Scan.OpenRule.Spent.batches {n K T : ℕ} {W : ℝ} {Y : Type} {j N r : ℕ} {D : Team n} {L : List (Frame Y n T K W)}
+  (self : Spent j N r D L) : (List.flatMap (fun e => e.raw D) L).length ≤ j * (4096 + 1 + r)
+Review.Scan.OpenRule.Spent.queries {n K T : ℕ} {W : ℝ} {Y : Type} {j N r : ℕ} {D : Team n} {L : List (Frame Y n T K W)}
+  (self : Spent j N r D L) :
+  ↑(rawCharge (List.flatMap (fun e => e.raw D) L)) ≤
+    ↑j * (Engine.stageCost n T K (2 * N) + ↑K) + ↑(designatedCharge L D) + ↑(externalCharge L)
+Review.Scan.OpenRule.spent_of_checked {n K T : ℕ} {W : ℝ} {Y : Type} (j N r : ℕ) (D : Team n)
+  (L : List (Frame Y n T K W)) (h : L.length ≤ j) (hc : ∀ e ∈ L, e.checked N r D) : Spent j N r D L
+'Review.Scan.OpenRule.spent_of_checked' depends on axioms: [propext, Classical.choice, Quot.sound]

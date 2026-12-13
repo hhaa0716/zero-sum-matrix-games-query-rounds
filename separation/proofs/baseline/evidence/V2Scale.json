@@ -1,0 +1,13 @@
+{
+  "source_sha256": "d239d6fe48f27a8becaefaa89a6e7262db136b0b6d4951bbe39911e04fad51b2",
+  "imports": {},
+  "object_sha256": "9efdbc05c0b9bc6f0e2b5f86e2c7bb9b4bf34656d7316e15d8d2735337128c1e",
+  "log_sha256": "e184b7d204829de817f5a95ef18df62b36773af46de96e84e7ed15eebce07430",
+  "axioms": {
+    "Matched.scales": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

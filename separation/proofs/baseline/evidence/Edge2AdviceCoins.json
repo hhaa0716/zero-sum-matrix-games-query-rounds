@@ -1,0 +1,16 @@
+{
+  "source_sha256": "10ec9ba7dff529aa459199807851fa03fe8fd185e72c877afe5652eb2937a707",
+  "imports": {
+    "Edge2AdviceCap": "298fccd6cd7c35f5eff4cee55a81669061073b8401212f088165fdca85c1c37b",
+    "Edge2Coins": "b2a3f1a0cfb8a85bb68054488e2cc3584729ad5d431bfb651c96b8d4078febd0"
+  },
+  "object_sha256": "ce3da3313310880bce3b962289f9a465641f47a3e78500b07e5e00ed79e561e7",
+  "log_sha256": "81b1214437b2ce8cabcb45d1d0d1b8fe621315793232354db2915e3b63bad724",
+  "axioms": {
+    "Edge2.Advice.promised": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+'Posterior.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Posterior.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Posterior.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Posterior.meanPhi' depends on axioms: [propext, Classical.choice, Quot.sound]

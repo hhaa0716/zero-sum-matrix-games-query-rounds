@@ -1,0 +1,27 @@
+{
+  "group": [
+    "Edge2Fine",
+    "Edge2Game",
+    "Edge2HullLaw",
+    "Edge2Kernel",
+    "Edge2Marks",
+    "Edge2Moments",
+    "Edge2Potential",
+    "Edge2Reward",
+    "Edge2Row",
+    "Edge2Sample"
+  ],
+  "keys": {
+    "Edge2Fine": "29e34766f9e0248458baf9684aa9511222f2a8a61aa4756ad02d06f4c72959af",
+    "Edge2Game": "89f55a99a8476f45a0c6a126d630d5aea55914d412563806405094cfec8873a9",
+    "Edge2HullLaw": "6ed6b0dff949d6b1ab209a0cbbf4397e4d347be1549a0d52e06c80b78984c8bf",
+    "Edge2Kernel": "d1ad6008b07f430c0c2f75b40a732f0d20a1431e0d1d972f8e644e63bea9c54b",
+    "Edge2Marks": "06b61a30d4c981635d61e7866e1789f32fc2d2e3feabe0bbfa06ba969666407f",
+    "Edge2Moments": "5184ebf620e41500578adf8f81f62a00bf36bda0114f6b4bea314b5220e52d33",
+    "Edge2Potential": "1873416087bbddd7890fae47b985f017c0b84873ff7567ec466f5afedf1bc05c",
+    "Edge2Reward": "457bc9d953f6c74364360060ee19e809037a5eb29310f03ce7af437caf4a21c4",
+    "Edge2Row": "c17cfd7b20e419c7d54b20c3a1ea6cd3242db0141c9e5ea395eb3e2d5fdff6fc",
+    "Edge2Sample": "af0705534e41267ac48c4ea69d4d03f8f733dc1ec04e72e24f7b135e08a7e630"
+  },
+  "log": "dc2c107fda83a3c051292d3d2fc9a0af842a458affaac607bce8f267fb248583"
+}

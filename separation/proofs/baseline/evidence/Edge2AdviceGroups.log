@@ -1,0 +1,2 @@
+'Edge2.Advice.blockBad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.Advice.witness' depends on axioms: [propext, Classical.choice, Quot.sound]

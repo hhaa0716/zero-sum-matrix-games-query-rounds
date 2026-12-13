@@ -1,0 +1,15 @@
+{
+  "source_sha256": "d0712a23476595aa44bbcb58b8feaf30c6ccc56d9cc04cedd03030e77c444083",
+  "imports": {
+    "Edge2Tree": "179724a8e273c51eb0ee191f6af57ba5c83c134ee7d03fb14c7294a064fa402e"
+  },
+  "object_sha256": "b2a3f1a0cfb8a85bb68054488e2cc3584729ad5d431bfb651c96b8d4078febd0",
+  "log_sha256": "d5f038651b5c9f0eee61a0ab5d0e461eded937657e4b2652cc3a06859eb14a6a",
+  "axioms": {
+    "Edge2.privateCoins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

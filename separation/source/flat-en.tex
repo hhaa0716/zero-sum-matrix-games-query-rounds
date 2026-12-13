@@ -1,0 +1,555 @@
+\section{A threshold for the largest equilibrium probability}\label{app:cap}
+
+\subsection{Hard values with almost uniform equilibria}\label{app:flat}
+
+Let $\mathcal F_N(D)$ be the binary games with a pair of optimal
+strategies whose individual probabilities are all at most $D/N$.
+The strategies are not given. For these games the value is unchanged
+by imposing the same cap on either player or on both.
+
+\begin{theorem}\label{thm:flat}
+At error $1/(2\sqrt N)$ and success probability at least $2/3$ per
+input, value estimation on $\mathcal F_N(1)$ costs $\Theta(N)$ queries.
+Put $S=\log\log N$. For every fixed $D>1$ the worst-input expected
+number of distinct queries on $\mathcal F_N(D)$ is at least
+\[
+ \Omega_D\!\left(N^2(\log S/S)^{10}\right),
+\]
+even with unlimited adaptivity.
+\end{theorem}
+
+\begin{proof}
+When $D=1$ both optimal strategies are uniform. The value is the
+mean of any one row. Conversely take a circular binary word of length
+$N$ drawn uniformly with $\lfloor N/2\pm\sqrt N\rfloor$ ones, and
+use its cyclic shifts as rows. Both strategies can be uniform and the
+values differ by more than $1/\sqrt N$ for large $N$. Each new word
+position exposes one draw without replacement. For a test of at most
+$cN$ reads with $0<c<1/8$, the conditional bit probabilities on
+a common history stay in $[1/4,3/4]$ and differ by $O(1/\sqrt N)$.
+The chain rule bounds the relative entropy by $O(c)$, with no cost
+for a known position. Pinsker's inequality makes the advantage
+arbitrarily small for small $c$. Truncation at $\lfloor cN\rfloor$
+would lose at most $.01$ in success if the worst-input expected
+cost were at most $cN/100$. This proves the linear lower bound.
+
+\paragraph{A one-sided guarantee from the chain.}
+Fix $\eta=\min\{D-1,1\}$ and $m=\lfloor\eta N/100\rfloor$.
+Use the direct construction of Theorem~\ref{thm:ten} in dimension
+$m$, replacing the fixed $X_*$ by a larger constant. Specifically put
+\[
+ n=\lfloor m/3\rfloor,\qquad
+ X_*=\exp(10^{10})(1+\eta^{-10}),\qquad
+ a=\sqrt{X_*/n},\qquad K=10^6X_*^{.17}.
+\]
+Then $a=o(1)$. The prior, entropy and value estimates hold for every
+such fixed $X_*$. The anchor coefficient $8\sqrt{X_*}$ is still
+constant, the interaction bound only improves relative to $R$ and
+the same proof applies with constants and a dimension threshold
+depending on $D$. The two laws cannot be distinguished with
+constant advantage in the direct construction's budget
+\[
+ \lfloor pn^2\rfloor=\Theta_D\!\left(m^2(\log S/S)^{10}\right).
+\]
+With probability at least $.99$ under the strong law there is a
+row strategy of maximum mass $K/m$ guaranteeing $1/2+.13a$.
+Under the weak law, with the same probability a column strategy of
+maximum mass $K/m$ guarantees at most $1/2+.02a$.
+
+To see the extra mass guarantee, use the simultaneous multiset event
+in the proof of Theorem~\ref{thm:grow}, with the same transfer out
+of the clipped experiment. Each fixed group has at least
+$nX_*^{-.17}/2$ lines, including both terminal intervals on the
+strong side. Against every opposing mixture at least a $1/10^5$
+fraction of one group must attain the stated threshold, using the
+complement on the weak side. Otherwise sampling the mixture as
+there gives an expected sum of success fractions at the stricter
+multiset thresholds of at most
+$4/10^5+10^{-5}<1/9600$, a contradiction. Thus at least $m/K$
+original lines qualify. A uniform response on those lines obeys the
+cap, and minimax against the unrestricted opponent proves the claim. On the weak side apply the entropy comparison directly to failure of this capped guarantee, intersected with the latent good event.
+
+\paragraph{Turning the two guarantees into exact equilibria.}
+For any square binary game $A$ of size $l$, put $f(u)=u/(1+u)$
+and use the array of blocks
+\[
+ F_b(A)=
+ \begin{pmatrix} A&0\\ 1/2&b\\0&1\end{pmatrix},
+ \qquad b\in[0,1/2]\cap (2l)^{-1}\mathbb Z,\qquad
+ t=\frac{1}{2(1-b)} .
+\]
+Each block has size $2l$ on each side. Double both indices of $A$
+by making two copies of each action. In the half block use a one
+when the auxiliary row parity agrees with the column copy bit,
+with equal numbers of both parities. The $b$ block is circulant
+with $2lb$ ones per row. Pad to size $6l$ by copying columns.
+Split old masses equally between copies, play auxiliary groups
+uniformly, and assign no mass to padding. Against such play each
+opposing pure action receives the indicated block average.
+
+If a column mixture holds $A$ to at most $t$, use it with weight
+$1/(1+t)$ and put the rest on the auxiliary columns. The three row
+groups then earn at most $f(t)$. Mixing just the two auxiliary row
+groups with weights $2f(t),1-2f(t)$ attains this payoff in both
+column groups. If an old row mixture guarantees $u\ge t$, use it
+with weight $1/(1+u)$ and the last row group otherwise. This
+guarantees $f(u)$. If an old column mixture also holds the value to
+$u$, using it with the same weight and the auxiliary columns otherwise
+attains the upper bound, since $1/2+bu\le u$. In all these transfers
+the maximum mass is at most the larger of the original maximum and
+$1/(2l)$.
+
+Write $\bar A$ for the transpose of the entrywise complement and set
+\[
+ G=F_{b_2}(\overline{F_{b_1}(A)}),\qquad
+ \begin{aligned}
+ t_1&\in[1/2+.04a,1/2+.05a],\\
+ t_2&\in[1-f(1/2+.10a),1-f(1/2+.09a)] .
+ \end{aligned}
+\]
+Both thresholds are available because their intervals lie in $[1/2,1]$
+and have lengths $\Omega(a)$, whereas the threshold meshes are
+$O(1/m)$. In the weak case the first block game has an exact
+equilibrium of value $f(t_1)$. In the strong case its row guarantee
+is at least $f(1/2+.13a)$, so the transposed complement has a column
+guarantee below $t_2$. Thus in the two cases $G$ has exact equilibria
+of maximum mass at most $K/m$ on both sides and respective values
+\[
+ v_-=f(1-f(t_1)),\qquad v_+=f(t_2),\qquad
+ v_--v_+\ge a/400 ,
+\]
+using $f'\ge1/4$ on $[0,1]$. Both values lie in $[1/3,1/2]$.
+
+\paragraph{Spreading both strategies.}
+Put $G$ of size $36m$ and a circulant game of size $N-36m$ on
+the diagonal of a binary game, with zero off-diagonal blocks.
+Choose the circulant row mean $\rho$ in
+$[\eta/(10^5K),2\eta/(10^5K)]$, possible by the mesh size.
+For either value $v$ above, the two players can use their respective
+equilibrium strategies in $G$ with probability $\rho/(v+\rho)$ and
+play uniformly in the circulant otherwise. Direct substitution gives
+an equilibrium of value $v\rho/(v+\rho)$. Its maximum mass is at most
+\[
+ \max\!\left\{3\rho K/m,\ (N-36m)^{-1}\right\}\le(1+\eta)/N.
+\]
+The two values differ by at least $a\rho^2/1600$ since the derivative
+in $v$ is at least $\rho^2/4$. This exceeds $1/\sqrt N$, as
+\[
+ \sqrt N\,a\rho^2/1600
+ \ge 10^{-26}\eta^{3/2} X_*^{.16}>1 .
+\]
+Thus the promise and value events hold together with probability at
+least $.99$ in each law. Each query requires at most one original
+read. Extend a promise algorithm arbitrarily on histories with no
+promised completion. Truncating after $\lfloor pn^2\rfloor$ reads
+and thresholding between the two values gives success at least
+$2/3-.01-.01$ under each law if its expected cost on every promised
+input is at most $pn^2/100$. This contradicts indistinguishability.
+Finally $m=\Theta_D(N)$ as required.
+\end{proof}
+
+\paragraph{A uniform bound for a shrinking cap.}
+Uniformly for $0<\eta\le1$, on $\mathcal F_N(1+\eta)$ the lower bound is
+\[
+ \Omega\!\left(N+N^2\eta^8(\log S/S)^{10}\right).
+\]
+The linear term follows by inclusion and suffices if $\eta<N^{-1/8}$.
+Otherwise use the preceding construction through $G$ with the
+constants $X_*,K$ fixed at their choices for $D=2$, but take
+\[
+ m=\lfloor\eta^4N/200\rfloor,\qquad L=\lceil\eta^{-3}\rceil .
+\]
+Here $m\ge\sqrt N/400$ eventually and $\log\log m=S+O(1)$.
+Copy each action of $G$ on both sides $L$ times and split the
+probabilities equally. The order becomes $36Lm$ and the cap $K/(Lm)$.
+Since $\eta N/400\le Lm\le\eta N/100$, the remaining block has
+size at least $(1-.36\eta)N$ and its mesh is $o(\eta/K)$.
+Choose $\rho$ in the same interval as above. Now
+\[
+ 3\rho K/(Lm)\le .024/N,\qquad (N-36Lm)^{-1}\le(1+\eta)/N,\qquad
+ \sqrt N\,a\rho^2/1600\ge10^{-26}X_*^{.16}>1 .
+\]
+Replication costs no extra queries in the simulation, so the
+bound follows from $\Omega(pm^2)$ with fixed $X_*$.
+The smaller core raises the value gap by order $\eta^{-2}$,
+while the copies restore the required bound on each probability.
+
+\Needspace{10\baselineskip}
+\subsection{Estimating the value when little mass can move}\label{app:flatup}
+
+For $0<\eta\le1$ the critical value on $\mathcal F_N(1+\eta)$
+can be estimated using
+\[
+ O(N+N^2\eta^2)\ \text{adaptive reads},\qquad
+ O(N+N^2\eta^2\log(\mathrm e/\eta))\ \text{reads in one batch}.
+\]
+Both bounds hold for the game with the caps imposed on both sides
+on any $[0,1]$ matrix, with error $1/(2\sqrt N)$ and success at least
+$2/3$. In particular any $\eta=o(1)$ gives a subquadratic upper bound
+without spectral assumptions. The adaptive bound also holds at error
+$s/2$ with $O((1+N\eta^2)/s^2)$ reads for $0<s<1$. For this bound the
+caps may be any known nonnegative vectors $b,c$ of mass $1+\eta$ each.
+
+\paragraph{Learning which mass to remove.}
+Write $x=b-\eta p$, $y=c-\eta q$. The variables $p,q$ are probability
+vectors with $\eta p\le b$, $\eta q\le c$. Use the algorithm of
+Proposition~\ref{prop:general} on these two restricted simplexes with
+step size $\gamma=T^{-1/2}$. At each step independently draw
+\[
+ I\sim x,\quad J\sim y,\quad K\sim r=(p+u)/2,\quad
+ L\sim(q+u)/2,
+\]
+where $u$ is uniform. Read $A_{IJ},A_{KJ},A_{IL}$. For $p$ the
+loss estimate is $g=e_K A_{KJ}/r_K$, and for $q$ use the
+corresponding estimate from $1-A_{IL}$. Return the average of
+$A_{IJ}$.
+
+The same one-coordinate potential bound holds on a restricted
+simplex. Restrict the potential to positive-cap coordinates. A draw on a zero-cap coordinate adds zero on this domain. The minimizer $p$ of
+$R(w)+z^\top w$, with $R(w)=-2\sum_i\sqrt{w_i}$, is positive on the
+remaining coordinates by mixing toward $b/(1+\eta)$. By first-order
+optimality the objective increment at any feasible $w$ is at least
+$\sum_i(\sqrt{w_i}-\sqrt{p_i})^2/\sqrt{p_i}$. Adding $v e_K$ to $z$,
+$v\ge0$, and minimizing just the coordinate bound plus $vw_K$ over
+$w_K\ge0$ gives a potential increment at least
+$p_Kv/(1+v\sqrt{p_K})\ge p_Kv-p_K^{3/2}v^2$.
+Consequently for a fixed feasible $p_*$, with time indices suppressed,
+\[
+ \sum_t (p-p_*)^\top g
+ \le 2\sqrt N/\gamma+\gamma\sum_t p_K^{3/2}g_K^2 .
+\]
+The right side is nonnegative with expectation at most $4\sqrt{NT}$
+by $r_i\ge p_i/2$.
+
+Fix optimal strategies $x_*=b-\eta p_*$ and $y_*=c-\eta q_*$.
+Given the past,
+\[
+ D_t=x_*^\top Ay-A_{IJ}-\eta(p-p_*)^\top g
+\]
+has mean zero and second moment at most $2+8\eta^2N$ by
+$r_i\ge1/(2N)$ and $\|p-p_*\|^2\le2$. Thus the expected positive
+part of $\sum_t(x_*^\top Ay-A_{IJ})$ is at most
+$4\eta\sqrt{NT}+\sqrt{(2+8\eta^2N)T}$. The column bound is identical
+for $\sum_t(A_{IJ}-x^\top Ay_*)$. Since the two comparators bracket
+the value, Markov's inequality with
+$T=\lceil10^5(1+N\eta^2)/s^2\rceil$ gives failure below $1/4$.
+Round the four-action draws as in Proposition~\ref{prop:general} to
+get a finite tape.
+
+\Needspace{18\baselineskip}
+\paragraph{One batch with uniform caps.}
+For $\eta\le1/(4\sqrt N)$ the uniform strategies are within total
+variation $\eta$ of any feasible strategies. Thus the matrix average
+is within $\eta$ of the value and $O(N)$ independent samples suffice.
+Otherwise sample $T$ independent uniform pairs $(i,j)$ and take the
+value of the capped game with bilinear form equal to the sample
+average of $N^2 x_i y_j A_{ij}$. To bound it below it suffices to fix
+$x_*$ and control all extreme feasible $y$ simultaneously. For $y=u$
+the summands have magnitude at most two. For the difference $y-u$
+they have magnitude at most two and second moment at most
+\[
+ N^2\|x_*\|^2\|y-u\|^2\le2\eta .
+\]
+At a vertex at most one coordinate is strictly between zero and its
+cap and at most $\eta N$ vanish. Hence the log number of vertices is
+$O(\eta N\log(\mathrm e/\eta))$. Bernstein's inequality at tolerance
+$1/(4\sqrt N)$ and a union bound suffice with
+$T=\lceil C(N+N^2\eta^2\log(\mathrm e/\eta))\rceil$ for a sufficiently
+large absolute $C$. Apply the same argument with $y_*$ fixed to get
+the other inequality. All observations can be cached.
+
+\paragraph{Two consequences.}
+When $\eta=O(N^{-1/2})$, the adaptive cost is exactly $\Theta(N)$
+by inclusion of $\mathcal F_N(1)$. For fixed $D>1$ the lower bound of
+Theorem~\ref{thm:flat} changes if one requires both capped
+strategies to have full support. Every pure action must then have
+the equilibrium payoff. Scaling each strategy by $\sqrt N$ gives
+the witnesses of Theorem~\ref{thm:equalize} with $c=\sqrt D$ and
+zero residual. A single batch of $O_D(N^2/\log^2 N)$ reads suffices.
+
+\clearpage
+
+\subsection{Few exceptional singular values}\label{app:spectrum}
+
+For every fixed $D>1$, the lower bound in Theorem~\ref{thm:flat}
+still holds if, in addition, at most $C S/\log S$ singular values
+of $(2A-\mathbf1\mathbf1^\top)/\sqrt N$ exceed $C$, for an
+absolute constant $C$. The dimension threshold may depend on $D$.
+Here $S=\log\log N$. We show that both laws meet this extra
+condition with probability $1-o(1)$ after suitable choices of
+the auxiliary blocks. A matrix that is the sum of a rank-$r$
+matrix and a matrix of operator norm at most $B$ has at most $r$
+singular values above $B$, by restriction to the kernel of the first
+matrix. We work in the original unnormalized entries until the end.
+
+Conditional on the chain latents, the unpadded binary block
+has independent noise of operator norm $O(\sqrt n)$ with high
+probability, by Hoeffding and two $1/4$-nets.
+On the latent good event the matrix of means equals a constant
+plus the linear Taylor term, up to $o(n^{-1/2})$ per entry and
+hence $o(\sqrt n)$ in operator norm. The constant and linear terms
+together have rank at most $d+2$, since their row space is spanned
+by the constant and the $d+1$ column directions.
+Use balanced copies whenever padding. All multiplicities are
+bounded by absolute constants, so copying multiplies operator
+norms by at most a constant. There are just two applications of
+the block construction. Transposition preserves the norm, and
+complementation adds at most one rank. The constant and parity
+blocks also have bounded rank.
+
+For the first circulant $b_1=O_D(N^{-1/2})$, and for the second
+$b_2=1/4+O_D(N^{-1/2})$. In the second case the block size is
+$12m$, divisible by four. Start from the empty set of shifts or the
+shifts divisible by four, respectively. Add or delete the required
+$k=O_D(\sqrt N)$ shifts, uniformly without replacement among allowed
+shifts. Outside the constant frequency in the first case and the
+four frequencies of period dividing four in the second, each Fourier
+sum of the changed shifts has mean zero by the geometric series.
+All these sums can simultaneously be made $o(\sqrt N)$ in modulus.
+Indeed when $k>0$, exposing the sample one shift at a time gives
+martingale differences bounded by two for the real and imaginary
+parts of a sum, by swapping any two choices in the remaining
+permutation. A union bound gives $O(\sqrt{k\log N})$ for every sum.
+Fix a successful choice. The discrete Fourier basis diagonalizes a
+circulant, so only constantly many singular directions need be retained.
+
+The final auxiliary game only needs a common row and column mean.
+Take a fixed rational $p/q$ strictly inside the allowed interval
+for $\rho$, and write its size as $qk+r$ with $0\le r<q$.
+On $qk$ vertices per side blow up a $p$-regular binary circulant of
+order $q$ containing the diagonal by replacing each entry with a
+constant $k\times k$ block. For each of the $r$ new row-column pairs,
+remove one unused perfect matching in each of the first $p$
+diagonal blocks. Connect each affected old row to the new column
+and the new row to each affected old column. This is possible for
+$k\ge r$ by using disjoint cyclic matchings. All degrees are $pk$,
+so $\rho=pk/(qk+r)$ is admissible eventually. The blow-up and new
+rows and columns have rank at most $q+2r$ in total. The deleted
+entries have operator norm at most $r$ by their row and column sums.
+
+Altogether the rank cost is $d+O_D(1)$, and the remaining norm is
+at most an absolute constant times $\sqrt N$ for sufficiently large
+$N$. Since $d=O(S/\log S)$ with absolute implied constant, this
+proves the additional promise. The value and simulation arguments are
+unchanged. The extra $o(1)$ probability is absorbed in the testing
+contradiction.
+
+\clearpage
+
+\subsection{Sampling the gain from interaction}\label{app:gain}
+
+There is a second one-batch bound for the game with both caps
+$(1+\eta)/N$, $0<\eta\le1$, on any $[0,1]$ matrix.
+For error $s/2$, $0<s<1$, and success at least $2/3$, it uses
+\[
+ O\!\left(s^{-2}\log^2(\mathrm e/s)
+       +s^{-4}\eta^5\log^2(\mathrm e/\eta)\right)
+\]
+reads. In particular, at $s=N^{-1/2}$ this costs
+$O(N\log^2 N)$ for $\eta\le N^{-1/5}$.
+We estimate two scalar tails separately and use a sampled submatrix
+only to estimate how much interaction changes the value.
+
+\paragraph{Removing the linear terms.}
+Write $u$ for the uniform strategy, $l=(1+\eta)Au$,
+$r=(1+\eta)A^\top u$ and $\alpha=\eta/(1+\eta)$.
+For a finite probability law $P$ let
+$\mathcal D(P)=\{p\ge0:\sum_i p_i=1,\ p_i\le P_i/\alpha\}$.
+On the two index sets take uniform laws $P,Q$ and write
+\[
+ V_\lambda(P,Q)=\max_{p\in\mathcal D(P)}
+ \min_{q\in\mathcal D(Q)}(-p^\top l-r^\top q+\lambda p^\top A q).
+\]
+The capped value is $(1+\eta)^2u^\top Au+\eta V_\eta(P,Q)$.
+Estimate its constant term by independent uniform entries. In $V_0$
+the two optimizations separate. We estimate $\eta V_0$ directly,
+then estimate just $\eta(V_\eta-V_0)$ by changing the index laws.
+
+For a vector $a$ and a perturbation $z$ put
+\[
+ F_{P,z}(t)=t-\alpha^{-1}\E_P(t-a_i-z_i)_+,\qquad
+ L_P(a+z)=\min_{p\in\mathcal D(P)}p^\top(a+z)=\max_t F_{P,z}(t).
+\]
+Fill the lowest coordinates to their caps and split any tie at
+an $\alpha$-quantile to see the identity. Thus
+$V_0=-L_P(l)+L_Q(-r)$.
+
+\paragraph{The two scalar tails.}
+For $a=l$ or $-r$ each $a_i$ is the mean of a sample in $[-2,2]$
+using one query. To estimate $\eta L_P(a)$ (using $Q$ on columns)
+it suffices to estimate $\E_P(t-a_i)_+$ uniformly on $[-2,2]$
+to a small constant times $s$, since $\eta/\alpha\le2$.
+Use $J=\lceil\log_2(C/s^2)\rceil$ with a large constant $C$.
+At level $j$ draw an index from $P$ and take $2^j$ independent
+samples there. Let $U$ be their mean and $V$ the mean of the first
+half, with $V=2$ at level zero. Average
+$D_j(t)=(t-U)_+-(t-V)_+$ over
+$K_j=\lceil C(J+1)s^{-2}2^{-j}\rceil$ independent copies and
+sum across levels, also independently. The expectations telescope,
+leaving bias $O(2^{-J/2})$ by the Lipschitz bound.
+The total cost is $O(s^{-2}(J+1)^2)$.
+
+To see uniformity, $\E(U-V)^2=O(2^{-j})$. Conditional on each
+pair, let $T$ be uniform between its endpoints (constant for a tie).
+Then $D_j(t)=(V-U)\Pr(T\le t\mid U,V)$.
+Symmetrize the centered sum by independent signs on the individual
+copies, at a cost of a factor two in expected supremum norm.
+By Jensen we may replace the probabilities by indicators using
+independent $T$'s. Conditional on the pairs and thresholds, sorting
+by $T$ gives partial sums of independent signs with weights
+$(V-U)/K_j$. The $L^2$ maximal inequality and Jensen bound the
+expected supremum by $O((\sum_{j=0}^J2^{-j}/K_j)^{1/2})=O(s/\sqrt C)$.
+Markov's inequality suffices.
+
+\paragraph{Transporting a tail optimizer to a sample.}
+Write $P'$ for the empirical law of $k$ independent draws from $P$,
+and $H=\log(2/\alpha)$. Suppose $k\alpha\ge H$. For a fixed cost
+vector $c$, let $p$ minimize $p^\top c$ on $\mathcal D(P)$.
+Write $\theta_i=\alpha p_i/P_i$, setting $\theta_i=0$ if $P_i=0$.
+Then $0\le\theta_i\le1$ and $\E_P\theta=\alpha$.
+The optimizer fills the cheapest mass first, with arbitrary splitting
+at the boundary price. In particular, for $M=\E_{P'}\theta$ one can
+obtain an exact optimizer $p'$ on $\mathcal D(P')$ satisfying
+\[
+ \sum_i|\alpha p'_i-P'_i\theta_i|=|M-\alpha|.
+\]
+If $M>\alpha$, remove the excess from the most expensive selected
+mass first. If $M<\alpha$, add the cheapest unselected mass first.
+The threshold property is preserved in both cases. Ties can be
+resolved in index order. Since $\theta^2\le\theta$,
+$\E|M-\alpha|\le\sqrt{\alpha/k}$. For any fixed vector $z$ this gives
+\[
+ \E|(p'-p)^\top z|\le 2\|z\|_\infty/\sqrt{k\alpha}
+\]
+by applying the same variance estimate to $\theta_i z_i$.
+
+We also need a bound uniform over the opponent's strategies.
+For any fixed law $Q$ set
+$W_j=(\E_{P'}-\E_P)\theta_i A_{ij}$.
+For $0<t\le k$ we have
+$\E\exp(\pm tW_j)\le\exp(\alpha t^2/k)$,
+since a centered summand before averaging has magnitude at most one
+and variance at most $\alpha$. This follows by applying
+$e^x\le1+x+x^2$ on $[-1,1]$. Jensen's inequality gives
+\[
+ \exp\!\left(t\sup_{q\in\mathcal D(Q)}|q^\top W|\right)
+ \le \alpha^{-1}\sum_j Q_j(e^{tW_j}+e^{-tW_j}).
+\]
+Take expectations and use $t=\sqrt{kH/\alpha}\le k$.
+Adding the mass adjustment and dividing by $\alpha$ yields
+\[
+ \E\sup_{q\in\mathcal D(Q)}|(p'-p)^\top A q|
+ \le 3\sqrt{H/(k\alpha)} .
+\]
+
+\paragraph{Only one perturbed cost is needed.}
+For fixed $a,z$ with $\|z\|_\infty\le\eta$ put
+$G_P(z)=L_P(a+z)-L_P(a)$. Then
+\[
+ \E|G_{P'}(z)-G_P(z)|\le 2\eta/\sqrt{k\alpha}.
+\]
+Indeed $t\mapsto L_P(a+tz)$ on $[0,1]$ is piecewise affine,
+with derivative $p_t^\top z$ almost everywhere for any optimizer
+$p_t$ at $t$. Choose optimizers by cost order with fixed tie breaking
+and transport them to $P'$ as above. These choices are piecewise
+constant in $t$, and the transported optimizers give the derivative
+for $P'$ almost everywhere. Integrate the fixed-vector bound.
+
+To replace $P$ by $P'$ with $Q$ fixed, choose a saddle point
+$(p_*,q_*)$ for $V_\eta(P,Q)$ before sampling. Use
+$a=l$, $z=-\eta A q_*$ and transport $p_*$ at cost $a+z$
+to an optimizer $p'$. Put
+\[
+ U'=-L_{P'}(a+z)-r^\top q_*,
+ \qquad B=\sup_{q\in\mathcal D(Q)}|(p'-p_*)^\top A q|.
+\]
+Playing $q_*$ gives the upper bound and playing $p'$ gives the lower
+bound in
+\[
+ U'-2\eta B\le V_\eta(P',Q)\le U'.
+\]
+Indeed, changing $q_*$ to $q$ against $p_*$ cannot lower the payoff.
+Against $p'$ the change differs by
+$\eta(p'-p_*)^\top A(q-q_*)$.
+As $V_\eta(P,Q)=-L_P(a+z)-r^\top q_*$, subtracting the respective
+$V_0$ terms leaves an absolute change of at most
+$|G_{P'}(z)-G_P(z)|+2\eta B$. Its expectation is at most
+$8\eta\sqrt{H/(k\alpha)}$.
+For a second independent sample $Q'$ condition on the row indices
+and apply the same argument with the players exchanged.
+Explicitly, transposing the entrywise complement of $A$ and replacing
+$(l,r)$ by $(-r,-l)$ changes $V_\lambda$ to $\lambda-V_\lambda$
+by minimax. This preserves the absolute change of the increment.
+
+\paragraph{Query budget.}
+If $\eta^2\le s/8$, ignore the interaction, since
+$0\le\eta(V_\eta-V_0)\le\eta^2$. Otherwise take
+\[
+ k=\lceil C_1s^{-2}\eta^3 H\rceil,\qquad
+ k'=\lceil C_1s^{-2}\eta^2 H\rceil
+\]
+for a sufficiently large absolute $C_1$.
+Then $k\alpha\ge C_1 H/128$. Sample $k$ indices with replacement
+on each side and read their full rectangle. With exact $l,r$ the
+expected absolute error in the scaled increment is at most
+$16\eta^2\sqrt{H/(k\alpha)}$.
+
+Treat repeated indices as separate copies of mass $1/k$ in the
+sampling laws. With exact costs this gives the same values by merging
+copies or splitting their mass equally. Estimate $l_i$ or $r_j$
+at each sampled occurrence by $k'$ fresh independent address draws
+from the original opposite side. Conditional on the index lists,
+each error has exponential moment at parameter $t$ at most
+$\exp(t^2/(2k'))$ by the bounded-sample moment bound.
+The same Jensen estimate over capped weights gives expected maximum
+absolute weighted error at most $\sqrt{2H/k'}$ on each side.
+Each of the two sampled values changes by at most the sum of the two
+maximum errors. Thus the additional expected scaled error is at most
+$4\eta\sqrt{2H/k'}$. Taking $C_1$ large and using Markov's inequality
+gives error at most $s/6$ with failure probability at most $1/10$.
+The rectangle and linear estimates cost
+$O(k^2+kk')=O(s^{-4}\eta^5\log^2(\mathrm e/\eta))$.
+Assigning the same error and failure budgets to the constant term
+and to $\eta V_0$ proves the result. All addresses can be chosen
+in advance. Independent draws on a fixed matrix remain valid when
+repeated addresses are cached.
+
+\paragraph{Different caps on the two sides.}
+The method also handles rectangular games with known nonnegative cap
+vectors $(1+\delta)P,(1+\epsilon)Q$ for probability laws $P,Q$
+and $0<\delta,\epsilon\le1$. Put $\alpha_x=x/(1+x)$ and
+$H_x=\log(2/\alpha_x)$. One batch suffices with
+\[
+ O\!\left(s^{-2}\log^2(\mathrm e/s)+
+ s^{-4}(\delta\epsilon)^2(\delta+\epsilon)H_\delta H_\epsilon\right)
+\]
+reads, independently of the two dimensions. Indeed use the original
+laws $P,Q$ for all address draws, including in the constant term
+$(1+\delta)(1+\epsilon)P^\top A Q$. The two deletion laws have
+density caps $1/\alpha_\delta,1/\alpha_\epsilon$ respectively.
+After removing the constant the payoff is
+\[
+ -\delta p^\top l-\epsilon r^\top q+\delta\epsilon p^\top A q,
+ \qquad l=(1+\epsilon)AQ,\quad r=(1+\delta)A^\top P .
+\]
+The scalar tail estimates apply unchanged. Ignore the interaction
+when $\delta\epsilon\le s/8$. Otherwise take the following numbers
+of sampled indices and fresh draws per occurrence, rounding up
+after multiplication by a sufficiently large constant.
+\[
+ \begin{array}{c|cc}
+ &\text{indices}&\text{fresh draws}\\ \hline
+ \text{rows}&s^{-2}\delta\epsilon^2 H_\epsilon&s^{-2}\delta^2 H_\delta\\
+ \text{columns}&s^{-2}\epsilon\delta^2 H_\delta&s^{-2}\epsilon^2 H_\epsilon
+ \end{array}
+\]
+With $k$ row indices, the row replacement bound becomes
+$8\delta\epsilon\sqrt{H_\epsilon/(k\alpha_\delta)}$.
+The adjustment uses the row density cap, while the exponential
+estimate uses the column cap. Its condition $k\alpha_\delta\ge
+H_\epsilon$ holds by the cutoff. With $k'$ fresh draws per row the
+two row cost errors contribute at most $2\delta\sqrt{2H_\delta/k'}$
+in expectation. Swap sides for the column bounds.
+These four errors are arbitrarily small constant multiples of $s$.
+Adding the rectangle cost and both linear sampling costs gives
+the displayed order.

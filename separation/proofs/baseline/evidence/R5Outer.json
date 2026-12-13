@@ -1,0 +1,25 @@
+{
+  "source_sha256": "695047ac5026eb80ac7c76708a2d960c2b5643137332d19c384ae82ca03f1d88",
+  "imports": {
+    "R5Param": "e2fb96c8d8087ee495752ec893bbf41a9b7dc40d40305abb57a48e8c05cba914"
+  },
+  "object_sha256": "308c86a1b03707fd753f1a3abfc2475b7ad3958570f3cb9e9ac4e35eb11b0e7c",
+  "log_sha256": "1aa1bd4f4716a8edf4adf5d992441444bb2fd47ea5a3530bb24fcc3c9155122a",
+  "axioms": {
+    "RoundBudget.certify": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.exterior": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.theoremC_strategies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

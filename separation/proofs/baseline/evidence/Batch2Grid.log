@@ -1,0 +1,3 @@
+'Batch2.Machine.execute_map' does not depend on any axioms
+'Batch2.Machine.result_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.approx' depends on axioms: [propext, Classical.choice, Quot.sound]

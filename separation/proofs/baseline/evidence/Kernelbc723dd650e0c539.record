@@ -1,0 +1,27 @@
+{
+  "group": [
+    "T4Dual",
+    "T4Ghost",
+    "T4Measure",
+    "T4Pair",
+    "T4Step",
+    "T4Success",
+    "T4Tape",
+    "T4Upper",
+    "TapeTest",
+    "V2Compiler"
+  ],
+  "keys": {
+    "T4Dual": "bae64a795bed2ec770e072460e6f1b8e4c5a0dcb6da0eec049f6f98a4b28ad7c",
+    "T4Ghost": "c0ce494a174c671a844ed23b7c2f78ee3c5d51450b6188f65fb3f883a19b6584",
+    "T4Measure": "5748d2836096c92ce110e78f4505e78b6ad75a50fb46629945dbd1520888092f",
+    "T4Pair": "5c7aa3d218bbebd0e1b74dd260dce71258622cae657d907896e0f6bc70b2ba7c",
+    "T4Step": "c179d8f653be7dbd1a8342a162934315a82aebd4a18be7ebe14d4614f034178e",
+    "T4Success": "965b4487b136fe902bb8a22789aa341fbd68846c61d02d1c529a81577c4ad717",
+    "T4Tape": "0e2a1ba6fa41a14a6738992f11213c907541c5fc36759bf51f7fda3c37b64853",
+    "T4Upper": "c3b108fc47dbfe83af0236c366f5a763b82c7d6064f030494b7718817b2d0ab0",
+    "TapeTest": "b0fbe2fc64a01c4e4c2622130cef774c9e53a798d47ef96fbed6d93cb6641c7e",
+    "V2Compiler": "d89459baaf1044ccd28db459cf72159d6778931bf97a74a6beb87c0a8f4f38c6"
+  },
+  "log": "0240982b458365dcefe49f599870fc04526d1ee433f4108369049d2fd1ce7142"
+}

@@ -1,0 +1,31 @@
+{
+  "source_sha256": "a0422eb0289fb1c7f987cf6d5c9e4a557edd0f150237943268390cd55324c69e",
+  "imports": {
+    "Edge2Reward": "643d9d886970e2aed9cf3cab1c6c6ffaf541629d55d7e82d0f7e560cee04dcb1",
+    "R5Twin": "514340633abdadf8247ef33aa3c801c87883523447235e0d8352b55267d76c31"
+  },
+  "object_sha256": "9b6b51c2392a7e74cc17802f7f88183fcb27e0637f53a89bec2929350a565ceb",
+  "log_sha256": "b0e571feb8f1dbe595715558ceab1cc9074830ba7b63ec0f9808ec36b9c9fdbb",
+  "axioms": {
+    "RoundBudget.weak_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.strong_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.tail_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.tail_digit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

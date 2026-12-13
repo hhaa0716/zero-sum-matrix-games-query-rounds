@@ -1,0 +1,28 @@
+{
+  "source_sha256": "efc2ad66d38eefe52164056bf2078842a7127beae68fb5cee4cda139adf4d439",
+  "imports": {
+    "Edge2AdviceGeometry": "fa0f1f60995ac2dfe64cffb4b9825773941fa81b0cbe240d787b6201cef5c44a",
+    "Edge2AdviceLayout": "768ab640c411a5be82ade34255e01f87070bca834e560c9c8623bceb49044e98",
+    "Edge2AdvicePromise": "c085bc75cefbc4a20b8dd3e883e13b74ddcd7e7558bdcd60a99efd151bb997c8",
+    "Edge2Spread": "894e872b389308ec0288606f1008a2a9a574d0049d68b38c7e6d53c800b29cb9"
+  },
+  "object_sha256": "7d3965257a5f9b0c9a7e8e624bc18bc5160d0833c2456b20cf1e613334dbd1aa",
+  "log_sha256": "3e14b04c33b08f87445d2410b06d55f4ad31da8902d259898e688a3a16d016c4",
+  "axioms": {
+    "Edge2.Advice.hardFine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.pairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.fineEnd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

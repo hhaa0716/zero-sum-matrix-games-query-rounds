@@ -1,0 +1,27 @@
+{
+  "group": [
+    "J5Slice",
+    "J5State",
+    "J5Test",
+    "J5Tilt",
+    "J5TiltLaw",
+    "J5Uniform",
+    "J5Walsh",
+    "J5Wide",
+    "M5Asymptotic",
+    "M5Blocks"
+  ],
+  "keys": {
+    "J5Slice": "d05499407f9dc611caf155e5d01ca48b674fd01e080cbffe9dcb6e95888c0061",
+    "J5State": "594a1e6c1a5b22ad5c58f6d08e6680b3efa1963b6fa3b32fbfe6b0254c07ce34",
+    "J5Test": "5bf3bb32450cea796eaf58777062ab2e02964df2ab1f56e555a70f1a041b6309",
+    "J5Tilt": "758ee9149aeb4e0e265c3395a485bda8929b6805baaa710764d69254883dc6c4",
+    "J5TiltLaw": "eb0e05def0e3ff6b2d2b92b0fe1e7e063002cf0a8ba8c5c5e0d5deead5f363bf",
+    "J5Uniform": "49d0674fbb8f29d846a770e000b5de660c11b7833477ec9c2c4c04ce8c58d1b4",
+    "J5Walsh": "3ccf34ad30d2af92421687f6a745a7007ea1ea11449a3966287faa948ccfcd72",
+    "J5Wide": "5e3569d0a69a14fd5d0cb75e29a62491728475489e5f2d22ce34229ebd6639af",
+    "M5Asymptotic": "7bcc3f0c64a26b45929c89411bf97e8435686660f0a49d09285310ee920f49d4",
+    "M5Blocks": "c96fc68ea60777bdc15371f481d589a85d71165b2edd5d50f744b29c2854315c"
+  },
+  "log": "6cecf9e75c2250a207873f7e839c2006bb4570e0f9ee3735d7af75eab6e54ea5"
+}

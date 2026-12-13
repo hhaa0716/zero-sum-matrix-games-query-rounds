@@ -1,0 +1,54 @@
+Review.Scan.OpenRule.RawPolicy.script_correct {n r : ℕ} {X : Type} (P : RawPolicy n r X) (A : Board n) :
+  P.script.exec A = P.out A ∧
+    P.script.trace A = List.map (fun j => (P.ask A j, mask (P.ask A j) A)) (List.range' 0 (P.stop A))
+Review.Scan.OpenRule.RawPolicy.script_length {n r : ℕ} {X : Type} (P : RawPolicy n r X) (A : Board n) :
+  (P.script.trace A).length = P.stop A
+Review.Scan.OpenRule.RawPolicy.script_charge {n r : ℕ} {X : Type} (P : RawPolicy n r X) (A : Board n) :
+  rawCharge (P.script.trace A) = (List.map (fun j => #(P.ask A j)) (List.range' 0 (P.stop A))).sum
+'Review.Scan.OpenRule.RawPolicy.script_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.RawPolicy.script_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.RawPolicy.script_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Scan.OpenRule.Script.chain_exec {n r : ℕ} {X : Type} {s : ℕ} {Y : Type} (p : Script n X r)
+  (k : X → List (Finset (Cell n) × Board n) → Script n Y s) (A : Board n) :
+  (p.chain k).exec A = (k (p.exec A) (p.trace A)).exec A
+Review.Scan.OpenRule.Script.chain_trace {n r : ℕ} {X : Type} {s : ℕ} {Y : Type} (p : Script n X r)
+  (k : X → List (Finset (Cell n) × Board n) → Script n Y s) (A : Board n) :
+  (p.chain k).trace A = p.trace A ++ (k (p.exec A) (p.trace A)).trace A
+Review.Scan.OpenRule.Script.query_exec {n : ℕ} (d : Finset (Cell n)) (A : Board n) : (query d).exec A = mask d A
+Review.Scan.OpenRule.Script.query_trace {n : ℕ} (d : Finset (Cell n)) (A : Board n) :
+  (query d).trace A = [(d, mask d A)]
+Review.Scan.OpenRule.Script.map_exec {n r : ℕ} {X Y : Type} (p : Script n X r) (f : X → Y) (A : Board n) :
+  (p.map f).exec A = f (p.exec A)
+Review.Scan.OpenRule.Script.map_trace {n r : ℕ} {X Y : Type} (p : Script n X r) (f : X → Y) (A : Board n) :
+  (p.map f).trace A = p.trace A
+'Review.Scan.OpenRule.Script.chain_exec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.Script.chain_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.Script.query_exec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.Script.query_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.Script.map_exec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.Script.map_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Scan.OpenRule.Script.visible {n r : ℕ} {X : Type} (p : Script n X r) (A B : Board n)
+  (h : ∀ e ∈ p.trace A, ∀ i ∈ e.1, A i = B i) : p.trace A = p.trace B ∧ p.exec A = p.exec B
+Review.Scan.OpenRule.Script.answers {n r : ℕ} {X : Type} (p : Script n X r) (A : Board n)
+  (e : Finset (Cell n) × Board n) (h : e ∈ p.trace A) (i : Cell n) : e.2 i = if i ∈ e.1 then A i else 0
+Review.Scan.OpenRule.Script.trace_iff {n r : ℕ} {X : Type} (p : Script n X r) (A B : Board n) :
+  p.trace A = p.trace B ↔ ∀ e ∈ p.trace A, ∀ i ∈ e.1, A i = B i
+Review.Scan.OpenRule.realize_trace {n T r : ℕ} {X : Type} (P : Plan n T r X) (A : Board n) :
+  (realize P).trace A =
+    List.ofFn fun i =>
+      have d := P.ask (grid T A) ↑i;
+      (d, mask d A)
+Review.Scan.OpenRule.realize_length {n T r : ℕ} {X : Type} (P : Plan n T r X) (A : Board n) :
+  ((realize P).trace A).length = r
+'Review.Scan.OpenRule.Script.answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.Script.trace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.realize_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.realize_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Scan.OpenRule.realize_exec {n T r : ℕ} {X : Type} (P : Plan n T r X) (A : Board n) :
+  (realize P).exec A = P.out (grid T A)
+Review.Scan.OpenRule.realize_charge {n T r : ℕ} {X : Type} (P : Plan n T r X) (A : Board n) :
+  rawCharge ((realize P).trace A) = paid P.ask (grid T A) r
+'Review.Scan.OpenRule.Script.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.Script.length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.realize_exec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.realize_charge' depends on axioms: [propext, Classical.choice, Quot.sound]

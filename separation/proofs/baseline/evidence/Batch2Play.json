@@ -1,0 +1,21 @@
+{
+  "source_sha256": "caadfeeb699c684429831e3b772a98eaa5eb6d6056eadcf8708614aa383cb331",
+  "imports": {
+    "Batch2Predictable": "d607e1d0aa568adc8e49b9fcdfc18fda474eaaea80bd554e2450d28775422a19",
+    "Batch2Side": "845621b269a240c448735ccd08768b6307ebe536c19c2e5f8799795d2d126bc7"
+  },
+  "object_sha256": "120931ac345673f9d0998b04d88ca4e5a318163580848fd7dbd0b8d9c5a84dca",
+  "log_sha256": "54fee20de859950eb1116265876ea914af1f769fff067762a60a5551ae872617",
+  "axioms": {
+    "Batch2.Play.legal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.block_expectation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+'Batch2.remove_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.integer_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.finite_tape' depends on axioms: [propext, Classical.choice, Quot.sound]

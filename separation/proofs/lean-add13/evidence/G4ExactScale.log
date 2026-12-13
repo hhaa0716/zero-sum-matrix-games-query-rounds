@@ -1,0 +1,1 @@
+'Review.Manuscript.Observed.scale_log' depends on axioms: [propext, Classical.choice, Quot.sound]

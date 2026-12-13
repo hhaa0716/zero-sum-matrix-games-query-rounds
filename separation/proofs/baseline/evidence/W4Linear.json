@@ -1,0 +1,20 @@
+{
+  "source_sha256": "99b0cc246cea21c3218e7f9d8805f4a92aebd1379cae736f2a1ccda16156f9a0",
+  "imports": {
+    "W4Need": "88b51f9df33d9637806d0dfaa8593234e5cfefcd8a4cd5f0ba16f055d70d3fca"
+  },
+  "object_sha256": "559b1e58cc10f82ae368d561db28eeb3fa3c6b52b372287589141ac9112c8467",
+  "log_sha256": "d43dbb1f5f04ccf84a77a4e9b87d5b96f2365fb1ac72cbe8dda0748beffd505a",
+  "axioms": {
+    "Thin.missing_bridge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.column_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

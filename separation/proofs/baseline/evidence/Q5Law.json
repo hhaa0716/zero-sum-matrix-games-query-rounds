@@ -1,0 +1,21 @@
+{
+  "source_sha256": "f998ac3b377150648508b1950fe2966dce58023737abb7a3bbfa20993d5130f5",
+  "imports": {
+    "M5Filtration": "79157c6d9b30a990ec1fa8aaae9f833a79e350096ca4dcefe9361a5b808318ee",
+    "Q5Regret": "0caa71afbd32479798fef08682ac2ded8150018878a589eea261a178c082576a"
+  },
+  "object_sha256": "246949bae17cb3b75e9f9d2a17acbcf3e26ecf80b97b5cdc8a579b5542e3ead4",
+  "log_sha256": "44eacf290ffcfe7681847f56baab6baf8fb1e98c32a73f259d07dcf2d3fed2c8",
+  "axioms": {
+    "Review.PaperOnline.canonical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.PaperOnline.lemma9_conditional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "source_sha256": "eb643d7417bb7a853138880d19a37302e18b755c13e09c15d5c8a242d7bd6d2c",
+  "imports": {
+    "E3Numeric": "0de995ea1dd5f5fde84aebb73f213e65f6f2384f1c58e2f34a6bdc2930d615f6",
+    "Edge2Reward": "643d9d886970e2aed9cf3cab1c6c6ffaf541629d55d7e82d0f7e560cee04dcb1"
+  },
+  "object_sha256": "555c5991e3fc1a068f0d60f1a9490abeed3a07f3e138a6fd47f7bd0010ba1ac5",
+  "log_sha256": "29e56aa45ffd408180db3b2749329e4bc9e6917d53625d828bd39e1df74b56cd",
+  "axioms": {
+    "RangeProof.actual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.column": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "source_sha256": "a535476e70b1362bd89bafc1d895cff5fb00fed5dfab9ea707e5d4a62307685e",
+  "imports": {
+    "V2Tree": "7b9a07e23f76876b93ac7c5d37fe8c67ad3ff90c4ea9bf03548b0adff43cb24c"
+  },
+  "object_sha256": "3a0bd8ba9b1eb402da61f89fc20940def45870155f5e51a4bbe4d053ee3a71d7",
+  "log_sha256": "9eb8980ae3ffa9550f37afff5e4f261becda7a6be14280c68821e28bca38ff9b",
+  "axioms": {
+    "Matched.compile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

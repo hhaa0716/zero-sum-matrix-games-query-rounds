@@ -1,0 +1,5 @@
+'Complexity.allow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.asValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.asColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.toValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.toColumn' depends on axioms: [propext, Classical.choice, Quot.sound]

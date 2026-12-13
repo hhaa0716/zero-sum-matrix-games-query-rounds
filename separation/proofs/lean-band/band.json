@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "axioms": {
+    "Review.Manuscript.Printed.band_min": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.Printed.ratio_band": "propext, Classical.choice, Quot.sound"
+  },
+  "replayed": [
+    "RatioBand"
+  ],
+  "sha256": {
+    "RatioBand.lean": "492d9aa8a8b6d2ecdf014c2abc8ed2ff22daf844e92c3c84ab3150b7d9879abd",
+    "RatioBand.log": "13c1e0eaa339b32210e22f0add678c8b9f3dc412c6e46407fce3134742699b27",
+    "RatioBand.olean": "9be35a24f86368804557050cac5962db0001b5835cd162ee0636302580ad4ffd",
+    "ReplayBand.lean": "1e0d06ac53150fd25068426de935695e89f704eb934b1ee49c3f8ea48a3624c0",
+    "ReplayBand.log": "c4fd02c86922a580d20e6c6e2f55e8553d6eb53995f38ee1ea01550da4dcc924"
+  },
+  "dependency_record": "97a8eef67131e9cc52de03d1b811cb17cfc1bcf064fc1a7853f67fbd8f486c5b"
+}

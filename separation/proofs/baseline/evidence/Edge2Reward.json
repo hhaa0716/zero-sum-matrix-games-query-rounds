@@ -1,0 +1,25 @@
+{
+  "source_sha256": "b9c22910c68b77a572efd1611a50827f3cbe6344982b117d8ca4321d1252fe94",
+  "imports": {
+    "Edge2Uniform": "e6dbea55b75c307831d2878f549a5fc0fe71090b17661f15cb0fb1ac6861f254"
+  },
+  "object_sha256": "643d9d886970e2aed9cf3cab1c6c6ffaf541629d55d7e82d0f7e560cee04dcb1",
+  "log_sha256": "d41ce69a77dbd1dc1d934e9d9f7714c381ccf1cd0a1b03f97ae84e724174b864",
+  "axioms": {
+    "Edge2.gapRewards": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.jointRewards": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.uniformReward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

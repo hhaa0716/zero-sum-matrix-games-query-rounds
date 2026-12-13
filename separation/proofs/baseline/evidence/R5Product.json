@@ -1,0 +1,16 @@
+{
+  "source_sha256": "bf8f479e8ab284b090febc0cd9c6706728afcbbeefde3e9b546e8efd70a73e68",
+  "imports": {
+    "Q5Cycle": "05511651ca81a7ddd953edba541b5c033e8cc3d46cff49a80af4604d82f437fa",
+    "R5Join": "861e1512bd1a114bdaf5d0aac0b616cd76fbbd3a869fc81ca73176a43979eeaf"
+  },
+  "object_sha256": "fbbeba2aeb1879ab454e051bd845fc839b34d6806a0dc932ca92a5faf541f239",
+  "log_sha256": "7602abf76877ac29f89972f78bb91c78bf6d0e78a0ce98570edee17e6268c9aa",
+  "axioms": {
+    "RoundBudget.theoremC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

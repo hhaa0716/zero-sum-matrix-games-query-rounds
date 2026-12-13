@@ -1,0 +1,15 @@
+{
+  "source_sha256": "01f4329409ec18af0c6dff4a321310ad734d9b8b17e428381fe4ae7f9940d89e",
+  "imports": {
+    "WindowLower": "77a06e07e1647c69d45ce4797ecdf793a3090ae4a5b4d5b418de39e85008fe35"
+  },
+  "object_sha256": "6b0eec19c150323718b31c76876361e9f2f38b98fa6c0bd6fdab59dc12c03bf8",
+  "log_sha256": "cd016bb198f6dfe1db7308309f00196bcfed9dac879129cb4efd28271f0eb1df",
+  "axioms": {
+    "Unified.PathSolves.forget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

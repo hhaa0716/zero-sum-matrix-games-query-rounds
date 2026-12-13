@@ -1,0 +1,30 @@
+{
+  "source_sha256": "5f137b239dc37e2854efce6082fe569acad50dd4b8878b52089052ad733bce64",
+  "imports": {
+    "T4Draw": "07586f5e3f404f2c3874dddedfeed3e41573ea8293cf5a515b2295b772272d11"
+  },
+  "object_sha256": "27cc93007de5b7054a26f47a273b94d152703ca63c115430b235be95e8c63284",
+  "log_sha256": "bc917ebb3a80a53dde67c6083c0a47e7f7800a2fea2715ec54ddf67c2f3e110a",
+  "axioms": {
+    "Bandit.start": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.extend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.safe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

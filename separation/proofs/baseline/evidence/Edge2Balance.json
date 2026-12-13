@@ -1,0 +1,17 @@
+{
+  "source_sha256": "f0f90ec1c0a507acfdc6ddefdd7fe17a408e81d85300e498cf88f5a1e990a199",
+  "imports": {
+    "Edge2Counts": "69858977a33496d618f67f859f198539dfa0d9da26b649fc6fe7732d8348af0a",
+    "Edge2HullLaw": "e8e30636a51fdc3f99182d5840b311d36dab7784c4a5192e0e3818683213a877",
+    "Edge2SmoothLaw": "6697a99437f4d3af86e5af6683975caefc3bef5051cf125ef1f59cd3400d9f43"
+  },
+  "object_sha256": "1892ec40e85b7db811a1691860260ccfa676638a4a9acc644e93a6e0ea57b097",
+  "log_sha256": "e27d38df2358c0dcabf53d7022cd1956b3aa1024f73a29c922eea0d53a774484",
+  "axioms": {
+    "Edge2.balanceNumeric": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,384 @@
+\section{Consequences for graph and game queries}\label{app:transfer}
+
+\Needspace{8\baselineskip}
+\subsection{Fractional domination under adjacency queries}\label{sec:graph}
+
+A graph algorithm can know a minimum dominating set and still need
+superlinear information to approximate the fractional solution.
+Let $G$ be an undirected split graph on $n$ vertices of diameter two.
+The partition into a clique and an independent set is given, along with
+a minimum dominating set of size two. A query tests one unordered pair
+for adjacency. Use the same cost and success conventions as in
+Section~\ref{sec:intro}.
+
+A fractional dominating function assigns nonnegative weights $w$ with
+$w(N[v])\ge1$ for every closed neighborhood. Its minimum total weight
+is $\gamma_f$ \cite[Section~7.4]{FGT}. We ask either for a number in
+$[\gamma_f,(1+\varepsilon)\gamma_f]$ or for a feasible function of weight
+at most $(1+\varepsilon)\gamma_f$.
+
+\paragraph{Corollary.}
+Fix $0<\varepsilon_0<1$ and put $\delta=\varepsilon/(1+\varepsilon)$.
+Uniformly for $0<\varepsilon\le\varepsilon_0$, constructing the function costs
+$\Theta_{\varepsilon_0}(nF(n,\delta))$ queries.
+The lower bound persists if the exact $\gamma_f$, an optimal dual packing
+and all neighborhoods in its support are also given.
+Without this extra information, estimation costs
+$\Theta_{\varepsilon_0,\beta}(n/\varepsilon^2)$ for
+$n^{-\beta}\le\varepsilon\le\varepsilon_0$ and fixed $0<\beta<1/2$.
+Thus at fixed relative accuracy the two costs are respectively
+$\Theta_\varepsilon(n\log\log n)$ and $\Theta_\varepsilon(n)$.
+Without extra information the supremum of the construction-to-estimation
+cost ratio over $0<\varepsilon\le\varepsilon_0$ is
+$\Theta_{\varepsilon_0}(\log n)$.
+
+\begin{proof}
+Let $C$ be the closed-neighborhood matrix and $J$ the all-ones matrix.
+Normalizing weights gives
+\[
+ d=1/\gamma_f=\max_{p\in\Delta_n}\min_v (Cp)_v
+   =1-\val(J-C)\ge1/2.
+\]
+Apply Theorem~\ref{thm:main} at $t=\delta/4$.
+On joint success the column output $p$ covers every vertex to at least
+$d-t$, and the estimate $\widehat d$ is within $t/2$ of $d$.
+Put $L=\widehat d-3t/2$. Then
+$d/(1+\varepsilon)\le d-2t\le L\le d-t$.
+Return $p/L$ for construction, or $1/L$ for estimation using the
+value algorithm alone. Clip each weight at one, preserving feasibility. If $L\le0$, return
+the indicator of the supplied pair or the number two, respectively.
+Constant rescalings preserve the order of $F$.
+For the estimation upper bound one may use any fixed exponent strictly
+between $\beta$ and $1/2$.
+
+\paragraph{A split graph with a public optimum pair.}
+We modify the split-graph set-cover reduction \cite[p.~1266]{SCdom}
+so that no unqueried neighbor is needed to decode a solution.
+For a square binary matrix $B$, make its columns clique vertices.
+Each row $i$ has four independent vertices $(i,a)$, $a\in[4]$, all
+adjacent to column $j$ exactly when $B_{ij}=1$.
+Add six clique vertices indexed by the two-element subsets of $[4]$,
+each adjacent on the independent side exactly to its two indicated labels.
+Any two independent vertices have a common neighbor, and two complementary
+subsets dominate the graph.
+
+Write $b=\max_y\min_i(By)_i$. If a distribution places mass $\lambda$
+outside the original columns and has normalized column part $y$, averaging
+over the four vertices of each row gives
+\[
+ \min_v(Cp)_v\le (1-\lambda)\min_i(By)_i+\lambda/2.
+\]
+Indeed each extra clique vertex covers two copies, and an independent
+vertex covers at most one. Take $y$ arbitrary if $\lambda=1$.
+Thus for $1/2\le b<1$ we have $d=b$ by playing an optimal $y$.
+No single vertex dominates. Any coverage strictly above $1/2$ is
+preserved by projecting onto the original columns.
+
+\paragraph{Construction.}
+Choose the even $K$ of Section~\ref{sec:advice} with
+$s_0=\varepsilon_0/(1+\varepsilon_0)$. Put $B=J-A$ for its public family,
+so $b=1-1/K$. The uniform distribution on the $4K$ copies of the
+indicator rows, scaled by $1/b$, is a dual packing of weight $1/b$.
+Before scaling, every original column sees mass $b$, and every other
+vertex sees at most $1/2$. All these support neighborhoods are public.
+Normalizing a successful output gives coverage at least
+$b/(1+\varepsilon)\ge b-\delta>1/2$. Projection gives
+$\max_i(Ay)_i\le1/K+\delta$, proving the claimed lower bound.
+
+\paragraph{Estimation.}
+For an arbitrary binary $A$, form $B$ with $K$ cyclic block rows and
+columns. At offset zero use the zero block, at offsets
+$1,\ldots,K/2-1$ use $J-A$, and elsewhere use $J$. Then
+\[
+ b=1-1/K-h\val(A),\qquad h=1/2-1/K>s_0.
+\]
+Splitting an optimal column mixture equally across blocks attains this
+guarantee. Conversely, for each row of $A$ average over its block copies
+and use the pooled column mixture. This gives the reverse bound.
+In particular $1/2\le b<1$.
+Replace $z<1$ by one. A valid estimate $z$ gives
+$d\in[1/z,\min\{1,(1+\varepsilon)/z\}]$, of width at most $\delta$
+by splitting at $z=1+\varepsilon$. Invert at the midpoint to estimate
+$\val(A)$ with error at most $\delta/(2h)$, i.e., tolerance $\delta/h<1$.
+For the stated estimation range use Theorem~\ref{thm:vm} with an
+exponent strictly between $\beta$ and $1/2$ to absorb the dimension change.
+
+Both reductions use starting dimension $\Theta_{\varepsilon_0}(n)$,
+taking the largest size that fits and padding with duplicate original
+columns in the clique. Pool their mass when decoding.
+Each graph query uses at most one input bit, with no extra batches.
+Finally Theorem~\ref{thm:centered} in the estimation reduction gives
+$\Omega_{\varepsilon_0}(\min\{n^2,n/\delta^2\}\log(2+n\delta^2)/\log n)$
+throughout the interval, since the dimension and tolerance change by
+constant factors. Compare this with the construction upper bound as in
+Section~\ref{sec:ceiling}. Equality in order for the ratio is attained at
+$\varepsilon=n^{-1/4}$ by the two tight bounds above.
+\end{proof}
+
+\subsection{The linear threshold and two algorithms for bimatrix games}\label{sec:bimatrix}
+
+A query to a general bimatrix game $(R,C)$ returns both rational payoffs
+at one profile, each in $[0,1]$. Both players maximize. In an
+$\varepsilon$-Nash equilibrium each player's gain from a unilateral
+deviation is at most $\varepsilon$. A well-supported equilibrium (WSNE)
+requires each action played with positive probability to be within
+$\varepsilon$ of a best response. An $\varepsilon$-coarse correlated
+equilibrium (CCE) is a joint distribution under which neither player
+gains more than $\varepsilon$ in expectation by switching unconditionally
+to a fixed action.
+
+\paragraph{The linear threshold.}
+For each fixed $0<\varepsilon<1$, the randomized payoff-query complexity
+of either $\varepsilon$-Nash or $\varepsilon$-CCE is
+$\Theta_\varepsilon(n)$ if $\varepsilon\ge1/2$ and
+$\omega_\varepsilon(n)$ otherwise. For both tasks the lower bound
+is $\Omega_\varepsilon(n\log\log n)$ when $\varepsilon<1/4$.
+
+Indeed, for $(A,1-A)$ the two maximal gains from fixed deviations
+(keeping their signs) sum to $\gap_A(x,y)$, where $x,y$ are the marginals. The two realized
+expected payoffs cancel to one, even under correlation. Apply
+Theorem~\ref{thm:main} with $s=2\varepsilon$ below the threshold.
+For the linear lower bound, fix the tape and run on $A=0$.
+Changing an unread row $i$ to all ones preserves the transcript.
+Success then requires $x_i\ge1-\varepsilon$. Summing success
+probabilities over the $n$ choices gives expected cost at least
+$2n/3-1/(1-\varepsilon)$ on the zero matrix.
+For the upper bound use the $2n-1$ queries of
+\cite[Theorem~5]{FGGS}. Read a row $i$, find a best column $j$
+against it, then read the rest of column $j$ and find a best row $i'$.
+Mix $i,i'$ equally against $j$. Each player can gain at most $1/2$,
+and the product distribution is also a CCE.
+
+\paragraph{Two applications below the earlier query budgets.}
+Write $\alpha=(3-\sqrt5)/2$. For every fixed $0<\xi<1/2$, we can
+find an $(\alpha+\xi)$-Nash equilibrium or a $(1/2+\xi)$-WSNE in
+$O_\xi(n\log\log n)$ queries and $O_\xi(1)$ batches on every path,
+with success $1-o(1)$ on each input. Thus at constant success probability
+the matching $\Omega(n\log n)$ bounds suggested in
+\cite[Section~8]{FS} cannot hold at the fixed positive slacks of
+\cite[Theorems~6.2 and~7.2]{FS}. We do not claim their polynomially small
+failure probability. The optimal rates below the linear threshold
+remain open for general games.
+
+Set $h=\xi/8$ and $\eta=h^2/100$. Use Theorem~\ref{thm:screen}
+to return an $\eta$-gap profile and an estimate within $\eta$ of the
+value of a zero-sum matrix. Each invocation uses fresh randomness.
+Pad smaller games by duplication and pool the masses on output.
+For Nash use $(1+R-C)/2$. A union bound over constantly many
+conditional guarantees gives success $1-o(1)$. Read bounded games in full.
+
+\paragraph{Ordinary Nash.}
+We adapt the deviation step of \cite{BBM,FS}.
+For a fixed opponent mixture we need the largest expected payoff to
+within $h$ and a $2h$-best response. In one batch estimate each of
+the $n$ payoffs using $\lceil 12h^{-2}\log\log n\rceil$ independent
+opponent draws, keeping the $\lceil n/\log n\rceil$ largest estimates.
+By Hoeffding, a fixed best action has error at most $h/2$ with
+probability $1-o(1)$, and the expected number with larger error
+is at most $2n/(\log n)^6$. By Markov, with probability $1-o(1)$
+fewer than the retained count have larger error. Thus a retained action
+is within $h$ of optimal even if the best was discarded.
+Reestimate retained actions with $\lceil12h^{-2}\log n\rceil$
+fresh draws each. A union bound gives error at most $h/2$ for all.
+If $M$ is the largest new estimate, then $M+h/2$ estimates the
+optimum within $h$, and its maximizing action suffices. The second
+batch costs $O_\xi(n)$.
+
+Obtain a profile $(x,y)$ for $(1+R-C)/2$ as above.
+Apply this search to both players and estimate their actual payoffs
+to within $h$ by independent sampling of $O_\xi(\log n)$ profiles.
+If both estimated regrets are at most $\alpha$, return $(x,y)$.
+Both true regrets are then at most $\alpha+2h$. Otherwise assume by
+symmetry that the row estimate exceeds $\alpha$. The selected row $b$
+loses at most $2h$ to the best response, so the gap guarantee gives
+\[
+ C_b y\ge R_b y-x^\top R y+x^\top C y-2\eta
+        \ge\alpha-4h-2\eta .
+\]
+Read row $b$ for a best column $d$ and play
+$(e_b,(1-\alpha)y+\alpha e_d)$. Row regret is at most
+$\alpha+2h$. Column regret is at most
+$(1-\alpha)(1-\alpha+4h+2\eta)\le\alpha+\xi$
+since $(1-\alpha)^2=\alpha$.
+
+\paragraph{Well-supported Nash.}
+Revealing a sampled support against all actions can cost order
+$n\log n$ at fixed slack \cite{DFM,Liu}. We use two small rectangles
+and a restricted game instead.
+Solve $R$ and $C^\top$ as zero-sum matrices. If both estimates are at
+most $1/2$, cross their minimizing strategies. Each best response
+earns at most $1/2+2\eta$, which suffices by nonnegativity.
+
+Otherwise suppose the estimate for $R$ exceeds $1/2$. Write $(p,q)$
+for its profile. Then
+\[
+ \min_j(p^\top R)_j\ge1/2-2\eta,\qquad
+ p\{i:R_iq<1/2-2h\}\le\eta/h .
+\]
+Indeed the maximum row payoff against $q$ is at least $1/2-\eta$,
+and its excess over the mean is at most $\eta$.
+Independently sample $L=\lceil12h^{-2}\log n\rceil$ positions
+from each of $p,q$, with empirical mixtures $\hat p,\hat q$.
+Read their rectangle. Retain row slots with $R_i\hat q\ge1/2-3h$,
+and let $S$ be their set of labels. By Hoeffding and a union bound
+all pure payoffs against either empirical mixture in $R$ change by
+at most $h$. The exceptional rows have sampling mass at most $\eta/h=h/100$.
+By the same bound, at most a $2h$ fraction of slots are exceptional
+and only such slots can be removed.
+Renormalizing the survivors changes each column payoff by at most
+$2h$, so the row security value on $S\times[n]$ is at least
+$1/2-2\eta-3h$. If no slots survive, return an arbitrary pure profile.
+
+Solve the column player's zero-sum problem $C^\top$ restricted to
+opposing rows $S$. If the estimated value is at most $1/2$,
+play its minimizing row mixture against $\hat q$.
+Every supported row earns at least $1/2-3h$ and every column earns
+at most $1/2+2\eta$. Otherwise sample $L$ positions from its maximizing
+column mixture to form a set $T$. Again by Hoeffding, the empirical
+mixture guarantees at least $1/2-2\eta-h$ against every row of $S$.
+Restricting the columns to $T$ preserves the row guarantee for $R$.
+Read $S\times T$ and compute any exact Nash equilibrium there.
+Each supported action earns its player's equilibrium payoff, at least
+the corresponding security guarantee. Even an outside deviation pays
+at most one. This proves the WSNE bound. The two rectangles together
+cost at most $2L^2$ queries.
+
+\paragraph{Real payoffs.}
+The threshold proof also works on $[0,1]$. For either algorithm round
+down on a rational grid of mesh at most $\xi/4$ and run at slack $\xi/2$.
+Each regret increases by at most one mesh width, also for each supported
+action. This preserves both target accuracies and success $1-o(1)$
+without extra reads.
+
+\clearpage
+\subsection{The price of confidence for strategies}\label{sec:confidence}
+
+Fix $0<s<1/2$ and replace the required success probability by
+$1-\delta$. For either strategies or joint output, uniformly over
+$0\le\delta\le1/3$, the optimal worst-input expected cost is
+\[
+ \Theta_s\!\left(n\min\{\log n,\ \log\log n+\log(1/\delta)\}\right),
+ \qquad \log(1/0)=+\infty .
+\]
+The lower bound allows unrestricted adaptivity even on binary inputs.
+The upper bound uses $O_s(1)$ batches on every path. Thus inverse
+polynomial failure already costs as much in order as zero error.
+
+\paragraph{A change in one row.}
+Put $p=(1-2s)/16$ and $d=\lfloor\log n/(2\log(1/p))\rfloor$.
+Fix $\lfloor n/2\rfloor$ rows of mean at most $2p$ such that every
+$d$ columns contain ones in a common row. Independent Bernoulli entries
+of mean $p$ suffice by Hoeffding and a union bound, since the probability
+that some set is missed is at most
+$n^d\exp(-\lfloor n/2\rfloor p^d)=o(1)$.
+Set all remaining rows to zero. On any successful run the output
+$y$ assigns mass at most $2p+s$ to any $d$ columns, since
+$\min_j(x^\top A)_j\le2p$ by averaging.
+
+Let $Q$ be the expected cost on this input and choose a zero row $i$
+uniformly, independently of the tape. With probability at least $1/3$
+the run succeeds, $x_i\le p$ and at most $12Q/n$ entries in row $i$
+were read. Indeed the last two failures have probabilities at most
+$2/(np)$ and $1/6$ by averaging, including the trivial case $Q=0$.
+If $12Q/n>d$ we already have $\Omega_s(n\log n)$.
+Otherwise replace row $i$ by independent Bernoulli entries of mean $1-p$.
+Fix a tape and index in the event above. With probability at least
+$p^{12Q/n}$ all previously read entries remain zero. The whole run
+then agrees by induction, and unqueried entries in that row are still
+independent. Their total $y$-mass is at least $1-2p-s$.
+By Markov at most $2p$ of that mass is on zeros with conditional
+probability at least $1/2$. The new row earns at least $1-4p-s$,
+while the minimum column payoff against $x$ is at most $3p$.
+The gap is at least $1-7p-s>s$. Averaging over the modified input
+and the independent tape gives $\delta\ge p^{12Q/n}/6$.
+Together with Theorem~\ref{thm:main} this proves the lower bound.
+
+\paragraph{Verify once and fall back.}
+Appendix~\ref{app:single-log} supplies an always-correct joint rule
+of expected cost $O_s(n\log n)$. For $\delta>0$ we also run
+Theorem~\ref{thm:screen} at tolerance $s/4$. We need only failure
+$O_s(1/\log n)$, which follows from the display in the proof of
+Lemma~\ref{lem:designated} since $W=T\log(2n)$ and $T$ is fixed.
+Independently estimate the two endpoints $\max_i(Ay)_i$ and
+$\min_j(x^\top A)_j$ to error $h=s/8$ with total failure probability
+at most $\rho=\min\{\delta,1/\log n\}$.
+
+For clarity, for each maximum (negate the column payoffs for a minimum),
+estimate all $n$ means using
+$\lceil 2h^{-2}\log(16\log n/\rho)\rceil$ draws per action.
+Keep the largest $\lceil n/\log n\rceil$ estimates and use
+$\lceil 2h^{-2}\log(16n/\rho)\rceil$ fresh draws per survivor.
+By Hoeffding a fixed best action has first error at most $h/2$
+except with probability $\rho/(8\log n)$. The expected number of
+larger errors is at most $n\rho/(8\log n)$, so fewer than the retained
+count occur except with probability $\rho/8$. Thus a survivor is
+within $h$ of optimal. All second errors are at most $h/2$ except
+with probability $\rho/8$. Adding $h/2$ to the second maximum gives
+the required estimate. The two batches cost
+$O_s(n(\log\log n+\log(1/\delta)))$.
+
+If the estimated gap is at most $s/2$, return the pair and the
+midpoint of the estimated endpoints. On accurate verification the
+true gap is at most $3s/4$, and the midpoint is within $s/2$ of the
+value since replacing both true endpoints moves their midpoint by
+at most $h$. On rejection, run the always-correct rule with fresh randomness.
+Accurate verification accepts every $s/4$-gap candidate, so fallback occurs
+with probability at most $O_s(1/\log n)+\rho$. Its extra expected cost
+is only $O_s(n)$. Choosing the cheaper of this procedure and
+the always-correct rule alone proves the claim.
+
+\clearpage
+\phantomsection\label{sec:confidence-ratio}
+\subsubsection*{When increasing confidence erases the separation}
+Write $Q_t^\delta$ for the cost at failure probability $\delta$, with $s$ fixed as above.
+On both input classes and for $t\in\{\mathrm{str},\mathrm{joint}\}$,
+\[
+ \frac{Q_t^\delta}{Q_{\mathrm{val}}^\delta}
+ =\Theta_s\!\left(1+\frac{\log\log n}{1+\log(1/\delta)}\right)
+ \qquad (0\le\delta\le1/3).
+\]
+At $\delta=0$ the inner fraction is zero. For example, if $\delta=(\log n)^{-a}$
+for a fixed $a>0$, all three costs have order $\Theta_{s,a}(n\log\log n)$.
+The ratio has already dropped to constant order before the zero-error cost is reached.
+
+\paragraph{The value comparison.}
+We give the unrestricted-rank case of the hidden-subset argument from our
+earlier preprint \cite[Appendix A, p.~7]{QR}. The value cost is
+\[
+ Q_{\mathrm{val}}^\delta=\Theta_s\!\left(n\min\{\log n,1+\log(1/\delta)\}\right).
+\]
+For positive $\delta$, take the median of $O(1+\log(1/\delta))$ independent
+runs of Proposition~\ref{prop:general}. The always-correct algorithm of
+Appendix~\ref{app:single-log} gives the other bound, including at zero.
+
+\paragraph{Changing a single column.}
+Let $m=\lfloor\log_2 n\rfloor$ and $k=\lfloor(1-2s)m/4\rfloor$.
+Take $n$ large enough that $k\ge1$.
+Use $m$ row types. For every $k$-subset of types include a column
+zero there and one elsewhere. Duplicate rows and columns to fill
+the matrix. This fits since $\binom{m}{k}\le n$. Mixing uniformly over
+the types secures $1-k/m>1/2+s$.
+
+Choose a column uniformly. Among the $m-k$ types where it is one,
+retain ones on a uniformly random $k$-subset $S$ and zero out the rest.
+All choices are independent of the tape. A different, unchanged column is
+zero exactly on $S$. Mixing the two columns equally now holds every
+row to $1/2$. No estimate is correct to error $s/2$ on both matrices.
+
+Let $Q$ be the expected cost on the original matrix. With probability
+at least $1/2$ over the tape and column the original run succeeds and
+reads at most $6Q/n$ distinct entries in that column, by averaging and
+Markov's inequality. If $6Q/n>k/2$, we already have the required
+$\Omega_s(n\log n)$ bound. Otherwise fix any such tape and column,
+and let $r\le6Q/n$ count distinct observed one-types there.
+The probability of retaining them all is
+\[
+ \prod_{j=0}^{r-1}\frac{k-j}{m-k-j}\ \ge\
+ \left(\frac{k}{2m}\right)^{6Q/n}.
+\]
+On this event every answer agrees. Induction through stopping gives
+the same estimate, which fails on the modified matrix. Averaging yields
+$\delta\ge\tfrac12(k/(2m))^{6Q/n}$. This rules out $\delta=0$ in this
+branch and gives $Q=\Omega_s(n\log(1/\delta))$ otherwise.
+Dividing the two cost formulas proves the ratio, since once
+$1+\log(1/\delta)\ge\log n$ both costs are capped at the same order.

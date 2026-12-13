@@ -1,0 +1,25 @@
+{
+  "source_sha256": "dbca50714aa6dc003ce85a8cb57c3142daa79d39309595be7008aa8771d98807",
+  "imports": {
+    "Certified": "6b0eec19c150323718b31c76876361e9f2f38b98fa6c0bd6fdab59dc12c03bf8"
+  },
+  "object_sha256": "08347eb9ea02a9ab116a2eac4b7c3d5655791241e140122c011f4151373f1d17",
+  "log_sha256": "586fba7466cbc3f58e581f8f52782155d895e0ec910a589c54d70c6247a8f6f3",
+  "axioms": {
+    "Unified.window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.scaled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.coefficient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

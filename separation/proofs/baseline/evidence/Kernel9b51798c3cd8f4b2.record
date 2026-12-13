@@ -1,0 +1,27 @@
+{
+  "group": [
+    "Edge2CoarseCoins",
+    "Edge2CoarseColumn",
+    "Edge2CoarseFinite",
+    "Edge2CoarseGrowth",
+    "Edge2CoarseKernel",
+    "Edge2CoarseMarks",
+    "Edge2CoarseRow",
+    "Edge2CoarseSmall",
+    "Edge2CoarseSmooth",
+    "Edge2CoarseSmoothLaw"
+  ],
+  "keys": {
+    "Edge2CoarseCoins": "664a18e9d31c8f3a5630be572148e7ebb207b982aadd4ff6a1bf21da217ed2f8",
+    "Edge2CoarseColumn": "ae70d31964603d38a72a013dfe42e2b1971eacedd9ba049d61ffaf375dd5de71",
+    "Edge2CoarseFinite": "faba7d7aa37d9a00c6582b1b8ab201e8febd77197d5f6309be44e5419b31bef0",
+    "Edge2CoarseGrowth": "8cc656b619baf91bf26a2bc8b3169cf9cfaed11fe024346b65fb5abd6944bf86",
+    "Edge2CoarseKernel": "1e392f34162f68047b785fa1280ff3eb51fa99f55f1fc4fec4e4734246a7b7b5",
+    "Edge2CoarseMarks": "05389a58e47c0fd9e6c8bf3787231f17fc42f35b4819310d5a3825181b98b6c9",
+    "Edge2CoarseRow": "837669c33c5e19de286af38244e5a0b663c0d1207dac3c06276979802aee21c6",
+    "Edge2CoarseSmall": "703b5cc0ad1cc169c27c26c8e60835c86420232a324ceb06f3c3d0e19d1ea36b",
+    "Edge2CoarseSmooth": "013d388542673e910afbd032627eccfd2119e0fa32f7c5db02dc928388288bc2",
+    "Edge2CoarseSmoothLaw": "b3eb07b5e700ce0bafb19f4151496b200cddc72e20812d209b9a6ff70a8bfc55"
+  },
+  "log": "7a53cab100cee6c93084f85af2b28ce3ef63fc15b262e63fc0fbb7748b1a326f"
+}

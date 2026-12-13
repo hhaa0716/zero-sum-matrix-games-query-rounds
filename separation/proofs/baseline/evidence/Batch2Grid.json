@@ -1,0 +1,21 @@
+{
+  "source_sha256": "7a68c9e27af4ed010f44c32036d14a0ea804d236982f5e4c135adee1d33a4adb",
+  "imports": {
+    "Batch2Program": "8870330c360bfd6771617b34ec9dcea2424ad933f18bbf237646e04cac5c6eb5"
+  },
+  "object_sha256": "3feef0bc410f9e01f9578572984b02987673afc452b5cb8b4a08bbdd64104040",
+  "log_sha256": "1e2631111c27d19abcc4eb07f41c00c742801d6224af98cd79f3ed9b6545117d",
+  "axioms": {
+    "Batch2.Machine.result_grid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.approx": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Machine.execute_map": []
+  }
+}

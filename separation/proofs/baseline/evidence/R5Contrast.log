@@ -1,0 +1,3 @@
+'RoundBudget.weakTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.smallTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.strongRow' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,13 @@
+{
+  "source_sha256": "d87c574b7aeeea5d158c7e99c9c48abf186c3c4e522f3ebf2f20607cc1826be6",
+  "imports": {},
+  "object_sha256": "6febf483eb01275da162fab1416587a50c65e2fcb5b090c632eac9262ec00ffb",
+  "log_sha256": "52d2ebb4ae3fd1e1a5138f1d4efdd40d79edec7abbb2d4b7e0d0ef283bd312b2",
+  "axioms": {
+    "Batch2FP.homeo_unit_cube_of_convex_compact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

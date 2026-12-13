@@ -1,0 +1,20 @@
+{
+  "source_sha256": "7f28cd7f98d958718c224e9d49a96910d1334220da881bdc1c68c0510675aed3",
+  "imports": {
+    "Batch2Tests": "086cbce2629b5eaf0d8b442f7ed08b762db23a129d8f441dd34107295eece6ca"
+  },
+  "object_sha256": "246711c178aaf78cd0d99a08edf4e94ede5175f333b420859497399b347fe2ff",
+  "log_sha256": "bcb04f3a7c5fc45c2e9f3a84df4aa5b7cfc903ab1bc37352e4ac4555c463ea34",
+  "axioms": {
+    "Batch2.dyadic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.scale_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

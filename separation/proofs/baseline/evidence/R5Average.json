@@ -1,0 +1,25 @@
+{
+  "source_sha256": "f7c2b1a8c8ad26f34ad1d2dd02951ef8d3ce4633b1ef0fa1ebde5eab9f6654be",
+  "imports": {
+    "R5Hidden": "cbe9b5c6cc27890eddf99eff61ed8bd3a8caf99d26c229686ed58a0e30657306"
+  },
+  "object_sha256": "5cab45a2839b20e044ef33f18bd9c1deac4bbbf4b8f45f1ad2368067a2a60017",
+  "log_sha256": "f8f82fa4c729373b0c23e5883ae9bbc1343e5157fa47af02a97933295477fcf0",
+  "axioms": {
+    "RoundBudget.avg_digit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.avg_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.family_E": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

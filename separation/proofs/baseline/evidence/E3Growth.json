@@ -1,0 +1,18 @@
+{
+  "source_sha256": "924f0c23bcbaa20dfe5c89f180a48f1c03a57dcaa0bf2a737c325964f6553fc0",
+  "imports": {},
+  "object_sha256": "19b5ba43e84fbd847fc3dbd2745d2abe61615f4ce81a64d6abb674be8b1ff4b3",
+  "log_sha256": "bdd6b4485685a0c79ea993973f0796479271460e4f38910ea83b6b78454058ff",
+  "axioms": {
+    "RangeProof.floor_depth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RangeProof.large_cutoff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

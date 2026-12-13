@@ -1,0 +1,3 @@
+'Review.actual_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.common_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.lemma24_slots' depends on axioms: [propext, Classical.choice, Quot.sound]

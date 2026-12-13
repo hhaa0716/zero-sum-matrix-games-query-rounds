@@ -1,0 +1,35 @@
+{
+  "source_sha256": "bbeefa85dc387feb91bf5d52ef200b7d11e39722a1bf1fd2a8eafae243968e69",
+  "imports": {
+    "Curve": "12c7b82148cdc4d5e201cf455c4f3795fc4b010c7d0b14c25a930a60d04d7d8c"
+  },
+  "object_sha256": "1873754f264d3e0cf8734d24fe0f1938d9e43bd08f7e4defae91a9f3e5697e6d",
+  "log_sha256": "d7213382795ab2d8cd6ba99a8976dd51f5258ea603fdb24b9b41d3bdb7ead158",
+  "axioms": {
+    "Unified.theoremA": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.theoremB": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.theoremB_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.hardA": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.hardB": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

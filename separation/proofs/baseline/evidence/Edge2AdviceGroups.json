@@ -1,0 +1,21 @@
+{
+  "source_sha256": "c513e8f0a3c86b386b66a8df47b248d39301230de18f73a50b5a377f1dc48487",
+  "imports": {
+    "Edge2AdviceGeometry": "fa0f1f60995ac2dfe64cffb4b9825773941fa81b0cbe240d787b6201cef5c44a",
+    "Edge2SmoothLaw": "6697a99437f4d3af86e5af6683975caefc3bef5051cf125ef1f59cd3400d9f43"
+  },
+  "object_sha256": "2bc7a0116cc0a8d596dc96f287e18f34677e7bdd26412fee2607c8ce10c1d56b",
+  "log_sha256": "27925793d3ad69287f8caf50deafe0baf45ddf60c91d4257dc58cf07a1fde7ff",
+  "axioms": {
+    "Edge2.Advice.blockBad": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

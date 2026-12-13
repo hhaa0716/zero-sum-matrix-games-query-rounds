@@ -1,0 +1,1 @@
+'Edge2.Coarse.Stair.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]

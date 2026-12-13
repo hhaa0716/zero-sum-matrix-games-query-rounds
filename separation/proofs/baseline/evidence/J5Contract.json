@@ -1,0 +1,15 @@
+{
+  "source_sha256": "d3c6951232387873e9f6c066e0435032c2791ccd90d1bb9a18c9de02e09f7736",
+  "imports": {
+    "V2Tree": "7b9a07e23f76876b93ac7c5d37fe8c67ad3ff90c4ea9bf03548b0adff43cb24c"
+  },
+  "object_sha256": "835be3f8814115613201b4124be76e7eea92efb1617e8d8884e4d14b49fe16b7",
+  "log_sha256": "a206671d31396e1f1511e172b03078e5fa3dcf54ad60c1ee71d597dfaf4e0c28",
+  "axioms": {
+    "J5Hull.contract": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

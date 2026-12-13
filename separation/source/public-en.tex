@@ -1,0 +1,54 @@
+\subsection{The round lower bound with public information}\label{sec:public-rounds}
+
+We prove the last assertion of Theorem~\ref{thm:curve}. Keep the same
+$K$ and public classes as in Section~\ref{sec:advice}. Ignoring the
+advice gives the upper bound. For the converse put $\sigma=Ks$.
+If $\sigma>1/8$, the claimed expression is bounded by $8K$, and
+Section~\ref{sec:advice} rules out zero queries. Otherwise take $h,L$
+from Appendix~\ref{app:curve-lower} at accuracy $\sigma$ and exponent
+$a$. Write $P=hL+1$ and $\delta=1/(2hP)>\sigma$. Let $A$ be its
+\emph{strong} rational instance and set
+\[
+ G=\bigl((3/2+\delta)\mathbf1\mathbf1^\top-A^\top\bigr)/K .
+\]
+The entries lie in $[0,1]$ and $\val(G)=(3/2+\delta-\val(A))/K\le1/K$.
+Apply the binary expansion of Appendix~\ref{app:curve-lower} with
+denominator $d=2hPK$. Repeat its columns in all $K$ classes and
+add the public indicators. Splitting a minimizing mixture equally
+across classes establishes value $1/K$. For base dimension $Pm^L$ take
+$m$ maximal with $(K+1)dPm^L\le n$, then pad as in
+Section~\ref{sec:advice}. This leaves room for the extra rows.
+
+\paragraph{Decoding forces mass on a hidden row.}
+Merge the copies in a successful output and project the binary blocks
+to obtain $x$ on the rows of $A$. Against a uniform lift of each row of
+$G$, the payoff is at most $1/K+s$. Hence
+$x^\top A\ge(1/2+\delta-Ks)\mathbf1^\top$. The uniform mixture of
+terminal columns in $A$ pays $1/2+x(z_h)/(2h)$ against $x$, so
+$x(z_h)\ge\gamma$ where $\gamma=2h(\delta-Ks)>0$.
+
+\paragraph{Simulation.}
+Given worst-input expected budget $Q$, cache repeats and abort before
+a batch would exceed $B=\lceil12Q\rceil$ distinct addresses in total.
+Fix the tape. On a history with no promised completion, stop with a
+fixed output. Pad all stops to $hL$ rounds by empty batches.
+Each binary address needs at most one rational entry.
+Count disagreements at that level even if the bit masks them.
+In $hL$ rounds the simulator of Appendix~\ref{app:curve-lower}
+disagrees with probability at most $B/m^{L+1}$. The terminal position
+is uniform and independent of the simulated output, which gives mass
+at least $\gamma$ to at most $1/\gamma$ positions. Averaging over tapes
+without conditioning on agreement gives
+\[
+ \frac{7}{12}\le\frac{B}{m^{L+1}}+\frac{1}{\gamma m^L}.
+\]
+On each hard input, success with original cost at most $B$ has probability
+at least $7/12$ by Markov's inequality (immediate if $Q=0$). Since $n=\Theta_{h,L,K}(m^L)$,
+we get $Q=\Omega_{h,L,s,K}(n^{1+1/L})$ for large $n$.
+As $1/L>a$, the given budget exponent therefore requires more than
+$hL$ rounds. The parameters in that appendix satisfy
+\[
+ hL\ge\frac{1}{24\sqrt{\sigma\max\{\sigma,a\}}}
+     \ge\frac{1}{24K\sqrt{s\max\{s,a\}}}.
+\]
+This proves the assertion.

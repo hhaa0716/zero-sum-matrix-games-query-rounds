@@ -1,0 +1,15 @@
+{
+  "source_sha256": "fe59212610ae68717e9d12d9f1e12425d86b5447036e5aed25e11d036a8d250a",
+  "imports": {
+    "Q5Pilot": "890456ee4ac028ed31a29df9bc3f6e4ff94bd42e26a3f55834a6b362e3a1d0b5"
+  },
+  "object_sha256": "4bb2f2959ed004cc1397e2d77c92e9f236409ef585f527111cb3bd730e183743",
+  "log_sha256": "50eba60434a52d1cedd66394d79a50fc0dcc0efa71e19b06a8d9be4a171fb32e",
+  "axioms": {
+    "Review.Tuning.move": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

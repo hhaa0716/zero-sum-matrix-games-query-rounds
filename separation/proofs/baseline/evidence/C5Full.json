@@ -1,0 +1,30 @@
+{
+  "source_sha256": "46a936e436db700c5e202c537e00e58bff4e339eb67965baaf7116cfdb5928b5",
+  "imports": {
+    "C5Stop": "f0048704096344c78d6e76472173030d78a0895147fc8ffd92e73455a0b04b27"
+  },
+  "object_sha256": "de474ccf91b0684a1d3b2744f4ca40aeb45d569445de3394176e149b53ea33de",
+  "log_sha256": "fa73a560ecc3636dc5910246db7563424b328b8a5b71fb2e614d092bbe85fda6",
+  "axioms": {
+    "Complexity.complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.standard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.opt_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.opt_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+'RoundBudget.threshold_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.converseC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.theoremC_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

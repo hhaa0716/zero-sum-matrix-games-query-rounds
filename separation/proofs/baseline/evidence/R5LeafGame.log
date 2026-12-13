@@ -1,0 +1,3 @@
+'RoundBudget.leafStrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.tapeBound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,20 @@
+{
+  "source_sha256": "b358bd64fb8681f335d409e4f13324e627c172db7e851073b7ced594b0e043c1",
+  "imports": {
+    "GridFirst": "cc97888dc07cc627fd5eec75390e910ba0b773432f97d86c23ba11cdd1bf398d"
+  },
+  "object_sha256": "12c7b82148cdc4d5e201cf455c4f3795fc4b010c7d0b14c25a930a60d04d7d8c",
+  "log_sha256": "a8cb7b30e17205ac310db3f4d7a4c91318916a1b778c920ebb997ecf59ad1b55",
+  "axioms": {
+    "Unified.curve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

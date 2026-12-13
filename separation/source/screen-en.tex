@@ -1,0 +1,187 @@
+\section{Simultaneous screening with shared samples}\label{sec:screen}
+
+\begin{theorem}\label{thm:screen}
+Fix $0<\alpha<1/2$. For $n^{-\alpha}\le s<1$, the joint task can be
+solved with $O_\alpha(n s^{-2}\log W)$ queries in $O(1/s)$ batches.
+For $n^{-1/2}<s<n^{-\alpha}$ the corresponding bounds are
+$O(nT^2\log(2n))$ and $O(T)$. The costs hold on every path, and on
+each fixed input the success probability is $1-o(1)$.
+\end{theorem}
+
+A union bound over labels would introduce a $\log n$ in the sample
+size. Instead, charge false admissions against all labels but missed
+gains only against labels whose cumulative gain is already large.
+We first show how to make this second set small simultaneously for
+every prefix.
+
+For $n^{-\alpha}\le s<1$ let $\nu=(1/2-\alpha)/2$ and set
+\[
+ N=\lfloor n/\log(2n)\rfloor,\qquad
+ H_*=\min\{W^8,n^{1-\nu}\},\qquad
+ M=\lceil n/\log^2 n\rceil .
+\]
+Fix a designated set $\mathcal D$ of row and column labels and an
+initial set $S_0$ with $|S_0|\le2\lceil n^{1-\nu}\rceil$, possibly
+empty. Both may come from an earlier transcript. Before the first stage,
+augment $S_0$ by the first label on each side and $M$ fresh independent
+uniform draws from the $2n$ labels, merging duplicates. Write $U_0$
+for the result. This initialization costs no queries. It is specific to
+the next lemma and is included in its capacity bound.
+
+Use the stage procedure of Section~\ref{sec:engine} on
+$B=\lfloor TA\rfloor/T$. After each stage and the designated screen,
+a second rule may use the available history, its own state and queries,
+and fresh randomness to add labels or stop. As in Section~\ref{sec:engine},
+the rule has an independent finite tape and a batch cap per stage. It cannot use future coins
+or remove labels. Charge its costs separately. Check both caps after
+all proposals, even in the last stage.
+
+\begin{lemma}\label{lem:designated}
+The same family of stage distributions works for all $\mathcal D,S_0$
+and second rules. With the augmented initialization $U_0$, the
+designated screen adds one batch per stage and at most
+$257|\mathcal D|T^2\log W$ queries in total. For every such
+second rule and every input, with probability $1-o(1)$ every completed
+prefix has the following properties. Each designated label has total gain
+less than $8$ on $A$. If $P$ is the set of distinct labels proposed by
+this screen so far, including at overflow, then
+\[
+                    |U_0|+|P|\le32N/\log n=o(N).
+\]
+\end{lemma}
+
+\begin{proof}
+\paragraph{Covering the exceptional labels.}
+In this proof gains refer to $B$ unless specified otherwise.
+For any hypothetical prefix, collect all labels with gain sum above
+$1/4$ on some interval. The probability that the $M$ draws miss one
+of these sets of size greater than $H_*$ is at most
+\[
+ (T+1)\exp\!\left(2TK\log n-MH_* /(2n)\right)\le1/n
+\]
+for large $n$. Indeed $TK\log n=O(W^2)$, and both $W^8/\log^2 n$
+and $n^{1-\nu}/\log^2 n$ dominate $W^2$ since $1-\nu>2\alpha$.
+Each initial label has interval sums at most $1/8$ on successful
+stages by the bound on $D_i$ in Section~\ref{sec:engine}. Hence, up to
+the first stage failure, at most $H_*$ labels have such an interval
+whenever the initial coverage holds.
+
+\paragraph{One common list.}
+After the stage plan has run, draw $m=\lceil256T\log W\rceil$
+positions independently and uniformly with replacement from its $K$
+plays. Use this same list for every designated row and column. Replace
+the opponent expectation in each gain $g_i$ by the sample mean and
+retain the stage benchmark to get $\widehat g_i$. Each position costs
+at most $|\mathcal D|$ reads in the common batch, giving the stated
+bound. For each designated label start $r_i,u_i,z_i$ at zero. Until
+$r_i$ first exceeds one, update
+\[
+ r_i'=(r_i+\widehat g_i)_+,\qquad
+ u_i'=(u_i+g_i)_+ .
+\]
+Count that first crossing as a proposal even for an already retained
+label, then freeze both variables. Always update $z_i'=z_i+g_i$. Only $r_i$
+is used by the algorithm. Each $u_i$ is an interval sum, possibly
+empty, and $z_i$ is the prefix sum.
+
+\paragraph{Two exponential potentials.}
+Let $\lambda=32\log W$ and $\gamma=\lambda^2/(8m)$. For a single
+label omit subscripts and write
+\[
+ U=e^{\lambda(r-u)},\qquad
+ V=\ind_{\{z>2,\ r\le1\}}e^{\lambda(z-r-2)} .
+\]
+Fix the input and condition on the history through the current stage
+plan, before the fresh list. For a valid stage, Hoeffding's lemma gives
+$\E e^{\pm\lambda(\widehat g-g)}\le e^\gamma$. Consequently
+\[
+ \E U'\le e^\gamma(U+1),\qquad
+ \E V'\le e^\gamma(V+\ind_{\{z>1\}}).
+\]
+Indeed, before freezing, either $r'=0$ or
+$r'-u'\le r-u+\widehat g-g$. For $V'>0$ we must have $z>1$
+because $g\le1$. Also $z'-r'\le z-r+g-\widehat g$. If $z\le2$,
+the old exponential factor is at most one since $r\ge0$.
+After freezing the bounds are immediate.
+
+At the end of stage $t$ set
+\[
+ \Phi_t=\frac{e^{-t\gamma}}{W^4}
+ \left(\frac1n\sum_{i\in\mathcal D} U_i+
+       \frac1{H_*}\sum_{i\in\mathcal D} V_i\right).
+\]
+Initially $\Phi_0\le2/W^4$. On a covered, valid history, at most
+$H_*$ labels had $z_i>1$ before this stage. Since $|\mathcal D|\le2n$,
+the expected increase in $\Phi$ is at most $3/W^4$. Only linearity of
+expectation is used across labels.
+
+For clarity, stop the analysis at the first failure of coverage or a
+stage certificate, or when $\Phi_t\ge1$. Charge one then, and otherwise
+$\min\{1,L(w(t))+\Phi_t\}$, freezing the charge if play stops.
+If the previous charge was one it cannot increase. Otherwise
+first average over the list for each valid stage plan, then over the
+plan. Invalid stages already incur unit stage loss. The bound on the
+increase holds for every external update after the list. Thus the
+probability of a failure or threshold crossing is at most
+\[
+ \frac1n+\frac{2n}{n^4}+\frac2{W^4}
+ +T\left(\frac{3K}{n^2}+\frac1n+\frac3{W^4}\right)=o(1).
+\]
+
+\paragraph{Implementing the second rule.}
+A finite tape suffices for the plans of Section~\ref{sec:engine}.
+At each time only finitely many chooser inputs are reachable: the grid,
+sets of labels and support of each earlier choice are finite. Presample a
+ticket for each such input on a fresh tape block. Use only the current
+ticket and an independent list. Round stage replies as they arrive. Include
+raw paired payoffs in the sample batch, charging at most $K$ additional
+reads to the stage.
+
+Fix the external tape. Given the visible history, private state and
+current observation, the second rule is a bounded tree of batches.
+The rule sees its own history, the played pairs with raw payoffs and the
+retained sets just before and after designated admissions. The sample
+list, internal reads and cache hits stay private. Branch only on replies
+to the requested addresses. In particular, filling unread entries with
+zeros gives the same next request by causality. Merge both proposals and
+check both caps even on a stopping step.
+
+Now fix the input for analysis. The tree then determines an update for
+the prefix recursion. Induction over stages, averaging each current
+ticket and list independently of the remaining tape, identifies the
+probability of any bad prefix with the recursive risk. Average last
+over the external tape. No event common to all rules is needed.
+The tree for the entire run reproduces the concatenated batch records.
+See \texttt{PaperExternal} for the risk identity and
+\texttt{PaperExternalPublic} for the visible history and query count.
+
+\paragraph{Reading off the guarantees.}
+On the remaining paths $e^{t\gamma}\le W$ gives
+$\sum U_i<nW^5$ and $\sum V_i<H_*W^5\le W^{13}$ at every prefix.
+A proposed label with $u_i\le1/4$ contributes at least $W^7$ to
+the first sum. At most $H_*$ labels have $u_i>1/4$. Consequently
+\[
+ |U_0|+|P|\le2\lceil n^{1-\nu}\rceil+M+2+H_*+n/W^2
+ \le32N/\log n
+\]
+for large $n$. A label with $r_i\le1$ and $z_i>4$ would contribute
+more than $W^{13}$ to the second sum. Thus its prefix sum is at most
+four before proposal, at most five on the proposing step, and at most
+$5+1/8<6$ thereafter by the interval bound. Each stage gain on $A$
+differs by at most $1/T$ from its counterpart on $B$. Every prefix sum
+on $A$ is therefore less than $8$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:screen}]
+Take $S_0=\varnothing$, designate all labels and use no second rule.
+With probability $1-o(1)$ there is no overflow or stage failure.
+On $B$ the preceding proof bounds all gain sums by six. Output the
+averaged strategies and the mean benchmark on $B$. Passing to $A$
+changes each expected payoff and the value by at most $1/T$.
+Thus the gap is at most $14/T$ and the value error at most $7/T$.
+More generally, at grid spacing $1/J\le s/4$ the same decoding
+gives bounds $12/T+2/J\le s$ and $6/T+1/J\le s/2$, respectively.
+The stage cost is $O(nT^2)$ and screening costs $O(nT^2\log W)$.
+The second range follows from the full-set case of Section~\ref{sec:engine}.
+\end{proof}
+

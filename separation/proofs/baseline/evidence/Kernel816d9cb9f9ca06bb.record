@@ -1,0 +1,13 @@
+{
+  "group": [
+    "Edge2StairPlan",
+    "Edge2StairRow",
+    "Edge2StairTerminal"
+  ],
+  "keys": {
+    "Edge2StairPlan": "95543680fb3ea6f10c09816eda835746412be289afe325c971ec3d60b239f01c",
+    "Edge2StairRow": "a924516cfabece900a930899748deecd70a55579201499d99bdaf20599f887d0",
+    "Edge2StairTerminal": "c942fb34327041aedcb44cd08ed90bec5cd41954dc1d3c2b86d68395c8f5301e"
+  },
+  "log": "3625d6b48e61f765704e2a8aed6fc75530877eaed35d1bf4a9db269e3e30f686"
+}

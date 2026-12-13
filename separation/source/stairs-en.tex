@@ -1,0 +1,257 @@
+\Needspace{14\baselineskip}
+
+\section{A staircase in the cost of a coarse strategy}\label{sec:stairs}
+
+At a coarse tolerance it suffices to protect each pure action in one of
+several equally weighted pieces of the output. The pieces can be sampled at
+successively higher precision because each new piece needs to protect fewer
+actions. On each open interval the converse forces the same number of
+disjoint sets to carry substantial probability mass. At the boundary
+a single heavy column plays a separate role.
+
+Write $\ell_j=\log^{(j)} n$, with $\ell_1=\log n$ and
+$\ell_{j+1}=\log\ell_j$. All depths here are fixed before $n$ grows.
+
+\begin{theorem}\label{thm:stairs}
+Fix $0<s<1$ and set $L=\lfloor 1/(1-s)\rfloor$. For binary games, finding
+strategies of gap at most $s$ requires worst-input expected cost
+$\Omega_s(n\ell_{L+1})$, with no round limit. On rational games in $[0,1]$,
+the joint task attains the upper bounds on every path in $O_s(1)$ rounds.
+\[
+\begin{array}{@{}lll@{}}\toprule
+\text{Tolerance} & \text{Lower bound} & \text{Upper bound}\\ \midrule
+1-1/L<s<1-1/(L+1) & \Omega_s(n\ell_{L+1}) & O_s(n\ell_{L+1})\\
+s=1-1/L,\quad L\ge2 & \Omega_s(n\ell_{L+1}) & O_s(n\ell_L)\\ \bottomrule
+\end{array}
+\]
+In particular, the cost is superlinear for every fixed $0<s<1$. The two
+bounds at the displayed boundary points do not match.
+Proposition~\ref{prop:boundary} below improves the boundary lower bound.
+\end{theorem}
+
+\subsection{Protecting a shrinking set of actions}
+Fix a positive integer $r$ with $s>1-1/r$. Set
+\[
+ \delta=\min\{1/8,(rs-r+1)/12\},\qquad \rho=1/[8(2r+1)].
+\]
+Choose an integer $J>0$ with $(r-1+6\delta)/r+2/J\le s$.
+Round entries down to multiples of $1/J$ as we read them, and write
+$B$ for the resulting game. Every call to Lemma~\ref{lem:hybrid} uses
+precision $\delta$, depth $r+1$ and failure probability $\rho$.
+The first, with empty designated sets, returns $z,x,y$. On success
+$|z-\val(B)|\le\delta$ and, with at most $n^{0.8}$ exceptions per side,
+\[
+ (By)_i\le z+\delta,\qquad (x^\top B)_j\ge z-\delta.
+\]
+
+\paragraph{Protect the rows.}
+Initially all rows are unresolved. For $j=r+1,r,\ldots,3$, draw
+$m_j=\lceil3\ell_j/(2\delta)^2\rceil$ fresh samples from $y$.
+Keep the empirical mixture as one piece of the output. In one batch
+test each unresolved row against this mixture, resolving it if its
+payoff is at most $z+3\delta$. Abort with a default output if more
+than $n/\ell_{j-1}^2$ rows remain unresolved.
+
+Conditional on a successful first call and the history so far, a
+nonexceptional row stays unresolved with probability at most
+$\exp(-m_j(2\delta)^2)\le\ell_{j-1}^{-3}$ by Hoeffding's inequality.
+The expected number left is at most
+$n^{0.8}+n\ell_{j-1}^{-3}\le\rho n/\ell_{j-1}^2$ for large $n$.
+Thus the abort probability at this step is at most $\rho$ by Markov's
+inequality. No independence across rows is needed. The first sampling
+batch costs at most $nm_{r+1}$ and each later one at most $nm_j/\ell_j^2$.
+
+For the last piece, call Lemma~\ref{lem:hybrid} afresh with the remaining
+index set designated on both sides. For a fixed input, condition on the
+history selecting this set. Fresh coins give the same failure bound
+$\rho$ for each admissible choice. Its size is at most $n/\ell_2^2$
+when $r>1$. For $r=1$, including the boundary $L=2$,
+there are no sampling steps and depth two permits all indices. On success the new estimate differs from $z$ by at most
+$2\delta$, so the returned column mixture holds the remaining rows to
+$z+3\delta$.
+
+\paragraph{Protect the columns and combine.}
+Repeat for columns, sampling from $x$ and resolving at payoff at least
+$z-3\delta$. This is the row test on the complemented transpose, with
+benchmark $1-z$. Average the $r$ pieces on each side. Each action is
+protected in at least one piece. Using the trivial payoff range in the
+other $r-1$ pieces bounds all column payoffs below and all row payoffs
+above by the respective endpoints of
+\[
+ \left[\frac{z-3\delta}{r},\,\frac{r-1+z+3\delta}{r}\right].
+\]
+Expand both ends by $1/J$ to cover the original game. The resulting
+interval contains its value and has width at most $s$. Return its
+midpoint and the two averages. The three calls and $2(r-1)$ sampling steps
+give total failure probability at most $(2r+1)\rho=1/8$. The pathwise query bound is $O_s(n\ell_{r+1})$ for
+$r=L$ on the open intervals and $r=L-1$ at the boundary points.
+
+\subsection{A lower bound by disjoint sets of columns}
+Put $m=L+1$. Since $m(1-s)>1$, we can choose fixed $p,\varepsilon>0$,
+$p<q<1$ and $a>0$ satisfying
+\[
+ u=p+\varepsilon+s,\qquad (m-1)a>u,\qquad q(1-a)>u.
+\]
+Indeed choose $u<(m-1)/m$, then $u/(m-1)<a<1-u$, then $q$ close to one.
+Let $k=\sqrt{\log n}$ and $\pi=k/n$. Independently mark each row with
+probability $\pi$. Given the marks, draw all entries independently, with
+law $\Bern(q)$ in marked rows and $\Bern(p)$ in the others. The matrix is
+drawn only once. Write $\lambda=(1-q)/(1-p)$ and
+\[
+ d_j=\lfloor c\ell_j\rfloor\quad(2\le j\le m),\qquad
+ c\big(2\log(1/p)+\log(1/\lambda)\big)<1/4,\qquad c>0.
+\]
+For every $j$ in this range, $\sum_{h=j}^m d_h\le 2d_j$ for large $n$.
+
+Two simultaneous properties hold with probability $1-o(1)$.
+First, $\val(A)\le p+\varepsilon$. With high probability there are at
+most $2k$ marked rows, and at least $\sqrt n$ columns are zero on all
+of them, since each independently qualifies given the marks with
+probability at least $(1-q)^{2k}=n^{-o(1)}$. Uniform play on the qualifying
+columns proves the claim by Hoeffding's inequality for the unmarked rows.
+Second, for each $2\le j\le m$ every set of at most $2d_j$ columns has at
+least $np^{2d_j}/2$ rows equal to one on that entire set. For each fixed
+set a Chernoff bound gives failure probability at most
+$\exp(-np^{2d_j}/8)$, by row independence. A union bound over at most
+$m(2d_2+1)n^{2d_2}$ choices suffices.
+
+On these two properties, success implies
+\[
+ \max_i(Ay)_i\le u,\qquad y(S)\le u\quad\text{for all } |S|\le2d_2.
+\]
+The first inequality uses $\min_j(x^\top A)_j\le\val(A)$. The second
+follows by testing a row equal to one throughout $S$.
+
+\paragraph{A transcript test.}
+Fix the private tape and a terminal transcript of cost at most $nd_m/4$.
+Let $Q_i$ be the set of columns read in row $i$, and let $Z_i\subseteq Q_i$
+be the columns where the observed bit is zero. Starting with $S=\varnothing$,
+run the following test for $j=m,m-1,\ldots,2$ on the transcript and its
+output $y$. A row is eligible when
+\[
+ |Q_i|\le d_j,\qquad Z_i\cap S=\varnothing .
+\]
+If some eligible row has $y(Z_i)\ge a$, choose the first such row and
+adjoin $Z_i$ to $S$. If none exists, stop at this level. Each addition
+brings disjoint mass at least $a$. Completion would give
+$y(S)\ge(m-1)a>u$ on at most $2d_2$ columns, which is incompatible with
+success on the two properties.
+
+At the first level at least $3n/4$ rows are eligible. At a subsequent
+level $j$, the previous set has size at most $2d_{j+1}$. Every row truly
+equal to one throughout this set has $Z_i\cap S=\varnothing$. At most
+$nd_m/(4d_j)$ rows have more than $d_j$ reads. On the simultaneous
+properties the eligible count is therefore at least
+\[
+ \tfrac12 n p^{2d_{j+1}}-nd_m/(4d_j)
+ \ \ge\ \tfrac14 n p^{2d_{j+1}}\ \ge\ \tfrac14 n p^{2d_2}.
+\]
+Here $p^{2d_{j+1}}\ge\ell_j^{-2c\log(1/p)}$ and
+$d_m/d_j=O(\ell_{j+1}/\ell_j)$. A transcript stopping with fewer than
+$np^{2d_2}/4$ eligible rows is thus incompatible with the properties.
+
+\paragraph{The posterior at a stopped test.}
+Condition only on the tape and transcript, without conditioning on the
+two simultaneous properties. The test, its stopping level and the eligible
+set are determined. Since the transcript restricts exactly the read bits,
+the posterior factors over rows. An eligible row has likelihood ratio of
+marked to ordinary at least $\lambda^{d_2}$. The posterior
+$\pi R/(1-\pi+\pi R)$ increases with the likelihood ratio $R$, so it
+is at least $\pi\lambda^{d_2}$. Conditional on being marked,
+its expected payoff is at least $q(1-y(Z_i))>q(1-a)$, since entries in
+$Q_i\setminus Z_i$ contribute one and unread bits have mean $q$. Its conditional probability
+of exceeding $u$ is at least $q(1-a)-u>0$. With at least $np^{2d_2}/4$
+eligible rows, the probability that none violates is bounded by
+\[
+ \exp\!\left(-\tfrac14 [q(1-a)-u]\,k p^{2d_2}\lambda^{d_2}\right)=o(1).
+\]
+The exponent diverges in magnitude by the choice of $c$. Including
+the chance that either global property fails gives, for each tape,
+\[
+ \Pr\bigl(\max_i(Ay)_i\le u,\ \text{cost}\le nd_m/4\bigr)=o(1).
+\]
+This is the test used in Section~\ref{sec:advice}. On the value event
+even the one-sided guarantee $\max_i(Ay)_i\le\val(A)+s$ implies the
+test's payoff condition. Integrating over tapes, per-input success
+therefore forces $\Pr(\text{cost}>nd_m/4)\ge2/3-o(1)$, giving
+worst-input expected cost $\Omega_s(nd_m)$.
+
+\subsection{An additional obstruction at the boundary}
+At $s=1-1/L$ the preceding argument with just $L-1$ additions would
+run out of slack. A preliminary test instead forces a single column to
+carry enough mass to offset that deficit. This time the two row biases
+must vary with the dimension.
+
+\begin{proposition}\label{prop:boundary}
+Fix an integer $L\ge2$ and let $s=1-1/L$. On binary games, even with
+unrestricted adaptivity, the worst-input expected query cost of returning
+strategies of gap at most $s$ is at least
+\[
+ \Omega_L\!\left(n\sqrt{\frac{\ell_L}{\ell_{L+1}}}\right).
+\]
+\end{proposition}
+
+\begin{proof}
+Use the same independent row types with $k=\sqrt{\log n}$ and $\pi=k/n$.
+Set
+\[
+ p=\sqrt{\ell_{L+1}/\ell_L},\qquad q=1-p,\qquad
+ u=s+2p,\qquad a=1/L-4p .
+\]
+For large $n$, $p\to0$, $a\ge1/(2L)$ and
+$q(1-a)-u=p(2-s-4p)\ge p/2$. Put $c=1/32$,
+$c_0=1/(10^4L^2)$ and choose
+\[
+ d_0=\lceil 2c_0/p\rceil,\qquad
+ d_j=\left\lfloor\frac{c\ell_j}{\log(1/p)}\right\rfloor
+ \quad(2\le j\le L).
+\]
+Since $\log(1/p)=(\ell_{L+1}-\ell_{L+2})/2$,
+$d_L\sim 2c/p^2$, so $d_0\le d_L$ eventually.
+Also $1+\sum_{h=j}^L d_h\le 2d_j$ for $2\le j\le L$.
+
+With probability $1-o(1)$ we have $\val(A)\le2p$. Indeed, among
+at most $2k$ marked rows the probability that a column is all zero
+is at least $p^{2k}=n^{-o(1)}$. With high probability at least $\sqrt n$
+columns qualify, and $n\exp(-2p^2\sqrt n)=o(1)$ controls the unmarked
+rows. With probability $1-o(1)$ every column has at least $np/2$
+ones and every set of at most $2d_j$ columns has at least
+$np^{2d_j}/2$ common ones for each $2\le j\le L$. The same Chernoff
+and union bounds apply since $p^{2d_2}\ge(\log n)^{-2c}$.
+Success on these events implies $\max_i(Ay)_i\le u$ and
+$y(S)\le u$ for every $|S|\le 2d_2$.
+
+Consider transcripts costing at most $c_0n/p$. First inspect the at
+least $n/2$ rows with $|Q_i|\le d_0$. If none has $y(Z_i)\ge a$,
+stop. Otherwise a heaviest column $j_*$ of $y$ has
+\[
+ y_{j_*}\ge a/d_0\ge p/(6Lc_0)>6Lp
+\]
+because $d_0\le3c_0/p$ eventually. Initialize $S=\{j_*\}$, without
+adding the preliminary row's zero set to $S$. Run the transcript test above
+for $j=L,L-1,\ldots,2$. Completion is impossible on successful good
+inputs since $|S|\le2d_2$ and
+\[
+ y(S)>6Lp+(L-1)(1/L-4p)>u .
+\]
+At level $L$ there are at least $np/2-c_0n/(pd_L)\ge np/4$
+eligible rows on the good events, by $d_L\ge c/p^2$ and $c_0<c/4$.
+At each later level $j$ there are at least
+$np^{2d_{j+1}}/2-c_0n/(pd_j)\ge np^{2d_{j+1}}/4$.
+Indeed, $1/p=O(d_{j+1})$, $d_{j+1}/d_j=O(\ell_{j+1}/\ell_j)$
+and $p^{2d_{j+1}}\ge\ell_j^{-2c}$.
+
+Any stop compatible with these events, including a preliminary stop,
+has at least $np^{2d_2}/4$ eligible rows with $y(Z_i)<a$ and
+$|Q_i|\le d_2$. Eligibility is determined by the transcript and output. Conditional
+only on the transcript and tape, these rows' posterior marking probabilities are at least $\pi p^{d_2}$ since
+$(1-q)/(1-p)\ge p$. Given marking, each violates the payoff bound
+with probability at least $p/2$. Thus the probability that all pass
+is at most $\exp(-kp^{3d_2+1}/8)=o(1)$, since
+\[
+ k p^{3d_2+1}\ge(\log n)^{1/2-3c}p\longrightarrow\infty .
+\]
+As before, even one-sided success requires $\max_i(Ay)_i\le u$
+on the value event. Averaging forces expected cost $\Omega_L(n/p)$
+on some input. The constants and dimension cutoff may depend on $L$.
+\end{proof}

@@ -1,0 +1,2 @@
+'Review.Engine.Paired.Controller.compute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Engine.Paired.Controller.realize' depends on axioms: [propext, Classical.choice, Quot.sound]

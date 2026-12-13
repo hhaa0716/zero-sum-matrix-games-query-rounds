@@ -1,0 +1,3 @@
+'PublicRounds.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicRounds.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicRounds.arrange_any' depends on axioms: [propext, Classical.choice, Quot.sound]

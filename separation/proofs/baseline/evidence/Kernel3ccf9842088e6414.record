@@ -1,0 +1,27 @@
+{
+  "group": [
+    "Q5Queue",
+    "Q5Regret",
+    "Q5Resolve",
+    "Q5Sixteen",
+    "Q5Table",
+    "Q5Timing",
+    "Q5Wait",
+    "R5Blind",
+    "R5Cell",
+    "R5Count"
+  ],
+  "keys": {
+    "Q5Queue": "af957005d44282396b99f4bf17e0f716e80236ef1d7eb97ee178a31501cc8b59",
+    "Q5Regret": "b4a51bb4b801419b2bd15ded7094a004a3483bf464b22b0c87cb9ec791c583c5",
+    "Q5Resolve": "200ebba6386f10d77f5b6bd237cad5e6a9a65a06e3ebdd2e474686291ddc17ce",
+    "Q5Sixteen": "c37da57d73b3717753ad4488fc88ee5f520d1364c94b57d81dc685dc324fc1e5",
+    "Q5Table": "8d68fbc5c308a93368fdd8b2840f096be4aac57e0fa58a1131bd9034c9d8de3b",
+    "Q5Timing": "794972b05f2448a86b9f42346bc0f957e16c6c39e4aa26896273d5c070146069",
+    "Q5Wait": "8f3cb5ded1dc1b527bbf5dbb44ff459d4d90eb852596dc7bb34a0f51c970a5b4",
+    "R5Blind": "effabc2201b0006070045d8e6c57c9ecb506d7a65d0fbe886df29bc6979bc272",
+    "R5Cell": "c76d331372b39c715677aeb845a1742afb2ab30540db546b04e409b6cc815403",
+    "R5Count": "aae836ccfa073d39f0dea474d5c975630640374b1b52759e117f0ad88053e3fa"
+  },
+  "log": "95ae3f78c4e56106a4c9573af7f0322d2101667191172c0377be0086a1cd4cb6"
+}

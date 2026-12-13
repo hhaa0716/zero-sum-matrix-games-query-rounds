@@ -1,0 +1,26 @@
+{
+  "source_sha256": "f7798a800cffd1eebd6299828a5f39bf6a0f8990de08cc9777da80a386c4ab0c",
+  "imports": {
+    "Mixture": "1647cb8cdbdf509d12dc6e06d2a4a2bb37a7d96079f99ac2b9646490327576c8",
+    "Records": "3120b7770831f4a8476f51bce7d80e8e07e8dd1190ebb7fc9031f33f31b2b8aa"
+  },
+  "object_sha256": "3c42936383895fde46f799aac54797e45e6e6edf2ae4fd03086f294a8439ad34",
+  "log_sha256": "ba5cd8f39d7518584fd24270ce0d1283ac01c063bcb603785867bcf5baee37d0",
+  "axioms": {
+    "Posterior.Records.likelihood": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.Records.integrated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.Records.oneRow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

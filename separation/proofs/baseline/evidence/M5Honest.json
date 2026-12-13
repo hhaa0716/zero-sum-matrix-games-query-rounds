@@ -1,0 +1,15 @@
+{
+  "source_sha256": "8a800aae924134be894cacf2583841f8cbf45df22f51d12f961cf4e322a04b87",
+  "imports": {
+    "M5FirstStop": "65ead0aa2a5c5c18f241b6122fcbf7199501acc8561da9f61fac6646bf7f5545"
+  },
+  "object_sha256": "825060af77604dd73bc9f4d470c823f6ce9e5aa252a5929685ad0ee3bbe03b28",
+  "log_sha256": "3574d16f163eda7725dfcc6de8603afed43746189506d69478c9abb486ac1ac6",
+  "axioms": {
+    "Review.Manuscript.sandwich": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

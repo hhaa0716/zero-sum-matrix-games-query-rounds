@@ -1,0 +1,4 @@
+'Batch2.flag_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.Plan.cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.posterior_table' depends on axioms: [propext, Classical.choice, Quot.sound]

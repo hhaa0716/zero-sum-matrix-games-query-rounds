@@ -1,0 +1,16 @@
+{
+  "source_sha256": "a612aaf54245e2c52e375fdb84cf3261931bd63d94347297cd95a11d38edcb7f",
+  "imports": {
+    "M5Move": "9e4edd9db83278cfa05fca9c4cc8a269dc03060e22180db6aca8f550058f2d3b",
+    "W4Lottery": "e901584ddd42e30f6818a86da2717e8e991b6670254283322418456823e73809"
+  },
+  "object_sha256": "98dd692b59f1fc69cda45e61c7e4d6dcad6a84c216bf6d555c6c50f0c73d0353",
+  "log_sha256": "d7e086afca51fad598c93af160a06b7731c7fd7cf10ff6147fedfb896985e6bf",
+  "axioms": {
+    "Review.Engine.proposal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

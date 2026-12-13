@@ -1,0 +1,21 @@
+{
+  "source_sha256": "88fcb742884f8bc12e1072c02242f5690b8a6af0d43fdf8956b64f1358069ce3",
+  "imports": {
+    "Edge2StairRates": "b014bf49d4178165a466676a952fef8c401d6c326df3823a1ad467341a1105dc",
+    "M5Pair": "b669f0409496342d6d069fb5293ae1fda2370b45f610b4df98249cbfa7c7e9e6"
+  },
+  "object_sha256": "9c8eae0ea931a1cfa5864882fce0c8834003a66c194555c7075e4e78b180778a",
+  "log_sha256": "4c1fe6da8bb92ad99f0042bfe8fa6ab0fe3f22143553dc9721b7fec9901a1a7a",
+  "axioms": {
+    "Review.Stair.openCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Stair.stepPoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "source_sha256": "e95ad412dd160f60c99cc93d0ed0ac7fae8d6ec713d2eb8bfa734f5f4fe37b37",
+  "imports": {
+    "J5Test": "cc237ccd9c1b0f10d75f32303984b6e37caa2b4a09f810a0181d66d52c2668f9",
+    "V2Distribution": "48ade3a2859cdc7d8ee5312efb10d6ed08d57dd6f6b27806c538fb0be1ba0d88"
+  },
+  "object_sha256": "1c93ea612b4aeff515dcc6f625cae10dd1820ea014796f496fb9f80b62f47686",
+  "log_sha256": "d57b5d2dc6f3efa7c9cf1801bf3dbe9362122251fa3ef6529f54d2b59c2855b1",
+  "axioms": {
+    "Matched.Center.hybrid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

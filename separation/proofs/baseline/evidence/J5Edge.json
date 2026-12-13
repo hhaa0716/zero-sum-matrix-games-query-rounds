@@ -1,0 +1,23 @@
+{
+  "source_sha256": "f73b28b2216f3becbc518d25c4b40821b134593fc51fa5ac64d0321b93603631",
+  "imports": {
+    "J5Concentration": "e2ff41b9fad3f8a8999cf3bd927464fc429de682a45f81a2a83276076f7454a0",
+    "J5Diffuse": "b755f3b7b6826c6edfab8bebb3fbf358dcebceb39cae139b791ff03ab08cc1b1",
+    "J5ExactParams": "ec13bf7649125e977c686596f688b9f5e5a6a4fadd9049bf5453abf5a403371e",
+    "T4Pair": "19aa32d836fa7c3875f6ebce1ffccb5a8b8454fdfdb55f4005772e3fee0f1ac8"
+  },
+  "object_sha256": "5a6aa51d37b9df6d73edbe785fa0ea04de5ccab12ba6f9c7a3255c99df414838",
+  "log_sha256": "57e08558a0f101dffa81c36248de08af78079053b18e4013964c524686e45c84",
+  "axioms": {
+    "Edge2.Exact.lemma3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Exact.lemma4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

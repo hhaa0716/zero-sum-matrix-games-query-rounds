@@ -1,0 +1,2 @@
+'J5Hard.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'J5Hard.rare' depends on axioms: [propext, Classical.choice, Quot.sound]

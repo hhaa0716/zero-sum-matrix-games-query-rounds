@@ -1,0 +1,222 @@
+\Needspace{13\baselineskip}
+\section{A strategy lower bound through the quadratic regime}\label{sec:edge}
+
+Reading a few entries in every row might reveal where the dangerous rows
+are. It can still leave too little information to play safely against all
+of them. We prove this in two steps. With high probability over the input,
+every successful strategy must put more than half its mass outside
+\emph{every} small set of columns. Yet at low cost, in many rows
+the algorithm has read only a small set. The unread
+mass makes two plausible row types demand incompatible payoffs.
+Pairing a row with its complement makes both signs of error costly.
+
+\begin{theorem}\label{thm:edge}
+For all sufficiently large $n$, uniformly over $0<s\le 1/200$, returning
+a column strategy satisfying $\max_i(Ay)_i\le\val(A)+s$ with probability at least $2/3$ on each binary
+input requires worst-input expected cost
+\[
+ \Omega\!\left(\frac{n}{s^2}\log(1+D)\right),\qquad D=\min\left\{ns^2,s^{-2}\log n\right\}.
+\]
+There is no restriction on the number of rounds.
+\end{theorem}
+
+\Needspace{8\baselineskip}
+\subsection{A distribution with controlled value}
+Write $t=ns^2$. First assume $t\ge T_0$ for a sufficiently large absolute
+constant $T_0$. Put
+\[
+ m=\lfloor n/4\rfloor,\quad p=1/2,\quad q=p+8s,\quad
+ d=\lfloor 2^{-18}s^{-2}\log(1+D)\rfloor .
+\]
+\[
+ k=2^{-16}s^{-2}
+ \begin{cases}1 & s\le n^{-1/10},\\ \log n & s> n^{-1/10},\end{cases}
+ \qquad \pi=k/m.
+\]
+We have $p+12s\le3/4$, $k\to\infty$ uniformly, and $\pi<1/2$
+for all sufficiently large $n$. In the first range $\log k\ge(\log n)/5-O(1)$
+and $D\le n^{4/5}$. In the second, $D\le2^{16}k$.
+In an $m\times n$ matrix $B$, mark each row independently with probability
+$\pi$. Given the marks, draw independent bits with mean $q$ on marked
+rows and $p$ elsewhere. Stack $B$ and $1-B$ and duplicate rows to obtain
+an $n\times n$ input $A$. A query to $A$ uses at most one bit of $B$.
+Write $C_B$ for the number of distinct bits of $B$ revealed. It is at
+most the original cost, even if rows or their complements are copied.
+Any fixed layout containing both versions of each row works. All $o(1)$
+bounds below are uniform for $0<s\le1/200$ and $t\ge T_0$.
+
+\begin{lemma}\label{lem:edge-value}
+With probability $1-o(1)$, $p\le\val(A)\le p+s$, with equality
+$\val(A)=p$ in the range $s\le n^{-1/10}$. Whenever the value lies in this
+interval, every column strategy $y$ with $\max_i(Ay)_i\le\val(A)+s$ satisfies
+\begin{equation}\label{eq:edge-fits}
+  |(By)_i-p|\le 2s\qquad(1\le i\le m).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Equal mixing of any complementary pair guarantees $p$. For every
+realization with $\val(A)\le p+s$, a successful $y$ bounds both
+$(By)_i$ and $1-(By)_i$ by $p+2s$, giving \eqref{eq:edge-fits}
+deterministically. For the value bound, the mark count $h$ has mean
+$k$ and variance at most $k$. Thus $\Pr(h>2k)\le1/k=o(1)$.
+Fix any mark set with $h\le2k$.
+
+\paragraph{The range $s\le n^{-1/10}$.}
+Under the all-fair law, condition on each centered column up to overall
+sign. The signs are independent fair bits. If zero lies outside the convex
+hull, strict separation realizes these signs by a homogeneous linear
+functional on the unsigned representatives. There are at most
+$\sum_{j=0}^m\binom nj$ strict sign patterns. Indeed, adding the last
+hyperplane in the space of functionals splits at most as many regions as
+the preceding hyperplanes induce on that hyperplane. This gives the
+binomial bound by induction from dimension zero or zero hyperplanes,
+including degeneracies. Thus failure has probability at most
+$2^{-n}\sum_{j=0}^m\binom nj\le \exp(-n/8)$.
+
+The likelihood ratio relative
+to the all-fair law has second moment
+\[
+ (1+256s^2)^{nh}\le \exp(512\cdot 2^{-16} n).
+\]
+Cauchy--Schwarz therefore keeps the failure probability exponentially
+small. When zero belongs to the convex hull, a column mixture pays $p$
+to every row.
+
+\paragraph{The range $s>n^{-1/10}$.}
+Reweighting columns compensates for the bias on marked rows.
+A smooth truncation controls the tails of the weights. Conditional on the marks, let $X$ be one column and $U$ the
+likelihood ratio of the fair law to its actual law. Then
+\[
+ \E U^2=(1+64s^2/[q(1-q)])^h\le V,\qquad
+ V=(1+342s^2)^h\le n^{1/10}.
+\]
+Put $\lambda=s/(8V)$ and $w=U/(1+2\lambda U)$. For either sign and
+any row, $g=\pm(X_i-p)-s$ satisfies $|g|\le1$ and $\E[Ug]=-s$.
+For $x\ge0$, the bound $e^z\le1/(1-z)$ at $z=xg/(1+2x)$ gives
+$e^z\le1+xg+4x^2$ by clearing the positive denominator. Thus
+\[
+ \E\exp(\lambda w g)\le1-\lambda s+4\lambda^2V
+                    \le\exp(-\lambda s/2).
+\]
+On any fixed block of $b$ columns, normalize the positive weights to sum
+to one. For a fixed sign and row, failure requires $\sum_j w_jg_j>0$
+over this block. By independence, Markov's inequality and a union bound,
+the probability of any failure is at most $2m\exp(-bs^2/(16V))$.
+For $b=n$ this is $o(1)$, so the resulting mixture holds every row and
+its complement to at most $p+s$. We reuse the block estimate in
+Section~\ref{sec:advice}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\subsection{Mass outside the observed columns}
+We use an elementary estimate twice. For any nonconstant weighted sum of
+independent bits with means in $[1/2,3/4]$, the probabilities of being
+strictly above and strictly below its mean are each at least $1/24$.
+Indeed, centering gives a variable $Z$ with
+$\E Z^4\le 6(\E Z^2)^2$ by expansion, since each bit has variance at
+least $3/16$ and its fourth centered moment is at most its variance.
+H\"older's inequality gives $\E|Z|\ge\sqrt{\E Z^2/6}$.
+Apply Cauchy--Schwarz separately to its positive and negative parts,
+whose expectations both equal $\E|Z|/2$.
+
+\begin{lemma}\label{lem:edge-spread}
+With probability $1-o(1)$, every $y\in\Delta_n$ satisfying \eqref{eq:edge-fits}
+obeys $y(S)<1/2$ whenever $|S|\le d$.
+\end{lemma}
+\begin{proof}
+Take $\eta=1/(576t^{1/4})$ and $\ell=\lceil4608t^{1/4}/s^2\rceil$.
+If $y,S$ violate the conclusion, draw $\ell$ independent samples from $y$.
+Some empirical mixture $y'$ has $y'(S)\ge1/3$ and fewer than $m\eta/2$
+rows with $(By')_i>p+3s$. Indeed, Chebyshev's inequality bounds the
+probability of losing too much mass by $36/\ell\le1/4$ and the expected
+fraction of exceptional rows by $1/(\ell s^2)\le\eta/8$.
+Apply Markov's inequality to the latter.
+
+For each fixed empirical candidate admitting such a heavy set, choose
+one witness from the candidate alone. In an ordinary row change the
+means there from $p$ to $p+12s$. The new expected payoff is at least
+$p+4s$, so the probability of exceeding $p+3s$ is at least $1/24$.
+The likelihood ratio has second moment at most $(1+576s^2)^d$ under
+the ordinary law. Thus Cauchy--Schwarz gives an ordinary-row
+exception probability at least
+\[
+ \frac{24^{-2}}{(1+576s^2)^d}\ge\eta,
+ \qquad 576ds^2\le576\cdot2^{-18}\log(1+t)\le(\log t)/4 .
+\]
+On a marked row the mean is $q>p+3s$, giving probability at least
+$1/24$ directly. Row independence and a Chernoff bound put the
+probability of so few exceptions at most $\exp(-m\eta/8)$.
+
+Counting ordered samples would cost $\ell\log n$ in the exponent,
+too much for bounded $t$. Instead count multisets. The logarithm of
+$\binom{n+\ell-1}{\ell}$ is $O(nt^{-3/4}\log t)$ since
+$\ell=\lceil4608nt^{-3/4}\rceil$. Increasing $T_0$ makes this at most
+$m\eta/16$ for every $t\ge T_0$. Since $t\le n$, the union bound is
+at most $\exp(-m\eta/16)\le1/n$ for large $n$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\subsection{Uncertainty remaining after adaptive reads}
+\begin{proof}[Proof of Theorem~\ref{thm:edge}]
+Fix the private tape. The binary input space is finite, so on this
+tape the stopping times have a finite maximum. No bound across tapes is
+needed. Expose each batch in a fixed order. Any positive-probability
+history fixes exactly the bits read, since their values determine
+all subsequent choices up to that history. Thus the posterior factors
+over rows. Given its type, a row retains its independent law on unread
+bits. Write $Q_i$ for its observed positions and $\rho_i$ for its
+posterior marking probability.
+
+\paragraph{A potential for adaptive reads.}
+Set $b=1+342s^2$ and $u=k^{3/4}/m$. For a fresh read in a row with
+posterior $\rho$, let $\rho'$ denote its update. Bayes' rule gives
+\[
+ \E[\rho']=\rho,\qquad
+ \E[1/\rho']=\frac{1+(1-\rho)^2(q-p)^2/[q(1-q)]}{\rho}
+ \le b/\rho ,
+\]
+conditionally on the current history. For each outcome let $f$ be its
+predictive probability and $g$ its probability given a mark. Then
+$\rho'=\rho g/f$. Summing $f^2/(\rho g)$ over both outcomes gives the
+second identity. The potential
+\[
+ H_i=2\rho_i+\ind_{\{|Q_i|\le d\}}\,u b^{d-|Q_i|}/\rho_i
+\]
+has nonincreasing conditional expectation. A fresh read removes a
+factor $b$ or discards the second term. Repeats leave it unchanged.
+At termination,
+\[
+ \E H_i\le2\pi+k^{-1/4}b^d\le2\pi+k^{-1/8}
+\]
+since $\log(1+D)\le5\log k$ for large $n$. By Markov's inequality
+$\sum_i H_i\ge m/4$ has probability at most $8\pi+4k^{-1/8}
+\le1/100+o(1)$, using $t\ge T_0$ in the first range and
+$\pi=o(1)$ in the second.
+
+If $C_B\le md/4$ outside this event, then
+$\sum_i(H_i+|Q_i|/d)<m/2$. At least $m/2$ rows have summand
+below one, hence $|Q_i|\le d$ and $u\le\rho_i\le1/2$.
+At a fixed transcript the output $y$ is fixed. If it passes the spread
+test of Lemma~\ref{lem:edge-spread}, the two type-conditional means of
+$(By)_i$ differ by $(q-p)(1-y(Q_i))>4s$. At least one lies outside
+$[p-2s,p+2s]$. Given that type, the two-sided estimate gives
+probability at least $1/24$ of violating \eqref{eq:edge-fits}.
+The type itself has probability at least $u$. Conditional row
+independence bounds the chance of fitting all rows by
+$\exp(-mu/48)$.
+
+The spread test depends on the output alone. We have conditioned on
+the tape and transcript only. A nonspread output can fit all rows
+only on failure of Lemma~\ref{lem:edge-spread}. Hence for each tape
+\[
+ \Pr\bigl(\text{all rows fit},\ C_B\le md/4\bigr)\le1/100+o(1).
+\]
+This bound needs no success hypothesis. By Lemma~\ref{lem:edge-value}
+and averaging over tapes, per-input success forces
+$\Pr(C_B>md/4)\ge2/3-1/100-o(1)>1/2$.
+Some input therefore costs at least $md/8$ in expectation.
+For large $n$, $D\ge T_0$ and the floor loses at most a factor of two
+in this range. For $t<T_0$ use monotonicity at
+$s'=\sqrt{T_0/n}\le n^{-1/10}$, giving $\Omega(n^2)$ as required
+since $\log(1+t)\le t$.
+\end{proof}

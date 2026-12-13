@@ -1,0 +1,10 @@
+{
+  "v13_files": 400,
+  "v13_manifest_sha256": "8ecee29a7b3e78ff042ed47491e3dfb9c39e8f46dd0adc4cb03a075b99c07f8c",
+  "semantic_sources_and_logs": 18,
+  "semantic_manifest_sha256": "ddccb9d6ee3a2bfc086b945b68f7f029ef24b2c004197b03a4751b178c20cfd1",
+  "prior_semantic_checks": 80,
+  "labelled_claims": 27,
+  "indexed_entries": 49,
+  "scope": "Frozen delivery files, prior semantic sources and logs, printed names and TeX labels. This is not a comparison of mathematical meaning."
+}

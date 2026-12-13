@@ -1,0 +1,2 @@
+'Thin.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.choice_large' depends on axioms: [propext, Classical.choice, Quot.sound]

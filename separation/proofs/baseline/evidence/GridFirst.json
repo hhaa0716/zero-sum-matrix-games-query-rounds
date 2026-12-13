@@ -1,0 +1,21 @@
+{
+  "source_sha256": "20e2795627e83bb6a8826669590495c270eb2b8340e8cbbc0b2967d5d9108aaf",
+  "imports": {
+    "DecisionAudit": "62ecc41ffdc5a0bc9f25d273859170be4bc2b3414942182678bce6eb7d254dc1",
+    "WindowUpper": "08347eb9ea02a9ab116a2eac4b7c3d5655791241e140122c011f4151373f1d17"
+  },
+  "object_sha256": "cc97888dc07cc627fd5eec75390e910ba0b773432f97d86c23ba11cdd1bf398d",
+  "log_sha256": "3e1c3d0b26869b7c59a932df170dad5716380c570d711f0ee98d1d01b011d6a6",
+  "axioms": {
+    "Unified.distinct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.grid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

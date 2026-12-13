@@ -1,0 +1,3 @@
+'Batch2.hell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.dist_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.ent_ge' depends on axioms: [propext, Classical.choice, Quot.sound]

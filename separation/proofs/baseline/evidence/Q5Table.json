@@ -1,0 +1,22 @@
+{
+  "source_sha256": "56c81bca6b38f53516c5cfd4a3986854a7e1482e84f5ef42d91600300d3a1925",
+  "imports": {
+    "B6End": "2aaafa3ee48cbb10334f7af6de619c3c1edfe9eda8ee015000ba22e41ef43165",
+    "Q5Size": "ac0aa05ff70ae00c0dd0e6956eb35bb65b8bdf99d4632febf13922032b8ae4f6",
+    "W4Paper": "e3c18aae06fd17f55b2e34d0315e1ef418a489cf74a5857feb1ae77532523791"
+  },
+  "object_sha256": "fa63d54d900506026e17f6d12c542a0df7b2c7c91e5a74ccf4cea1c73eeda283",
+  "log_sha256": "80b696697f3958a9354611d42ebe3421c72fbafdeee0ed30dc94b7e9cd8077ec",
+  "axioms": {
+    "Review.Rows.regime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Rows.faster": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

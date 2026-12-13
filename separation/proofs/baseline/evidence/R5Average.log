@@ -1,0 +1,3 @@
+'RoundBudget.avg_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.avg_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.family_E' depends on axioms: [propext, Classical.choice, Quot.sound]

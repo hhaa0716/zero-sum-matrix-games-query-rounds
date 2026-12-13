@@ -1,0 +1,20 @@
+{
+  "source_sha256": "9cac8b65144e24a3ffeee87d4e5760d077310cbcaaf3d88fd8e807d7fef54784",
+  "imports": {
+    "W4Growth": "caf1835f5ba889c4521394fd2e792ecc99440bf08b4b67979f837b070aed7908"
+  },
+  "object_sha256": "ff191cfef6a4b47254fc2dbb7cc45cb81b8e03130ce0de9c0e7a54ea7f28a3e7",
+  "log_sha256": "0ad2d29c0afc6ed19207b26aac6b895f174d7c47409b84e8ba87d9c049e03d2e",
+  "axioms": {
+    "Thin.Reach.live_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.eligible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

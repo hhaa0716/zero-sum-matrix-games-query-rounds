@@ -1,0 +1,27 @@
+{
+  "group": [
+    "B6Polynomial",
+    "Batch2Apps",
+    "Batch2Increment",
+    "Batch2Lower",
+    "Batch2Prefix",
+    "Batch2Randomized",
+    "H8Count",
+    "H8End",
+    "V9Critical",
+    "V9Span"
+  ],
+  "keys": {
+    "B6Polynomial": "1a53b6d71a7cccaf761eef87b3af4eaa763b29a70a160a8722b3cb568f28b958",
+    "Batch2Apps": "d92b3e8164187d4e8ec6851ac31181814c60a1d38829fcca2d005d2f43c9c5cd",
+    "Batch2Increment": "71dac3f19a7c61e4310052122483f795870ea3ad87393d0414c1d5e10e44c217",
+    "Batch2Lower": "9a1983d47dacb6f27db8b41220ebe1b286d6fe0da3b35a1c93e2cdd65fa0fc1c",
+    "Batch2Prefix": "cd3a5296330a8644aefe3f5ced08e3553c35d53254dd39562dfa9fc61a72272d",
+    "Batch2Randomized": "eff325d1d7fbb03376337ed1f6d09aecfa273d8055884cacbe35406517a4d89d",
+    "H8Count": "2ce16fddf6405aa6383c19d2d54024941d5cd136c5a1c8d21401c9d0d251a8ff",
+    "H8End": "e1bfbc90be2fdfab7c1a93ff06dc97ec371973184abe8ccf15f902ed4b54f3e9",
+    "V9Critical": "0d8e94efd8b988b88a24e8e4c0c1bf2bd29f539979161c1b486d3c9b9fd32aa2",
+    "V9Span": "6102d9b501fc78fab14c098a4eb49c34b31f42e2d6b5dcc872071b15f60d38c1"
+  },
+  "log": "ee37af2dc545fac94ff658d963e1175b31145604ef636736cf85443d69465604"
+}

@@ -1,0 +1,18 @@
+{
+  "source_sha256": "76509e87efb26a859ca063da119bb530ad8c35aaa1e56cc5c2d38db90b97c55a",
+  "imports": {},
+  "object_sha256": "e7b8e653236306d7512c1b091b0e2c56a9291f4a4b27c603d088aa9750c8777f",
+  "log_sha256": "6c1ceb8c55fd818dc7c842c14f3e7cc464c4887a71e8cceb56106d98b364ca48",
+  "axioms": {
+    "PaperChecks.lemma22": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperChecks.lemma23": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

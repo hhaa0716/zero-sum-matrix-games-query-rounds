@@ -1,0 +1,20 @@
+{
+  "source_sha256": "ae0fc4a0c1c40482afd7f8ce2fa10547a98df7b46ef747b92764e0d97b8d7fd5",
+  "imports": {
+    "J5Bayes": "ae5e6fb23cbf10ffc641dcd0ac1e59eb9f0b294fded5aea05b36cd3a8253a9f2"
+  },
+  "object_sha256": "cee85bf98c5d50751bb759b8604c5e28916022acf34d18b550afd3b73af84847",
+  "log_sha256": "d0a3ff6f200fec58e6600175d81027f68625ac2616005778bac760c80bdcfb71",
+  "axioms": {
+    "Matched.Center.Node.Ready.jump": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Center.Node.Jump.rawEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

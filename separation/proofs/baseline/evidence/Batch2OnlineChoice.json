@@ -1,0 +1,16 @@
+{
+  "source_sha256": "998f1d4b966e70b932b947f1b6dd6ca9a56b50002dd7981881e7bae13c9987ed",
+  "imports": {
+    "Batch2History": "7f29aaf766b81d810ac039139d109f38e3533f7532b6afc4bc22aa7b2e871e88",
+    "Batch2Ordinary": "9c8549b3cc1a0606ec539def281b007400d9fd3d189f663d8768dba810d384c4"
+  },
+  "object_sha256": "5f72286368c8b0555bc8ddce11cdf70caca10a55070ee2867a3f1a12da4691f0",
+  "log_sha256": "abf50b06bbe582ff03ff279fa6407c307e095affce34ef8757fac0356085b043",
+  "axioms": {
+    "Batch2.Online.compact_rules": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

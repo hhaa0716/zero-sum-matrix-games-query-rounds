@@ -1,0 +1,27 @@
+{
+  "source_sha256": "ed9199775579a7a862d105afde8da0c20ad6958c0ae825bfc932546baedb68f2",
+  "imports": {
+    "Batch2Fibre": "f64c005c7e3256a02f43600ba9fb5dabe84d31b1475fd8079aa0dee3f0411586",
+    "Batch2Observe": "524a103c4737ac8524078b26148f7dd497087935e8c71ff760a4a02e2a68d8e5",
+    "Batch2Reward": "435d91b5ae8d05682bdac2a22b8ec8ddd642e867cba7f706f3197eefe72cc5ed"
+  },
+  "object_sha256": "d39b143e3fe3efa07c6e2926236ec32ce81b3656bc696eeabdb9bd72c8703a3a",
+  "log_sha256": "ca72be58ffe7ec7a8ff0277af5a90680df7f8e36a47fc414fee7f52ccb2a4531",
+  "axioms": {
+    "Batch2.Run.hidden_mask": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.strategy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.session": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

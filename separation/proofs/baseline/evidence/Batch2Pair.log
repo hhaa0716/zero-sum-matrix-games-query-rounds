@@ -1,0 +1,3 @@
+'Batch2.reward_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.gap_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.performance' depends on axioms: [propext, Classical.choice, Quot.sound]

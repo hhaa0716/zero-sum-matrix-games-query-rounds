@@ -1,0 +1,294 @@
+[
+  {
+    "number": "1",
+    "tex_label": "thm:main",
+    "title": "查询分离和统一策略界",
+    "page_zh": 3,
+    "page_en": 3,
+    "lean": [
+      "Review.Manuscript.theoremOne"
+    ]
+  },
+  {
+    "number": "A",
+    "tex_label": "thm:curve",
+    "title": "查询指数与自适应轮数",
+    "page_zh": 28,
+    "page_en": 29,
+    "lean": [
+      "Review.Manuscript.theoremA",
+      "PublicRounds.theoremA_balanced"
+    ]
+  },
+  {
+    "number": "B",
+    "tex_label": "thm:window",
+    "title": "最优轮数的窄区间",
+    "page_zh": 28,
+    "page_en": 29,
+    "lean": [
+      "Review.Manuscript.theoremB",
+      "Review.Manuscript.uniform_limit"
+    ]
+  },
+  {
+    "number": "C",
+    "tex_label": "thm:bridge",
+    "title": "指定预算下的统一轮数界",
+    "page_zh": 29,
+    "page_en": 30,
+    "lean": [
+      "Review.Manuscript.theoremC",
+      "RoundBudget.theoremC"
+    ]
+  },
+  {
+    "number": "2",
+    "tex_label": "thm:edge",
+    "title": "全精度单侧策略下界",
+    "page_zh": 10,
+    "page_en": 10,
+    "lean": [
+      "RangeProof.precise"
+    ]
+  },
+  {
+    "number": "3",
+    "tex_label": "lem:edge-value",
+    "title": "互补行的值与拟合",
+    "page_zh": 10,
+    "page_en": 10,
+    "lean": [
+      "Edge2.Exact.lemma3"
+    ]
+  },
+  {
+    "number": "4",
+    "tex_label": "lem:edge-spread",
+    "title": "列质量不能集中",
+    "page_zh": 11,
+    "page_en": 11,
+    "lean": [
+      "Edge2.Exact.lemma4"
+    ]
+  },
+  {
+    "number": "5",
+    "tex_label": "lem:engine",
+    "title": "逐阶段模拟和区间后悔",
+    "page_zh": 13,
+    "page_en": 13,
+    "lean": [
+      "Review.Engine.Paired.Controller.lemma5",
+      "Review.Engine.Paired.Controller.finish"
+    ]
+  },
+  {
+    "number": "6",
+    "tex_label": "thm:screen",
+    "title": "联合筛查上界",
+    "page_zh": 15,
+    "page_en": 15,
+    "lean": [
+      "Review.Scan.theorem6",
+      "Review.Scan.vanishing"
+    ]
+  },
+  {
+    "number": "7",
+    "tex_label": "lem:designated",
+    "title": "指定标签的逐前缀保证",
+    "page_zh": 15,
+    "page_en": 15,
+    "lean": [
+      "Review.Scan.OpenRule.lemma7_open",
+      "Review.Scan.OpenRule.bills",
+      "Review.Scan.lemma7",
+      "Review.Scan.fraction_zero",
+      "Review.Scan.OpenRule.failure_zero"
+    ]
+  },
+  {
+    "number": "8",
+    "tex_label": "thm:critical",
+    "title": "直接联合算法与有理随机带",
+    "page_zh": 17,
+    "page_en": 17,
+    "lean": [
+      "Review.Manuscript.Direct.theorem8",
+      "Review.Manuscript.FiniteLaw.theorem8",
+      "Review.PaperOnline.LP.feasible",
+      "Review.PaperOnline.LP.works",
+      "Review.PaperOnline.LP.dimensions"
+    ]
+  },
+  {
+    "number": "9",
+    "tex_label": "lem:critical-online",
+    "title": "在线比较与一般滤过",
+    "page_zh": 17,
+    "page_en": 18,
+    "lean": [
+      "Review.PaperOnline.lemma9",
+      "Review.PaperOnline.lemma9_conditional"
+    ]
+  },
+  {
+    "number": "10",
+    "tex_label": "thm:vm",
+    "title": "自适应估值下界",
+    "page_zh": 20,
+    "page_en": 20,
+    "lean": [
+      "Matched.value_lower",
+      "Matched.paper_lower"
+    ]
+  },
+  {
+    "number": "11",
+    "tex_label": "thm:pilot",
+    "title": "变精度估值的批数",
+    "page_zh": 23,
+    "page_en": 23,
+    "lean": [
+      "Review.Fine.theorem11"
+    ]
+  },
+  {
+    "number": "12",
+    "tex_label": "lem:hybrid",
+    "title": "指定集合与少量例外",
+    "page_zh": 25,
+    "page_en": 25,
+    "lean": [
+      "Review.rational12"
+    ]
+  },
+  {
+    "number": "13",
+    "tex_label": "thm:rounds",
+    "title": "固定精度的预算权衡",
+    "page_zh": 27,
+    "page_en": 28,
+    "lean": [
+      "Review.Manuscript.theorem13",
+      "RoundBudget.theorem13"
+    ]
+  },
+  {
+    "number": "14",
+    "tex_label": "thm:stairs",
+    "title": "粗精度阶梯",
+    "page_zh": 36,
+    "page_en": 37,
+    "lean": [
+      "RoundBudget.theorem14_complete",
+      "Review.Stair.theorem14",
+      "Review.Stair.theorem14_boundary"
+    ]
+  },
+  {
+    "number": "15",
+    "tex_label": "prop:boundary",
+    "title": "跳点下界",
+    "page_zh": 38,
+    "page_en": 40,
+    "lean": [
+      "Edge2.Coarse.Stair.Boundary.critical"
+    ]
+  },
+  {
+    "number": "16",
+    "tex_label": "thm:batch",
+    "title": "附录 A 的批处理",
+    "page_zh": 41,
+    "page_en": 42,
+    "lean": [
+      "Review.theorem16",
+      "Complexity.appendixA"
+    ]
+  },
+  {
+    "number": "17",
+    "tex_label": "prop:general",
+    "title": "实数矩阵的估值上界",
+    "page_zh": 45,
+    "page_en": 46,
+    "lean": [
+      "Bandit.RealInput.proposition17"
+    ]
+  },
+  {
+    "number": "18",
+    "tex_label": "thm:vlb",
+    "title": "估值的统一下界",
+    "page_zh": 46,
+    "page_en": 48,
+    "lean": [
+      "Complexity.exceptional",
+      "J5Hard.stopping"
+    ]
+  },
+  {
+    "number": "19",
+    "tex_label": "lem:vlb-hull",
+    "title": "固定重量抽样的凸包",
+    "page_zh": 49,
+    "page_en": 51,
+    "lean": [
+      "J5Hull.hull"
+    ]
+  },
+  {
+    "number": "20",
+    "tex_label": "thm:centered",
+    "title": "一次对数比的估值下界",
+    "page_zh": 50,
+    "page_en": 52,
+    "lean": [
+      "Review.Manuscript.Printed.theorem20"
+    ]
+  },
+  {
+    "number": "21",
+    "tex_label": "prop:maxlower",
+    "title": "在线比较下界",
+    "page_zh": 57,
+    "page_en": 58,
+    "lean": [
+      "Review.PaperOnline.proposition21"
+    ]
+  },
+  {
+    "number": "22",
+    "tex_label": "app:sample",
+    "title": "受支配向量的抽样表示",
+    "page_zh": 59,
+    "page_en": 61,
+    "lean": [
+      "Review.lemma22_sampling"
+    ]
+  },
+  {
+    "number": "23",
+    "tex_label": "app:tail",
+    "title": "嵌套集合的累计截断",
+    "page_zh": 60,
+    "page_en": 61,
+    "lean": [
+      "Review.lemma23_centers",
+      "PaperChecks.lemma23"
+    ]
+  },
+  {
+    "number": "24",
+    "tex_label": "lem:slot-replay",
+    "title": "初始抽样槽的删除重放",
+    "page_zh": 67,
+    "page_en": 70,
+    "lean": [
+      "Review.lemma24_slots",
+      "Paper01.SingleLog.PaperSlots.lemma24"
+    ]
+  }
+]

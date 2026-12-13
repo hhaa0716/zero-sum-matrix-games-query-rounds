@@ -1,0 +1,4 @@
+'RoundBudget.weight_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.weight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.nohit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.switch' depends on axioms: [propext, Classical.choice, Quot.sound]

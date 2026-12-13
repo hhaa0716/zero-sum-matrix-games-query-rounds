@@ -1,0 +1,27 @@
+{
+  "groups": {
+    "earlier": {
+      "modules": 272,
+      "lines": 26884
+    },
+    "J5": {
+      "modules": 61,
+      "lines": 5837
+    },
+    "M5": {
+      "modules": 60,
+      "lines": 5354
+    },
+    "Q5": {
+      "modules": 58,
+      "lines": 5626
+    },
+    "R5": {
+      "modules": 75,
+      "lines": 6292
+    }
+  },
+  "independent_implementation": false,
+  "identical_replay_log": "98cc9508c4ea1ae2eec39d90cc8dfe40465330754e50cfe30091167a4f44f206",
+  "same_kernel_replays": 2
+}

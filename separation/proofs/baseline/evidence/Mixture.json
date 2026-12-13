@@ -1,0 +1,30 @@
+{
+  "source_sha256": "e9cb9a8b123aba2d2cd7eddd0eeb28e58dccd42c0bc3259fa596772f6e64ea12",
+  "imports": {
+    "ComplexBound": "843643b7cb010871dac704ece4111218761e6e1e9ed3126af24077c1c4311834"
+  },
+  "object_sha256": "1647cb8cdbdf509d12dc6e06d2a4a2bb37a7d96079f99ac2b9646490327576c8",
+  "log_sha256": "5c71e57d8d50076971b169a505e6394865e5bae2ef8c7366ea84d4dd5a621a74",
+  "axioms": {
+    "Unified.Mixture.cancel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.Mixture.row_l1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.Mixture.average_l1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.Mixture.hybrid_l1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

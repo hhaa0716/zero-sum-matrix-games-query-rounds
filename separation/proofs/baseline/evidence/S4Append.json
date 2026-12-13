@@ -1,0 +1,20 @@
+{
+  "source_sha256": "3463640490edaeba70b7bbde6a5a681192ff15827bfb7a03aefb6d91cedf0cf4",
+  "imports": {
+    "S4Base": "ef1c1a35b0c7111bc2487b949241dc3f3e2bd7222767ffd43afbb7578af3a727"
+  },
+  "object_sha256": "e4009c0dc041a31ca6eb492460770bec850a7f3949df3d60d14bd2eb5332066c",
+  "log_sha256": "afae197f1f2a41385f2c711698f7eb009fa0a481058e64177ce7405aa2815bc8",
+  "axioms": {
+    "Thin.splice_paid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.splice_causal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

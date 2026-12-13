@@ -1,0 +1,15 @@
+{
+  "source_sha256": "242ceeee5ca4f114e14de6afa65005864491487d9c8dcca021e2d8dae7ff2159",
+  "imports": {
+    "T4Draw": "07586f5e3f404f2c3874dddedfeed3e41573ea8293cf5a515b2295b772272d11"
+  },
+  "object_sha256": "56f9133041d3972a4b2b35a3fe1eb789a10314e5ffe0340ec93409f5ee8c84ce",
+  "log_sha256": "8d784f369b5602f0a09bdfa9170f8e3dc46b0fb1a67a298e09b8000534d8a117",
+  "axioms": {
+    "Bandit.chance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

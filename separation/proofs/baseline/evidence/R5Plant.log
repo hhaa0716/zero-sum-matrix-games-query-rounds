@@ -1,0 +1,3 @@
+'RoundBudget.plant_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.dual_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.factor_unit' depends on axioms: [propext, Classical.choice, Quot.sound]

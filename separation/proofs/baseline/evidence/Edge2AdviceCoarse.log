@@ -1,0 +1,2 @@
+'Edge2.Advice.coarseEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.Advice.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,21 @@
+{
+  "source_sha256": "06fedae8160436d0f98349ef976471216c8a6521948e68905380f857625a6c45",
+  "imports": {
+    "J5Bellman": "466620844823ab8b48c1db119302e3adc199083a98a82137eb99338a96e4c64c",
+    "J5TiltLaw": "bef48fdb0597f17b912078cec96835912eb7cd39c6aefaecf64096ae4c4edda4"
+  },
+  "object_sha256": "1465f8472a91d1acdec77dcffa43cab31706d3f20228269b7b5cb714a1be32a7",
+  "log_sha256": "1fb2a81e7de22c382fedfc4ebf6170628f50fdef0ba58c0195b7d23048fabf2d",
+  "axioms": {
+    "J5Hard.distinguish": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.rare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

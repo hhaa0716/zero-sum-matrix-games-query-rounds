@@ -1,0 +1,27 @@
+{
+  "source_sha256": "13012cc3ddceb7103a57598f253448ef9cefefc2f4b091f6af174b78d0718ee4",
+  "imports": {
+    "Batch2Decode": "abfb8bfd210bcb314e219a6a5e65908b31a3ca45335a341be0afa6ec3da27942",
+    "Batch2OnlineBayes": "353d81495091c7bdc23e236870ec72dde4594da8a6af4f3eae5d06574915eb2f",
+    "Batch2OnlineChoice": "5f72286368c8b0555bc8ddce11cdf70caca10a55070ee2867a3f1a12da4691f0"
+  },
+  "object_sha256": "56bf5593bcd4b569fa851b5559a0e7fe9c5494cbc5148179af10e7dd04156750",
+  "log_sha256": "b59a09cc56db6c70d34c296c3a769295f4682ce2d011b5811f5e7664c66b7c6d",
+  "axioms": {
+    "Batch2.Online.compare_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Online.sample": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Online.min_payoff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

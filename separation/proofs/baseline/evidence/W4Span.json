@@ -1,0 +1,17 @@
+{
+  "source_sha256": "7824ed967e3abcd943b7ceaa4d01b800abc2c7b906a876ce81f54ba9797fcab3",
+  "imports": {
+    "E3Growth": "19b5ba43e84fbd847fc3dbd2745d2abe61615f4ce81a64d6abb674be8b1ff4b3",
+    "U3Choice": "647e85df018a8862764bfbdd99f0484e1ff1460577ba714afb9b20ef081bfa6e",
+    "W4Data": "521fc9a14b1c836ba713238b7bffff268d8eb45a5f7b4e9dd25e54313332cbbb"
+  },
+  "object_sha256": "93e20d095d3b978a635c41a26fed0bafe13e4c144b04e1bf4680b1226a08eb43",
+  "log_sha256": "fd7d6958aee59ada1abf9684c087960b9ee8a37312a4dd20e8e4848fd094ba79",
+  "axioms": {
+    "Thin.blockStart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

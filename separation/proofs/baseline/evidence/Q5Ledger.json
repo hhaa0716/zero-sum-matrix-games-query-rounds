@@ -1,0 +1,20 @@
+{
+  "source_sha256": "78fc2a97cf7ffbae34081944099f7a5ba2c2ce86c4eb32bc14d3d35abc9812a9",
+  "imports": {
+    "Q5Stage": "20557b69053e81a3ec6ed868bdc741f5a9c3e12fdf5259ee73ad1a036dd3d098"
+  },
+  "object_sha256": "60b4791b7c56cedd356ef1837ea7e41fe18e0a3e6a81c4797754c3ffe8913299",
+  "log_sha256": "bb95c27b53a227325e0f4d7ecfdcde4f08db552c5aff3aa53adf5677f2ea3a1a",
+  "axioms": {
+    "Review.ledger": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Ledger.step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

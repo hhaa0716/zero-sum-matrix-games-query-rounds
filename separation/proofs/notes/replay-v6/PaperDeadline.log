@@ -1,0 +1,14 @@
+Review.Manuscript.deadline_uniform (K : ℝ) (hK : 1 ≤ K) :
+  have L := ⌊36 * K ^ 2⌋₊;
+  have δ := 1 / ↑L;
+  1 / (144 * K ^ 2) < δ ∧
+    ∀ (s : ℝ),
+      0 < s →
+        s < 1 / (144 * K ^ 2) →
+          ∃ c,
+            0 < c ∧
+              ∃ N,
+                ∀ n ≥ N,
+                  ∀ [inst : NeZero n] (D : InputClass) (t : BinaryReduction.WholeWindow.Task) (R : ℕ) (Q : ℝ),
+                    ↑R ≤ K / √s → capped n D t s Q R → c * ↑n ^ (1 + δ) ≤ Q
+'Review.Manuscript.deadline_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]

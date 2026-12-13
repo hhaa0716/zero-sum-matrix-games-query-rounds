@@ -1,0 +1,3 @@
+'Edge2.gapRewards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.jointRewards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.uniformReward' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,25 @@
+{
+  "source_sha256": "3c4cb07d6930c44a2908f2c294a078ad5a5d27d7ca9bf59b8699400dc921e047",
+  "imports": {
+    "Batch2Posterior": "cc1e8c4ee14fd38f14891d11f4bc0eff58af149e9e322ab55b89fc46d42ff839"
+  },
+  "object_sha256": "388a18551a52ba3075b163f5aefea5ad63020fe946c6281887e85d2bda0fac0d",
+  "log_sha256": "982f467c3d2655f71cdf9f13145820f0de839d108c420f27f8fe6457839b0ab2",
+  "axioms": {
+    "Batch2.Clock.capped": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Clock.cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Clock.used_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

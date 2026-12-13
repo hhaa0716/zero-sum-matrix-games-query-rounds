@@ -1,0 +1,16 @@
+{
+  "source_sha256": "853e06cee54423bd2b2684e629e004735938e7ef2801e60c24b2f4d05311244a",
+  "imports": {
+    "B6Caps": "292dbe93fa482d382376879c5be6a683f5d34e93b9e787d30482762a73506897",
+    "Batch2Exists": "b354a511b46953670a7ad766052eb624bdea93c29b480666ec1f125d442a0b66"
+  },
+  "object_sha256": "a25f666520c9f69cc9b22ffba6404095cabbbce40766e6b6c89ea5700d4dfab5",
+  "log_sha256": "0625765e29636c5d2b91445c171d1e7e8e837abd68ed6167a018a88982450641",
+  "axioms": {
+    "Thin.Protocol": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

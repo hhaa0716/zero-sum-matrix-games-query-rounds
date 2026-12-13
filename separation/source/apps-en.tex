@@ -1,0 +1,48 @@
+\section{The online problem behind the high-accuracy bound}\label{sec:apps}
+\input{maxlower-en}
+\subsection{Two consequences of the online comparison}
+\paragraph{Mixtures of oracle replies.}
+For each $t$, fix an oracle returning $u_t=u_t(x_t)\in[0,1]^n$
+with $x_t^\top u_t\ge\gamma$ at every $x_t\in\Delta_n$.
+Since the learner uses a strict prefix, the feedback sequence is
+defined recursively. Feed $\mathbf1-u_t$ to
+Lemma~\ref{lem:critical-online}. With $e_T=1000\sqrt{\log(\mathrm e n/T)/T}$
+for $1\le T\le n$, this gives
+\[
+ \min_{x\in\Delta_n}\max_{t\le T}x^\top u_t
+ \ge T^{-1}\sum_t x_t^\top u_t-e_T\ge\gamma-e_T .
+\]
+Minimax yields a mixture of the $T$ returned vectors whose every coordinate
+is at least $T^{-1}\sum_t x_t^\top u_t-e_T$. The bound counts calls, including vectors of
+zero final weight. In particular this gives a margin guarantee for rewards
+formed from rescaled signed predictions.
+
+The error order is sharp for mixtures of replies when $1\le T\le n/(2K)$,
+even for one fixed best-response oracle. Here is a direct version of the
+sparsity obstruction in boosting \cite{Boost}. Take the cube construction
+in Section~\ref{sec:maxlower} with $d=2T$. Define
+\[
+ \bar z_i=d^{-1}\sum_{j=1}^d z_{i,j},\qquad
+ U_{ij}=\tfrac12+(z_{i,j}-\bar z_i)/4\in[0,1].
+\]
+On input $x$ return a column maximizing $x^\top U_{\cdot j}$, breaking
+ties by index. The average column is constant $1/2$, so $\gamma=1/2$
+works. For any set $S$ of at most $T$ returned columns choose
+$p\in\Delta_n$ with $\sum_i p_i z_i$ equal to $-h$ on $S$ and $h$
+elsewhere. Its coordinate average is nonnegative, so
+$p^\top U_{\cdot j}\le1/2-h/4$ for all $j\in S$. Every mixture of
+these replies therefore has some coordinate at most $1/2-h/4$, where
+$h=\Theta(\min\{1,\sqrt{\log(\mathrm e n/T)/T}\})$. This holds on
+every path of any randomized algorithm.
+
+\paragraph{First-order optimization.}
+For the standard optimization reduction \cite[Lemma 2]{BGM}, consider a
+convex function on $\Delta_n$ with a value oracle and a fixed
+subgradient selection $g_t=g(x_t)$ satisfying $\|g_t\|_\infty\le1$
+at every $x_t$. Give the learner
+$v_t=((2+\langle g_t,x_t\rangle)\mathbf1-g_t)/4$. This is in $[0,1]^n$
+and pays $1/2$ to $x_t$. Any $y\in\Delta_n$ earns at least
+$1/2+(f(x_t)-f(y))/4$ by the subgradient inequality. Thus the best
+queried point has value at most $f(y)+4e_T$ simultaneously for all $y$.
+Both upper bounds only need the stated conditions at the actual
+queries. They count oracle calls and place no bound on computation.

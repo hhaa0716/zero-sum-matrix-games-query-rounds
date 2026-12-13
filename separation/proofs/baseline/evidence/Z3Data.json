@@ -1,0 +1,16 @@
+{
+  "source_sha256": "c40da4ff6fb25d63d12b8ca545dc1874c164ac9be2db586e8af38d12a7032f21",
+  "imports": {
+    "S3Base": "a25f666520c9f69cc9b22ffba6404095cabbbce40766e6b6c89ea5700d4dfab5",
+    "U3Base": "cb293c4a542b3d73b3b500b36aa66dda85f6ce2184c3277509b8c3c6b5cc7c3a"
+  },
+  "object_sha256": "a984516bab29a86756ea99d641c1adf75bae6a7b31f3b7a244447a2641479365",
+  "log_sha256": "9ca6e3f3a365907dfb4df661fa02aafe526c1d88feeb271b4a3f8b9424bb188d",
+  "axioms": {
+    "Thin.Param": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

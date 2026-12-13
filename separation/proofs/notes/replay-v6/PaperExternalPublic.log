@@ -1,0 +1,53 @@
+Review.Scan.OpenRule.mem_addresses_iff {n : ℕ} (i : Cell n) (L : RawLog n) : i ∈ addresses L ↔ ∃ q ∈ L, i ∈ q.1
+Review.Scan.OpenRule.spent_distinct {n K T : ℕ} {W : ℝ} {Y : Type} (j N r : ℕ) (D : Team n) (L : List (Frame Y n T K W))
+  (h : L.length ≤ j) (hc : ∀ e ∈ L, e.checked N r D) :
+  ↑(#(addresses (List.flatMap (fun e => e.raw D) L))) ≤
+    ↑j * (Engine.stageCost n T K (2 * N) + ↑K) + ↑(designatedCharge L D) + ↑(distinctOwn L)
+'Review.Scan.OpenRule.mem_addresses_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Scan.OpenRule.spent_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Scan.OpenRule.journey_follows {n K N T r : ℕ} {W : ℝ} {G Y : Type} [NeZero n] [Fintype G] {C : chooser n T K N}
+  (c : Coins C G) (Q : PublicRule Y n K r) (D : Team n) (A : Board n) (j t : ℕ) (x : Page n K) (y : Memory Y n T K W)
+  (z : Roll G j T K W) :
+  follows Q D A y.state (List.map (publicRecord D) y.history) (journey c (Q.compile T W D) D A j t x y z)
+'Review.Scan.OpenRule.journey_follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Scan.OpenRule.publicTree {n K N T r : ℕ} {W : ℝ} {G Y : Type} [NeZero n] [Fintype G] {C : chooser n T K N}
+  (c : Coins C G) (Q : PublicRule Y n K r) (D u : Team n) (y : Y) (z : Roll G T T K W) :
+  Script n (List (Frame Y n T K W)) (T * (4096 + 1 + r))
+Review.Scan.OpenRule.lemma7_public {α : ℝ} (hu : α < 1 / 2) :
+  ∀ᶠ (n : ℕ) in atTop,
+    ∀ [inst : NeZero n] (s : ℝ),
+      ↑n ^ (-α) ≤ s →
+        s < 1 →
+          let T := time s;
+          let W := Fine.W n T;
+          let K := Engine.size n T;
+          let m := ⌈quota n⌉₊;
+          ∃ C G x c,
+            Prob (insideLaw c W T) ∧
+              Prob (tuple m (lawLabel n)) ∧
+                ∀ (D init : Team n),
+                  #init ≤ 2 * ⌈↑n ^ (1 - (1 / 2 - α) / 2)⌉₊ →
+                    ∀ (Ω Y : Type) [inst_1 : Fintype Ω] (μ : Ω → ℝ),
+                      Prob μ →
+                        ∀ (r : ℕ) (Q : Ω → PublicRule Y n K r) (y : Ω → (Fin m → Label n) → Y),
+                          (∀ (w : Ω) (b : Fin m → Label n) (z : Roll G T T K W) (A : Board n),
+                              have p := publicTree c (Q w) D (addSeed init b) (y w b) z;
+                              have L := p.exec A;
+                              p.trace A = List.flatMap (fun e => e.raw D) L ∧
+                                follows (Q w) D A (y w b) [] L ∧
+                                  (∀ e ∈ L, e.checked (limit n) r D) ∧
+                                    Spent T (limit n) r D L ∧
+                                      ↑(designatedCharge L D) ≤ 257 * ↑(#D) * ↑T ^ 2 * log W ∧
+                                        ↑(#(addresses (p.trace A))) ≤
+                                          ↑T * (Engine.stageCost n T K (2 * limit n) + ↑K) + ↑(designatedCharge L D) +
+                                            ↑(distinctOwn L)) ∧
+                            ∀ (A : Board n),
+                              (∀ (i : Cell n), A i ∈ Set.Icc 0 1) →
+                                (E μ fun w =>
+                                    E (tuple m (lawLabel n)) fun b =>
+                                      E (insideLaw c W T) fun z =>
+                                        mark
+                                          ¬everyPrefix D (addSeed init b) A (∅, fun x => 0)
+                                              ((publicTree c (Q w) D (addSeed init b) (y w b) z).exec A)) ≤
+                                  4100 / log ↑n
+'Review.Scan.OpenRule.lemma7_public' depends on axioms: [propext, Classical.choice, Quot.sound]

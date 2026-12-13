@@ -1,0 +1,2 @@
+'Review.Manuscript.FiniteLaw.projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Manuscript.FiniteLaw.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]

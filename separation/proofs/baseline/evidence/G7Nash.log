@@ -1,0 +1,4 @@
+'Complexity.sumGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.costSame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]

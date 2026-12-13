@@ -1,0 +1,25 @@
+{
+  "source_sha256": "68afdd7ea94a6ed807e520a80c11b657501871f576fe01b60b8730315247451d",
+  "imports": {
+    "R5Tuner": "cd391165e945d2c8c31e77f9c7defc35127387ce3dca9398755adfee5f208bb6"
+  },
+  "object_sha256": "9ad098bfff725fc14cbd6f9bd532e2096f85717dcd1ffd3259eb19f6fe891397",
+  "log_sha256": "44846d13808a970c877f56fbde4957969271a7a2fdfb30d9fd17985cad82c33e",
+  "axioms": {
+    "Review.Fine.Settings.slow_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.Settings.rapid_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.Settings.rapid_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

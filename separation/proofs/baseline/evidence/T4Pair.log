@@ -1,0 +1,4 @@
+'Bandit.Game.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandit.nextInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandit.totalStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandit.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]

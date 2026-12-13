@@ -1,0 +1,2 @@
+'Review.Engine.Paired.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Engine.Paired.actor' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,330 @@
+\section{利用单方策略的质量集中性估计博弈值}\label{app:support}
+对 $A\in[0,1]^{n\times n}$，记 $v=\val(A)$，并令
+\[
+ V_{k,\alpha}=\max_{x\in\Delta_n:\,\exists I,\ |I|\le k,\ x(I)\ge 1-\alpha}
+                       \min_j x^\top A e_j .
+\]
+这里行方最大化收益。对 $\mathbf 1\mathbf 1^\top-A^\top$ 应用下述结论，
+即可得到对应的列方版本。
+
+\begin{theorem}\label{thm:support}
+固定 $0<c\le1$，令 $s=c/\sqrt n$，设 $1\le k\le n$、$0\le\alpha\le1$。
+给定 $k,\alpha$，记 $h=\max\{k,\alpha^4 n\}$，$L=\log(\mathrm e n/h)$。
+存在自适应算法，至多查询
+\[
+       O_c\!\left(n^{3/2}\sqrt h\,L^{3/2}\right)
+\]
+个条目，返回的 $\widehat v$ 以至少 $2/3$ 的概率满足
+$V_{k,\alpha}-s/2\le\widehat v\le v$。
+特别地，若某个最优行策略将 $1-o(1)$ 的概率质量分布在 $o(n)$ 个坐标上，
+则给定相应参数后，只需 $o(n^2)$ 次查询即可将博弈值估计到误差 $s/2$。
+\end{theorem}
+
+算法无需知道集合 $I$。尾部可以具有全支撑，其质量也可远大于目标误差。
+结论对列策略、矩阵的谱和均衡松弛量均无限制。证明不限制计算量。
+关键在于用多个尺度下样本的熵度量关于策略的剩余不确定性。
+揭示一列即可同时减少各个尺度上的不确定性。
+
+\begin{proof}
+先考虑阈值 $\tau\in[0,1]$、容差 $s/8\le d\le1$ 的检验。
+若 $V_{k,\alpha}\ge\tau+d$，算法总是判高。
+若 $v\le\tau-d$，算法判低的失败概率不超过预先指定的上限。
+
+\Needspace{5\baselineskip}
+\paragraph{候选策略与样本分布。}
+每个符合条件的策略都可写成 $x=(1-\alpha)p+\alpha q$，
+其中 $p,q\in\Delta_n$，且 $p$ 的支撑至多含 $k$ 行。
+这是因为可以先在 $I$ 内分配质量 $1-\alpha$。
+对两个分布分别采用分母为 $\lceil 4n/d\rceil$ 的网格，取网格上所有符合条件的分布对。
+先向下取整，再将缺少的单位分配给互不相同的原有正坐标，
+则每个分布在 $\ell_1$ 范数下的变化至多为 $d/4$。
+每揭示一列 $j$，就剔除满足 $x^\top A e_j<\tau$ 的候选。
+在高值情形下，始终至少有一个候选保留下来。记当前剩余的候选对集合为 $S$。
+
+取尺度 $\lambda=2^i d/8\le1$，其中 $i\ge0$ 为整数，记
+\[
+  b_\lambda=\log(2+\lambda/d),\qquad
+  m_\lambda=\lceil C b_\lambda/\lambda^2\rceil,\qquad
+  r_\lambda=\max\{1,\lceil C\alpha^2 b_\lambda/\lambda^2\rceil\}.
+\]
+概率核 $K_\lambda$ 将每个候选对映射到两个计数向量的联合分布。
+它们分别来自按 $p$ 独立抽样 $m_\lambda$ 次和按 $q$ 独立抽样 $r_\lambda$ 次。
+每个标签（这两个计数向量）都确定一个策略 $z$，
+即在 $x$ 的表达式中代入两个经验分布所得的策略。
+只需读取至多 $u_\lambda=\min\{k,m_\lambda\}+r_\lambda$ 个整行，
+即可计算该策略对每一列的收益。
+对任意固定的候选对和列，分别对两部分应用 Hoeffding 不等式，
+取充分大的绝对常数 $C$，可得
+\[
+   \Pr\{|(z-x)^\top A e_j|\ge\lambda\}
+     \le \epsilon_\lambda=2^{-20}(d/\lambda)^2,\qquad
+   \sum_\lambda\lambda\epsilon_\lambda\le 2^{-16}d .
+\]
+例如，只需令每个加权部分的误差小于 $\lambda/2$。
+第二部分的权重为 $\alpha$，若 $\alpha=0$，该部分没有误差。
+
+\Needspace{5\baselineskip}
+\paragraph{揭示一列带来的熵降。}
+当 $S$ 非空时，定义
+\[
+       F(S)=2+\max_{\mu\in\Delta(S)}
+             \sum_\lambda\lambda H(K_\lambda\mu),\qquad
+       F(\varnothing)=0 ,
+\]
+其中 $H$ 为以自然对数计算的熵。对每个可能的非空有限集固定一个最大化分布。
+记最大化分布诱导的标签分布为 $P_\lambda=K_\lambda\mu$，并令
+\[
+ B_{\lambda j}=\{z:z^\top A e_j<\tau-\lambda\},\qquad
+ D_j=\sum_\lambda\lambda P_\lambda(B_{\lambda j}).
+\]
+这里用关于 $z$ 的事件表示相应的标签事件。
+若揭示第 $j$ 列后剩余集合变为 $S'$，则
+\[
+       F(S)-F(S')\ge (1-\mathrm e^{-1})D_j-2^{-16}d .                 \tag{E}\label{eq:est-E}
+\]
+事实上，若 $S'\ne\varnothing$，记其最大化分布诱导的标签分布为 $P'_\lambda$。
+加权熵从 $\mu$ 沿新最大化分布方向的右导数非正。
+此时不可能出现新的正概率原子，否则该导数将为正无穷。
+展开导数，得到
+$F(S)-F(S')\ge\sum_\lambda\lambda\KL(P'_\lambda\Vert P_\lambda)$。
+对任意事件 $B$，用 $\exp(-\ind_B)$ 对 $P$ 作指数倾斜，
+由相对熵的非负性可得
+\[
+ \KL(P'\Vert P)\ge-P'(B)-\log(1-(1-\mathrm e^{-1})P(B))
+                  \ge(1-\mathrm e^{-1})P(B)-P'(B),
+\]
+对保留下来的候选对，有 $P'_\lambda(B_{\lambda j})\le\epsilon_\lambda$。
+若 $S'$ 为空，用 $D_j\le\sum_\lambda\lambda\le2$ 即可。
+
+\Needspace{5\baselineskip}
+\paragraph{揭示行与列。}
+初始时所有列均为活跃列，权重为 $w_j=1/n$。令
+\[
+        a=\max\{1/h,d/\sqrt h\},\qquad
+        \kappa=\sqrt h+\sum_\lambda\lambda u_\lambda .
+\]
+当 $S$ 非空时，每个活跃列和每个尺度各对应一个选项。
+每步按下述概率从互斥的操作中选择一项，剩余概率用于空操作。
+\begin{itemize}
+\item 以概率 $w_j/2$ 揭示第 $j$ 列，并按前述规则剔除不符合要求的候选。权重不变。
+\item 以概率 $\lambda/(16\kappa)$ 从 $P_\lambda$ 抽取标签，读取其对应的行。
+令 $B$ 为满足 $z^\top A e_j<\tau-\lambda$ 的活跃列所成的集合。
+记 $b=\sum_{j\in B}w_j$，将每个活跃列的权重更新为
+$w_j(1+\ind_{\{j\in B\}})/(1+b)$。
+揭示所有新权重至少为 $a$ 的活跃列，剔除不符合要求的候选，
+并将这些列永久移出活跃集。
+\end{itemize}
+活跃列权重之和至多为一。每步开始时各权重至多为 $a$，移出前至多为 $2a$。
+若 $S$ 变空则判低，若下一操作将超出预算则判高。
+
+\Needspace{5\baselineskip}
+\paragraph{低值情形下的漂移。}
+当 $v\le\tau-d$ 时，固定一个最优列策略 $y$。
+对任意剩余策略 $x$，仅计入活跃列就有
+\[
+       \sum_{j\ {\rm active}}y_j(\tau-x^\top A e_j)_+\ge d ,
+\]
+因为所有已移出活跃集的列给出的收益均至少为 $\tau$。
+对亏欠量 $g=\tau-x^\top A e_j\ge d/2$，满足 $\lambda\le g/2$ 的最大尺度
+严格大于 $g/4$，且标签以至少 $1-\epsilon_\lambda$ 的概率未通过检验。
+该尺度的贡献至少为 $g/8$，取平均得
+$\sum_{j\ {\rm active}} y_jD_j\ge d/16$。
+
+取势函数并记
+\[
+       \Psi=F(S)+\kappa\sum_{j\ {\rm active}}
+                       y_j\log(2a/w_j),\qquad
+       R=\sum_{j\ {\rm active}} w_jD_j .
+\]
+在一次行操作中，第二项的增量至多为 $\kappa(b-(\log 2)y(B))$，
+因为将列移出活跃集只会使该项减小。
+由式 \eqref{eq:est-E} 及各项操作的概率，尚未停止时每步的条件期望增量满足
+\[
+ \E[\Delta\Psi\mid\text{过去}]
+     \le-\tfrac12(1-\mathrm e^{-1})R+2^{-16}d
+             +R/16-(\log 2)d/256
+     \le -R/8-d/512 .
+\]
+因此，若不设预算上限，期望步数至多为 $512\Psi_0/d$，
+且 $\E\sum R\le8\Psi_0$，其中 $\Psi_0$ 为初始势。
+由势的非负性，将上式求和至任意有限时刻再取极限，即得这些界。
+
+不计将列移出活跃集的费用，每步读取的整行、整列数之和的期望至多为
+$1/2+\sum_\lambda\lambda u_\lambda/(16\kappa)\le1$。
+若共移出 $N$ 列，则 $aN\le1+\sum b$，其中对所有行操作求和，
+因为每次更新在移出列之前使总权重增加至多 $b$。于是
+\[
+       \E N\le a^{-1}(1+\Psi_0/(2\kappa))=O(\Psi_0/d)
+\]
+这里用到 $a\kappa\ge d$ 和 $\Psi_0\ge\kappa\log 2$。
+
+\Needspace{5\baselineskip}
+\paragraph{初始势的上界。}
+我们将证明
+\[
+ \kappa=O_c(\sqrt{hL}),\qquad
+ F(S_0)=O_c(\sqrt h\,L^{3/2}),\qquad
+ \Psi_0=O_c\!\left(\sqrt{hL}\,(L+\log_+(d\sqrt n))\right),
+\]
+其中 $\log_+ t=\max\{0,\log t\}$。
+最后一项由前两项和 $\log(2na)\le L+\log 2+\log_+(d\sqrt n)$ 推出。
+
+具体地，以 $\lambda_0=\sqrt{L/h}$ 为分界。
+当 $\lambda\le\lambda_0$ 时，由 $d\ge c/(8\sqrt n)$ 得 $b_\lambda=O_c(L)$。
+第一个计数向量的支撑大小至多为 $h$，故其可能取值个数的对数为
+\[
+ O\!\left(h\left[L+\log(1+m_\lambda/h)\right]\right)
+       =O_c\!\left(h[L+\log(\lambda_0/\lambda)]\right).
+\]
+事实上，先选大小为 $\lfloor h\rfloor$ 的支撑集，再用隔板法计数即可。
+乘以 $\lambda$ 后求和，由几何衰减得 $O_c(\sqrt h\,L^{3/2})$。
+它对 $\kappa$ 的贡献至多为 $2h\lambda_0$。
+对第二个计数向量，使用
+\[
+ \sum_\lambda\lambda r_\lambda=O(1+\alpha^2/d)=O_c(\sqrt h),
+ \qquad
+ r\log(\mathrm e(1+n/r))=O(r L+h)\quad(r>0).
+\]
+第一式用到 $\sum_{i\ge0}(1+i)2^{-i}<\infty$。
+第二式分 $r\ge h$ 和 $r<h$ 两种情形即可证明，
+结合隔板法，能给出总计数为 $r$ 的计数向量个数的对数上界。
+由此得到较小尺度所需的估计。
+
+对 $\lambda>\lambda_0$，令 $z_0=\lambda/\lambda_0>1$。
+两个样本量均至多为 $m_\lambda=O_c((L+\log z_0)/\lambda^2)$，
+且 $m_\lambda\ge1/\lambda^2$。由于 $n\lambda^2=(n/h)Lz_0^2$，
+两个计数向量的联合取值个数的对数至多为
+$2m_\lambda\log(\mathrm e(1+n/m_\lambda))=
+O_c((L+\log z_0)^2/\lambda^2)$。
+乘以 $\lambda$ 后求和得 $O_c(L^2/\lambda_0)=O_c(\sqrt h\,L^{3/2})$。
+对应的 $\lambda u_\lambda$ 之和为 $O_c(L/\lambda_0)=O_c(\sqrt{hL})$。
+这就证明了所需估计。
+
+\Needspace{5\baselineskip}
+\paragraph{从检验到数值估计。}
+从 $[0,1]$ 出发，第 $t$ 阶段取当前区间中点 $\tau$，
+区间宽度为 $w_t=(3/4)^t$，令 $d=w_t/4$。
+判高时将下端点提高至 $\tau-d$，判低时将上端点降低至 $\tau+d$。
+当宽度至多为 $s/2$ 时停止，并返回下端点。
+每个阶段使用独立的新随机性，并对步数与整行、整列读取数之和设上限
+\[
+    C_c\sqrt{hL}\,(L+\log_+(d\sqrt n))/(d p_t),
+                  \qquad p_t=\sqrt{s/w_t}/64 .
+\]
+在即将超过上限时中止该阶段。由低值情形下的期望界和 Markov 不等式，
+取充分大的 $C_c$，即可使该情形下的条件错误概率至多为 $p_t$。
+高值情形始终不会出错。对几何级数求和得 $\sum_t p_t<1/3$。
+成功时，上端点始终不低于 $V_{k,\alpha}$，下端点始终不高于 $v$，故保证成立。
+所有上限之和为 $O_c(\sqrt h\,L^{3/2}/s)$，因为从最后一次检验倒推，
+相隔 $i$ 个阶段的项至多为该量乘以 $(1+i)(3/4)^{i/2}$ 再乘以某个常数。
+读取一整行或一整列至多花费 $n$ 次查询。
+\end{proof}
+
+\Needspace{5\baselineskip}
+\paragraph{存在纯最优行时的紧界。}
+若存在一行本身就是最优策略，则对任意 $0<s<1$，把 $v$ 估计到误差 $s/2$
+所需的查询数为
+\[
+                  \Theta\!\left(\min\{n^2,n/s\}\right).
+\]
+特别地，临界精度下的代价为 $\Theta(n^{3/2})$。上界沿用上述区间搜索，
+仅更换阈值检验。每次检验开始时保留所有行。称低于 $\tau$ 的条目为坏条目。
+只要保留行的集合 $R$ 非空，就均匀抽取一列，按新生成的均匀随机排列
+依次检查其在 $R$ 上的条目。若首项不是坏条目，则本轮扫描结束。
+否则按下列累计长度依次检查
+\[
+       m_r=\min\{|R|,\lceil 64\cdot 2^r/d\rceil\},\qquad r=0,1,\ldots
+\]
+直至该列在 $R$ 上已查完，或在某个检查点发现坏条目比例低于 $d/4$。
+即便扫描提前停止，也删除本轮发现坏条目的所有行。保留行为空时回答低，
+用尽预算时回答高。能保证收益至少为 $\tau$ 的纯行始终不会被删除。
+
+每轮扫描先支付一次检查。其余检查的总次数确定性地为 $O(n/d)$。
+首个坏条目足以承担查到 $m_0$ 的代价。若最后查到的是更大的 $m_r$，
+则此前至少已发现 $dm_{r-1}/4$ 个坏条目，且 $m_r\le2m_{r-1}$。
+因此整轮代价可以分摊给本轮删除的各行，每行只删除一次。
+
+设 $v\le\tau-d$，固定最优列策略 $y$。记列 $j$ 在当前 $R$ 上的坏条目比例
+为 $u_j$。每一保留行在 $y$ 下的坏条目质量至少为 $d$，所以
+$\sum_{j:u_j\ge d/2}y_j u_j\ge d/2$。
+对这样的列，在首项为坏条目的条件下，长度为 $m_r<|R|$ 的随机前缀中
+坏条目比例低于 $d/4$ 的概率至多为 $4/(m_r u_j)$。
+事实上，该条件只会使前缀中的坏条目数在随机序意义下增大。
+由无放回抽样，无条件计数的均值为 $m_r u_j$，方差至多为 $m_r u_j$。
+由切比雪夫不等式和并合界，总失败概率至多为
+$\sum_{r\ge0}8/(64\cdot 2^r)=1/4$。
+一列一旦在保留行上查完，以后在保留行中就再无坏条目。
+故每轮扫描首次查完的列所增加的 $y$ 质量，其条件期望至少为 $d/(4n)$。
+总质量至多为一，故低值情形下不设预算时，期望扫描次数至多为 $4n/d$。
+如上将阶段 $t$ 的检查次数上限设为 $O(n/(d p_t))$，
+总查询数为 $O(n/s)$，失败概率至多为 $1/3$。缓存给出二次上限。
+
+下界取 $t=\lfloor sn\rfloor+1$，令第一行恒为 $1-t/n$。
+在低值分布中，其余各行独立地在均匀随机的 $t$ 元子集上取零，其余位置取一。
+均匀列策略证明博弈值为 $1-t/n$。在高值分布中，均匀随机选择首行
+以外的一行，将其改为全一行，博弈值变为一。两种情形都有纯最优行。
+用相同的随机数耦合两次运行。在低值运行读到被选行的首个零之前，
+两次记录相同。记低值运行的查询数为 $Q$，读到过零的非首行数为 $Z$。
+被选行号独立于这次运行。若某行尚未读到零，且已读的不同条目数少于
+$n/2$，则在该行查询一个新位置时，读到零的条件概率至多为 $2t/n$。
+至多有 $2Q/n$ 行读到了 $n/2$ 个不同条目。由于 $t/n>s$，
+两次估计若均成功，输出必然不同。故对 $n\ge2$ 有
+\[
+      1/3\le \E Z/(n-1)\le (2t+2)\E Q/[n(n-1)],
+\]
+下界得证。
+
+\clearpage
+
+\Needspace{5\baselineskip}
+\paragraph{依赖支撑大小的下界。}
+当 $\alpha=0$、误差为 $s/2=c/(2\sqrt n)$ 时，对所有 $1\le k\le n$，
+最坏情形期望查询数还满足下界 $\Omega(nk/\log n)$。
+固定 $C_0=4\exp(10^6)$。若 $k\le 4C_0\sqrt n\log n$，
+由纯最优行下界即得。否则取
+\[
+ N=n-1,\qquad r^2=C_0\log(\mathrm e n/k)/k,\qquad
+ X=Nr^2,\qquad D=\log(2+X).
+\]
+对充分大的 $n$，有 $\exp(10^6)\le X\le\sqrt N$ 以及
+$D=\Theta(\log(\mathrm e n/k))$。
+取定理~\ref{thm:centered} 中参数为 $r$ 的
+$N\times N$ 博弈的两个先验。由
+$D\le\log(2+C_0)+2\log(\mathrm e n/k)$，
+标记列数的期望为 $M=10^6D/r^2\le k/4$。
+
+在强侧，对参数为零的行独立抽稀，使每行最终入选的概率为
+$M/N$，插值界保证这一步可行。由 Chernoff 界及该证明中可直接
+用于此次筛选的多重集检验，以 $1-o(1)$ 的概率，入选行数至多为
+$k$，且只用这些行即可保证收益 $1/2-r$。在弱侧，以至少
+$.99$ 的概率，博弈值至多为 $1/2-3r$。
+选取两个公开的有理数
+\[
+ u\in[1/2-3r,1/2-11r/4],\qquad w\in[1/2-5r/4,1/2-r].
+\]
+先增加一列，对所有原行的收益均为 $w$，再增加一行，对所有列的收益均为 $u$。
+强侧事件发生时，新博弈值为 $w$，由入选行达到。弱侧事件发生时，新博弈值为 $u$，
+由新增纯行达到。因 $w-u\ge3r/2>s$，承诺类上期望代价为 $Q$ 的估计器可检验两个先验。
+取充分小的绝对常数 $\gamma>0$，使截断预算
+$q=\lfloor\gamma ND/(\lceil40\log N\rceil r^2)\rfloor$ 落在该证明的记录比较范围内。
+只考虑核心为二元矩阵、其余公开条目如上固定的有限输入族。若当前记录在族内没有满足承诺的补全，则返回默认答案。
+若 $Q\le q/100$，则对满足承诺的每个输入应用 Markov 不等式，
+可得对充分大的 $n$，两个先验下的成功率均至少为 $.98(2/3-1/100)$，
+这与截断记录的比较界矛盾。这里无需估计器对其他输入作出任何保证。
+由此得证。
+
+当 $2\le n/k\le\exp(\sqrt{\log n})$ 时有更强估计。
+取定理~\ref{thm:hide-rows} 中参数为 $1/\sqrt k$ 的构造，
+并采用附录~\ref{sec:coherent-transfer} 中的改进。
+在复制之前，它只有 $\lfloor k/3\rfloor$ 个不同的列位置。
+面对 $m$ 列，极点最优行策略至多使用 $m$ 行，
+这由将博弈值作为额外变量的线性规划中紧约束的数目可知。
+故构造中的每个输入均满足支撑承诺。令
+$S=\log\log n$、$\ell=\log S$，并固定 $0<\varepsilon\le1/2$，得到下界
+\[
+ \Omega_\varepsilon\!\left(nk\,
+            \frac{S^{-5-\varepsilon}}{S^3/\ell^2+\log(\mathrm e+n/k)}\right).
+\]
+若 $n/k<2$，复制定理~\ref{thm:coherent} 中的
+$k\times k$ 困难博弈即得 $\Omega_\varepsilon(nk S^{-5-\varepsilon})$。
+这些估计在中间支撑规模上仍留有缺口。

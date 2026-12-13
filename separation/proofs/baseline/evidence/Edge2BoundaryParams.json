@@ -1,0 +1,16 @@
+{
+  "source_sha256": "31a0d61f9db92080c4caed2f9e713128caaf1ccf29c54608ce97a40d8a5b80db",
+  "imports": {
+    "Edge2BoundaryDepth": "80af6d47c6433730c5ca45bc7ac6f16ba3dd4562ae219d72bd7b911d5a275329",
+    "Edge2BoundaryRates": "4f1a6a2e447f25dafec69e7533a53607de06c47acc415cc87d3c7c78d528d318"
+  },
+  "object_sha256": "bff476ec62f50d0a9ae3036bf0d5ceb4921ca439faa5e5a3b606291defbc5ace",
+  "log_sha256": "0b7ab8b3eae4762e9bc785cd8d5724fc6136390096dd5955bbd71549cc0a82b6",
+  "axioms": {
+    "Edge2.Coarse.Stair.Boundary.scalar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

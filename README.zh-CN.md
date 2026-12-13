@@ -1,20 +1,37 @@
-# 零和矩阵博弈的最优查询批数
+# 零和矩阵博弈中估值与求策略的查询复杂度分离
 
-*条目查询量与自适应批数的权衡*
+[中文论文](separation/paper-zh.pdf) · [English paper](separation/paper-en.pdf) · [一页导读](separation/overview-zh.pdf) · [英文项目说明](README.md) · [Lean 命题对照](separation/proofs/index.zh-CN.md) · [下载 v2.0](https://github.com/hhaa0716/zero-sum-matrix-games-query-rounds/releases/tag/v2.0)
 
-[中文论文](paper/zh/paper.pdf) · [English paper](paper/en/paper.pdf) · [英文项目首页](README.md) · [Lean 核验指南](proofs/README.md) · [本次修订 v1.1](https://github.com/hhaa0716/zero-sum-matrix-games-query-rounds/releases/tag/v1.1) · [首版排版 v1.0 归档](https://github.com/hhaa0716/zero-sum-matrix-games-query-rounds/releases/tag/v1.0)
+**已经知道精确的博弈值，还要读多少条目才能找到安全策略？** 对一族二元矩阵，即使再公开一个指定的最优行策略及其支撑上的全部行，只求能抵御所有纯行的列策略，所需查询仍比在一般有理矩阵上从头估值更多。
 
-多读一些收益条目，能少等几批答复？论文在固定精度下给出从近线性到各个固定次二次查询指数的最优批数量级，并在近线性端点确定首项系数。即使只估计二元博弈的值，所需批数也与在一般有理博弈上同时估值和求策略同阶。这里每个不同条目在首次读取时收费，同一批的地址须在看到该批答复前选定，批间计算不限。
+本次发布为第十四版中英文预印本，仓库标签为 v2.0。主文第 2 至 5 页说明研究问题和证明思路，第 3 页给出定理 1 与表 1，第 9 页可跳转至各项证明。
 
-## 核心结果
+## 主要结论
 
-输入为收益落在 $[0,1]$ 的一般有理方阵。给定 $0<s\le1$，同一次运行要把值估准到 $s/2$，并给出满鞍点间隙至多 $s$ 的策略对。成功概率对每张输入至少为 $2/3$。
+收益矩阵为 $n\times n$，条目是 $[0,1]$ 中的有理数。每次查询精确读取一个条目，允许逐次自适应，计算免费。每个输入上的成功概率至少为 $2/3$，代价按最坏输入下读取的不同条目数的期望计算。
 
-- **何时增加查询能减少等待。** 固定 $0<s<1$ 和 $0\le a<1$，让维数增大。在最坏输入期望查询预算 $n^{1+a+o(1)}$ 下，估值、策略及联合任务各自的最优批数均为 $\Theta(1/\sqrt{s\max\{a,s\}})$，隐常数与 $a,s$ 无关。$a\le s$ 时最优批数保持在 $1/s$ 量级。$a>s$ 时，两尺度算法可把它降到 $1/\sqrt{as}$ 量级；每段隐藏一个字串的困难二元表给出匹配下界。逐对固定参数并先令 $n$ 充分大；当 $s$ 趋零时，只有 $a/s$ 趋于无穷，相比 $1/s$ 的节省因子才会无限增大。[完整曲线证明](paper/zh/frontier.tex)
-- **保持经典查询量。** 事先固定 $0<\gamma\le1$。只需 $O_\gamma(ns^{-2}\log(2n))$ 次查询、至多 $2\lceil(1+\gamma)/s\rceil+1$ 批。固定精度后，矩阵可以任意增大，所需批数仍有同一个上界。
-- **与下界只差五批。** 使用 $O(ns^{-4}\log(2n))$ 次查询，上界降为 $2\lceil1/s\rceil+3$ 批。在固定 $0<s<1/4$ 时，即使只估计二元方阵的值，近线性期望查询预算也至少需要 $2\lceil1/s\rceil-2$ 批。这里的估值下界来自配套低秩稿 [14]，附录 A.6.2 给出证明。两条上界的条目预算均适用于每条随机路径。
-- **精度随维数变化。** 当 $s=1/\ln n$ 时，论文在一段连续预算区间确定了最优批数量级。在严格 $O(n\ln^3 n)$ 预算下，一般二元方阵估值的下界和上界仍分别为 $\Omega(\ln n/\sqrt{\ln\ln n})$ 和 $O(\ln n)$。正文第 4 节说明了哪些附加结构能给出匹配界。
+固定 $0<s<1/2$，两类任务有严格分离。
 
-建议先读正文前六页，再按附录 D 对照 [已核验的定理与声明](proofs/proofs-delivery/evidence/registry.md)。[英文项目首页](README.md)列出了直接打开 Lean 声明和从源码重编论文的入口。
+| 输出 | 保证 | 最优查询量 |
+|---|---|---|
+| 估值 | 绝对误差至多 $s/2$ | $\Theta_s(n)$ |
+| 策略对 | 鞍点间隙至多 $s$ | $\Theta_s(n\log\log n)$ |
+| 联合输出 | 同一次运行中同时满足两项保证 | $\Theta_s(n\log\log n)$ |
 
-研究问题及方向由人类贡献者提出。数学推导、论文起草、程序实现与 Lean 形式化的大部分工作由 OpenAI 的 ChatGPT（包括 Codex 智能体）完成。两种语言的论文均以未署名预印本形式发布。
+在 $0<s\le s_0<1/2$ 上，求策略和联合输出的统一查询界均为
+
+$$
+\Theta_{s_0}\left(\frac{n}{s^2}\log\left(1+\min\left\{ns^2,s^{-2}\log n\right\}\right)\right).
+$$
+
+- **分离能有多大？** 第 9.3 节证明最大比值为对数阶。对每个固定的 $0<\alpha<1/2$，精度 $s=n^{-\alpha}$ 都达到这一量级。
+- **分离何时消失？** 附录 G.3 说明，固定 $0<s<1/2$，将容许失败概率降到 $1/\log n$，估值与求策略的查询量就都达到 $\Theta_s(n\log\log n)$。
+- **临界精度是否能节省查询？** 在 $s=n^{-1/2}$ 处，求策略需要二次查询量。一般矩阵估值能否做到 $o(n^2)$ 仍然开放。[中文配套稿](separation/companion-zh.pdf)和[英文配套稿](separation/companion-en.pdf)单独研究这个问题，主文结论不依赖配套稿。
+
+## 复核与历史版本
+
+[源码与复现说明](separation/README.md)提供双语排版和 80 项有限测试的运行方法。形式化范围见主文第 11 节、[Lean 复核指南](separation/proofs/README.md)及[中英文页码与声明对照](separation/proofs/index.zh-CN.md)。部分应用与配套稿仍依靠纸面证明。
+
+新版整合并扩展了[早期查询轮数论文 v1.1](https://github.com/hhaa0716/zero-sum-matrix-games-query-rounds/tree/v1.1)。当前文件位于 [separation](separation/) 目录，原有的 [paper](paper/) 和 [proofs](proofs/) 目录保留早期工作。
+
+研究问题及方向由人类贡献者提出。数学推导、论文起草、程序实现与 Lean 形式化的大部分工作由 OpenAI 的 ChatGPT（包括 Codex 智能体）完成。两种语言的论文均以未署名预印本形式发布。两卷末尾均说明了 AI 的使用情况。

@@ -1,0 +1,2 @@
+'Edge2.Coarse.Stair.adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.Coarse.Stair.expectedCost' depends on axioms: [propext, Classical.choice, Quot.sound]

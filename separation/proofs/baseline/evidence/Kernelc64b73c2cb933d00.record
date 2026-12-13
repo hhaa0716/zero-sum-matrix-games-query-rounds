@@ -1,0 +1,17 @@
+{
+  "group": [
+    "W4Extract",
+    "W4Finite",
+    "W4Main",
+    "W4Need",
+    "W4Paper"
+  ],
+  "keys": {
+    "W4Extract": "02a9cd7c5814fd24c33e3442a5e746eef6ca059457b0d4cfe6379fc87100d5d3",
+    "W4Finite": "55ecc8bcd68eb8062cb33f6c7aa01c2cf1d90aad887187ed690da06a8d444c90",
+    "W4Main": "b75f599be1ca6df959f5cb369e60ef220bab235202a6e3aed27ac38f50257099",
+    "W4Need": "af6677942b6616d744a0c9b5abda63f63c0fffddbd68056215248f8cadacb675",
+    "W4Paper": "a6197d91e158797845480cf0e74dea0ab8888df2f648210c0ed1a1e5c60f6c4b"
+  },
+  "log": "8891cad7f4edde931fdaf1f9ee4991a7de071785b3172571f15c3dacedb247cd"
+}

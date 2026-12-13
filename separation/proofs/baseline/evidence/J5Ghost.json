@@ -1,0 +1,15 @@
+{
+  "source_sha256": "ade478f6e9e2c1eb74b871eb6cdfec56a082cdeaba5ec4e4a1083deadaa67c7a",
+  "imports": {
+    "J5Rad": "23c27fb9b577ed4c86f530a5ebb4fb9ee68643470b741a391f1def284a3d6b56"
+  },
+  "object_sha256": "97a0a1cb2dfbd13e5d5c9995629411b45688d0d7e8a88fed6bab1c96cd8d15fc",
+  "log_sha256": "a7eb49b9aa572370ee61db5035fbe65c807e32e0f34b2e76d584d488b998efd1",
+  "axioms": {
+    "J5Hull.symmetrize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

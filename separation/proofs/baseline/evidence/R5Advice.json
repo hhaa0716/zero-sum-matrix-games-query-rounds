@@ -1,0 +1,26 @@
+{
+  "source_sha256": "5af3607c743c3f2b5d00f031fba2d01a8af71a07a4d2a21ec9785ac44704301c",
+  "imports": {
+    "R5EvenLower": "ef95ea0109f816543b7f2e53cc4ffd2139723394c4fe659599a2f1f1b841e56d",
+    "R5Every": "b72c9ea209f92c05e8ec97e9ba3f6f012e15ebcbfd56bad3b48e831fbd8c4c5e"
+  },
+  "object_sha256": "e1a1015bc85fdeaa58050154ec209aafb5d228e8827c1cdc70e4efaf363c062a",
+  "log_sha256": "48306a9378f2ddcbabe12685ffacbcf22e5f24cf3e0c618f06699ad43a4de236",
+  "axioms": {
+    "PublicRounds.theoremA_balanced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.all_public_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PublicRounds.Every.forget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

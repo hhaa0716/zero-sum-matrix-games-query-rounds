@@ -1,0 +1,15 @@
+{
+  "source_sha256": "92115c9af4264a435a586ed45edbde50d22e321694f88618fdd52e797adee516",
+  "imports": {
+    "W4Base": "0e22c6100508a35663977ac5eeb786bdeb02f34af07efa608d439d138366baef"
+  },
+  "object_sha256": "2dd5f5bf51650792d204d3c742fef635b2efd4f1de7f01794e198c4a5e517f4f",
+  "log_sha256": "0f39b52ce02e36bee833c9162ff9fd94628b2a43e1d53b86f6eb1dc30842dd1e",
+  "axioms": {
+    "Thin.accept_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

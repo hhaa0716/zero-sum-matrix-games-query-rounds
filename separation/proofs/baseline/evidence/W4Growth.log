@@ -1,0 +1,3 @@
+'Thin.weight_step_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.Walk.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.Walk.weight' depends on axioms: [propext, Classical.choice, Quot.sound]

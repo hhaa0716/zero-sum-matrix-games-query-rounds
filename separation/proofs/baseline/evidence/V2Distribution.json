@@ -1,0 +1,25 @@
+{
+  "source_sha256": "5b9cc0d569b5c39e767236237bdd3a79d4e2e4d49f55d6163bb8a98c622dc5b5",
+  "imports": {
+    "V2Game": "4ad981b39696410c954bbd55f4b8fa6f50a1f4b20f41225e4a73c4bb33335476"
+  },
+  "object_sha256": "48ade3a2859cdc7d8ee5312efb10d6ed08d57dd6f6b27806c538fb0be1ba0d88",
+  "log_sha256": "6a2d03d89340f0217454f898eb8198e8986530d81eb5427c1c162a0847fada4d",
+  "axioms": {
+    "Matched.weakProb": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.strongProb": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.smallTail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

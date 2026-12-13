@@ -1,0 +1,26 @@
+{
+  "source_sha256": "6cdb07a31a6a04c7592ec3b0b6a141fb3c398cca83129114a084edfafb0bf426",
+  "imports": {
+    "GridFirst": "cc97888dc07cc627fd5eec75390e910ba0b773432f97d86c23ba11cdd1bf398d",
+    "T4Tape": "7bb33a6e95131989b5dbea189af2af80385b5c54892ffd5eb27ab16293e9376c"
+  },
+  "object_sha256": "e202af3aaa96040f45226afc29a31d96091509a54f27fa662e7c7f02d68491b5",
+  "log_sha256": "b0b6e21bea0274f9d69c201747d6c61263d4a953e57d950036ef64061fbe997c",
+  "axioms": {
+    "Bandit.len": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.causal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Bandit.realizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

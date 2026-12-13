@@ -1,0 +1,937 @@
+\section{Nearly uniform optimal play and explicit constraints}\label{app:distinguish}
+An optimal pair obeying the caps is a saddle point after the caps
+are imposed. The converse fails. For instance, the game with first
+row all ones and all other rows zero has ordinary value one, but
+constrained value $(1+\eta)/N$ when $N>2$ and $0<\eta\le1$.
+Consequently a lower bound on the promise class transfers to
+the constrained problem in only one direction.
+
+We first analyze how hard it is to detect a rare low row when
+one can query a block repeatedly. This gives a sharp power for
+explicit caps. For the ordinary value we instead enforce an exact
+saddle point, using rows with fixed totals and a separate argument
+for their adaptive observation.
+
+\Needspace{10\baselineskip}
+\subsection{Adaptive tests with hidden locations}\label{sec:hidden-test}
+
+\begin{lemma}\label{lem:hidden-test}
+There are finitely many independent blocks. In each block the hidden
+location $I$ has law
+\[
+  q_i(1+t c f_i),\qquad \sum_i q_i f_i=0,\quad |f_i|\le 2,
+  \qquad |t|\le 1,\quad 0\le c\le 1/16 ,
+\]
+where $q$ is a probability vector. The vectors $q,f$ may depend on the
+block. At each step a test may choose a block and a query using the
+entire past. Conditional on the past and the locations, the response
+law $A_i$ depends on the locations only through the selected block's
+$I=i$. It does not otherwise depend on $t$. Suppose that for each
+query and history there is a reference response law $B$ such that
+\[
+ r_i=\frac{dA_i}{dB}\ge \tfrac12,\qquad
+ \sum_i q_i\mathbb E_B(r_i-1)^2\le\gamma .
+\]
+For any event determined by a randomized test of at most $n$ steps,
+its probability $D(t)$ extends to a polynomial satisfying
+\[
+                 \max_{|z|=2}|D(z)|
+                 \le\exp(700 n c^2\gamma).
+\]
+Consequently, if two priors on $[-1,1]$ match through degree $L$,
+the difference in the event probabilities under those priors is at most
+$2^{1-L}\exp(700 n c^2\gamma)$.
+\end{lemma}
+
+In particular, suppose each block has one active slot with
+$\max_i q_i\le 1/T$. A query to slot $j$ has law $B$ when $I\ne j$. For $I=j$ it has law $A$ with $dA/dB\ge1/2$ and
+$\chi^2(A\|B)\le\delta^2$. Then $\gamma=\delta^2/T$ suffices.
+The factor $1/T$ uses the original probabilities, even if the test
+has already localized an active slot. A repeated observation with a
+known answer can always be assigned $A_i=B$.
+
+\begin{proof}
+Fix the random tape and pad early stops by null queries. The reference
+experiment uses $B$ at each step, following the same adaptive rule.
+For each block keep $L_i$, initially one, multiplying it by $r_i$
+on each query to that block. Define
+\[
+ S=\sum_i q_iL_i,\qquad M=\frac{\sum_i q_i f_iL_i}{S}.
+\]
+For every fixed transcript the likelihood under $t$ relative to the
+reference factors as $\prod S(1+tcM)$ over blocks. This follows by
+multiplying the conditional densities and summing independently over
+the hidden locations. In particular the likelihood relative to $t=0$
+is $Z(t)=\prod(1+tcM)$. In the experiment with $t=0$, denoted by
+subscript $0$, the next conditional density relative to $B$ is $S'/S$,
+where primes denote updates in the chosen block. Thus $M$ is a
+martingale in that experiment. It satisfies $|M|\le2$.
+
+Put
+\[
+ \phi(x)=\frac{(x-1)^2}{x+1},\qquad
+ F=\sum_i q_i\phi(L_i),\qquad V=\min\{1,F/S\}.
+\]
+We claim that $M^2\le16V$ and
+$\mathbb E_0[V'\mid\text{past}]\le V+12\gamma$.
+Both inequalities hold immediately if $F\ge S$.
+Otherwise Jensen's inequality gives
+$(S-1)^2/(S+1)\le F<S$, hence $S>1/3$.
+Since $\sum_i q_i f_i=0$, Cauchy--Schwarz gives
+$M^2\le 4F(S+1)/S^2\le16V$.
+For the drift, $\phi''(x)=8/(1+x)^3$. For $x\ge0$ and $r\ge1/2$,
+Taylor's inequality yields
+\[
+ \phi(xr)-\phi(x)-x(r-1)\phi'(x)
+ \le\frac{4x^2(r-1)^2}{(1+x/2)^3}\le4(r-1)^2 .
+\]
+Therefore $\mathbb E_B F'\le F+4\gamma$, conditional on the past.
+Changing measure gives
+$\mathbb E_0[V'\mid\text{past}]\le\mathbb E_B F'/S
+\le V+12\gamma$.
+
+For $|z|=2$, use in each block the nonnegative quantity
+\[
+ W=1+2\operatorname{Re}(zc) M+16|zc|^2 V
+       \ \ge\ |1+zcM|^2\ \ge\ 9/16 .
+\]
+Initially $W=1$. On one step only the selected block changes, and
+\[
+ \mathbb E_0[W'\mid\text{past}]
+ \le W+768 c^2\gamma
+ \le W(1+1400 c^2\gamma).
+\]
+Iteration gives $\mathbb E_0|Z(z)|^2\le\exp(1400 n c^2\gamma)$.
+For an event $E$ use
+$D(z)=\mathbb E_0[\mathbf1_E Z(z)]$ and Cauchy--Schwarz.
+Averaging over the tape preserves both the polynomial degree bound
+and the displayed estimate. Cauchy's coefficient bound and
+$2\sum_{j>L}2^{-j}=2^{1-L}$ prove the last assertion.
+\end{proof}
+
+\paragraph{Replacing one coordinate at a time.}
+Suppose a block has $2T$ locations $(\tau,j)$ with $\tau=\pm1$
+and $1\le j\le T$, of probabilities
+$(1+\tau(u_0+ct))/(2T)$, where $|u_0|\le1/2$.
+Use $q_{\tau,j}=(1+\tau u_0)/(2T)$ and
+$f_{\tau,j}=\tau/(1+\tau u_0)$. A block-dependent sign multiplying
+$c$ can be absorbed into $f$. When the probabilities in the actual
+construction are clipped, the same argument applies on the event
+that the other coordinates alone ensure $|u_0|\le1/2$ in every
+block and no clipping for all $t\in[-1,1]$. Add the probability of
+the complementary event for each replacement. No conditioning on
+the transcript or the coordinate being replaced is needed.
+
+\Needspace{10\baselineskip}
+\subsection{A matching power for explicitly capped games}\label{sec:explicit-cap}
+
+\begin{theorem}\label{thm:explicit-cap}
+In a binary $N\times N$ game impose the constraints
+$x_i,y_j\le(1+\eta)/N$ on both players, $0<\eta\le1$.
+To estimate this constrained value within $1/(2\sqrt N)$ with
+probability at least $2/3$ per input, the worst-input expected number
+of distinct entry queries is at least
+\[
+              \Omega\!\left(N+\eta^5N^2/\log^2 N\right).
+\]
+The bound is uniform and allows arbitrary adaptivity.
+\end{theorem}
+Together with the one-batch bound of Appendix~\ref{app:gain} this determines
+the power of $\eta$ up to logarithmic factors. The result concerns
+the value under imposed constraints. It does not show that the
+unconstrained game has a pair of optimal strategies satisfying them.
+
+\begin{proof}
+The lower bounds of Appendix~\ref{app:flat} apply because the constrained
+and ordinary values coincide on its promise. The linear term suffices
+for $\eta<N^{-1/5}$. For $\eta>1/\sqrt{\log N}$, the bound there proportional
+to $N^2\eta^8(\log S/S)^{10}$, $S=\log\log N$, suffices as well.
+Assume $N^{-1/5}\le\eta\le1/\sqrt{\log N}$.
+
+\paragraph{A concentrated pair of matched laws.}
+Let $L=\lceil40\log N\rceil$, $M=100L$, $t_h=(h+1/2)\pi/M$ for
+$0\le h<M$. Write
+\[
+ F(t)=\frac{\sin^2(Lt)}{L\sin^2 t}
+ =\sum_{|k|<L}(1-|k|/L)e^{2\mathrm i kt},
+ \quad A=\frac{2L^2+1}{3L},\quad K(t)=F(t)^2/A .
+\]
+The coefficients $a_k$ of $K$ in the same basis are nonnegative,
+supported on $|k|\le2L-2$, with $a_0=1$ by summing the squares
+of the coefficients of $F$, and $\sum a_k=L^2/A\ge L$.
+Under law $+$ or $-$ choose $h$ with probability
+$K(t_h)(1\pm\cos(6Lt_h))/M$ and set $\theta$ to $\sin(t_h)/16$
+times a fresh uniform sign. Then $1/(1600L)\le|\theta|\le1/16$.
+Grid averages annihilate all indices not divisible by $M$.
+The modulated term has absolute indices from $L+2$ to $5L-2$,
+so multiplication by $\sin^{2j}t$ with $2j\le L$ cannot produce
+a multiple of $M$. This gives normalization and matching through
+degree $L$. Odd moments vanish by symmetry. Since
+$F(t)^2\sin^2 t=F(t)\sin^2(Lt)/L$, both second moments are
+$1/(512LA)\le3/(1024L^2)$.
+
+Write $\mu_\pm=\mathbb E_\pm|\theta|$. For $1\le j\le5L-2$
+the geometric sum gives
+\[
+ S_j=\frac1M\sum_h\sin t_h\cos(2jt_h)
+ =\frac{\csc((2j+1)\pi/(2M))-\csc((2j-1)\pi/(2M))}{2M}
+ \le-\frac1{100\pi L^2}.
+\]
+For the inequality use the derivative of cosecant,
+$\sin x\le x$ and $\cos x\ge1/2$. Hence
+$\mu_+-\mu_-=\frac18\sum_k a_k S_{3L+k}\le-1/(10^4 L)$.
+
+\paragraph{Logical actions.}
+Put $n=\lfloor N/16\rfloor$,
+$\rho=16n(1+\eta)/N-1\sim\eta$, $b=(1+\rho)/n$ and
+$\alpha=\rho/(1+\rho)$. We first work with an $n$-square matrix
+of payoffs in $[-1,1]\cap\frac18\mathbb Z$ and cap $b$.
+Implement each payoff $a$ by a binary $16$-square circulant with
+$8(1+a)$ ones per row. Lift either strategy by splitting every mass
+equally among its copies. Against a lifted strategy, every opposing
+copy gives the block mean, and every feasible opposing strategy
+merges into one obeying the logical cap. Add all-zero rows, then add columns paying one on the original rows
+and zero on the added rows to reach order $N$.
+These extra actions can be left unused, since the original actions
+have capacity $1+\rho>1$. Thus the binary value is $(1+v)/2$ for
+logical value $v$. Every read uses at most one logical entry.
+
+\paragraph{Blocks and their labels.}
+Let $m$ be the largest power of two at most $10^{-40}\rho^4 n/L$
+and let $H$ be a Walsh matrix of order $m$. Set
+\[
+ \begin{aligned}
+ r&=10^{14} L^2,\quad \lambda=\sqrt L/4,\quad
+ T=\lfloor1/(8\rho)\rfloor,\quad
+ \delta=1000\rho/\sqrt m,\\
+ g&=\lfloor\alpha n/(mr)\rfloor,\qquad
+ J=\lfloor\alpha n/m\rfloor,\qquad
+ D=\lceil\alpha n-mJ\rceil,\qquad E=n-2mJ-D.
+ \end{aligned}
+\]
+Uniformly, $m/L^2\to\infty$, $mr/(\alpha n)=O(\rho^3L)=o(1)$,
+$gmr\sim mJ\sim\alpha n$, $E\sim n$ and $\delta=o(1)$.
+
+Sample the $m$ coordinates of $\theta$ independently from one
+of the two matched laws. Given $\theta$, generate $mr$ independent
+blocks $(i,h)$, $1\le i\le m$, $1\le h\le r$.
+Each contains $2T$ candidate rows indexed by $(\tau,k)$ with
+$\tau=\pm1$ and $1\le k\le T$. Exactly one is low.
+Its $k$ is uniform, independent of its label $\xi_{ih}=\tau$, whose
+conditional mean is $\lambda(H\theta)_i/\sqrt m$ clipped to
+$[-3/4,3/4]$. All other candidates are high.
+Make $g$ identical copies of each candidate. This uses
+$2Tgmr\le n/4$ rows. The rest are filler rows.
+
+There are $E$ external columns, $D$ neutral columns and $J$ copies
+of each core column $(j,\sigma)$, $1\le j\le m$, $\sigma=\pm1$.
+The logical payoffs are
+\[
+\begin{array}{c|ccc}
+ &\text{external}&\text{neutral}&(j,\sigma)\\ \hline
+ (i,h,\tau,k)&-1/2+X/8&0&\tau\sigma H_{ij}/8\\
+ \text{filler}&-1/2&0&0 .
+\end{array}
+\]
+Conditional on the low locations, all $X$ at original external
+addresses are independent signs with mean $-\delta$ on low rows
+and $+\delta$ on high rows. All copies share the original signs.
+
+\paragraph{A bounded Walsh transform near a random sign vector.}
+Write $U=H/\sqrt m$. For a uniform sign vector $z$ we claim
+that with probability $1-o(1)$ there exists $z'$ satisfying
+\[
+ \|z'\|_\infty\le1,\qquad \|Uz'\|_\infty\le32,\qquad
+ \|z'-z\|_2\le2\cdot10^{-8}\sqrt m .
+\]
+Round each coordinate of $Uz/64$ to its nearest integer, with a fixed
+tie rule. Each resulting integer $X$ obeys
+$\Pr(|X|\ge j)\le2e^{-512j^2}$ for $j\ge1$ by Hoeffding's inequality.
+By nonnegativity of relative entropy against the integer law
+proportional to $e^{-128|j|}$, its entropy in nats is at most
+\[
+ 128\mathbb E|X|+\log\frac{1+e^{-128}}{1-e^{-128}}<10^{-40}.
+\]
+By subadditivity one fiber $\mathcal A$ of the entire rounded vector
+has probability at least $\exp(-10^{-40}m)$.
+Let $D(z)$ be Hamming distance to $\mathcal A$.
+Changing one sign changes it by at most one.
+The bounded differences inequality at zero gives
+$\Pr(D=0)\le\exp(-2(\mathbb E D)^2/m)$, so
+$\mathbb E D\le10^{-20}m$. Its upper tail and a union bound give
+$D(z),D(-z)\le10^{-16}m$ with high probability. For nearest points
+$x,y\in\mathcal A$ to $z,-z$ take $z'=(x-y)/2$.
+The common rounding gives the claimed Walsh bound, and the Hamming
+distances give the Euclidean bound.
+
+\paragraph{Recovery and two responses.}
+Write $\bar\xi_i=r^{-1}\sum_h\xi_{ih}$ and
+$\widehat\theta=H^\top\bar\xi/(\lambda\sqrt m)$.
+Clipping is inactive with high probability. Indeed, even for any
+coordinatewise hybrid and with any one summand omitted, each row
+sum $\lambda(H\theta)_i/\sqrt m$ has variance at most $3/(16384L)$
+and its centered independent summands have magnitudes at most
+$\lambda/(16\sqrt m)=o(1/L)$. By Bernstein's inequality the chance
+of absolute value exceeding $1/2$ is at most $2e^{-500L}$ for large
+$N$. This also applies to the full sums.
+Given such a $\theta$, each output coordinate is a linear combination
+of the independent labels with squared coefficient sum
+$1/(r\lambda^2)$. Except with probability $2mN^{-4}$,
+\[
+ \|\widehat\theta-\theta\|_\infty
+ \le\sqrt{8\log N/r}/\lambda\le 10^{-6}/L .
+\]
+Hence $z=\operatorname{sgn}\widehat\theta=\operatorname{sgn}\theta$.
+The latter are independent fair signs, so the preceding argument
+supplies $z'$ with high probability. Also
+$\|\widehat\theta\|_2/\sqrt m\le1/L$ with high probability, by the
+second moment estimate, concentration of the independent squares
+and $m/L^4\to\infty$.
+With high probability every original row's external sign average
+is within $\delta/4$ of its conditional mean, since
+$E\delta^2/\log N\to\infty$.
+
+Give every high row mass $b$, all low rows zero, and distribute
+the remaining mass over filler rows within the cap. This is feasible
+since $gmr\le\alpha n$ rows are low and the high rows have total
+capacity less than one. Against this play a core column earns
+\[
+ -\sigma bgr(H^\top\bar\xi)_j/8 .
+\]
+Indeed the two labels cancel when all candidates are counted,
+and the omitted row in each block has label $\xi_{ih}$.
+The external columns pay at most $-3/8$, strictly below all other
+columns. A minimizing response fills every external column and every
+$(j,z_j)$ copy to $b$, then puts
+$1-b(E+mJ)=b(D-\alpha n+mJ)\in[0,b)$ on neutral columns.
+If $D=0$ this remainder is zero.
+
+For an upper bound on the value, modify this column response,
+assigning each $(j,\sigma)$ copy mass $b(1+\sigma z'_j)/2$
+and leaving all other masses unchanged. Against this strategy
+a candidate's payoff minus the filler payoff is
+\[
+             bE\bar X/8+\tau bJ(Hz')_i/8 ,
+\]
+where $\bar X$ is its external sign average. The second summand
+has magnitude at most $4\rho/\sqrt m$, since $bJ\le\rho/m$.
+The first has magnitude at least $3bE\delta/32$, strictly larger,
+and has the correct sign. Hence the prescribed row strategy is
+optimal against the modified column response.
+
+\paragraph{Value separation.}
+The external contribution is within $o(1/\sqrt N)$, with probability
+$1-o(1)$, of the known constant
+\[
+ C_0=-bE/2+b^2gE(2T-1)mr\delta/8 .
+\]
+Indeed, conditional on the low locations, its standard deviation
+is at most $b^2g\sqrt{E(2T-1)mr}/8=o(1/\sqrt N)$.
+This estimate uses the prescribed strategies directly before
+conditioning on any success event. Against the original column response the core contributes exactly
+\[
+ -A_0\|\widehat\theta\|_1/m,\qquad
+ A_0=b^2grJ\lambda m\sqrt m/8
+       \sim \rho^2\lambda/(8\sqrt m).
+\]
+The modified response increases this payoff by at most
+$A_0\|z-z'\|_2\|\widehat\theta\|_2/m\le 2\cdot10^{-8}A_0/L$.
+The two payoffs bracket the value by the two best-response arguments.
+By concentration and recovery,
+$\|\widehat\theta\|_1/m$ is within $1/(4\cdot10^4 L)$ of
+$\mu_\pm$ with high probability. Hence the binary value intervals
+have separation at least
+$A_0/(5\cdot10^4 L)-o(1/\sqrt N)>1/\sqrt N$
+by the chosen size of $m$.
+
+\paragraph{Unconditioned adaptive tests.}
+In replacing $\theta_j$ by a variable $t$, set
+$u_i^0=\lambda\sum_{a\ne j}H_{ia}\theta_a/\sqrt m$.
+Under every hybrid of the two laws, the other coordinates alone
+satisfy $\max_i|u_i^0|\le1/2$ except with probability at most
+$2m\exp(-500L)$ by the Bernstein estimate above.
+Since $c=\lambda/\sqrt m=o(1)$, on this event clipping is inactive for all $t\in[-1,1]$.
+In Lemma~\ref{lem:hidden-test} use
+\[
+ c=\lambda/\sqrt m,\quad q_{\tau,k}=(1+\tau u_i^0)/(2T),\quad
+ f_{\tau,k}=\tau H_{ij}/(1+\tau u_i^0).
+\]
+Relative to a high sign, the low sign has density at least $1/2$
+and chi-squared divergence $4\delta^2/(1-\delta^2)\le5\delta^2$
+for large $N$. Hence $\gamma=5\delta^2/T$ suffices. Repeated signs
+are cached, and deterministic entries convey no further information.
+The distinguishing gap after $q$ reads is bounded by
+\[
+ 2m^2e^{-500L}
+ +m\,2^{1-L}\exp(3500 q\lambda^2\delta^2/(mT)).
+\]
+This is $o(1)$ for $q=\lfloor c_0 m^2/\rho^3\rfloor$ with a
+sufficiently small absolute $c_0>0$, since
+$\lambda^2\delta^2/(mT)=O(\rho^3 L/m^2)$.
+The tests use the unconditioned priors. If the worst-input expected
+cost were at most $q/100$, truncation at $q$ distinct queries and
+thresholding between the two intervals would give success at least
+$2/3-.01-o(1)$ under each law. This contradiction proves the bound
+since $q=\Theta(\eta^5 N^2/L^2)$.
+\end{proof}
+
+\paragraph{Why the caps matter.}
+Without the caps the two ordinary values have identical laws.
+In the logical game every external column strictly improves on
+every nonexternal column for the minimizer, against every row.
+The remaining external submatrix has the same distribution up to
+row permutations under both priors, since the number of low rows
+is fixed. Moreover, no sample admits an ordinary optimal column
+strategy satisfying the cap, since $bE<1$. This conclusion survives
+the binary implementation. In the uncapped game equal splitting
+still transfers the value, and testing any optimal column strategy
+against equally split logical rows forces its merged strategy to be
+optimal. An added column paying one on all original rows cannot
+receive positive mass, since replacing it by a uniformly split
+external column strictly improves the payoff against every such test.
+
+\paragraph{An obstruction to enforcing the cap by orthogonal corrections.}
+An upper bound on a strategy is a genuine extra constraint.
+One possible attempt to remove it would restore exact indifference on
+the high slots by using bounded auxiliary rows and a nearly uniform
+opposing strategy. The following observation limits one such approach.
+
+Fix $m$ blocks $A_i\in\R^{T\times N}$, $T\ge2$, and write
+$P=I-\mathbf1\mathbf1^\top/T$.
+Suppose every column of every $PA_i$ has Euclidean norm at most $B$.
+For independent uniform indices $t_i\in\{1,\ldots,T\}$, suppose
+that with probability at least $.9$ there is a distribution
+$y_t$ with each mass at most $(1+\eta)/N$ satisfying
+\[
+ A_i y_t=c_i\mathbf1+\delta_i e_{t_i},\qquad
+ \delta_i\ge\delta>0 \qquad(1\le i\le m).
+\]
+The coefficients and distribution may depend arbitrarily on the full
+index vector. Then
+\[
+ \delta\le C B\eta\left(\sqrt{\frac{\log(2N)}{mT}}
+                         +\frac{\log(2N)}{m}\right).
+\]
+Indeed take an independent index vector $t'$. The number $H$ of
+mismatched coordinates has mean at least $m/2$ and is at most $m$,
+so $H\ge m/4$ with probability at least $1/3$.
+Put $Z=\sum_i A_i^\top(e_{t_i}-e_{t'_i})$.
+For each coordinate the summands have mean zero, magnitude at most
+$2B$ and variance at most $2B^2/T$. By Bernstein and a union bound,
+with probability at least $.99$,
+\[
+ \|Z\|_\infty\le C B\left(\sqrt{m\log(2N)/T}+\log(2N)\right).
+\]
+This event, the mismatch bound and both successful representations
+therefore hold simultaneously with positive probability.
+Both distributions are within total variation $\eta$ of uniform, hence
+\[
+ 2\delta H\le Z^\top(y_t-y_{t'})\le4\eta\|Z\|_\infty.
+\]
+This proves the claim. In particular if
+$PA_i=P W^\top Q_i/T$, where $W$ is a Walsh matrix of order $T$
+and $Q_i$ has entries in $[-1,1]$, one can take $B=1$ by orthogonality.
+Even a polylogarithmic number of such terms cannot deliver amplitude
+$\eta/\sqrt m$ if $m,T$ both grow polynomially in $N$.
+The argument assumes fixed correction blocks and exact flatness off
+one position. It does not exclude a different construction.
+
+\paragraph{An adaptive saving.}
+For the two cap vectors of Appendix~\ref{app:gain}, adaptive sampling
+gives the same guarantee with
+\[
+ O\!\left(s^{-2}\log^2(\mathrm e/s)+s^{-4}(\delta\epsilon)^2
+                 (\delta H_\epsilon+\epsilon H_\delta)\right)
+\]
+reads. In particular, for $\delta=\epsilon=\eta$ the second term is
+$O(s^{-4}\eta^5\log(\mathrm e/\eta))$.
+Keep the scalar estimates, the cutoff and the numbers $k_x,k_y$
+of sampled row and column indices from that appendix. We need only
+estimate the difference of two sampled game values. We do this
+without reading the entire rectangle or first estimating its linear
+coefficients.
+
+Condition on the index lists, treating repetitions as separate actions.
+For $h=0,1$ consider the sampled payoff
+\[
+ F_h(p,q)=-\delta p^\top l-\epsilon r^\top q
+                            +h\delta\epsilon p^\top A q ,
+\]
+where $l,r$ use the original laws. Each pure payoff has a bounded
+unbiased estimate using at most three original reads, by sampling
+the two linear terms independently. Run the one-coordinate method
+of Appendix~\ref{app:flatup} on the two sampled restricted simplexes.
+Use row loss $l-h\epsilon A q$ and column loss $h\delta A^\top p-r$.
+An unbiased sample of a chosen loss coordinate lies in $[-2,2]$:
+sample its linear term and draw the opponent's action for the
+interaction. Add two and divide by four before importance weighting.
+
+For clarity, let $g_x$ be the resulting row loss estimate vector,
+sampling from the equal mixture of $p$ and the uniform law.
+Let $Y$ be a fresh payoff estimate at actions drawn from $p,q$.
+For a fixed optimal row strategy $p_*$, the difference
+\[
+ F_h(p_*,q)-Y-4\delta(p-p_*)^\top g_x
+\]
+has conditional mean zero and second moment
+$O((\delta+\epsilon)^2+\delta^2 k_x)$, since every sampling
+probability is at least $1/(2k_x)$. The same argument applies to
+$Y-F_h(p,q_*)$ on the column side. The nonnegative regret bounds
+of Appendix~\ref{app:flatup} have expectations at most
+$4\sqrt{k_x T},4\sqrt{k_y T}$ before rescaling.
+The two comparators bracket the value. Bounding the two positive
+parts separately by regret and the martingale second moments, the
+average of $Y$ estimates the sampled value with expected
+absolute error $O((\delta\sqrt{k_x}+\epsilon\sqrt{k_y})/\sqrt T)$.
+Thus $T=\lceil C s^{-2}(\delta^2 k_x+\epsilon^2 k_y)\rceil$ steps per
+game suffice by Markov's inequality, with $C$ chosen for the same
+error and failure budgets as before. Each step uses constantly many
+queries. Substituting the two sample sizes gives the stated bound.
+
+\Needspace{10\baselineskip}
+\subsection{An improved lower bound for the ordinary value at all caps}
+\label{sec:frame-promise}
+
+\begin{theorem}\label{thm:frame-promise}
+Uniformly for $0<\eta\le1$, the worst-input expected
+distinct query cost of estimating the ordinary value of a binary game
+in $\mathcal F_N(1+\eta)$ to error $1/(2\sqrt N)$ with success at least
+$2/3$ on each promised input is
+\[
+                 \Omega\!\left(N+\eta^6N^2/\log^3 N\right).
+\]
+No cap is imposed on play. The promise is that a pair of optimal
+strategies obeys the cap, and neither strategy is supplied.
+\end{theorem}
+
+\begin{proof}
+The linear bound follows by inclusion from Appendix~\ref{app:flat}.
+If $\eta<N^{-1/6}$ this already suffices. For $\eta>1/\log N$
+use the lower bound proportional to $N^2\eta^8(\log S/S)^{10}$
+in Appendix~\ref{app:flat}, where $S=\log\log N$.
+We now assume $N^{-1/6}\le\eta\le1/\log N$.
+Use the matched laws from Theorem~\ref{thm:explicit-cap}, with
+$L=\lceil40\log N\rceil$ and $\mu_\pm=\mathbb E_\pm|\theta_j|$.
+We use more rows than latent coordinates, fixing the number of
+positive signs on each external row up to integer rounding.
+Small additional blocks absorb that rounding exactly.
+
+\paragraph{A rectangular sign matrix.}
+Let
+\[
+ m=\left\lfloor10^{-54}\eta^4N/L^2\right\rfloor,\quad
+ M=10^5m,\quad a=1/2,\quad \beta=\eta/4096,\quad \nu=10^{-8}/L .
+\]
+Draw an $M\times m$ matrix $H$ of independent fair signs. With high probability
+\[
+ \|Hx\|_1\ge M\|x\|_2/40\quad(x\in\mathbb R^m),\qquad
+ \lambda_{\min}(H_S H_S^\top)\ge m/2\quad(1\le |S|\le c m)
+\]
+where $H_S$ denotes the rows in $S$ and $c>0$ is an absolute constant.
+Two $1/4$-nets of sizes at most $9^M,9^m$ and the sign tail bound
+on each pair give $\|H\|_{\rm op}\le10\sqrt M$ with high probability.
+For a fixed unit $x$ the second and fourth moments of $H_i x$
+are one and at most three. Thus $\Pr(|H_i x|\ge1/2)\ge3/16$ by
+Cauchy--Schwarz. At least $3M/32$ rows pass this threshold except
+with probability $e^{-3M/128}$ by the binomial lower tail bound.
+Take a union bound over a $1/1000$-net of size at most $2001^m$.
+The Lipschitz constant of $\|Hx\|_1/M$ is at most ten on the
+operator norm event, proving the first assertion.
+
+For the second, fix a unit vector $x\in\mathbb R^M$.
+The coordinates $Y$ of $H^\top x$ are independent with second
+moment one and fourth moment at most three, so
+$\mathbb E e^{-tY^2}\le1-t+3t^2/2$ for $t\ge0$.
+Taking $t=1/12$ gives
+$\Pr(\|H^\top x\|_2^2\le3m/4)\le e^{-m/96}$.
+Use a $10^{-5}$-net on each unit sphere supported on
+$\lfloor cm\rfloor$ coordinates. The total net size is at most
+$\binom{M}{\lfloor cm\rfloor}200001^{\lfloor cm\rfloor}
+\le e^{m/200}$ for small enough $c$. The operator norm bound
+then extends the lower estimate to these spheres since
+$\sqrt{3/4}-10^{-4}\sqrt{M/m}>1/\sqrt2$.
+We fix the matrix after one further probabilistic estimate below.
+
+\paragraph{Two small payoffs and public dimensions.}
+For each order $s$ let $B_s=(I-2S_s)/4$, where $S_s$ has ones
+just above the diagonal and zeros elsewhere. Put
+\[
+ b_s=\frac1{4(2^{s+1}-s-2)},\qquad
+ y_{s,j}=4b_s(2^{s-j+1}-1),\qquad x_{s,j}=y_{s,s+1-j}.
+\]
+These are probability vectors with
+$B_sy_s=B_s^\top x_s=b_s\mathbf1$.
+Choose the least orders $h,l$ with
+\[
+ g=b_h\le10^{-10}\eta/\sqrt m,\qquad
+ \ell=b_l\le10^{-5}\eta/M.
+\]
+Both are $O(\log N)$ and both payoffs exceed one quarter of their
+respective thresholds, since consecutive payoffs decrease by a
+factor at most four. In particular $g\sqrt m\le\ell M/100$.
+
+Take a power of two $\rho\in[\eta/64,\eta/32)$,
+$P=4/\rho$, and a power of two $K$ in
+$[10^5M(h+l)/\eta,2\cdot10^5 M(h+l)/\eta)$.
+Let $R=\lfloor(1-\eta/4)N/K\rfloor$ and $n_0=KR$.
+The following estimates hold uniformly in the window:
+\[
+ K(h+l)=o(\eta N),\quad P(h+l)=o(\eta N),\quad n_0\sim N,\qquad
+ \frac{K\sqrt{\log N}}{\sqrt{MN}}
+      =O(\eta\sqrt{\log N})=o(1).
+\]
+Here $m=\Theta(\eta^4N/L^2)$ and $h+l=O(L)$.
+For large $N$, $P$ divides $K$.
+
+\paragraph{The random signs.}
+Draw $m$ independent coordinates of $\theta$ under one of the two
+laws, and set $\Theta=\theta+\nu G$ for an independent standard
+Gaussian vector $G$. Define $\mu_i$ by clipping
+$a\beta(H\Theta)_i/m$ to $[-1/8,1/8]$.
+For each $i$ draw a uniform word of $n_0$ signs with exactly
+$\operatorname{round}(n_0(1+\mu_i)/2)$ positive signs, independently
+conditional on $\Theta$. Index its letters as $\xi_i(k,r)$,
+$1\le k\le K$, $r$ modulo $R$. Write $y_i$ for its mean.
+With probability $1-o(1)$,
+\[
+ \|\Theta\|_\infty\le1/8,\qquad
+ \left|\|\Theta\|_1/m-\mu_\pm\right|\le 10^{-5}/L,\qquad
+ \|y-a\beta H\Theta/m\|_\infty\le1/n_0.
+\]
+These follow from the Gaussian maximum and mean absolute value bounds,
+the concentration of $\|\theta\|_1/m$ since $m/L^2\to\infty$,
+and the rounding rule.
+
+\paragraph{Groups of actions.}
+We describe sign payoffs and send a sign $x$ to $(1+x)/2$ at the end.
+Use $n_0$ external columns $(k,r)$ and the following additional
+column groups, called internal groups: signal groups $(j,\sigma)$,
+$1\le j\le m$, correction groups $(j,\sigma)$, $1\le j\le M$,
+and one neutral group, with $\sigma=\pm1$.
+Let $W$ be a Walsh matrix of order $K$ with first column constant.
+The row groups come in pairs indexed by $\tau=\pm1$.
+The table gives the external entries, and the offsets to be added
+to a base game on the internal groups.
+\[
+\begin{array}{c|c|ccc}
+ \text{row group}&\text{external}&\text{signal}&\text{correction}
+                                      &\text{neutral}\\ \hline
+ (i,\tau,u)&\tau\xi_i(k,r+u)&-\tau\sigma aH_{ij}
+              &-\tau\sigma a\mathbf1_{\{i=j\}}&0\\
+ (t,\tau)&\tau W_{kt}&0&0&0\\
+ (\mathrm{bal},\tau)&\tau a\rho&-\tau a&-\tau a&-\tau a
+\end{array}
+\]
+Here $1\le i\le M$, $u$ runs modulo $R$, and $t$ ranges over the
+nonconstant columns of $W$. The two balancing groups use the indicated
+external mean, implemented as described below.
+
+For each row group couple $x_h,x_l$ by applying both inverse
+distribution functions to the same uniform point in $[0,1]$.
+Use only pairs of positive probability. There are at most $h+l-1$
+such pairs by counting interval endpoints. Adjoin an independent
+uniform index in $[8]$ to obtain the internal weights $\pi$.
+Use the analogous coupling of $y_h,y_l$ and the uniform index
+for the internal column weights $\chi$.
+In a signal block take the base entry of $B_h$ at the first indices,
+in a correction block the entry of $B_l$ at the second indices, and
+in a neutral block zero. Add the table offset.
+The resulting entry $b$ lies in $[-1,1]\cap\frac14\mathbb Z$.
+Use the last indices for an eight-square circulant with $4(1+b)$
+positive signs per row. Against the specified weights on the opposite
+group, every pure action receives the offset plus $g,\ell,0$,
+respectively. Indeed, for every fixed pure pair on one side,
+only the corresponding single marginal of the other pair enters
+the block average. In each balancing group add an independent uniform
+phase modulo $P$ to $\pi$. Use a $P$-square sign circulant on the
+phase and external column number modulo $P$, with $P/2+\tau$
+positive signs per row. This gives precisely the required mean for
+every phase against uniform external play, and for every external
+column against the phase mixture.
+
+Assign baseline mass $b=1/(8MR)$ to each active group $(i,\tau,u)$,
+$1/(4(K-1))$ to each auxiliary group $(t,\tau)$ and $1/8$ to each
+balancing group. They sum to one. In a group of baseline mass $b$, give each internal row action
+of weight $\pi_j$ in its group $\lceil Nb\pi_j/(1+\eta/2)\rceil$
+identical copies. For column groups use
+$\lceil NB\chi_j\rceil$ copies per action, with $B$ equal to $\eta/(256m)$,
+$\eta/(256M)$ or $\eta/32$ for signal, correction or neutral groups.
+Always split masses equally among copies. The numbers of rows and
+columns are bounded respectively by
+\[
+ \begin{aligned}
+ &N/(1+\eta/2)+16(h+l)(MR+K+P)\le N,\\
+ &n_0+3\eta N/64+8(h+l)(2m+2M+1)\le N .
+ \end{aligned}
+\]
+Here $(h+l)MR\le\eta N/10^5$. Pad by public duplicates with zero mass.
+Each query needs at most one base sign.
+
+\paragraph{Pricing the signal and rounding error.}
+Consider the primal and dual linear programs with common optimum $J$,
+\[
+ \min_{a(Ht+r)=y}\big(g\|t\|_1+\ell\|r\|_1\big)
+ =\max_{\|aH^\top d\|_\infty\le g,\ \|ad\|_\infty\le\ell} d^\top y .
+\]
+Take optimizers $t,r,d$ depending only on the word means.
+For $t_0=\beta\Theta/m$ we have $e=y/a-Ht_0$ with
+$\|e\|_\infty\le2/n_0$ on the good event.
+For $\Delta=t-t_0$ the embedding and triangle inequality give
+\[
+ \begin{aligned}
+ J&\le g\|t_0\|_1+\ell\|e\|_1,\\
+ J&\ge g\|t_0\|_1+
+       (\ell M/40-g\sqrt m)\|\Delta\|_2-\ell\|e\|_1 .
+ \end{aligned}
+\]
+Thus $\|\Delta\|_2=O(1/N)$ and
+$J=g\beta\|\Theta\|_1/m+O(\eta/N)$.
+To bound individual residuals, omit the $i$th absolute residual
+from the objective
+$g\|t\|_1+\ell\|y/a-Ht\|_1$ and choose a minimizer $t^{(-i)}$
+with deterministic tie breaking. By comparing the full and reduced
+objectives,
+\[
+ |r_i|\le |y_i/a-H_i t^{(-i)}|.
+\]
+Deleting a row leaves the embedding with $M/41$ in place of
+$M/40$, since a single row has norm $\sqrt m$. Hence the same
+argument gives $\|t^{(-i)}-t_0\|_2=O(1/N)$ simultaneously.
+Conditional on $\Theta$ and all other rows of $H$, this difference
+is fixed and $H_i$ is an independent sign vector. Apply Hoeffding
+to the inner product of $H_i$ with the difference on the event that the
+difference has the stated norm bound. This event depends only on
+the conditioning variables. A union bound and the rounding estimate
+give $\max_i|r_i|=O(\sqrt{\log N}/N)$ with high probability.
+By averaging the sum of the two laws' failure probabilities, fix
+one public $H$ satisfying both matrix bounds and retaining these
+high probability events under both laws. In particular,
+\[
+ \|t\|_\infty\le\eta/(256m),\qquad
+ \|r\|_\infty=O(\sqrt{\log N}/N)=o(\eta/M),\qquad
+ \|t\|_1+\|r\|_1<\rho .
+\]
+
+\paragraph{Exact optimality.}
+Put $w=(1+\rho)^{-1}$ and $v=wJ$.
+Give the external columns mass $w$ uniformly.
+Give signal group $(j,\operatorname{sgn}t_j)$ mass $w|t_j|$ and
+correction group $(j,\operatorname{sgn}r_j)$ mass $w|r_j|$,
+using the specified internal weights. Put the remaining internal
+mass on the neutral group. The column copy counts enforce the cap,
+as $1/n_0\le(1+\eta)/N$. Every pure row has payoff $v$:
+the active offsets cancel by the primal equality, the auxiliary
+external means vanish and the balancing offsets cancel by
+$w\rho=1-w$.
+
+On the row side, in each pair add half the following difference
+to the positive baseline group and subtract half from the negative
+one. Keep the internal weights. Use $d_i/R$ for each active shift,
+$-v/a$ for the balancing pair, and
+\[
+ b_t=-K^{-1}\sum_k W_{kt}h_k,\qquad
+ h_k=\sum_i d_iR^{-1}\sum_r\xi_i(k,r)
+\]
+for the auxiliary pairs. Each signal column earns
+$v+g-\sigma a(H^\top d)_j\ge v$.
+Each correction column earns $v+\ell-\sigma ad_j\ge v$ and every
+neutral column earns $v$. On the external columns the cyclic shifts
+and Walsh corrections replace $h_k$ by its average $d^\top y=J$.
+The balancing contribution is $-\rho v$, leaving exactly $v$.
+
+The active relative changes are at most
+$4M\|d\|_\infty\le4M\ell/a<.001\eta$.
+The balancing relative change $4v/a$ is $o(\eta)$.
+For the auxiliary changes, condition on all word counts, fixing $d$.
+For a given $t$, pair the $n_0$ positions with opposite Walsh signs.
+After conditioning also on the unordered letters in each pair
+in each word, their orientations are independent fair swaps.
+The sum of squared bounds on their centered contributions to $b_t$
+is at most $2\|d\|_2^2/n_0$. Thus with high probability
+\[
+ \max_t|b_t|\le4\|d\|_2\sqrt{\log N/n_0}
+ =O\!\left(\eta\sqrt{\log N/(MN)}\right).
+\]
+The relative changes $2(K-1)|b_t|$ are $o(\eta)$.
+Both row masses in every pair remain positive and the row copy
+counts ensure the cap after splitting.
+This proves exact optimality.
+
+The binary value $(1+v)/2$ is within
+$wg\beta\cdot10^{-5}/(2L)+O(\eta/N)$ of
+$(1+wg\beta\mu_\pm)/2$ on the good events.
+The two intervals have separation at least
+$wg\beta/(4\cdot10^4 L)-O(\eta/N)>1/\sqrt N$ by the chosen $m$.
+
+\paragraph{An adaptive test on rows with fixed totals.}
+We prove the testing bound for the underlying sign array. Here
+$L=\lceil40\log N\rceil$, $N^{-1/6}\le\eta\le 1/\log N$,
+$m=\Theta(\eta^4N/L^2)$, $M=Cm$, $n_0=\Theta(N)$, and $H$ is an
+$M\times m$ sign matrix with rows $h_i^\top$. For some constant
+$c>0$, assume that every nonempty row set $T$ of size at most $cm$
+satisfies $\lambda_{\min}(H_TH_T^\top)\ge m/2$.
+Write $\lambda=a\beta/m$, $a=1/2$, $\beta=\eta/4096$,
+$\nu=10^{-8}/L$, and $\Theta=\theta+\nu G$ for an independent
+standard Gaussian vector $G$. Conditional on $\Theta$, row $i$ is a
+uniform permutation of $n_0$ signs with positive count
+$\operatorname{round}(n_0(1+\mu_i)/2)$, independently between rows,
+where $\mu_i$ is $x_i=\lambda h_i^\top\Theta$ clipped to $[-1/8,1/8]$.
+For product priors on $\theta$ supported in $[-1,1]^m$ with respective
+coordinate laws matching through degree $L$, the distinguishing gap
+of any adaptive test using at most
+$q=\lfloor\varepsilon Lm^2/\eta^2\rfloor$ new reads is $o(1)$
+for a sufficiently small absolute $\varepsilon>0$.
+
+\paragraph{Simulating partial reads.}
+Consider an oracle returning $x_i$ with fresh independent Gaussian
+noise of chosen precision $b$ (variance $1/b$), or revealing $x_i$
+exactly. We first simulate the sign experiment up to $o(1)$ total
+variation using at most $O(q/n_0)$ exact revelations of distinct row means $x_i$ and
+total noisy precision $O(q+M\log^2 N)$. Only this simulation uses
+the high probability event $\max_i|x_i|\le1/8$, which follows under
+either endpoint law from $\|\theta\|_\infty\le1$ and a Gaussian union
+bound. The oracle used for testing below always uses the original
+unconditioned, unclipped Gaussian model.
+
+In a row, new addresses expose sampling without replacement.
+For the first $p=\lfloor n_0/8\rfloor$ signs, replace the rounded
+count by its real value. After $t<p$ signs with $s$ positives the
+next positive probability is
+\[
+              \frac{n_0(1+x_i)/2-s}{n_0-t}.
+\]
+For $|x_i|\le1/8$ this changes each probability by $O(1/n_0)$
+and both versions stay bounded away from zero and one. At the next
+request after $p$ signs, reveal $x_i$ exactly and resume sampling
+with the true rounded count and the observed prefix. All such
+prefixes are possible when $|x_i|\le1/8$. If an exact revelation is
+outside this range, the simulator may stop with a fixed answer.
+Conditional on the latent vector in the good event, the chain
+rule bounds the relative entropy cost of rounding by
+$O(q/n_0^2)=o(1)$, so its total variation cost is $o(1)$.
+
+Generate each row's first $p$ signs on demand in successive batches
+of sizes $1,2,4,\ldots$, truncating the last batch at $p$.
+Cache any unused suffix privately and serve it in order of new
+requests. Within a batch of size $k$, each ordered string has
+conditional probability given by a polynomial
+$f(x)=\prod_{j=1}^k(a_j+b_jx)$ obtained from the preceding formula
+and its complement. On $|x|\le1/4$ every factor lies in
+$[1/4,3/4]$ and $|b_j|\le1$. Take
+\[
+ \sigma^{-2}=10^5(k+\log N),\qquad
+ Y=x_i+\sigma X,\qquad
+ g_f(y)=\mathbb E_Z f(y+\mathrm i\sigma Z),
+\]
+where $X,Z$ are independent standard normals and $Y$ is the
+oracle response. Rotational symmetry gives
+$\mathbb E_X g_f(Y)=f(x_i)$. Each $g_f$ is real and all $g_f$ sum to one
+since the $f$ sum identically to one.
+
+To check positivity at $|y|\le1/4$, put
+$v_j=b_j/(a_j+b_jy)$ and
+$P_A=\mathbb E_Z\prod_{j\in A}(1+\mathrm i\sigma v_j Z)$.
+For $j\in A$, Gaussian integration by parts gives
+\[
+ P_A=P_{A\setminus\{j\}}-
+ \sigma^2v_j\sum_{l\in A\setminus\{j\}}
+          v_l P_{A\setminus\{j,l\}}.
+\]
+Starting at $P_\varnothing=1$, induction gives
+$1/2\le P_A/P_{A\setminus\{j\}}\le3/2$.
+Indeed the relative error is at most $32k\sigma^2$ since
+$|v_j|\le4$. Thus $g_f(y)=f(y)P_{[k]}\ge0$.
+
+Use these probabilities for $|Y|\le1/4$ and an arbitrary fixed
+output otherwise. At $Y+\mathrm i\sigma Z$ the sum of the absolute
+values of the two transition factors at any node is at most
+$1+2\sigma(|X|+|Z|)$. Hence the sum over strings of the absolute
+polynomial values is at most $\exp(2k\sigma(|X|+|Z|))$.
+Cauchy--Schwarz bounds its expectation on $|Y|>1/4$ by
+$2\sqrt2\exp(8k^2\sigma^2-1/(256\sigma^2))$.
+Including the fallback, the batch error is at most $N^{-100}$.
+These uniform conditional errors sum to $o(1)$ even for interleaved
+requests. Doubling spends at most twice the number of actual reads
+in generated signs, plus $O(\log N)$ batches per row, giving the
+claimed precision and revelation bounds.
+
+\paragraph{Gaussian observations under adaptive design.}
+Fix the test's random tape and all but coordinate $j$ of $\theta$,
+and write $u=\theta_j$. Relative to $u=0$, each new oracle response
+has a Gaussian conditional likelihood ratio. For the observed past
+the conditional variance is independent of $u$ and the mean is
+affine in $u$. Let $V_t$ be the innovation standardized under zero
+and $d_t$ the slope of its conditional mean in these units.
+Then $V_t$ is conditionally standard normal under zero and $d_t$
+is predictable. Pad stops by null steps with $d_t=0$.
+The transcript likelihood ratio is
+\[
+ Z(u)=\exp(uD-u^2 I/2),\qquad
+ D=\sum_t d_t V_t,\quad I=\sum_t d_t^2 .
+\]
+
+We bound $I$ pathwise. Let $S$ index the exactly revealed rows,
+$s=|S|=O(q/n_0)$, and let $(i_t,b_t)$ list only noisy observations.
+Since
+$s=O(\varepsilon\eta^2m/L)=o(m)$, the exact rows are linearly
+independent and every new exact observation has positive
+conditional variance. For the realized design
+we have
+\[
+ I=\min_{w:\,H_S w=0}
+ \left\{\nu^{-2}\|e_j-w\|_2^2+
+       \lambda^2\sum_t b_t(h_{i_t}^\top w)^2\right\}.
+\]
+Indeed, freezing the realized design reproduces each conditional
+slope and variance by Gaussian conditioning on its preceding
+observations. This identity does not condition on future choices.
+For the frozen design the innovation sum of squares equals
+$v^\top(AA^\top)^{-1}v$, where $v$ is the response mean slope
+and $A$ maps the independent standard noises to the responses.
+This follows by triangular whitening. Equivalently it is the
+minimum squared norm of a noise shift producing $v$. Shifting $G$
+by $(e_j-w)/\nu$ leaves the indicated residual on noisy observations
+and requires $H_Sw=0$ on exact ones.
+
+\clearpage
+\paragraph{Closing the set of exactly observed rows.}
+Starting with $T=S$, let $P_T$ denote projection onto the span
+of the rows indexed by $T$. Put $w_T=(I_m-P_T)e_j$.
+Whenever some $i$ satisfies $|h_i^\top w_T|>2$, add $i$ to $T$ and recompute the
+projection. This increases $\|P_Te_j\|_2^2$ by
+\[
+ \frac{|h_i^\top w_T|^2}{\|(I_m-P_T)h_i\|_2^2}>\frac4m .
+\]
+For $|T|\le cm$ the row Gram bound gives
+$\|P_T e_j\|_2^2\le 2\|H_Te_j\|_2^2/m=2|T|/m$, also for $T=\varnothing$.
+Thus $s+1$ additions are impossible, since $2s+1\le cm$ and
+$4(s+1)>2(2s+1)$. The final $w=w_T$ satisfies $H_Sw=0$,
+$\|Hw\|_\infty\le2$ and $\|e_j-w\|_2^2\le4s/m$. Hence
+\[
+ I\le 4s/(m\nu^2)+4\lambda^2\sum_t b_t
+       \le C_1\varepsilon L+o(1)=:I_* ,
+\]
+since $s/(m\nu^2)=O(\varepsilon\eta^2 L)$ and
+$\lambda^2M\log^2 N=o(1)$.
+
+For real $v$ the exponential martingale gives
+$\mathbb E_0\exp(vD-v^2 I/2)=1$. Thus $D$ has Gaussian tails,
+and for every decision event $E$ the function
+$\mathbb E_0[\mathbf1_E Z(z)]$ is entire by domination on compact
+disks. Applying the martingale identity with
+$v=2\operatorname{Re}z$ yields
+$\mathbb E_0|Z(z)|^2\le\exp(|z|^2 I_*)$.
+Cauchy's formula on $|z|=2$ bounds the coefficient of degree $l$
+by $2^{-l}\exp(2I_*)$. Matching moments, averaging over the tape
+and replacing coordinates one at a time gives a gap at most
+$2m\,2^{-L}\exp(2I_*)$, which is $o(1)$ for small enough $\varepsilon$.
+The two endpoint simulation errors add only $o(1)$.
+
+As in the preceding test, truncate a purported estimator at $q$
+distinct reads and threshold between the two intervals. A worst-input
+expected cost at most $q/100$ on the promise would give success
+at least $2/3-.01-o(1)$ under each unconditioned law.
+The estimator may be extended by a default answer once a history
+has no promised completion. This contradicts the test bound.
+Finally $q=\Theta(\eta^6N^2/L^3)$.
+\end{proof}

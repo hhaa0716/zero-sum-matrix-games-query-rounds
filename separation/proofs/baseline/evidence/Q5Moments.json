@@ -1,0 +1,22 @@
+{
+  "source_sha256": "81b7da5b635cec9178ef7d57841884c7ef7e6f016a3cf8b4955c49fc70bda7a1",
+  "imports": {
+    "Edge2Sample": "96e77b92f991bb5ccf441f92c7c253a8f6117d799760855ce3feb8d43a0f6597",
+    "Q5Risk": "06fde22d4f919563a9cd4074473fbd2bd96fa8c358a2174cb5579d3dfef38cab",
+    "T4Draw": "07586f5e3f404f2c3874dddedfeed3e41573ea8293cf5a515b2295b772272d11"
+  },
+  "object_sha256": "2db1c8126ff69dce28bf6be1cd998fa158e261b5e1f604e5a74f290963b24280",
+  "log_sha256": "2b64872a507b4a5637f998a8161e27f8f38e2d76517bbfa284a1598d92c477bd",
+  "axioms": {
+    "Review.pilot_second": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.test_tails": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

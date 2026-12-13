@@ -1,0 +1,22 @@
+{
+  "source_sha256": "304623406f704a8952efc11896693dfedbd3c867cca96f968ed0380406c12ae8",
+  "imports": {
+    "M5Interface": "03278a1db101848ff89db102aac1f91f2f3ce0e6b09b0c46821480917116b280",
+    "S3Cancel": "9fe5bd44dc98c007789dc5b0aa3ec4830573a917c375a5136225b079f6b23d1a",
+    "U3Det": "f04f701b4a042aecbe39a99534708c15a87875e2afcb6b898ccb956917f698fb"
+  },
+  "object_sha256": "9e4edd9db83278cfa05fca9c4cc8a269dc03060e22180db6aca8f550058f2d3b",
+  "log_sha256": "d2e26907b22f83e5525751c52d94eb3f084700de8d496c6a14761c9574587699",
+  "axioms": {
+    "Review.Engine.cost_avg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Engine.track": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

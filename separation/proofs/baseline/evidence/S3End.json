@@ -1,0 +1,30 @@
+{
+  "source_sha256": "a3c1b56f20037838b54672fd3f3f1e49bd4f5f76a73d43b31126d00efe8b8e51",
+  "imports": {
+    "S3Truncate": "80c2c22a4139bcfedb1b31c2e7ea76cf917041843095c7865dc241f2e2e691fa"
+  },
+  "object_sha256": "832704660dcfcded6187c9591e351ee0972c7bc322c3b9a91d8158b975178565",
+  "log_sha256": "df47c9c90c41c1f097cb3019425e43324978ec306e92e86fc41ccb8fd2c7abec",
+  "axioms": {
+    "Thin.Script.hard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Script.win": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Protocol.fixedGrid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Protocol.solve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

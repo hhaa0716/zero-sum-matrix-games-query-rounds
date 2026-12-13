@@ -1,0 +1,21 @@
+{
+  "source_sha256": "5360e930b999f10bbf5d165aa4619c209c437bbb5f500ccf46613c81542e197b",
+  "imports": {
+    "Edge2CoarseFinite": "cf1624242a7da677e644485551efe77ee73623440aa2f357b4869dd6ab289bd2",
+    "Edge2CoarseSmall": "c8b331f128e4ac5b97b3c1f79f22dc319e1cd92ecce6a97681181eb27b19647a"
+  },
+  "object_sha256": "5d81bb665cf60a96a0c163e61e60e1458331bbba9d4bf9c4ff4a3f8c44995bf5",
+  "log_sha256": "dacb035e868963fa5476f1b739acbf21b9ea61ac255d21d7921baa5a0f6d9ae0",
+  "axioms": {
+    "Edge2.Coarse.parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.coarseLower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

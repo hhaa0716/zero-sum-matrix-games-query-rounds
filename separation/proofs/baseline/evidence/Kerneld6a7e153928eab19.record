@@ -1,0 +1,27 @@
+{
+  "group": [
+    "M5Open",
+    "M5OpenSeven",
+    "M5Tickets",
+    "Q5Dyadic",
+    "Q5Slots",
+    "Q5TableLog",
+    "Q5TableOne",
+    "Q5TablePower",
+    "Q5TableRoot",
+    "Q5Tax"
+  ],
+  "keys": {
+    "M5Open": "09a50b5a5cf8927158b9d5572ce348a4353ed5376fbf39c566eac1a5ecc4acae",
+    "M5OpenSeven": "f642e99ec3ba1110bf601fa6e9c0b7b39b27d84a667c5f480de71a7c2a434576",
+    "M5Tickets": "34bc74fedb19bfac79880d6671ff1a072eceeefa37f2a3936872ae29174dff3d",
+    "Q5Dyadic": "e3c1cd5c138871d769e941cdc921c23b6052c76c9f9001c7c1e3d877dc9b96e5",
+    "Q5Slots": "1c57c72b6dde9761918c5c86c01555d0200dbaa512461408a14571c49668a7ef",
+    "Q5TableLog": "81b4f854b2f730e9bfbf28382879dd387f191fc8f7cf9b0d6228f33f6048615d",
+    "Q5TableOne": "faa0b2ff64dab1ac240050bc91c929cac3621067f694202dd9f7f83505a10df7",
+    "Q5TablePower": "dda2271f1f4de73d687f188de01b61aab3c2551f3e54230f8880e5424631d924",
+    "Q5TableRoot": "320615fb3944beaae6fa91aee1c16f757aad29ad5dc8782ba2b1e51c1033d847",
+    "Q5Tax": "2ad0de0673998c4a3fc1fc2465cbdd6e3f2a71d69c4b38971b5f8799a8987e40"
+  },
+  "log": "103f1be82f8041ed18a4bcf256e656f527bf683b6dbfea56ff3a9cde5bb82cc5"
+}

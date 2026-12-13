@@ -1,0 +1,300 @@
+{
+  "status": "PASS",
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "packages": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "base_objects": 1352,
+  "base_binding": "3273e8d34545490831dba4a016052520268cb80d77d3736336c0cb2895b6d6e2",
+  "compiled": [
+    "RatioOnline",
+    "RatioSuccess",
+    "RatioCompile",
+    "RatioDice",
+    "RatioLaw",
+    "RatioLists",
+    "RatioTheorem8",
+    "RatioCore",
+    "RatioMaximum",
+    "BaseT",
+    "PriDefs",
+    "ChargeMoment",
+    "CutScalar",
+    "HybBase",
+    "ChargeStop",
+    "HellBasic",
+    "HellInc",
+    "HellLeafBase",
+    "HellReads",
+    "ChargeAvg",
+    "ChargeScalar",
+    "HellWeight",
+    "ChargeMain",
+    "CutPoly",
+    "CutMix",
+    "HybShared",
+    "HybTree",
+    "HybCompare",
+    "HybFinal",
+    "PriOuter",
+    "PriSize",
+    "RateScaleBase",
+    "ParamA",
+    "PriNear",
+    "PriCap",
+    "PriDivision",
+    "PriRaw",
+    "PriShrink",
+    "PriSigns",
+    "PriComplete",
+    "SharpExtend",
+    "SharpCost",
+    "SpareScale",
+    "VSepClip",
+    "VSepEntropy",
+    "VSepBase",
+    "VSepMeasure",
+    "VSepScale",
+    "VSepResults",
+    "VSepApply",
+    "Sharp20",
+    "RatioFinal"
+  ],
+  "replayed": [
+    "RatioOnline",
+    "RatioSuccess",
+    "RatioCompile",
+    "RatioDice",
+    "RatioLaw",
+    "RatioLists",
+    "RatioTheorem8",
+    "RatioCore",
+    "RatioMaximum",
+    "BaseT",
+    "PriDefs",
+    "ChargeMoment",
+    "CutScalar",
+    "HybBase",
+    "ChargeStop",
+    "HellBasic",
+    "HellInc",
+    "HellLeafBase",
+    "HellReads",
+    "ChargeAvg",
+    "ChargeScalar",
+    "HellWeight",
+    "ChargeMain",
+    "CutPoly",
+    "CutMix",
+    "HybShared",
+    "HybTree",
+    "HybCompare",
+    "HybFinal",
+    "PriOuter",
+    "PriSize",
+    "RateScaleBase",
+    "ParamA",
+    "PriNear",
+    "PriCap",
+    "PriDivision",
+    "PriRaw",
+    "PriShrink",
+    "PriSigns",
+    "PriComplete",
+    "SharpExtend",
+    "SharpCost",
+    "SpareScale",
+    "VSepClip",
+    "VSepEntropy",
+    "VSepBase",
+    "VSepMeasure",
+    "VSepScale",
+    "VSepResults",
+    "VSepApply",
+    "Sharp20",
+    "RatioFinal"
+  ],
+  "axioms": {
+    "Review.Manuscript.Direct.precise": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.Direct.theorem8": "propext, Classical.choice, Quot.sound",
+    "Matched.Center.priors": "propext, Classical.choice, Quot.sound",
+    "Matched.Center.sepConverse": "propext, Classical.choice, Quot.sound",
+    "Matched.Center.charge_main": "propext, Classical.choice, Quot.sound",
+    "Matched.Center.weighted_hybrid": "propext, Classical.choice, Quot.sound",
+    "Matched.Center.sharpEstimator": "propext, Classical.choice, Quot.sound",
+    "Matched.Center.sharp_halting": "propext, Classical.choice, Quot.sound",
+    "Complexity.sharp_centered_value": "propext, Classical.choice, Quot.sound",
+    "Review.Manuscript.Ratio.maximum_separation": "propext, Classical.choice, Quot.sound"
+  },
+  "dependencies": {
+    "BaseT": [],
+    "ChargeAvg": [
+      "ChargeMoment",
+      "ChargeStop",
+      "HellReads"
+    ],
+    "ChargeMain": [
+      "ChargeAvg",
+      "ChargeScalar",
+      "HellWeight"
+    ],
+    "ChargeMoment": [
+      "BaseT",
+      "PriDefs"
+    ],
+    "ChargeScalar": [
+      "BaseT"
+    ],
+    "ChargeStop": [
+      "BaseT",
+      "HybBase"
+    ],
+    "CutMix": [
+      "BaseT",
+      "CutPoly",
+      "CutScalar"
+    ],
+    "CutPoly": [
+      "BaseT"
+    ],
+    "CutScalar": [
+      "BaseT"
+    ],
+    "HellBasic": [
+      "BaseT"
+    ],
+    "HellInc": [
+      "BaseT"
+    ],
+    "HellLeafBase": [
+      "BaseT"
+    ],
+    "HellReads": [
+      "HellBasic",
+      "HellInc",
+      "HellLeafBase"
+    ],
+    "HellWeight": [
+      "HybBase"
+    ],
+    "HybBase": [
+      "CutScalar"
+    ],
+    "HybCompare": [
+      "HybTree"
+    ],
+    "HybFinal": [
+      "CutMix",
+      "HybCompare"
+    ],
+    "HybShared": [
+      "BaseT"
+    ],
+    "HybTree": [
+      "HybBase",
+      "HybShared"
+    ],
+    "ParamA": [
+      "PriSize",
+      "RateScaleBase"
+    ],
+    "PriCap": [
+      "PriNear"
+    ],
+    "PriComplete": [
+      "PriCap",
+      "PriDivision",
+      "PriRaw",
+      "PriShrink",
+      "PriSigns",
+      "PriSize"
+    ],
+    "PriDefs": [],
+    "PriDivision": [],
+    "PriNear": [],
+    "PriOuter": [],
+    "PriRaw": [
+      "PriDefs"
+    ],
+    "PriShrink": [],
+    "PriSigns": [],
+    "PriSize": [
+      "PriOuter"
+    ],
+    "RateScaleBase": [],
+    "RatioCompile": [
+      "RatioSuccess"
+    ],
+    "RatioCore": [
+      "RatioTheorem8"
+    ],
+    "RatioDice": [
+      "RatioSuccess"
+    ],
+    "RatioFinal": [
+      "RatioMaximum",
+      "Sharp20"
+    ],
+    "RatioLaw": [
+      "RatioDice"
+    ],
+    "RatioLists": [
+      "RatioLaw"
+    ],
+    "RatioMaximum": [
+      "RatioCore"
+    ],
+    "RatioOnline": [],
+    "RatioSuccess": [
+      "RatioOnline"
+    ],
+    "RatioTheorem8": [
+      "RatioCompile",
+      "RatioLists"
+    ],
+    "Sharp20": [
+      "ChargeMain",
+      "HybFinal",
+      "ParamA",
+      "PriComplete",
+      "SharpCost",
+      "SpareScale",
+      "VSepApply"
+    ],
+    "SharpCost": [
+      "RateScaleBase",
+      "SharpExtend"
+    ],
+    "SharpExtend": [],
+    "SpareScale": [
+      "PriSize",
+      "RateScaleBase"
+    ],
+    "VSepApply": [
+      "BaseT",
+      "PriDefs",
+      "VSepResults"
+    ],
+    "VSepBase": [],
+    "VSepClip": [],
+    "VSepEntropy": [],
+    "VSepMeasure": [
+      "VSepBase"
+    ],
+    "VSepResults": [
+      "VSepClip",
+      "VSepEntropy",
+      "VSepMeasure",
+      "VSepScale"
+    ],
+    "VSepScale": []
+  }
+}

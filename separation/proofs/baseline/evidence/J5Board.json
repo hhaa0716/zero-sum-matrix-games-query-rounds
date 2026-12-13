@@ -1,0 +1,27 @@
+{
+  "source_sha256": "70c74240366767a3a2a81f82dd46e717c025817d4af8ce46a17f5a88d37e7e19",
+  "imports": {
+    "J5Lower": "7285c716747aafe711ce655b30b18472414f99e17c971a2eb6edea0e5b35afba",
+    "J5Walsh": "782a4aae9696176fc4e2a6f6a8f80a4014a69b9f52e2302324f6d47f3dba5dc9",
+    "T4Pair": "19aa32d836fa7c3875f6ebce1ffccb5a8b8454fdfdb55f4005772e3fee0f1ac8"
+  },
+  "object_sha256": "aaa92d2b4139d0d9aaad4780a7bc79ee7fd00fa284377a2a661b281aeda25a75",
+  "log_sha256": "7abf6cbf80cf61818ffda9f017f8b4bc95a19ded4fd782091918d9c294a78e3c",
+  "axioms": {
+    "J5Hard.maxrow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.mincol": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.localize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

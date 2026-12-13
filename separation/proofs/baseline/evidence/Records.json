@@ -1,0 +1,25 @@
+{
+  "source_sha256": "591df099717dd6d77a43d6b1cc47ce160999a54f5dcf2cec0805440720c58f52",
+  "imports": {
+    "Endpoint": "2f10b11d7ed9a77035bee046513aa318a02aefad4b485514507e63c7f38bd9f1"
+  },
+  "object_sha256": "3120b7770831f4a8476f51bce7d80e8e07e8dd1190ebb7fc9031f33f31b2b8aa",
+  "log_sha256": "e62146cc635a3eac2f01b04dfe3fccea550aa84efa702de31ab31a5f9b100a02",
+  "axioms": {
+    "Posterior.Records.splitMass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.Records.Run.integrate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.Records.start": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+'Batch2.Clock.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.Clock.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.Clock.used_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

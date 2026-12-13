@@ -1,0 +1,19 @@
+Review.Manuscript.Printed.ratio_band :
+  ∃ c C,
+    0 < c ∧
+      0 < C ∧
+        ∀ (β : ℝ),
+          0 < β →
+            β ≤ 1 / 4 →
+              ∀ᶠ (n : ℕ) in atTop,
+                ∀ [NeZero n],
+                  ↑n ^ (-(1 / 2 - β)) ≤ ↑n ^ (-β) ∧
+                    ∀ (D : InputClass) (t : BinaryReduction.WholeWindow.Task),
+                      t = Task.gap ∨ t = Task.both →
+                        ∀ (s : ℝ),
+                          ↑n ^ (-(1 / 2 - β)) ≤ s →
+                            s ≤ ↑n ^ (-β) →
+                              c * β * log ↑n ≤ Q n D t s / Q n D Task.value s ∧
+                                Q n D t s / Q n D Task.value s ≤ C * log ↑n
+'Review.Manuscript.Printed.band_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Manuscript.Printed.ratio_band' depends on axioms: [propext, Classical.choice, Quot.sound]

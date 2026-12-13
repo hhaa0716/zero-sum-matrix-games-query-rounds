@@ -1,0 +1,27 @@
+{
+  "group": [
+    "B6Blocks",
+    "B6Caps",
+    "B6End",
+    "B6Sharp",
+    "B6Time",
+    "B6Transfer",
+    "Batch2Closed",
+    "Batch2Critical",
+    "Batch2Exists",
+    "Batch2FPPrep"
+  ],
+  "keys": {
+    "B6Blocks": "0450752fc58f24b0e3a6bca51cde87672664480f8a57c4601a803873e809697d",
+    "B6Caps": "3ae63ee1ef22d3e9f973711dd7551463af12e511027dfe0503d7fc89493af511",
+    "B6End": "c9510af387e84e44a1b7ea57d423a5ee11869d14169c9103eae613e62027c252",
+    "B6Sharp": "1895110213e16301b0f99220933d4ff57062bff0f66cd47ee4dee9fdb61db345",
+    "B6Time": "1ec58a57d5e04877ad2a0b1c8c4eaaace2d2c90d2884f15f2cf4f18946d77f89",
+    "B6Transfer": "945a403f5bfe39d784ddf7f924162a97055ff1852acfe2746c41f42ea156006e",
+    "Batch2Closed": "d035d85dc9db37e8f9e953dbd722ef6dfa4b4fbb2ce56380500656d7b8d9a621",
+    "Batch2Critical": "f1cfae9f509d718bca3abc10407a2c03e1248a287ac0fb3b16b520481e68c9bf",
+    "Batch2Exists": "adc2e37e79d8d3c7135f9493efe55bf3fb11c8df815d47953ae0ed90d98c7f34",
+    "Batch2FPPrep": "f3fe0ad64ae306a143ddcb6cb1e73a6de443c9a0eed3b521fbedb8b2a7ab8eea"
+  },
+  "log": "da46b41fc82ea166a82ffeb8787de7302b8c32dc16714bd07c9bdccece034469"
+}

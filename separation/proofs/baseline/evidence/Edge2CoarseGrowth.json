@@ -1,0 +1,22 @@
+{
+  "source_sha256": "c279e3306d53496338dae9fd337af1154e386e2fed40e6e5df7296e95b36889d",
+  "imports": {
+    "E3Growth": "19b5ba43e84fbd847fc3dbd2745d2abe61615f4ce81a64d6abb674be8b1ff4b3",
+    "Edge2CoarseCoins": "80f7c4449bc0074bc478f47f14b3fc706921166a25a8970c3bed60c3e4ada854",
+    "Edge2CoarseSmoothLaw": "c3ee2f6dc991374f104a8cf7d98b169eacec37a02ee4528bf5d747748b7da145"
+  },
+  "object_sha256": "1328b6b79c3b5dbb4ffa00da0177accba6449740ceee991426e26fb57b2fe2f7",
+  "log_sha256": "ae635583684526f81884801cec0eabb6b090df9b63236e2784d3a6e23691f565",
+  "axioms": {
+    "Edge2.Coarse.allow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Coarse.growth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

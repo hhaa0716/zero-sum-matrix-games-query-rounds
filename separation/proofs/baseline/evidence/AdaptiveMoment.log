@@ -1,0 +1,3 @@
+'Posterior.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Posterior.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Posterior.productMoment' depends on axioms: [propext, Classical.choice, Quot.sound]

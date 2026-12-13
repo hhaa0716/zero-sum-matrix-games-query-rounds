@@ -1,0 +1,163 @@
+\clearpage
+\section{A uniform lower bound for estimating the value}\label{sec:vlb}
+
+A row with a large average may still be vulnerable to a column concentrated on one of its zeros. We build a fixed family of rows that turns the signed sum of any one sparse row into a uniform payoff. The same sum measures how well an adaptive test can identify the exceptional row.
+
+\begin{theorem}\label{thm:vlb}
+For $n\ge1$ and $0<s<1$, suppose an estimator achieves error at most $s/2$ with probability at least $2/3$ on every binary $n\times n$ input. Its worst-input expected number $Q$ of distinct queries satisfies
+\[
+ Q\ge 10^{-23}nD,\qquad D=\min\left\{n,\ s^{-2},\ \frac{\sqrt{\log(2+ns)}}{s}\right\}.
+\]
+The number of rounds is unrestricted.
+\end{theorem}
+
+For $s\le C/n$ this gives $\Omega_C(n^2)$ for each fixed $C>0$. When $s\ge n^{-\alpha}$ for fixed $0<\alpha<1/2$, Theorem~\ref{thm:vm} already gives the sharp order.
+
+\Needspace{8\baselineskip}
+\subsection{An exceptional row and an adaptive test}
+\begin{proof}[Proof of Theorem~\ref{thm:vlb}]
+First put $r=\min\{n,\lceil 1/s\rceil-1\}$. Give each row a single zero, independently and uniformly placed among its first $r$ entries, and fill the rest with ones. A uniform mixture of those columns bounds the value by $1-1/r$. Filling the zero of any one row raises the value to $1$, a gap of at least $1/r>s$.
+
+Fix the tape, a row and the other rows. Write $A_a$ for the input with this row's zero at $a$, and $B$ for its filled version. With $w$ the success indicator, let $b_a=w(A_a)+w(B)-1$ and let $c_{ab}$ indicate a read at position $b$ of this row on $A_a$. If $c_{ab}=c_{ba}=0$, both transcripts agree with that on $B$. This is immediate if $a=b$. Otherwise compare $A_a$ and $A_b$. At the first differing batch the common list would have to include $a$ or $b$, forcing a cross-read. Thus the lists coincide, neither position is read, and filling the zero changes no answer. Thus $(b_a)_+(b_b)_+\le c_{ab}+c_{ba}$, since the two accuracy intervals are disjoint. Summing and completing a square gives
+\[
+ 2\sum_{a,b}c_{ab}\ \ge\ \left(\sum_a (b_a)_+\right)^2
+ \ \ge\ (2r/3)\sum_a b_a-r^2/9.
+\]
+Divide by $r$, average the other rows, then sum over target rows. The left side is at most twice the mean total cost on the original inputs. Integrating over tapes and using $\E b_a\ge1/3$ gives $2Q\ge nr/9$. Since $2r\ge\min\{n,1/s\}$, this proves the claim if $sD<10^6$.
+
+\paragraph{Block sizes.}
+Now let $x=sD\ge10^6$. We have $x\le ns$, $xs\le1$ and $x^2\le\log(2+ns)$. Put $m=\lfloor n/4\rfloor$, $k=\lfloor x^2/10^{10}\rfloor$. Then $m\ge n/8$ and $10^5\sqrt k\le x\le10^6\sqrt k$. Let $W=2^h$ be the largest power of two at most $1/(8192s\sqrt k)$, which is at least one. Hence
+\[
+ 8192skW\le\sqrt k\le16384skW,\qquad D\le10^{11}kW,\qquad 2kW\le n.
+\]
+Also $4k\le\log(2+ns)$ implies $2^{4k}\le2+ns$, so $8\cdot2^{2k}\le ns$. Using $sW\le1$ and $k\le2^k$ gives $4\cdot2^k(W+k)\le n$.
+
+\Needspace{7\baselineskip}
+\paragraph{Exact cancellation.}
+Index the columns by $(g,j)\in\mathbb Z/k\mathbb Z\times J$, where $J=\{0,1\}^h$. Each of $m$ candidate rows has hidden positions $t_g\in J$ and signs $y_g\in\{-1,1\}$. Its entries and sum are
+\[
+ X(g,j)=y_g\ind_{\{j=t_g\}},\qquad S=\sum_g y_g.
+\]
+For $q\in J$ put $\chi_q(j)=\prod_{i:q_i=1}(2j_i-1)$. Factoring by coordinates gives $\sum_j\chi_q(j)=0$ for $q\ne0$ and $\sum_q\chi_q(t)\chi_q(j)=W\ind_{\{t=j\}}$. For every sign vector $a$ of length $k$, define two families indexed by Walsh functions and cyclic shifts $\ell$ via
+\[
+ U_{a,q}(g,j)=\ind_{\{q\ne0\}}a_g\chi_q(j),\qquad
+ V_{a,\ell}(g,j)=(a_{g+\ell}-a_g)/2.
+\]
+All $2^k(W+k)$ auxiliary rows sum to zero. For a given candidate take $a(q)_g=-y_g\chi_q(t_g)$. At each column the two sums are
+\[
+ \sum_q U_{a(q),q}=y_g-WX,\qquad
+ 2\sum_\ell V_{y,\ell}=S-ky_g.
+\]
+Thus $kW X+k\sum_q U_{a(q),q}+2\sum_\ell V_{y,\ell}=S\ind$. The weights sum to $2kW+2k$, including the zero rows. This mixture removes variation within each block and then across blocks.
+
+Replace $-1,0,1$ by the all-zero, identity and all-one $2\times2$ blocks, respectively. Splitting either player's mass equally across the two copies gives payoff $(1+u)/2$ for entry $u$ against either opposing copy. Both dimensions fit by the bounds above. Duplicate existing rows and columns to reach $n\times n$. If every $S\le0$, mixing uniformly on the original columns and splitting the mass gives value at most $1/2$. If one $S\ge\sqrt k/512$, the normalized row mixture guarantees $1/2+S/(4kW+4k)\ge1/2+2s$.
+
+\Needspace{7\baselineskip}
+\paragraph{Two priors.}
+Under the reference law $P$ for a single candidate, all positions and signs are independent and uniform. Write $S_\pm=(\pm S)_+$ and $M=\E_P S_+=\E_P S_-$. By independence, $\E_P S^2=k$ and $\E_P S^4=3k^2-2k$. Splitting at $|S|=2\sqrt k$ gives $kS^2\le2k^{3/2}|S|+S^4/4$, hence $M\ge\sqrt k/16$. Tilt the law by the two parts of the sum, so that for any test $f$ we have
+\[
+ \frac{dP_\pm}{dP}=\frac{S_\pm}{M},\qquad
+ M(\E_+ f-\E_- f)=\E_P[Sf].
+\]
+Under $P_-$ we have $S\le0$, while $P_+\{S<\sqrt k/512\}\le\sqrt k/(512M)\le1/32$. The weak law draws all candidates independently from $P_-$. The strong law replaces a uniformly selected candidate by an independent draw from $P_+$.
+
+\Needspace{7\baselineskip}
+\paragraph{What can one row reveal?}
+Fix all other rows and a finite adaptive binary query tree with output $|f|\le1$. Charge the target row for every new binary address on one of its copies, including padding. Different addresses count separately even if they encode the same $X(g,j)$. Repeated reads of an address use the cache. Let $b$ be the number of charges from the current node onward. Set $L=kW/10^7$ and $\eta=\sqrt k/128$. We will show at the root that
+\[
+ \E_+ f-\E_- f\le 1/16+(2/L)\E_- b.
+\]
+
+Work under $P$. At each charged read reveal the full ternary entry to the analyst. The tree sees only its binary function. Conditional on this enlarged record the blocks remain independent, since each new observation restricts only the block chosen by the previous record. A hit determines the position and sign. In an unresolved block the position is uniform on the remaining set of size $v$ and the sign is still fair and independent. Let $\mu$ be the sum of known signs, the conditional mean of $S$. Define $F$ by summing $1-v/W$ over unresolved blocks.
+
+A probe at a remaining position hits with probability $1/v$, revealing a fair sign and removing the block's contribution to $F$. A miss reduces $v$ by one. The expected increase of $\mu^2+F$ is
+\[
+ \frac1v+\frac{v-1}{v}\left(1-\frac{v-1}{W}\right)
+     -\left(1-\frac vW\right)=\frac{2-1/v}{W}\le\frac2W.
+\]
+For $v=1$ the miss branch is absent. A known answer leaves the potential unchanged. The term $F$ offsets the high chance of a hit late in a search.
+
+In any such state and for every real $0\le l\le L$, the conditional expectation satisfies
+\[
+ \E\!\left[\eta Sf-\frac{2\eta}{L}S_-(L-l+b)\right]
+ \le \frac{\eta^2}4+\mu^2+F+\frac{2l}{W}.
+\]
+Induct backwards on the tree. At a leaf $f$ is constant and $\eta|\mu|\le\eta^2/4+\mu^2$. An uncharged query has a fixed answer. At a charged node with $l\ge1$, condition on the ternary answer, apply the child bound with $l-1$ and use $b=1+b'$ for the child's count $b'$. The potential increase is paid by the decrease in $2l/W$. If $l<1$ at a charged node, then $b\ge1$ and $L-l+b\ge L$. Even with all future reads, the integrand is pointwise at most $\eta S$, by $|f|\le1$. The leaf estimate applies again. No per-row cap is imposed.
+
+At the root take $l=L$, $\mu=F=0$. The right side is $\eta^2/4+2L/W\le\eta M/16$. Dividing by $\eta M$ and using the two densities gives the claimed single-row inequality.
+
+\Needspace{7\baselineskip}
+\paragraph{From tests to expected cost.}
+Set $N=\lfloor mL/64\rfloor$. In a tree of depth at most $N$, the charges $b_i$ for the candidates satisfy $\sum_i b_i\le N$ on every path. Average first over the remaining rows under the weak law and then over the chosen index. Writing $\E_0,\E_1$ for the weak and strong expectations yields
+\[
+ \E_1 f-\E_0 f\le \frac1{16}+\frac{2}{mL}\E_0\sum_i b_i
+ \le\frac1{16}+\frac{2N}{mL}\le\frac18.
+\]
+
+Fix a tape. The finite binary input set gives a finite maximum stopping time on this tape. Expand batches in order with caching, cutting off just before the $(N+1)$st new address. Take $f=0$ on cutoff and otherwise $f=\ind_{\{\widehat v\ge1/2+s\}}$ for the estimate $\widehat v$. For the original success event $H$, cost $C$ and game value $v$, put $p=2/(N+1)$ and $G=\ind_H-pC$. On cutoff $G\le-1$. Otherwise success classifies both value ranges correctly. Hence
+\[
+ G\le1-f+\ind_{\{v>1/2\}},\qquad
+ G\le f+\ind_{\{v<1/2+2s\}}.
+\]
+Average the first bound under the weak law and the second under the strong law. Add before integrating over tapes so only the original scores need be measurable. We obtain
+\[
+ 2(2/3-pQ)\le 1+1/8+1/32,\qquad pQ\ge1/20.
+\]
+Thus $Q\ge(N+1)/40>mL/2560\ge mkW/10^{11}$. Since $n\le8m$ and $D\le10^{11}kW$, this gives $Q\ge10^{-23}nD$.
+\end{proof}
+
+\Needspace{9\baselineskip}
+\subsection{Exact cancellation with random balanced rows}
+For comparison, Lemma~\ref{lem:vlb-hull} gives an independent way to realize a constant vector when the available rows are random samples of fixed weight. Theorem~\ref{thm:vlb} uses only the deterministic cancellation above.
+
+\begin{lemma}\label{lem:vlb-hull}
+Fix integers $m\ge4$ and $t\in[m/3,2m/3]$. Let $Z$ be a uniform binary vector
+of length $m$ with exactly $t$ entries equal to $1$. Take $C=10^{12}$.
+For $M\ge Cm$, the convex hull of $M$ independent samples contains
+$(t/m)\mathbf 1$ with probability at least $1-10^{-3}$.
+\end{lemma}
+\begin{proof}
+For $\sum_j w_j=0$, $\|w\|_2=1$ put $X=w^\top Z$. Write $X_{ij}$
+for the result of swapping coordinates $i,j$ in $Z$, and put
+$\delta_{ij}=X-X_{ij}=(w_i-w_j)(Z_i-Z_j)$. Summing over ordered pairs
+gives $\sum_{ij}\delta_{ij}=2mX$ and
+\[
+ 2m/3\le\sum_{ij}\delta_{ij}^2\le2m.
+\]
+For the upper bound drop $(Z_i-Z_j)^2$. For the lower bound expand
+the sum as $2\sum_i w_i^2\sum_j(Z_i-Z_j)^2+4X^2$ and use
+$\min(t,m-t)\ge m/3$. Swap invariance gives
+\[
+ 4m\E[Xf(X)]=\E\sum_{ij}\delta_{ij}(f(X)-f(X_{ij})).
+\]
+Taking $f(x)=1,x,x^3$ yields $\E X=0$, $\E X^2\ge1/6$ and
+$\E X^4\le2\E X^2$. For the last bound use
+$(x-y)(x^3-y^3)\le2(x-y)^2(x^2+y^2)$ and swap once more.
+Since $x^2\le2|x|+x^4/4$, we get $\E(X)_+\ge1/48=:c_0$.
+
+For each possible sample tuple whose hull misses the target, strict
+separation in the affine space of vectors of sum $t$ gives a zero-sum
+unit direction negative on every sample. Let $V$ consist of one such
+direction per failing tuple and zero. Put $f_w(z)=(w^\top z)_+$.
+Writing $Y_i$ for the sample vectors and $\epsilon_i$ for independent uniform signs,
+we have
+\[
+ \E\sup_{w\in V}\left(\E f_w(Z)-M^{-1}\sum_i f_w(Y_i)\right)
+ \le \frac2M\E\sup_{w\in V}\sum_i\epsilon_i f_w(Y_i)
+ \le \frac2M\E\left\|\sum_i\epsilon_i Y_i\right\|_2
+ \le 2\sqrt{t/M}.
+\]
+For the first inequality, introduce an independent copy of the sample,
+swap each pair independently and split the supremum. For the second,
+condition on all signs but one. Averaging the two suprema for that sign
+gives half the supremum over $w,v$ of the other two sums plus
+$f_w(Y_i)-f_v(Y_i)$. This difference is at most
+$|(w-v)^\top Y_i|$. Exchanging $w,v$ allows the absolute value to be
+dropped inside the supremum. Repeat for each sign. The last bound uses
+$\|Y_i\|_2^2=t$.
+
+Since $0\in V$, the supremum is nonnegative. On a failing tuple
+its chosen direction gives a lower bound of $c_0$. Markov's inequality
+bounds the failure probability by $2\sqrt{t/M}/c_0\le96\cdot10^{-6}<10^{-3}$.
+\end{proof}
+

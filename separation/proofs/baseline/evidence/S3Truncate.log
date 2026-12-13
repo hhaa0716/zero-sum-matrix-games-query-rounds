@@ -1,0 +1,3 @@
+'Thin.Script.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.Script.causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.Script.cap' depends on axioms: [propext, Classical.choice, Quot.sound]

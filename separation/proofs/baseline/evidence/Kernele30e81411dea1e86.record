@@ -1,0 +1,21 @@
+{
+  "group": [
+    "Edge2BoundaryRates",
+    "Edge2BoundaryTerminal",
+    "Edge2BoundaryTree",
+    "G7General",
+    "G7Nash",
+    "H8Cross",
+    "H8Rows"
+  ],
+  "keys": {
+    "Edge2BoundaryRates": "bd0d41adfc3cd0137f0c9ff84a13df77303533be0e22b6664e804bff6f5f0a9b",
+    "Edge2BoundaryTerminal": "f1a063a39713e6be863904c890783e803c91e00a2f5b23c264d695fd36eda9fa",
+    "Edge2BoundaryTree": "3662edf9688f16f7b3e185cca258a8da0a5294e555ccaf90a9369100ceeaca8d",
+    "G7General": "185ba33f160063abb65b482e75ed608cad4ea78461c08a53287ca6bde21b7169",
+    "G7Nash": "442485039779de5e0a4694c1744730e9018dd2bbb1cabdbaa961c62b12d90acb",
+    "H8Cross": "4139a0c857815f6e21dbc9b9f355836ee9f3038bacc12b500e5e9712e3b5050f",
+    "H8Rows": "9e6ec8a58c57d2221560ff67012ebac1c5ef7360649071ec31dd2927ce8998b9"
+  },
+  "log": "b58597dd460496c79d225aef3b6f05c0be7847b59d0c564e98226bb7cdf1448c"
+}

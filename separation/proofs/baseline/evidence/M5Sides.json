@@ -1,0 +1,26 @@
+{
+  "source_sha256": "e3a255e595ccc213480680f45ab15f0c1663395f4e3e3bed7ee1b601fadc7017",
+  "imports": {
+    "M5Ladder": "0113d9f4336578d3df2954f3e9961ab0d68a1d6967b2da733630bdefda62ff62",
+    "Z3Play": "ebaba073b18f966f3cd16999a75ecec6a02a8322bd5b3e36008856d007cb6916"
+  },
+  "object_sha256": "76af534a5b614361387d4aa9c0a03a15b1c0393fd8eca9b539b696404089de0a",
+  "log_sha256": "60b47fdba44d5c8e35a46c61d6c6add69d098cbaa276aecbf45363a70339675b",
+  "axioms": {
+    "Review.Stair.side": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Stair.rightGood": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Stair.leftGood": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+\documentclass[11pt,letterpaper]{article}
+\newif\ifChinese\Chinesetrue
+\newcommand{\TitleText}{零和矩阵博弈中估值与求策略的查询复杂度分离}
+\newcommand{\LeftText}{零和矩阵博弈中估值与求策略的查询复杂度分离}
+\newcommand{\RightText}{评审稿}
+\newcommand{\DraftText}{评审稿　第十四版}
+\def\hasproofguide{1}
+\input{layout}
+\begin{document}
+\input{intro-zh}
+\clearpage
+\input{guideindex-zh}
+\clearpage
+\input{edge-zh}
+\input{engine-zh}
+\input{screen-zh}
+\input{critical-zh}
+\input{value-match-zh}
+\input{value-zh}
+\input{rounds-zh}
+\input{trade-zh}
+\input{frontier-zh}
+\input{unify-zh}
+\input{public-zh}
+\input{ratio-zh}
+\input{stairs-zh}
+\input{closing-zh}
+\clearpage
+\appendix
+\renewcommand{\sectionmark}[1]{\markboth{\ifChinese 附录\,\thesection\else Appendix \thesection\fi}{}}
+
+\input{batch-zh}
+\input{general-zh}
+\input{value-lb-zh}
+\input{centered-zh}
+\input{apps-zh}
+\input{curve-zh}
+\input{endpoint-zh}
+\clearpage
+\input{transfer-zh}
+\input{online-zh}
+\clearpage
+\markboth{\refname}{}
+\phantomsection\label{sec:refs}\pdfbookmark[1]{\refname}{bibliography}
+\input{references}
+\Needspace{7\baselineskip}
+\paragraph{生成式人工智能使用说明。}
+OpenAI Codex 参与了早期预印本的整合、数学推导、证明构造与审查、文献检索、
+双语写作、有限检验及 Lean 形式化，涉及全部章节与附录。
+机器核验范围见第~\ref{sec:limits} 节。数学论证、文献及优先权仍待独立的人工复核。
+\end{document}

@@ -1,0 +1,78 @@
+{
+  "input_file": "proof-bundle-v1.1.zip",
+  "input_sha256": "ff13998995a0b2bc74d9b51a15765d4b7856406e3a8e819af131dfc45a06c165",
+  "manifest_sha256": "8c407ecdfabee6786d1a099c539d135cd43be00c09e788163251c7a0f280129e",
+  "manifest_entries": 2709,
+  "environment": {
+    "python": "3.12.14",
+    "git": "git version 2.56.0.windows.4",
+    "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lean_executable_sha256": "af49bacfabaa1fea71332ca0feae0fa1a60912219d5902291adc79f905bffb8d",
+    "package_commits_checked": {
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+    },
+    "lean_threads": 1
+  },
+  "object_hash_groups_before_deduplication": {
+    "historical": 754,
+    "singlelog": 77,
+    "tight-window": 219,
+    "first-read": 1
+  },
+  "different_hashes_for_repeated_objects": 0,
+  "objects": 826,
+  "objects_by_first_origin": {
+    "historical": 754,
+    "singlelog": 68,
+    "tight-window": 3,
+    "first-read": 1
+  },
+  "fresh_compilation": [
+    "FirstReadNormalForm"
+  ],
+  "other_local_objects": "matched stored SHA-256 of previously built .olean, no new elaboration",
+  "official_replayFromImports": [
+    "FrontAllPrecision",
+    "FrontBitAllPrecision",
+    "FrontPointwise",
+    "FrontBitDeadlineCost",
+    "WholeWindow",
+    "WindowLimitAll",
+    "SingleLog.ScannerMain",
+    "SingleLog.ZeroBranchPublic",
+    "TightWholeWindow",
+    "FirstReadNormalForm"
+  ],
+  "public_axiom_reports": 15,
+  "public_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "focused_by_first_origin": {
+    "historical": 278,
+    "singlelog": 65,
+    "tight-window": 3,
+    "first-read": 1
+  },
+  "focused_frontier": "raw frontier OK: 347 modules, 5827 declaration occurrences, 5784 distinct names, 2786 external constants, 44 unsafe or partial occurrences",
+  "focused_kernel": [
+    "BASE 77 direct external imports, no local modules",
+    "PASS replay 347 modules, 5783 safe declaration occurrences, 3911 theorem occurrences, 43 renamed duplicate theorems, 44 unsafe or partial entries excluded"
+  ],
+  "broad_frontier": "raw frontier OK: 826 modules, 12292 declaration occurrences, 12173 distinct names, 3746 external constants, 94 unsafe or partial occurrences",
+  "broad_kernel": [
+    "BASE 106 direct external imports, no local modules",
+    "PASS replay 826 modules, 12198 safe declaration occurrences, 8246 theorem occurrences, 119 renamed duplicate theorems, 94 unsafe or partial entries excluded"
+  ],
+  "kernel_exclusions": "only compiler-generated ._unsafe_rec entries, no theorems",
+  "trusted_imports": "Lean core and compiled external libraries, including Mathlib. No independent kernel implementation. No claim for newer results."
+}

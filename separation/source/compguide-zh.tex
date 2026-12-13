@@ -1,0 +1,48 @@
+\phantomsection\label{sec:guide}\addcontentsline{toc}{section}{证明索引与目录}
+\markboth{证明索引}{}
+{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\fontsize{11}{14.9}\selectfont
+{\Large\bfseries 证明索引与目录}\hfill{\sffamily 起始页}\par\vspace{5pt}
+本卷接续《零和矩阵博弈中估值与求策略的查询复杂度分离》的编号。
+主文已完整证明复杂度分离和统一查询界，这两项结论不依赖本卷。\par
+\guidegroup{估值下界与困难分布的检验方法}
+\guideentry{app:shift}{隐藏高斯方向与增长链}
+\guideentry{app:masks}{查询地址受预设集合限制时的下界}
+\guideentry{app:profile}{两种保持博弈值的限制}
+\guideentry{app:witnesses}{平均违反量与公开的防守策略}
+\guideentry{app:extended}{三阶估计与隐藏行归约}
+\guidegroup{额外结构与更精细的界}
+\guideentry{app:cap}{近均匀均衡与相互作用的抽样估计}
+\guideentry{sec:equalize}{纯行动收益接近相等时的估值}
+\guideentry{app:eleven}{双通道观测与加强的估值下界}
+\guideentry{app:distinguish}{均衡性质承诺与显式概率上限}
+\guideentry{app:support}{单侧集中与存在纯最优行时的紧界}
+\guideentry{app:smallsaddle}{精确估值与全部均衡的恢复}
+\vspace{4pt}\hrule height .35pt\vspace{4pt}
+\hyperref[sec:refs]{\textbf{参考文献}\hfill\pageref*{sec:refs}}\par}
+
+\paragraph{三条阅读路线。}
+要看临界下界，依次读附录~\ref{app:grow} 的增长链、附录~\ref{app:ten} 的三阶估计
+和附录~\ref{app:coherent} 的双通道观测。要看适用于整个精度区间的估计，
+将定理~\ref{thm:hide-rows} 的隐藏行归约与附录~\ref{sec:coherent-transfer} 结合。
+要了解二次下界的证明障碍，可先看附录~\ref{app:reverse}、\ref{app:stacktest}
+和~\ref{app:public-y} 的检验算法。
+
+\paragraph{模型。}
+行玩家最大化收益，列玩家最小化收益。记 $\Delta_n$ 为概率单纯形。
+给定 $0<s<1$，估值要求为
+\[
+ |z-v|\le s/2,\qquad
+ v=\val(A)=\max_{x\in\Delta_n}\min_{y\in\Delta_n}x^\top A y.
+\]
+每次查询得到一个条目的精确值，允许完全自适应地选择地址。
+算法须在每个输入和每条随机带上停机，并在指定类别的每个输入上以至少 $2/3$ 的概率成功。
+代价 $\QV(n,s)$ 指所有此类算法在最坏输入上所读不同地址数的期望的下确界。
+随机带独立于输入。对数取自然底。
+
+\hypertarget{main.link}{}
+\paragraph{引用主文的结果。}
+本卷引用下列主文结果时，点击编号会回到本段。定理~\ref{thm:main} 给出与求策略的比较。
+引理~\ref{lem:edge-value} 中关于公平行的论证用于附录~\ref{app:witnesses}。
+命题~\ref{prop:general} 提供附录~\ref{app:cap} 用到的估值算法。
+定理~\ref{thm:vlb} 用到异常行构造。
+插值公式与有查询上限的记录比较见主文附录~\ref{sec:centered} 中定理~\ref{thm:centered} 的证明。

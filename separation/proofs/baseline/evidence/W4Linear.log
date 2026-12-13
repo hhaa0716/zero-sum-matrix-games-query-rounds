@@ -1,0 +1,2 @@
+'Thin.missing_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.column_linear' depends on axioms: [propext, Classical.choice, Quot.sound]

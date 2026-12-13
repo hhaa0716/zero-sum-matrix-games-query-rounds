@@ -1,0 +1,2 @@
+'Pri.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pri.lagrange_div' depends on axioms: [propext, Classical.choice, Quot.sound]

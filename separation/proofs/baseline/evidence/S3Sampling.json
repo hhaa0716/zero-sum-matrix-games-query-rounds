@@ -1,0 +1,20 @@
+{
+  "source_sha256": "2991fbfeb9e42e7af780d268da32b1131fae3cf89e3c26cd5364fb2c60bb8d54",
+  "imports": {
+    "S3SeedBounds": "f4171b5d2155e158fec0a69fc073e0e763e0564b9ee034dcf51428e529bacb12"
+  },
+  "object_sha256": "655c29e3df4350a2f397e33101ac7136026ae69d655b3b42c1c6df74c307c88d",
+  "log_sha256": "b3ef4508b53369a048e507a504d836ffab8b5853dda21623bfa16942513da4de",
+  "axioms": {
+    "Thin.seed_single": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.seed_good": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

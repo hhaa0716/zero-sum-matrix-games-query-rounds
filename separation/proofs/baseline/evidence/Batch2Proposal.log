@@ -1,0 +1,6 @@
+'Batch2.two_drafts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.accept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.delay_kl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.continuous_flags' depends on axioms: [propext, Classical.choice, Quot.sound]

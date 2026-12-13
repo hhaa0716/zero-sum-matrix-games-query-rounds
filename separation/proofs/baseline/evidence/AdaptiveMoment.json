@@ -1,0 +1,25 @@
+{
+  "source_sha256": "1d30bcc809f32ce7e55f44dfd2e49b5b1c0d34e200e63ab6c366c2e9c6c40b4e",
+  "imports": {
+    "Bayes": "45cd20d74ea4663a6fae613aa9af01a348bbb8159d507ea752c6e7a2a8150eef"
+  },
+  "object_sha256": "54c39dfda63aabb42d079183a4fe3d8a3701d06eda5ffee4d13884edd586b2b6",
+  "log_sha256": "69b20b11cc7eeb927be634f5b05ac6c60439cf504f1fc7e55652120731b3d07a",
+  "axioms": {
+    "Posterior.normalized": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.moment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Posterior.productMoment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

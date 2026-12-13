@@ -1,0 +1,2 @@
+'Edge2.Coarse.Stair.Boundary.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.Coarse.Stair.Boundary.optimum_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

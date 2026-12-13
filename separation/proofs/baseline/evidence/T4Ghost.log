@@ -1,0 +1,4 @@
+'Bandit.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandit.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandit.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandit.step' depends on axioms: [propext, Classical.choice, Quot.sound]

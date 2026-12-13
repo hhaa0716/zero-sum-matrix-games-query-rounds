@@ -1,0 +1,2 @@
+'Batch2.Play.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.block_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]

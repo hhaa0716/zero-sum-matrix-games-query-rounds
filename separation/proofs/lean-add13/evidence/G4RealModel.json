@@ -1,0 +1,8 @@
+{
+  "source": "836a663ae21d0cef61489ab54e6cf4c265dd98a427c0b3a87a9fa8a80afba406",
+  "imports": {
+    "G4Sign": "7c5bfae65e797004e88fdf291dd19bd41f33a76ee23c5439d6e5ce79e94c6ecd"
+  },
+  "object": "ad32f56f4af60b06a3b6b4fbde74d5c0e42aa41b381f71286873861f23261a02",
+  "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,27 @@
+{
+  "source_sha256": "50bf48b54794e501383fc7d1c2185366bbc35da1faf216260f333eb9b3f590fc",
+  "imports": {
+    "B6End": "2aaafa3ee48cbb10334f7af6de619c3c1edfe9eda8ee015000ba22e41ef43165",
+    "E3Public": "24011966193d10422e37f51175399f294ad93e7183655a2f53ac82f71c58e923",
+    "Edge2AdviceExact": "897882d37031da96be22721adbece8619c279b8c74e723715bca4dfdedc60ed0"
+  },
+  "object_sha256": "4d15eb0dc539f36168420eb9a9c0f6c3c60145c927739725d1927d66d80fc90d",
+  "log_sha256": "53f59074836fe78b69da62ae6880805671dd2fb193ea7dfa48bac03c6a521a62",
+  "axioms": {
+    "Complexity.sameScale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.public_ae": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

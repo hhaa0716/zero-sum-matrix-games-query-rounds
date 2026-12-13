@@ -1,0 +1,3 @@
+'Review.Can.toHybrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Can.toBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Can.toValue' depends on axioms: [propext, Classical.choice, Quot.sound]

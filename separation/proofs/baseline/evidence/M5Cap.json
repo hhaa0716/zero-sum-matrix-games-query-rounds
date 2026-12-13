@@ -1,0 +1,16 @@
+{
+  "source_sha256": "fc02a7ff1736a1f8a9f31e26fca4f20eb550c0b14e1f2f253103d02a2ed89d95",
+  "imports": {
+    "Q5Plan": "e309853b620d76c2512188b8026070c6b5fb23d0e8acb3ae5cafdb449bc6cac6",
+    "S3End": "832704660dcfcded6187c9591e351ee0972c7bc322c3b9a91d8158b975178565"
+  },
+  "object_sha256": "4eae551ee2a2a39765e8989e858b8410db08ca378da8de48f2fefa2613a47fd1",
+  "log_sha256": "4f95ade9aee274c4d0f19614f2a15192ad14913053871e23d6bf818ee6c5d578",
+  "axioms": {
+    "Review.Plan.hard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

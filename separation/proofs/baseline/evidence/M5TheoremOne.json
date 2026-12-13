@@ -1,0 +1,25 @@
+{
+  "source_sha256": "a03aca92fc2e6fc3fa59f9f62add05046f8bf1b570fe9bfc36cca82de69e8415",
+  "imports": {
+    "M5Honest": "825060af77604dd73bc9f4d470c823f6ce9e5aa252a5929685ad0ee3bbe03b28"
+  },
+  "object_sha256": "c5e4789acdff43edd0c468d1b76db1399b2525c0bad8725ebaa01271c9b82596",
+  "log_sha256": "91ec3b1a87fe00e2f42f94fee0a17100cc5bbef47752aebf14e69cb9a8a206c9",
+  "axioms": {
+    "Review.Manuscript.theoremOne": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Manuscript.strategies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Manuscript.fixed_batches": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

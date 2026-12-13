@@ -1,0 +1,27 @@
+{
+  "source_sha256": "46c3f9866ce82cf3c806cace8ad3175d8d80503969b1bd34c4949053454b6c8b",
+  "imports": {
+    "Batch2Delayed": "b56fce9f831b98fe710b4a3aa764a4bb7bb65d5ede1c84a2ca508c8ff82aa799",
+    "Batch2Stop": "9ed3a015e39dfb4db3ed9eaffa181a59d31ae68b0b9ec777bdffda31bf27b651",
+    "Batch2Tests": "086cbce2629b5eaf0d8b442f7ed08b762db23a129d8f441dd34107295eece6ca"
+  },
+  "object_sha256": "d607e1d0aa568adc8e49b9fcdfc18fda474eaaea80bd554e2450d28775422a19",
+  "log_sha256": "d60b120e67f07dd04c19a5070a756ea000bf12ca0aa6d9b3bc5eeca3b0500093",
+  "axioms": {
+    "Batch2.Clock.post_blocks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Clock.known_reveal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Clock.reindex_odds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

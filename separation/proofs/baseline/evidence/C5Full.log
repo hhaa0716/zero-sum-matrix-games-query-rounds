@@ -1,0 +1,4 @@
+'Complexity.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.opt_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.opt_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

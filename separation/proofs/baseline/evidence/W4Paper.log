@@ -1,0 +1,2 @@
+'Thin.theoremOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.finite_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

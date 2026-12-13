@@ -1,0 +1,21 @@
+{
+  "source_sha256": "81f852b519384843ea2307153d88731a952d68886e1170944cf72c9a956af686",
+  "imports": {
+    "Batch2Packet": "819949c7f5402af5724ccc538dfab8a6a0411c0671caa0e3a0e696218fb7876d",
+    "Batch2Stop": "9ed3a015e39dfb4db3ed9eaffa181a59d31ae68b0b9ec777bdffda31bf27b651"
+  },
+  "object_sha256": "115540b5e84bedc3b407bc6c3511673f14ec7bd3282f17265d02f981f2dcd1b6",
+  "log_sha256": "76bc8cf2c74e2ab19410bc1b1bb6277b1c4854574fb5bb1aac904e6223b9f181",
+  "axioms": {
+    "Batch2.Run.cut_interval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

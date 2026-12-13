@@ -1,0 +1,15 @@
+{
+  "source_sha256": "a9589bf575d7664b34faeba5029c6eadad05cdea0997414dcf7bdca04ad3a287",
+  "imports": {
+    "M5Seven": "80c84aabcfb492f256a009e77e8c0d810af64fd276a9fb85e846221330fdd23d"
+  },
+  "object_sha256": "ee64ec88cfd63fd1beceaa2c12d787d9d9a0004e936055a1e87485c8760efd63",
+  "log_sha256": "75b5c14350a692fcde4216efa2b80e1bc3e0ce117adc3c427f7505b3fb93e3d4",
+  "axioms": {
+    "Review.Scan.OpenRule.common": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

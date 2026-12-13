@@ -1,0 +1,20 @@
+{
+  "source_sha256": "f763a1c2e4f3ebfb20d41ecd23d14583e696cbdb4537e57fe090383de8e89963",
+  "imports": {
+    "W4Unified": "00c235c1a33d5e3a49d7ceac2fd842387b2280de15d6f66cca8905c2e90b89ff"
+  },
+  "object_sha256": "b4d9994817ca45e8aa29ded89fd7354398f70662a2d9e56bbb33e506957be25e",
+  "log_sha256": "291e4feef50034d7048836f3392a65f923d8d3658b43af4723d8d02bf46cd86d",
+  "axioms": {
+    "Thin.rate_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.batched_finite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+'Review.Fine.Settings.exact_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Fine.Settings.less' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Fine.Settings.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Fine.Settings.counters' depends on axioms: [propext, Classical.choice, Quot.sound]

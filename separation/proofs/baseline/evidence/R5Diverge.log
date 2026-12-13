@@ -1,0 +1,2 @@
+'RoundBudget.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundBudget.capped_error' depends on axioms: [propext, Classical.choice, Quot.sound]

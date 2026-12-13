@@ -1,0 +1,30 @@
+{
+  "source_sha256": "2ae7ef7ecb32dd1310aa7cce986e3a71b3c1007f9137296ca1b9444211e0c31a",
+  "imports": {
+    "Batch2Proposal": "458d27083b05b30cab3099505ed7f8fbd0a2eb1aee44a8dfd515bd6a0e16a77b"
+  },
+  "object_sha256": "cc1e8c4ee14fd38f14891d11f4bc0eff58af149e9e322ab55b89fc46d42ff839",
+  "log_sha256": "3ab9f74a459180d83a796e9b722709c0bb677cef3197104263452f6a0fae6243",
+  "axioms": {
+    "Batch2.of_fibres": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.weighted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.entropy_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

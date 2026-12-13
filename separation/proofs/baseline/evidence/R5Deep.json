@@ -1,0 +1,20 @@
+{
+  "source_sha256": "4a41c624a28292315c49352d2b9e36a582711923e433afec7e73ce816535d915",
+  "imports": {
+    "R5LeafGame": "333d2ec692d3b6d1461d3119dd024b832fc4f4a63d392d1136fb9daa46b4d030"
+  },
+  "object_sha256": "e42ea9f9142cf5dfd494bdab6f2df30cbdb899ed0cfd10a34423dd9aebbf76d4",
+  "log_sha256": "f8fa87b361817900a7ef66e6761fbb711da7d8bfddf3637b3c11765a3ff6e9e2",
+  "axioms": {
+    "RoundBudget.deep_aux": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.deep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

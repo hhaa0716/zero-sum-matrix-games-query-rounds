@@ -1,0 +1,2 @@
+'Review.Manuscript.Observed.alt_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Manuscript.Observed.sign_law' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,20 @@
+{
+  "source_sha256": "40779899f18a0befad92d318ded5f18ad04ef55504091951e644d7c0a08ccf80",
+  "imports": {
+    "R5Block": "4b8c0e15122a0705705ed8058074e7e1635ff02289327d935003fc5ea263f905"
+  },
+  "object_sha256": "3e221369df297130519badac708ddadef9c4d3088696c0a883abbf4ba1045b23",
+  "log_sha256": "68e106a46a5d601ff0471fa5bf704c61a7bb3a669947d8a987698f09f53cb692",
+  "axioms": {
+    "RoundBudget.floor_keeps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.blocked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

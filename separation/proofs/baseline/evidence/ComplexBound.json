@@ -1,0 +1,28 @@
+{
+  "source_sha256": "0c56b9e8e8e9f57955dc17f566df156de6444787a7d679def6970c4fc468be36",
+  "imports": {},
+  "object_sha256": "843643b7cb010871dac704ece4111218761e6e1e9ed3126af24077c1c4311834",
+  "log_sha256": "5cce0cf97ab6d4dae376ed4c76d00739c535435d8466cf0205e6e8e6afe0daba",
+  "axioms": {
+    "Unified.ComplexBound.circle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.ComplexBound.half_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.ComplexBound.circle_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Unified.ComplexBound.real_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

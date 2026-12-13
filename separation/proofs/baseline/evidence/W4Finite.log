@@ -1,0 +1,2 @@
+'Thin.rate_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.batched_finite' depends on axioms: [propext, Classical.choice, Quot.sound]

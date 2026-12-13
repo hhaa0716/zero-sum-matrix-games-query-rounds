@@ -1,0 +1,27 @@
+{
+  "group": [
+    "R5GridBudget",
+    "R5Growth",
+    "R5Hard",
+    "R5HardPublic",
+    "R5Hidden",
+    "R5Leaf",
+    "R5LeafGame",
+    "R5Log",
+    "R5Lower",
+    "R5Mask"
+  ],
+  "keys": {
+    "R5GridBudget": "c6f71683cd7c0a8c3e8e17d64f18ded944acd8039ffe3630ba7dc6a74144b880",
+    "R5Growth": "f0fa0c3eb6ee495d9588a2bd8229c68179e7a00f5b674bbfe3f5cfe138f257b3",
+    "R5Hard": "eda36df88be01ce2a903a2e4c4e8dd103a8a0048d01d5c46e11290c2afe8c5e3",
+    "R5HardPublic": "56e7a66a2107a9610343d31c38ca896c8416e2309894c8b4430f47f7ae01d37c",
+    "R5Hidden": "d24c13f010a8c154f3c29cf43d5f269b29033b980a2c1e0e0f0f22c76d3f2723",
+    "R5Leaf": "254baf499e5ea2d98b099c2c7c57da7568b2558a8a24232ff7204103a699d54f",
+    "R5LeafGame": "6612c2438833dd3dec4249728994d07216709045aa14fdbcecaef61e230ed319",
+    "R5Log": "a0fdc380376f32a480bcb14c7cc059f2e8c830fad29421eba99e70bf1f8f3ed3",
+    "R5Lower": "9c0479e61f6727edb6ebbeb2f0407c685a9436fb2dfe096f8dbf93386817943e",
+    "R5Mask": "db1f185b8a1f977884266a0fdd3969243bb7c642c9cf17f148ffb894b1f37384"
+  },
+  "log": "618b945a5172c5e17833121a4670b09955407bc979eb5717952a68983b25bc1c"
+}

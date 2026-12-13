@@ -1,0 +1,27 @@
+{
+  "group": [
+    "Edge2Shatter",
+    "Edge2Smooth",
+    "Edge2SmoothLaw",
+    "Edge2Spread",
+    "Edge2Static",
+    "Edge2Tail",
+    "Edge2Terminal",
+    "Edge2Tilt",
+    "Edge2Tree",
+    "Edge2Uniform"
+  ],
+  "keys": {
+    "Edge2Shatter": "b0758bd08cc48abdd2f47e30a22ddee305b577b0dac2ba1d40be90c970a99539",
+    "Edge2Smooth": "012a295f5870bc741e72d50c5adeaeb01387130d384d9262711b517bc45aaaf1",
+    "Edge2SmoothLaw": "65480f717702f9cacf4f63340591f4a71b634f7f08d8fc1cced40ff3c1626c2c",
+    "Edge2Spread": "c95a83bdec419edd551fc1155858622524fea40a89aaf21cb522849d03c53957",
+    "Edge2Static": "91ea23e5ffd55447be22c9f16c9889b4da322ffdf895657f2874ec5450156e6b",
+    "Edge2Tail": "32206f2512543b537194c6142dee763fd66bbe07cb46e916331babc53dd5510a",
+    "Edge2Terminal": "9aae485e6af07df91e545d53c57e0de16fc256ed9bcbdb82ed22930ec5244c6a",
+    "Edge2Tilt": "b406c8bfb8a3a8659808154e2bb931e2c29362d037609622adbbcdf492d027ba",
+    "Edge2Tree": "7ff2fef46b5327639710e43a4c47845fa4d9ff9d7ba75c4486953b76b427e19c",
+    "Edge2Uniform": "baf6c140be70e8d9798458d3abfbfc3f40b913dca4e68a148e422cb185e5876d"
+  },
+  "log": "abf59a132d713c7ab43ccc0943a7f7524b5051338e5eb5c36ea49b2ab15ba484"
+}

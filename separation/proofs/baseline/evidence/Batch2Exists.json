@@ -1,0 +1,32 @@
+{
+  "source_sha256": "9b85b45ba216ce5262c231bb6714336ce990c125b37f3788fd0d9ff9df0f27a4",
+  "imports": {
+    "Batch2Final": "9794185a3f2afa71feec42cdbb41831b5f1405b88a372c906346af617fb788c0",
+    "Batch2Machine": "4bfbde34b14eff79f3d1a552e8a61cd50d9052388beaac0800da7226a06b22c5",
+    "Batch2Session": "d39b143e3fe3efa07c6e2926236ec32ce81b3656bc696eeabdb9bd72c8703a3a"
+  },
+  "object_sha256": "b354a511b46953670a7ad766052eb624bdea93c29b480666ec1f125d442a0b66",
+  "log_sha256": "c46ecd3165fb6c838270bbf06e98858844c4b13f975a4e06ff90461a718c20d0",
+  "axioms": {
+    "Batch2.Run.implementation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Run.for_prior": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.board_unit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.exists_simulator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

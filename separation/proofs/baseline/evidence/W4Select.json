@@ -1,0 +1,29 @@
+{
+  "source_sha256": "b097896db592f7d3feb388fc96979691adf9ab09b4aa5eef82309976e8b0de49",
+  "imports": {
+    "W4Accept": "2dd5f5bf51650792d204d3c742fef635b2efd4f1de7f01794e198c4a5e517f4f",
+    "W4Extend": "12921b6b6123566004213b33bafc319f05c0e2e0893cb4b70a27d54602bfd044",
+    "W4Loss": "faddfe55ba7ba0ffb773711aa52460c6801d9ddfdc328069cfb990d78f90eb45",
+    "W4Lottery": "e901584ddd42e30f6818a86da2717e8e991b6670254283322418456823e73809",
+    "W4Weights": "ff191cfef6a4b47254fc2dbb7cc45cb81b8e03130ce0de9c0e7a54ea7f28a3e7"
+  },
+  "object_sha256": "019f64df7ae8701167568c0d8605fa57adc815b82353425552421a74db2ae262",
+  "log_sha256": "9570416324d4509469b78aed027bcc226d82f45dfc7437bcfbecb5f9304280b9",
+  "axioms": {
+    "Thin.make_frames": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.clip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.extend_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

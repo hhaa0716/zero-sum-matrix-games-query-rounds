@@ -1,0 +1,7 @@
+'Paper01.PaperSix.sharp_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.PaperSix.sharp_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.PaperSix.sharp_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.PaperSix.sharp_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.PaperSix.sharp_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.PaperSix.sharp_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper01.PaperSix.sharp_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]

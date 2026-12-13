@@ -1,0 +1,25 @@
+{
+  "source_sha256": "28874c21d8f597cf57252881dd749eb4c8b213585e80ed65841cd319cea5ea42",
+  "imports": {
+    "H8Cross": "1bebe14cd5ba01e8bce09ed9efd2698c7ea2f0cb02bb5a0db8eb285962a930fb"
+  },
+  "object_sha256": "fd9dc7733aba0a7a54b0edcd6e6485714553c6a81b65912b6e118c3d7ee47767",
+  "log_sha256": "bb3c924f9764ba3ccb258c972a31e18b4562ad7f68ac597a2576e79231481d02",
+  "axioms": {
+    "Matched.Rare.total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Rare.swap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.Rare.single": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

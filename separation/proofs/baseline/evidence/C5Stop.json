@@ -1,0 +1,37 @@
+{
+  "source_sha256": "42d07c9760ecf1d7e93214d1bf635f2f2870de2fbdc6c1599585c63f68094fce",
+  "imports": {
+    "E3Full": "b00be686c8ea90fe8306f8bab30a3d19a95742bdf3620d0c6198d5a0c7200b3c",
+    "T4Upper": "47fe74095471a5f4c6d21614f7da192874ff2d3acc78604a4bb27fdd7df325e1",
+    "V2Theorem": "5a0803eb356375d60d8a2ea1b1ec1e4507d567424bc9350e8cdebb86cf383653"
+  },
+  "object_sha256": "f0048704096344c78d6e76472173030d78a0895147fc8ffd92e73455a0b04b27",
+  "log_sha256": "5411ca5ecd5c4ce9f481b14b1ec40347f37d8d55aac38ecd4831b13719a32b9d",
+  "axioms": {
+    "Complexity.allow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.asValue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.asColumn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.toValue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.toColumn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

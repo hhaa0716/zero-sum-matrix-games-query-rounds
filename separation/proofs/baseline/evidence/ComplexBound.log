@@ -1,0 +1,4 @@
+'Unified.ComplexBound.circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified.ComplexBound.half_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified.ComplexBound.circle_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified.ComplexBound.real_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,21 @@
+{
+  "source_sha256": "c9f7944e28c8319b9d0129133c9f38c2032ebbacd8c7f1889dab071b91ca5ad7",
+  "imports": {
+    "R5Average": "5cab45a2839b20e044ef33f18bd9c1deac4bbbf4b8f45f1ad2368067a2a60017",
+    "R5Zone": "3dc09ade070b5a7fffa2da20a8ad99104541db2a105ba01922e1b52424bdd4ba"
+  },
+  "object_sha256": "5487cfc7dcc66ea7c28878977f8b4af4143ffa1a39b9e2cd11ccd838b71a2d02",
+  "log_sha256": "b2da7c9b56e3a0c7d9589d29986ab294db2e7bc54507a47e7a2cc33c93cbf3be",
+  "axioms": {
+    "RoundBudget.pay_next": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RoundBudget.advance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

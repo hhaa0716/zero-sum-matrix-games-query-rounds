@@ -1,0 +1,20 @@
+{
+  "source_sha256": "18bb4c10f81b30631bf64fc2949b8b2e074d2b2acef48f93f0aab737cca9dcd5",
+  "imports": {
+    "Edge2Balance": "1892ec40e85b7db811a1691860260ccfa676638a4a9acc644e93a6e0ea57b097"
+  },
+  "object_sha256": "778b86171652c9a1be929d6e5fc5a8b203ed51199fc65f93c4882dfb3d8d343a",
+  "log_sha256": "ae659c88b1c710b293f7a4d90b7da3097a877ece061d6cc93bfa7748575ae31a",
+  "axioms": {
+    "Edge2.Advice.pick": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Edge2.Advice.groupTiny": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

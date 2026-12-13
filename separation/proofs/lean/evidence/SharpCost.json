@@ -1,0 +1,9 @@
+{
+  "source": "b53b714cc17d78dbb233403d85df9fda536ec28dee76d27e12e19f80f5ae21eb",
+  "imports": {
+    "RateScaleBase": "07e73187aff111c8af1f621a7d237ccdbdfccd5e1aea58f178e9a44b5765b44d",
+    "SharpExtend": "a6c369efe18efe0a6ac9edbd29449e00963dc9f7f18f29b03de99d9ff5240c2a"
+  },
+  "object": "f3e3abbc325a3bc724d339467d7ffc670ee22cadf2252770171154cf92e472f6",
+  "output": "b1df8d83db0b38bcd33fc875d74496a7d2f4084665efab2fce790fa68db4dbb8"
+}

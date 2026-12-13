@@ -1,0 +1,3 @@
+'Batch2.Clock.post_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.Clock.known_reveal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.Clock.reindex_odds' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,27 @@
+{
+  "group": [
+    "Edge2CoarseSpread",
+    "Edge2CoarseTerminal",
+    "Edge2CoarseTree",
+    "Edge2Coins",
+    "Edge2Column",
+    "Edge2Compile",
+    "Edge2Counts",
+    "Edge2Escape",
+    "Edge2Fair",
+    "Edge2Few"
+  ],
+  "keys": {
+    "Edge2CoarseSpread": "6d27146b02b3263c35da09723952f7fd4351b1a4accca1cd66835b7831f3cf31",
+    "Edge2CoarseTerminal": "8cca1cd128d2b32bc994695715bfeec34b5b9f8051bcae9800bd628d4d14cfc6",
+    "Edge2CoarseTree": "775c31a82205b50cddd882808dbabb9dc2e5190e5490e7881e102786dc02f060",
+    "Edge2Coins": "024652c8d64cdd10009c3d6a5b471645f6e7fe64d79258d9862cfd2e1b5d05ac",
+    "Edge2Column": "ac75f28d78d62f98ccebae14b3f8e9fb37c8d59835ce28709be57011144c842d",
+    "Edge2Compile": "75bd87f41544d8cb38014e8a2187a96b25dc34ac1ccb0dab5760bcf8680c7f39",
+    "Edge2Counts": "3cc9955902fdc73809a63189e181165f1bac0d1f0649e7565b9fe526d79f569e",
+    "Edge2Escape": "1a2ddb3464f6af181f41b506cb7d09e26474b5ac7953888f6230f60c0dcc862f",
+    "Edge2Fair": "2a13238be767cffc3c016f506b37f9bafaf3392bf3235205d68275b142452508",
+    "Edge2Few": "6300b04c02e3305e731cb17781f06ba8638cbee47b97e7e94e30136c78c2e94f"
+  },
+  "log": "87c8dc9762c27c5962774f80b549fdf5c75b0713c88eb9938baa46f2e154f2bb"
+}

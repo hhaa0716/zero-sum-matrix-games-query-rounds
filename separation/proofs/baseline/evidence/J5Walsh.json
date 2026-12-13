@@ -1,0 +1,20 @@
+{
+  "source_sha256": "8c1bcf727b043943f37a7035a70a052df6f49b69015554e40924645c99931efe",
+  "imports": {
+    "J5State": "3f89269966ca95045859dbaab229c208d744e922582defc1860037f66306f9df"
+  },
+  "object_sha256": "782a4aae9696176fc4e2a6f6a8f80a4014a69b9f52e2302324f6d47f3dba5dc9",
+  "log_sha256": "ee916ced89b9f48a77e517895e33c145b869ac91b8594fdf4b4ffa3572ea08b5",
+  "axioms": {
+    "J5Hard.invert": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "J5Hard.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

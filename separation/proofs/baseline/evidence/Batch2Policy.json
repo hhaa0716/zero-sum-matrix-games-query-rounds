@@ -1,0 +1,31 @@
+{
+  "source_sha256": "3777a290904b5f0e01b9c677b10294f6c73e61a9dbbbe38a47557ee1ad026686",
+  "imports": {
+    "Batch2FPBrouwer": "302664f70d58579938e73770f5e0212537d40db7f6371be1bedf71e5e84244cd",
+    "Batch2Posterior": "cc1e8c4ee14fd38f14891d11f4bc0eff58af149e9e322ab55b89fc46d42ff839"
+  },
+  "object_sha256": "53ab5c3fcd8620aac4b3158dea658a15b32366f4737a0c9c2afe206386dcdc5a",
+  "log_sha256": "4ea08fc454e686a9024cb5ad4b73d270571f0467191d2b0e8f3c699df75bbb67",
+  "axioms": {
+    "Batch2.flag_prob": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Plan.cont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.fixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.posterior_table": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "source_sha256": "d07e3b50cb1245eb3cf7dfad6777baf3346c721352a943f85410757aeb4d8403",
+  "imports": {
+    "R5Calendar": "929f3e9bcdef6b3496a2e9c97b11d47f3fdc4f58ecf5f28a8817e1e1152105d8",
+    "R5Scale": "f8b71deee63d532636ea4833707a168613c453966c71eb6a6c71359e45c87815"
+  },
+  "object_sha256": "016c1173bc9163e9680e6e6699dad92628ba6fd4c3e04b9bdca707f0161fe668",
+  "log_sha256": "7cf44463862a29c117b6f1214af3d9ca7ff0744089bdc7be4213b8e8b40433ff",
+  "axioms": {
+    "Review.Fine.make_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.settings": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Review.Fine.rounds_actual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

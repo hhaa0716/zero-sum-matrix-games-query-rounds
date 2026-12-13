@@ -1,0 +1,15 @@
+{
+  "source_sha256": "b92ae703540fdf5c75a979092f2ee04cebc27ded108aa7bf85afcb70983a992b",
+  "imports": {
+    "S4Base": "ef1c1a35b0c7111bc2487b949241dc3f3e2bd7222767ffd43afbb7578af3a727"
+  },
+  "object_sha256": "9e198cefe2f47e1343ddb52f72d598c5016cd5814ed16e36b79b1f8003e609b2",
+  "log_sha256": "2446fd18a585fd5fed86b852dc8927881671361c5e625af10956fb6586107563",
+  "axioms": {
+    "Thin.Block.fuse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

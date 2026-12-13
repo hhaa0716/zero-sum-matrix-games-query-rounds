@@ -1,0 +1,16 @@
+{
+  "source_sha256": "990298a58dd0240f934ef879d3a04cfe5b83228f883d1bb783508a48e687ffc4",
+  "imports": {
+    "Batch2FPApply": "67effb30debde3f9f1117546b1dd29148dc4f1e8f3aabd006747b158d8fde2bd",
+    "Batch2FPHomeo": "6febf483eb01275da162fab1416587a50c65e2fcb5b090c632eac9262ec00ffb"
+  },
+  "object_sha256": "302664f70d58579938e73770f5e0212537d40db7f6371be1bedf71e5e84244cd",
+  "log_sha256": "153ab7d731d40797f6d8d60d0cf08b69c0789094ae479c99c914aac2974b5ed5",
+  "axioms": {
+    "Batch2FP.brouwer_fixed_point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

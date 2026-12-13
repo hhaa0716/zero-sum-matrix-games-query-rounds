@@ -1,0 +1,65 @@
+\clearpage
+\section{Open problems and scope of verification}\label{sec:limits}
+
+\paragraph{How much can estimation save at critical accuracy?}
+The maximum ratio is achieved in order at $s=n^{-1/4}$.
+At $s=n^{-1/2}$ strategies cost $\Theta(n^2)$, while
+Theorem~\ref{thm:centered} forces $\Omega(n^2/\log n)$ for estimation.
+The separate volume \emph{Estimating the Value of a Zero-Sum Game at
+Critical Accuracy} improves this to
+$\Omega_\varepsilon(n^2/(\log\log n)^{5+\varepsilon})$ for each fixed
+$\varepsilon>0$ and studies structured inputs. Its Appendices H--R are
+not used in any proof here. Do general matrices admit $o(n^2)$ queries?
+
+\paragraph{Which extensions preserve the bounds?}
+Can one achieve the query bound in Theorem~\ref{thm:critical} in time
+polynomial in dimension and input bit length? For fixed $L\ge2$, what is
+the strategy cost at $s=1-1/L$? In the noisy model, how much must we
+pay to replace one target time by a decreasing guarantee throughout play?
+
+\paragraph{What the formal statements say.}
+For Theorem~\ref{thm:main}, the Lean model uses a measurable private tape,
+the first stop decision and the expected number of distinct reads.
+The two outputs must succeed on the same transcript. Lower bounds hold
+for every feasible budget. The formal query upper bound uses
+\texttt{Thin.full\_range}. Section~\ref{sec:unify} also gives a separate
+argument for the batch count.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{Claim} & \textbf{Location} & \textbf{Lean module}\\
+\midrule
+Uniform query bound & Theorem~\ref{thm:main} & \texttt{M5TheoremOne}\\
+Spread and fitting & Section~\ref{sec:edge} & \texttt{J5Edge}\\
+Public history & Lemma~\ref{lem:designated} & \texttt{PaperExternalPublic}\\
+Direct upper bound & Theorem~\ref{thm:critical} & \texttt{RatioTheorem8}, \texttt{Rational8}\\
+Adaptive value bound & Theorem~\ref{thm:vm} & \texttt{V2Theorem}\\
+Batching & Theorem~\ref{thm:batch} & \texttt{Q5Sixteen}\\
+Weighted transcripts & Appendix~\ref{sec:centered} & \texttt{HybFinal}, \texttt{ChargeMain}\\
+Uniform value lower bound & Theorem~\ref{thm:centered} & \texttt{Printed20}\\
+Maximum ratio and interval & Section~\ref{sec:ratio-proof} & \texttt{Printed20}, \texttt{RatioBand}\\
+Linear query threshold & Appendix~\ref{sec:bimatrix} & \texttt{G2Threshold}\\
+Noisy bounds in part & Appendix~\ref{sec:observed} & \texttt{G4Result}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\paragraph{Limits of the checks.}
+Theorem~\ref{thm:critical} admits a rational law on the finite tape.
+The proof preserves every success event at threshold $3/4$ by a
+rational-linear projection. It gives no bit complexity bound.
+For $ns^2>\sqrt n$, the new proof of Theorem~\ref{thm:centered} uses
+Theorem~\ref{thm:vm} at exponent $1/4$.
+
+For bimatrix games the checked threshold concerns rational payoffs.
+For observed actions the checked matching bounds cover
+$n^{-\alpha}/2\le s\le n^{-\beta}$ for fixed $0<\beta\le\alpha<1/2$
+and, separately, all stated accuracies for $\rho\le1/n$.
+At constant confidence the sharp fixed-accuracy upper bound and the
+sharp critical-accuracy lower bound remain paper arguments. Other
+applications, the additional discussion after Theorem~\ref{thm:centered}
+and the companion volume have no claim of full formal coverage.
+The correspondence between the formal statements and the intended model
+requires human review.

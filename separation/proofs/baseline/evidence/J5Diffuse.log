@@ -1,0 +1,2 @@
+'Edge2.Exact.depthBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.Exact.diffuse' depends on axioms: [propext, Classical.choice, Quot.sound]

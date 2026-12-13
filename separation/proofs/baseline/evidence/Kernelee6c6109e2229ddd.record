@@ -1,0 +1,27 @@
+{
+  "group": [
+    "J5Tree",
+    "J5TreeCommon",
+    "J5TreeRisk",
+    "M5Book",
+    "M5Bound",
+    "M5Cap",
+    "M5Common",
+    "M5Compile",
+    "M5Cut",
+    "M5Decode"
+  ],
+  "keys": {
+    "J5Tree": "39a22ef45b230ab5545bbc77a30aa8c8ba3414a60acd63eb9d6bba8b7683d7e5",
+    "J5TreeCommon": "812962c9390b92fbbbe33f80b2bb15d30e7457dc1773663101b4485fa15f1f81",
+    "J5TreeRisk": "4d98ac1482aee437810869cff013f70e2e5f5dac57c13d7822117271ec07143e",
+    "M5Book": "bcac49e65ab4095bde4718e86ab4ec0a41f93f13735e8c90f6e047c2c1b9f011",
+    "M5Bound": "f1341b355b9393135fef2ecd4ac39daa2714b958f677f3cf237ba07aa4b5c63e",
+    "M5Cap": "181c079b01fbc701e2fe73c8621e82d45264c0df9d425d858234b18f7776b15e",
+    "M5Common": "bf3915746468e44aaf2f427b32af217a4aafb8115a74d8edd0d42a2fe766f16a",
+    "M5Compile": "7e8e4579e1ad4d5d08633146594baf593a2e695e36c986eda75214fdedf243a3",
+    "M5Cut": "a5310f6056d89e4142303463ac0217a971cf0f6670156682b67424ab830d91bc",
+    "M5Decode": "f7fedb46e6582cab4373d5ac95aef548fe15e0b7a531b9c26a858878f8458370"
+  },
+  "log": "f82ed5fffab3381eb6cc738ade3a3a40eec8848205f6b4a50f151c9f90353cac"
+}

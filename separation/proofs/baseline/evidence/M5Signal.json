@@ -1,0 +1,15 @@
+{
+  "source_sha256": "f38814c037afb072d22b8e6e8d29546e96c7ed8ffb3cafc991d46a288b5340db",
+  "imports": {
+    "M5Asymptotic": "d3eabaf2af6696d6d2cdfb04b063267b6f1a21edae039afb34b6ddc31a35f7e7"
+  },
+  "object_sha256": "27f460e01f37edd207abd7f1786a8b0ee535e2688479322c7e6bfb57d6e361c5",
+  "log_sha256": "e823504720f6181e5a5dd24f6548e611ccd800c5d11ea26907a741cfc49e50db",
+  "axioms": {
+    "Review.Scan.mgf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

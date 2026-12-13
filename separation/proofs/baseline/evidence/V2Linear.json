@@ -1,0 +1,20 @@
+{
+  "source_sha256": "c7d180f05065e3e2a3b7430c36c99b5f761505ecdaff4688ebbfc6bd6ae3cb44",
+  "imports": {
+    "V2Converse": "d5b2a42c2a4687b10c32735b243c3d735e5c8bc5041ab26b74f4bc4c48b717c2"
+  },
+  "object_sha256": "ebf8e80b3922f882013b9855973aadd5877be87ffb90288fbf78be91df4dd270",
+  "log_sha256": "d143fd28ce96a0e899da444e7a42041d527a4ee5754b91b3f636b8554f702a9c",
+  "axioms": {
+    "Matched.couple": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matched.linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

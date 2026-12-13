@@ -1,0 +1,18 @@
+{
+  "source_sha256": "d0a4656cfb4a50502adadedddc4df00cb780cb76296224989a3ba6a1cea82396",
+  "imports": {},
+  "object_sha256": "709d67b06382c91289339325dfd2e055d736650b0be7b5b8ae9d75eae5659ca7",
+  "log_sha256": "234b2709b55b7d1e4266c1b0462142f4d6ff8e90002a59093b281d356e1212ab",
+  "axioms": {
+    "Paper01.NearExpectedModel.unified_comparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BinaryReduction.WholeJointLower.unified_cost_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

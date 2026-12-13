@@ -1,0 +1,17 @@
+{
+  "source_sha256": "f5095d5e8b2fbe1e42ca60d19b5b098fefc1bebd8118963c9bd3f06553603df5",
+  "imports": {
+    "J5Ghost": "97a0a1cb2dfbd13e5d5c9995629411b45688d0d7e8a88fed6bab1c96cd8d15fc",
+    "J5Mom": "d9ff21daef02d6fe831fd8da9df60e24b9655dc1f62ea8e1007b14d89e6d54e3",
+    "J5Separate": "bf84c51c654a8a8cdea0266715fda1608469c72d9f587a883a30aae89d83aea5"
+  },
+  "object_sha256": "8147cc57a639d384af036f62256e82c6c39255d5d1f724082c0cec1eb6627f69",
+  "log_sha256": "b30a54b90f12bd9137b6fe570339a226dcf2b31e9388befc3326ff879f85f267",
+  "axioms": {
+    "J5Hull.hull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

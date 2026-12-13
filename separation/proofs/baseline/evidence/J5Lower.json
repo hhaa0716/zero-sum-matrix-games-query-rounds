@@ -1,0 +1,15 @@
+{
+  "source_sha256": "3597e0b8806c518b16347c8de058be24df2052c8eb6586474c780de78c0699af",
+  "imports": {
+    "J5Challenge": "f29e7f6fc13179ded122d86b3419e3892f9a0a2d04a0f9472fe1ed971ef11d38"
+  },
+  "object_sha256": "7285c716747aafe711ce655b30b18472414f99e17c971a2eb6edea0e5b35afba",
+  "log_sha256": "bb2663497d29d29a016b12578bc425bc06446377fede9ab3e166535d371f85b8",
+  "axioms": {
+    "J5Hard.Plan.lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

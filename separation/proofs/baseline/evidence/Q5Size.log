@@ -1,0 +1,2 @@
+'Review.oracle_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.slots_lim' depends on axioms: [propext, Classical.choice, Quot.sound]

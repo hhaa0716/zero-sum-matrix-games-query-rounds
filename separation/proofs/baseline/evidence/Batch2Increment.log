@@ -1,0 +1,3 @@
+'Batch2.Lower.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.Lower.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.Lower.increment' depends on axioms: [propext, Classical.choice, Quot.sound]

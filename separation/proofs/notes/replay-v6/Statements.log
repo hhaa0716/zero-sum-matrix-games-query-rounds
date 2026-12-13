@@ -1,0 +1,2085 @@
+Review.Manuscript.theoremOne {s0 α : ℝ} (h0 : 0 < s0) (h1 : s0 < 1 / 2) (ha : α < 1 / 2) :
+  (∃ c,
+      0 < c ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (s : ℝ),
+            0 < s →
+              s ≤ s0 →
+                (∀ (t : BinaryReduction.WholeWindow.Task),
+                    t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                      c * (↑n * Thin.paperF n s) ≤ Review.Manuscript.Q n D t s ∧
+                        Review.Manuscript.Q n D t s ≤ 10 ^ 17 * (↑n * Thin.paperF n s)) ∧
+                  ∃ R, Complexity.Exact n D s R (10 ^ 17 * (↑n * Thin.paperF n s)) ∧ ↑R ≤ 10 ^ 10 / s) ∧
+    (∀ {K H : ℕ} (hk : 0 < K),
+        K = 2 * H →
+          1 / ↑K + s0 < 1 / 2 →
+            ∃ c,
+              0 < c ∧
+                ∀ᶠ (n : ℕ) in Filter.atTop,
+                  ∀ (h : K ≤ n) (s : ℝ),
+                    0 < s →
+                      s ≤ s0 →
+                        ∀ {Ω : Type} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                          [MeasureTheory.IsProbabilityMeasure μ] {q : ℝ},
+                          Edge2.Advice.Almost (Edge2.Advice.Promised (Edge2.Advice.standard hk h)) μ s q →
+                            c * (↑n * Thin.paperF n s) ≤ q) ∧
+      (∃ c,
+          0 < c ∧
+            ∀ᶠ (n : ℕ) in Filter.atTop,
+              ∀ (D : BinaryReduction.WholeWindow.InputClass) (s : ℝ),
+                ↑n ^ (-α) ≤ s →
+                  s < 1 →
+                    c * (↑n / s ^ 2) ≤ Review.Manuscript.Q n D BinaryReduction.WholeWindow.Task.value s ∧
+                      Review.Manuscript.Q n D BinaryReduction.WholeWindow.Task.value s ≤ 3000003 * (↑n / s ^ 2)) ∧
+        (∀ (s : ℝ),
+            0 < s →
+              s < 1 →
+                ∀ (D : BinaryReduction.WholeWindow.InputClass),
+                  (∀ (n : ℕ) [NeZero n],
+                      ↑n / 3 ≤ Review.Manuscript.Q n D BinaryReduction.WholeWindow.Task.value s ∧
+                        Review.Manuscript.Q n D BinaryReduction.WholeWindow.Task.value s ≤
+                          3000003 * min (↑n ^ 2) (↑n / s ^ 2)) ∧
+                    ∀ (t : BinaryReduction.WholeWindow.Task),
+                      t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                        Filter.Tendsto
+                          (fun n =>
+                            Review.Manuscript.Q n D t s /
+                              Review.Manuscript.Q n D BinaryReduction.WholeWindow.Task.value s)
+                          Filter.atTop Filter.atTop) ∧
+          ∀ (s : ℝ),
+            0 < s →
+              s < 1 / 2 →
+                ∃ c,
+                  0 < c ∧
+                    ∀ᶠ (n : ℕ) in Filter.atTop,
+                      ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass),
+                        (∀ (t : BinaryReduction.WholeWindow.Task),
+                            t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                              c * (↑n * Real.log (Real.log ↑n)) ≤ Review.Manuscript.Q n D t s ∧
+                                Review.Manuscript.Q n D t s ≤ 2 * 10 ^ 17 / s ^ 2 * (↑n * Real.log (Real.log ↑n))) ∧
+                          ∃ R,
+                            Complexity.Exact n D s R (2 * 10 ^ 17 / s ^ 2 * (↑n * Real.log (Real.log ↑n))) ∧
+                              ↑R ≤ 10 ^ 10 / s
+'Review.Manuscript.theoremOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.theoremA {s a : ℝ} (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task)
+  (ha : 0 ≤ a) (ha1 : a < 1) (hs : 0 < s) (hs1 : s < 1) :
+  have B := Unified.opt (Review.Manuscript.priced D t a s);
+  IsLeast {R | Review.Manuscript.priced D t a s R} B ∧ 1 / (24 * √(s * max a s)) < ↑B ∧ ↑B ≤ 2322 / √(s * max a s)
+'Review.Manuscript.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+PublicRounds.theoremA_balanced {s₀ : ℝ} (_hs₀ : 0 < s₀) (hs₁ : s₀ < 1 / 2) :
+  ∃ K,
+    IsLeast {K | PublicRounds.eligible s₀ K} K ∧
+      ∀ (F : PublicRounds.Partition K),
+        PublicRounds.Balanced F →
+          ∀ (a s : ℝ),
+            0 ≤ a →
+              a < 1 →
+                0 < s →
+                  s ≤ s₀ →
+                    ∀ (P : ℕ → Prop),
+                      (∀ (R : ℕ), PublicRounds.Every F a s R → P R) →
+                        (∀ (R : ℕ), P R → PublicRounds.Loose F a s R) →
+                          have b := Unified.opt P;
+                          IsLeast {R | P R} b ∧
+                            1 / (24 * ↑K * √(s * max a s)) < ↑b ∧
+                              ↑b ≤ 2322 / √(s * max a s) ∧ ∃ R, PublicRounds.Every F a s R ∧ ↑R ≤ 2322 / √(s * max a s)
+'PublicRounds.theoremA_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.theoremB {s a : ℝ} (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task)
+  (hs : 0 < s) (hs1 : s < 1) (ha : 0 ≤ a) (ha1 : a < 1 / ↑(Unified.depth s)) :
+  Review.Manuscript.window s (Review.Manuscript.priced D t a s) ∧
+    Review.Manuscript.window s (Review.Manuscript.single D t s)
+'Review.Manuscript.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.uniform_limit (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task)
+  (f : ℝ → ℝ) (h : ∀ (x : ℝ), 0 < x → x < 1 → 0 ≤ f x ∧ f x ≤ x) :
+  Filter.Tendsto (fun x => x * ↑(Unified.opt (Review.Manuscript.priced D t (f x) x))) (nhdsWithin 0 (Set.Ioi 0))
+    (nhds 2)
+'Review.Manuscript.uniform_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.theoremC :
+  ∃ C,
+    1 ≤ C ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task)
+          (s q : ℝ),
+          2 * Real.log (Real.log ↑n) / Real.log ↑n ≤ s →
+            s < 1 / 2 →
+              C * RoundBudget.threshold n t s ≤ q →
+                q ≤ ↑n * s ^ 2 / 1000 →
+                  have r := Review.Manuscript.rounds n D t s (↑n * q);
+                  IsLeast {i | Review.Manuscript.capped n D t s (↑n * q) i} r ∧
+                    RoundBudget.timeBound n s q ≤ 24576 * ↑r ∧ ↑r ≤ C * RoundBudget.timeBound n s q
+'Review.Manuscript.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoundBudget.theoremC : ∃ C, 1 ≤ C ∧ RoundBudget.productSpec C
+'RoundBudget.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+RangeProof.precise.{u} :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (s : ℝ),
+          0 < s →
+            s ≤ 1 / 48 →
+              ∀ {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                [MeasureTheory.IsProbabilityMeasure μ] {Q : ℝ},
+                RangeProof.HaltingColumn n μ s Q ∨ RangeProof.Finds n μ s Q → c * RangeProof.F n s ≤ Q
+'RangeProof.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Edge2.Exact.lemma3 (ε : ℝ) (p : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (s : ℝ),
+      0 < s →
+        s ≤ 1 / 200 →
+          1 ≤ ↑n * s ^ 2 →
+            ∀ (r : Fin n → Fin (Edge2.Exact.count n) × Bool),
+              Function.Surjective r →
+                (Edge2.E (Edge2.Exact.distribution n s) fun B => Edge2.flag ¬Edge2.Exact.event r s B) ≤ ε
+'Edge2.Exact.lemma3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Edge2.Exact.lemma4 :
+  ∃ T,
+    1 ≤ T ∧
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            ∀ (s : ℝ),
+              0 < s →
+                s ≤ 1 / 200 →
+                  T ≤ ↑n * s ^ 2 →
+                    (Edge2.E (Edge2.Exact.distribution n s) fun B =>
+                        Edge2.flag ¬Edge2.diffuse s (Edge2.Exact.depth n s) B) ≤
+                      ε
+'Edge2.Exact.lemma4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Engine.Paired.Controller.lemma5 {α ε : ℝ} (ha : 0 < α) (ha' : α < 1 / 2) (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero n] (s : ℝ),
+      ↑n ^ (-(1 / 2)) ≤ s →
+        s < 1 →
+          have T := Review.Engine.time s;
+          have K := Review.Engine.size n T;
+          have ν := (1 / 2 - α) / 2;
+          have H := ↑n ^ (1 - ν);
+          (∀ (N : ℕ),
+              0 < N →
+                ∀ (u : Review.Engine.Team n),
+                  Review.Engine.Paired.guarded u →
+                    Review.Engine.Paired.Controller.Interactive N T K (fun x => u) (fun x => 1) (2 * ↑n)
+                      (4 * ↑N * ↑T * ↑K + ε * ↑n * ↑T ^ 2) ε) ∧
+            (↑n ^ (-α) ≤ s →
+              (∀ (f : Review.Path n ⌈H⌉₊),
+                  Review.Engine.Paired.guarded (Review.Engine.Paired.team f) ∧
+                    Review.Engine.Paired.fit (Review.Engine.Paired.limit n) (Review.Engine.Paired.team f)) ∧
+                Review.Engine.Paired.Controller.Interactive (Review.Engine.Paired.limit n) T K Review.Engine.Paired.team
+                  (Batch2.tuple ⌈H⌉₊ (Review.Engine.Paired.pairProb n)) H (12048 * ↑n * ↑T ^ 2) ε)
+'Review.Engine.Paired.Controller.lemma5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Engine.Paired.Controller.finish {n K N T : ℕ} {e q H : ℝ} [NeZero n] {σ β Γ : Type} [Fintype β] [Fintype Γ]
+  {U : β → Review.Engine.Team n} {prior : β → ℝ} (μ : Γ → ℝ)
+  (h : Review.Engine.Paired.Controller.Interactive N T K U prior H q e) (hμ : Batch2.Prob μ)
+  (S : β → Γ → Review.Engine.Paired.Controller n T K σ) :
+  let Ω := Review.Engine.Paired.Controller.Coin T K N U Γ;
+  ∃ ν,
+    MeasureTheory.IsProbabilityMeasure ν ∧
+      ∃ Q out,
+        ∀ (A : BinaryReduction.FrontTwoBatch.Board n),
+          have ctrl := fun g => S g.fst g.snd.1;
+          have tr := fun g => Paper01.Adaptive.run (Q g) (fun x => A) ((ctrl g).window 0 T);
+          have v := fun g => out g (tr g);
+          (∀ (g : Ω),
+              (Paper01.FirstReadNormalForm.addresses (tr g)).card = Paper01.Adaptive.queryCount (tr g) ∧
+                ↑(Paper01.Adaptive.queryCount (tr g)) ≤ q + ↑((ctrl g).spent A (v g).1) ∧
+                  (Review.Engine.Paired.Controller.overflow N (v g).1 →
+                      Review.Engine.Paired.Controller.deliver N (v g) = none) ∧
+                    (¬Review.Engine.Paired.Controller.overflow N (v g).1 →
+                      Review.Engine.Paired.Controller.deliver N (v g) =
+                        some (Review.Engine.Paired.Controller.publicLog (v g)))) ∧
+            ((∀ (c : BinaryReduction.FrontTwoBatch.Cell n), A c ∈ Set.Icc 0 1) →
+              1 - e ≤ ν.real {g | (ctrl g).Certified N (U g.fst) H A (v g)})
+'Review.Engine.Paired.Controller.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Scan.theorem6 {α : ℝ} (_ha : 0 < α) (hu : α < 1 / 2) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero n] (s : ℝ),
+      ↑n ^ (-(1 / 2)) ≤ s →
+        s < 1 →
+          have T := Review.Engine.time s;
+          ↑(T * 4097) ≤ 270000 / s ∧
+            ∀ (D : BinaryReduction.WholeWindow.InputClass),
+              Review.Solves n D (T * 4097)
+                (if ↑n ^ (-α) ≤ s then 40000000 * ↑n / s ^ 2 * Real.log (Review.Fine.W n T) else Review.Scan.dense n T)
+                (Review.Scan.error n) (Batch2.success s)
+'Review.Scan.theorem6' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Scan.vanishing : Filter.Tendsto Review.Scan.error Filter.atTop (nhds 0)
+'Review.Scan.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Scan.OpenRule.lemma7_open {α : ℝ} (hu : α < 1 / 2) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero n] (s : ℝ),
+      ↑n ^ (-α) ≤ s →
+        s < 1 →
+          let T := Review.Engine.time s;
+          have W := Review.Fine.W n T;
+          let K := Review.Engine.size n T;
+          have H := Review.Scan.threshold n T α;
+          have m := ⌈Review.Scan.quota n⌉₊;
+          ∃ C,
+            ∀ (D init : Review.Engine.Team n),
+              ↑T * (↑(Review.Scan.samples W T) * ↑(Finset.card D)) ≤ 257 * ↑(Finset.card D) * ↑T ^ 2 * Real.log W ∧
+                (∀ (Y : Type) (R : Review.Scan.OpenRule.External Y n T K W) (A : BinaryReduction.FrontTwoBatch.Board n),
+                    (∀ (c : BinaryReduction.FrontTwoBatch.Cell n), A c ∈ Set.Icc 0 1) →
+                      ∀ (y : (Fin m → Thin.Label n) → Y),
+                        (Batch2.E (Batch2.tuple m (Thin.lawLabel n)) fun b =>
+                            Review.Scan.OpenRule.fail C R H D (Review.Scan.OpenRule.addSeed init b) A T 0
+                              (Review.Scan.fresh (Review.Scan.OpenRule.addSeed init b) K) (y b)) ≤
+                          Review.Scan.OpenRule.failure n) ∧
+                  (Finset.card init ≤ 2 * ⌈↑n ^ (1 - (1 / 2 - α) / 2)⌉₊ →
+                    ∀ (b : Fin m → Thin.Label n) (x : Review.Scan.Page n K) (A : BinaryReduction.FrontTwoBatch.Board n)
+                      (t : ℕ),
+                      Review.Scan.OpenRule.passed T t W H D (Review.Scan.OpenRule.addSeed init b) A x →
+                        ↑(Finset.card (Review.Scan.OpenRule.addSeed init b)) + ↑(Finset.card (Review.Scan.tagged D x)) ≤
+                          Review.Scan.fraction n * ↑(Review.Scan.limit n))
+'Review.Scan.OpenRule.lemma7_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Scan.OpenRule.bills {n K N T t : ℕ} {W : ℝ} (D : Review.Engine.Team n) {I : Review.Engine.Input n}
+  (g : Review.Scan.OpenRule.Ticket T K t N I) (b : Review.Scan.OpenRule.Draw T K W) (a : Batch2.Grid n T) :
+  Review.Scan.OpenRule.cost (Review.Scan.OpenRule.tool g) N ∧
+    Thin.paid (Review.Scan.read D ((Review.Scan.OpenRule.tool g).out a) b).ask a 1 ≤
+      Review.Scan.samples W T * Finset.card D
+'Review.Scan.OpenRule.bills' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Scan.lemma7 {α : ℝ} (hu : α < 1 / 2) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero n] (s : ℝ),
+      ↑n ^ (-α) ≤ s →
+        s < 1 →
+          let T := Review.Engine.time s;
+          have W := Review.Fine.W n T;
+          ∀ (P : Review.Scan.Policy n T (Review.Engine.size n T)) (N : ℕ) (D init : Review.Engine.Team n),
+            ↑T * (↑(Review.Scan.samples W T) * ↑(Finset.card D)) ≤ 257 * ↑(Finset.card D) * ↑T ^ 2 * Real.log W ∧
+              (Finset.card init ≤ 2 * ⌈↑n ^ (1 - (1 / 2 - α) / 2)⌉₊ →
+                  ↑(Finset.card init) + 4 * Review.Scan.quota n ≤ Review.Scan.fraction n * ↑(Review.Scan.limit n)) ∧
+                ∀ (kind : BinaryReduction.WholeWindow.InputClass),
+                  Review.Solves n kind (T * Review.Scan.rounds P) (↑T * Review.Scan.per P T N W D) (Review.Scan.error n)
+                    (Review.Scan.screened P N (Review.Scan.threshold n T α) D init)
+'Review.Scan.lemma7' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Scan.fraction_zero : Filter.Tendsto Review.Scan.fraction Filter.atTop (nhds 0)
+'Review.Scan.fraction_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Scan.OpenRule.failure_zero : Filter.Tendsto Review.Scan.OpenRule.failure Filter.atTop (nhds 0)
+'Review.Scan.OpenRule.failure_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Complexity.critical {s : ℝ} (n : ℕ) [NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (hs : 0 < s) (hu : s < 1) :
+  ∃ R, ↑R ≤ 6400000000128 * Complexity.Dcost n s ∧ Complexity.Exact n D s R (19200000000384 * ↑n * Complexity.Dcost n s)
+'Complexity.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.PaperOnline.LP.feasible {n T : ℕ} [NeZero n] [NeZero T] (h : T ≤ n) : ∃ p, Review.PaperOnline.LP.Feasible p
+'Review.PaperOnline.LP.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.PaperOnline.LP.works {n T : ℕ} [NeZero n] [NeZero T] (h : T ≤ n) (p : Review.PaperOnline.LP.Table n T)
+  (l : Review.PaperOnline.LP.Feasible p) :
+  (∀ (t : Fin T) (x y : Review.PaperOnline.Streams (Fin n) T),
+      (∀ j < t, x j = y j) → p t (Review.PaperOnline.LP.down x) = p t (Review.PaperOnline.LP.down y)) ∧
+    ∀ (x : Review.PaperOnline.Streams (Fin n) T),
+      (∀ (t : Fin T) (i : Fin n), x t i ∈ Set.Icc 0 1) →
+        ↑T * Review.PaperOnline.benchmark x - 964 * Review.PaperOnline.scale n T ≤
+          ∑ t, Batch2.E (p t (Review.PaperOnline.LP.down x)) (x t)
+'Review.PaperOnline.LP.works' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.PaperOnline.LP.dimensions {n T : ℕ} :
+  Fintype.card (Fin T × Review.PaperOnline.LP.Seq n T × Fin n) = T * ((T + 1) ^ (n * T) * n) ∧
+    Fintype.card (Review.PaperOnline.LP.Seq n T) = (T + 1) ^ (n * T)
+'Review.PaperOnline.LP.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.PaperOnline.lemma9 {I : Type} [Fintype I] [Nonempty I] {T : ℕ} [NeZero T] (ht : T ≤ Fintype.card I) :
+  ∃ p,
+    ∀ (V : Review.PaperOnline.Streams I T),
+      (∀ (t : Fin T) (i : I), V t i ∈ Set.Icc 0 1) →
+        ↑T * Review.PaperOnline.benchmark V - 1000 * Review.PaperOnline.scale (Fintype.card I) T ≤
+          Review.PaperOnline.reward p V
+'Review.PaperOnline.lemma9' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.PaperOnline.lemma9_conditional {I : Type} [Fintype I] [Nonempty I] {T : ℕ} {Ω : Type} [Fintype Ω] {μ : Ω → ℝ}
+  {F : ℕ → MeasurableSpace Ω} (p : Batch2.Prob μ) (hf : Monotone F) (ht : 0 < T) (hn : T ≤ Fintype.card I)
+  (v : ℕ → Ω → I → ℝ) (b : ∀ t < T, ∀ (y : Ω) (i : I), v t y i ∈ Set.Icc 0 1)
+  (adapt : ∀ t < T, ∀ (z : I → ℝ), MeasurableSet {x | v t x = z}) (X : Ω → I → ℝ) (w : Ω → ℝ)
+  (hp : ∀ (x : Ω), Batch2.Prob (X x)) (hw : ∀ (x : Ω), w x ∈ Set.Icc 0 1)
+  (fit : ∀ t < T, ∀ (x : Ω), w x ≤ Batch2.E (X x) (v t x)) :
+  (∃ Q, ∀ t < T, Review.PaperOnline.Conditional μ F t (v t) (Q t)) ∧
+    ∀ (Q : ℕ → Ω → (I → ℝ) → ℝ),
+      (∀ t < T, Review.PaperOnline.Conditional μ F t (v t) (Q t)) →
+        Batch2.E μ (Review.PaperOnline.conditionalRisk Q v T X w) ≤ 962 * Review.PaperOnline.scale (Fintype.card I) T
+'Review.PaperOnline.lemma9_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Matched.value_lower.{u} {α : ℝ} (hα : α < 1 / 2) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (s : ℝ),
+          ↑n ^ (-α) ≤ s →
+            s < 1 →
+              ∀ {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                [MeasureTheory.IsProbabilityMeasure μ] {Q : ℝ}, Matched.Halting n μ s Q → c * (↑n / s ^ 2) ≤ Q
+'Matched.value_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Matched.paper_lower.{u} {α : ℝ} (hα : α < 1 / 2) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (s : ℝ),
+          ↑n ^ (-α) ≤ s →
+            s < 1 →
+              ∀ {Ω : Type u} [inst_1 : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                [MeasureTheory.IsProbabilityMeasure μ] {D : BinaryReduction.WholeWindow.InputClass} {R : ℕ} {Q : ℝ},
+                Paper01.FirstReadNormalForm.FirstReadAlgorithm μ D BinaryReduction.WholeWindow.Task.value s R Q →
+                  c * (↑n / s ^ 2) ≤ Q
+'Matched.paper_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Fine.theorem11 {ρ α : ℝ} (ha : 0 < α) (ha' : α < 1 / 2) (hr : 0 < ρ) (hr' : ρ < 1) :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (s g : ℝ),
+          ↑n ^ (-α) ≤ s →
+            s < 1 →
+              1 ≤ g →
+                g ≤ Review.Fine.height n (Review.Engine.time s) →
+                  ∃ R,
+                    ↑R ≤
+                        300000 *
+                            (1 + ↑(RoundBudget.star (Review.Fine.W n (Review.Engine.time s))) - ↑(RoundBudget.star g)) /
+                          s ∧
+                      ∀ (D : BinaryReduction.WholeWindow.InputClass),
+                        Review.Solves n D R (C * ↑n / s ^ 2 * g) ρ fun A x =>
+                          |x - Paper01.Upper.IntervalSolver.gameValue (Batch2.realGame A)| ≤ s / 2
+'Review.Fine.theorem11' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.rational12 {δ ρ : ℝ} (hd : 0 < δ) (hd1 : δ < 1 / 4) (hr : 0 < ρ) (hr1 : ρ < 1) {j : ℕ} (hj : 2 ≤ j) :
+  ∃ r C,
+    0 < C ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (rows cols : Finset (Fin n)),
+          j = 2 ∨ ↑rows.card ≤ ↑n / Real.log (Real.log ↑n) ^ 2 ∧ ↑cols.card ≤ ↑n / Real.log (Real.log ↑n) ^ 2 →
+            Review.Solves n D r (C * ↑n * Edge2.Coarse.Stair.logN j ↑n) ρ fun A x =>
+              Review.Hybrid δ rows cols (Batch2.realGame A) x
+'Review.rational12' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.theorem13 {s : ℝ} (hs : 0 < s) (hs1 : s < 1) :
+  ∃ C,
+    1 ≤ C ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (Q : ℝ),
+          C * ↑n ≤ Q →
+            Q ≤ ↑n ^ 2 →
+              have r := Review.Manuscript.rounds n D BinaryReduction.WholeWindow.Task.value s Q;
+              IsLeast {i | Review.Manuscript.capped n D BinaryReduction.WholeWindow.Task.value s Q i} r ∧
+                ↑(RoundBudget.depth n (Q / ↑n)) / 22 ≤ ↑r ∧ ↑r ≤ C * ↑(RoundBudget.depth n (Q / ↑n))
+'Review.Manuscript.theorem13' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoundBudget.theorem13 {s : ℝ} (hs : 0 < s) (hs1 : s < 1) : ∃ C, 1 ≤ C ∧ RoundBudget.exactSpec s C
+'RoundBudget.theorem13' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoundBudget.theorem14_complete {s : ℝ} (hs : 0 < s) (hs' : s < 1) :
+  have L := Edge2.Coarse.Stair.level s;
+  0 < L ∧
+    1 - 1 / ↑L ≤ s ∧
+      s < 1 - 1 / (↑L + 1) ∧
+        (1 - 1 / ↑L < s → RoundBudget.stairCosts s L (L + 1)) ∧
+          (s = 1 - 1 / ↑L →
+            2 ≤ L ∧
+              RoundBudget.stairCosts s L L ∧
+                ∃ c,
+                  0 < c ∧
+                    ∀ᶠ (n : ℕ) in Filter.atTop,
+                      ∀ (P : Complexity.Family),
+                        Complexity.Between P →
+                          ∀ (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task),
+                            t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                              c * ↑n * √(Edge2.Coarse.Stair.logN L ↑n / Edge2.Coarse.Stair.logN (L + 1) ↑n) ≤
+                                Complexity.optimum P n D t s)
+'RoundBudget.theorem14_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Stair.theorem14 {L : ℕ} (hL : 0 < L) {s : ℝ} (hs : 1 - 1 / ↑L < s) : Review.Stair.Upper s (L + 1)
+'Review.Stair.theorem14' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Stair.theorem14_boundary {L : ℕ} (hL : 2 ≤ L) : Review.Stair.Upper (1 - 1 / ↑L) L
+'Review.Stair.theorem14_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Edge2.Coarse.Stair.Boundary.critical (L : ℕ) (hL : 2 ≤ L) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (P : Complexity.Family),
+          Complexity.Between P →
+            ∀ (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task),
+              t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                c * ↑n * √(Edge2.Coarse.Stair.logN L ↑n / Edge2.Coarse.Stair.logN (L + 1) ↑n) ≤
+                  Complexity.optimum P n D t (1 - 1 / ↑L)
+'Edge2.Coarse.Stair.Boundary.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.theorem16 {β : ℝ} (hb : 0 < β) :
+  ∃ C,
+    0 < C ∧
+      ∀ (n : ℕ) [inst : NeZero n],
+        2 ≤ n →
+          ∀ (D : BinaryReduction.WholeWindow.InputClass) (s : ℝ),
+            0 < s →
+              s ≤ ↑n ^ (-β) →
+                ∃ R,
+                  Complexity.Exact n D s R (C * ↑n * Complexity.Dcost n s) ∧
+                    ↑R ≤ C * s ^ (-2 / 3) * Real.log ↑n ∧ ↑R ≤ C / s
+'Review.theorem16' depends on axioms: [propext, Classical.choice, Quot.sound]
+Complexity.appendixA {β : ℝ} (hb : 0 < β) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (s : ℝ),
+      0 < s →
+        s ≤ ↑n ^ (-β) →
+          ∃ R,
+            Complexity.Exact n D s R (40000000000000 * ↑n * Complexity.Dcost n s) ∧
+              ↑R ≤ 25600000 * s ^ (-2 / 3) * Real.log ↑n ∧ ↑R ≤ 25600000 / s
+'Complexity.appendixA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bandit.RealInput.proposition17 (n : ℕ) [NeZero n] {s : ℝ} (hs : 0 < s) (hs1 : s < 1) :
+  Bandit.RealInput.Estimates n s (Bandit.steps n s) (3000003 * min (↑n ^ 2) (↑n / s ^ 2))
+'Bandit.RealInput.proposition17' depends on axioms: [propext, Classical.choice, Quot.sound]
+Complexity.exceptional {P : Complexity.Family} (h : Complexity.Between P) (D : BinaryReduction.WholeWindow.InputClass)
+  (n : ℕ) [NeZero n] {s : ℝ} (hs : 0 < s) (hu : s < 1) :
+  ↑n * min (↑n) (min (1 / s ^ 2) (√(Real.log (2 + ↑n * s)) / s)) / 10 ^ 23 ≤
+    Complexity.optimum P n D BinaryReduction.WholeWindow.Task.value s
+'Complexity.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+J5Hard.stopping.{u_1} {n : ℕ} {s Q : ℝ} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] [NeZero n] (hs : 0 < s) (hu : s < 1) (alg : Matched.Halting n μ s Q) :
+  ↑n * J5Hard.D n s / 10 ^ 23 ≤ Q
+'J5Hard.stopping' depends on axioms: [propext, Classical.choice, Quot.sound]
+J5Hull.hull {m t M : ℕ} (hm : 4 ≤ m) (lo : m ≤ 3 * t) (hi : 3 * t ≤ 2 * m) (big : 10 ^ 12 * m ≤ M) :
+  1 - 1 / 1000 ≤ (J5Hull.trial M m t hi).E fun A => Matched.flag (J5Hull.balanced A)
+'J5Hull.hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+Complexity.centered_value :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (P : Complexity.Family),
+          Complexity.Between P →
+            ∀ (D : BinaryReduction.WholeWindow.InputClass) (s : ℝ),
+              0 < s →
+                s < 1 →
+                  c * (min (↑n ^ 2) (↑n / s ^ 2) * (Real.log (2 + ↑n * s ^ 2) / Real.log ↑n) ^ 7) ≤
+                    Complexity.optimum P n D BinaryReduction.WholeWindow.Task.value s
+'Complexity.centered_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Matched.Center.value_lower.{u} :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (s : ℝ),
+          0 < s →
+            s < 1 →
+              ∀ {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                [MeasureTheory.IsProbabilityMeasure μ] {Q : ℝ},
+                Matched.Halting n μ s Q → c * Matched.Center.rate n s ≤ Q
+'Matched.Center.value_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.PaperOnline.proposition21.{u_1} {I : Type} [Fintype I] [Nonempty I] {T : ℕ} [NeZero T] {Ω : Type u_1}
+  [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+  (p : Ω → Review.PaperOnline.Policy I T)
+  (hm : ∀ (t : Fin T) (x : Fin ↑t → I → ℝ) (i : I), MeasureTheory.AEStronglyMeasurable (fun ω => ↑(p ω t x) i) μ)
+  (hn : 2 ≤ Fintype.card I) (ht : T ≤ Fintype.card I) :
+  ∃ V,
+    (∀ (t : Fin T) (i : I), V t i ∈ Set.Icc 0 1) ∧
+      min (↑T) (Review.PaperOnline.scale (Fintype.card I) T) / 512 ≤
+        ↑T * Review.PaperOnline.benchmark V - ∫ (ω : Ω), Review.PaperOnline.reward (p ω) V ∂μ
+'Review.PaperOnline.proposition21' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.lemma22_sampling {n : ℕ} [NeZero n] (A : Fin n → Fin n → ℝ) (hA : ∀ (i j : Fin n), A i j ∈ Set.Icc 0 1)
+  (p : Fin n → ℝ) (hp : ∀ (j : Fin n), 0 ≤ p j) (ht : ∑ j, p j = 1) {D δ ξ : ℝ} (hD : 1 ≤ D) (hd : 0 < δ) (hd1 : δ < 1)
+  (hf : 0 < ξ) (hf1 : ξ < 1) :
+  ∃ N,
+    0 < N ∧
+      ↑N ≤ 2100 * (D / δ) * (δ⁻¹ ^ 2 * Real.log (2 * ↑n) ^ 2 + Real.log (2 / (δ * ξ))) ∧
+        1 - ξ ≤ ∑ w, if Paper01.ColumnSampling.Covers A p D δ w then ∏ i, p (w i) else 0
+'Review.lemma22_sampling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.lemma23_centers {n T : ℕ} [NeZero n] (K : ℕ → Set (Fin n → ℝ)) (nested : ∀ t < T, K (t + 1) ⊆ K t)
+  (nonempty : ∀ t ≤ T, (K t).Nonempty) (compact : ∀ t ≤ T, IsCompact (K t)) (convex : ∀ t ≤ T, Convex ℝ (K t))
+  (prob : ∀ t ≤ T, ∀ v ∈ K t, (∀ (j : Fin n), 0 ≤ v j) ∧ ∑ j, v j = 1) :
+  have L := Paper01.Upper.potentialDepth n;
+  ∃ p,
+    (∀ t ≤ T, p t ∈ K t ∧ IsMinOn (Paper01.DensePotential.potential L) (K t) (p t)) ∧
+      ∀ (θ : ℝ),
+        0 < θ →
+          have D := 2 ^ Paper01.Upper.clippingExponent n θ;
+          have r := fun t j => (p t j + 1 / ↑n) / 2;
+          ∑ t ∈ Finset.range T, ∑ j, max (p (t + 1) j - D * r t j) 0 ≤ 2 * (↑L + 1) / (Real.logb 2 D - 4) ∧
+            2 * (↑L + 1) / (Real.logb 2 D - 4) ≤ 8 / θ
+'Review.lemma23_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperChecks.lemma23 {n T : ℕ} [NeZero n] {θ : ℝ} (hθ : 0 < θ) (K : ℕ → Set (Fin n → ℝ))
+  (nested : ∀ t < T, K (t + 1) ⊆ K t) (convex : ∀ t < T, Convex ℝ (K t))
+  (prob : ∀ t ≤ T, ∀ v ∈ K t, (∀ (j : Fin n), 0 ≤ v j) ∧ ∑ j, v j = 1) (p : ℕ → Fin n → ℝ) (member : ∀ t ≤ T, p t ∈ K t)
+  (center :
+    ∀ t < T,
+      ∀ q ∈ K t,
+        Paper01.DensePotential.potential (Paper01.Upper.potentialDepth n) (p t) ≤
+          Paper01.DensePotential.potential (Paper01.Upper.potentialDepth n) q) :
+  have L := Paper01.Upper.potentialDepth n;
+  have m := Paper01.Upper.clippingExponent n θ;
+  have total := ∑ t ∈ Finset.range T, Paper01.DensePotential.clipped m (1 / ↑n) (p t) (p (t + 1));
+  total ≤ 2 * (↑L + 1) / (↑m - 4) ∧ 2 * (↑L + 1) / (↑m - 4) ≤ 8 / θ
+'PaperChecks.lemma23' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.lemma24_slots {n T K H M r c : ℕ} [NeZero n] (P : Paper01.SingleLog.ScannerDeletion.Setting n T K H M)
+  (A : Paper01.SingleLog.RectangleRun.Table n) (hη : 0 ≤ P.rate ∧ P.rate ≤ 1 / 2) (horizon : T * K ≤ M)
+  (x : Fin r → Fin n) (y : Fin c → Fin n) (hr : 0 < r) (hc : 0 < c) :
+  have B := Review.sample x y Finset.univ Finset.univ;
+  ∃ U V,
+    U.card ≤ T * (K + 1) ∧
+      V.card ≤ T * (K + 1) ∧
+        ∀ (R : Finset (Fin r)) (C : Finset (Fin c)),
+          U ⊆ R →
+            V ⊆ C →
+              R.Nonempty →
+                C.Nonempty →
+                  have S := Review.sample x y R C;
+                  (∀ b < T, Paper01.SingleLog.PaperSlots.selectedAt (P.machine S) (P.machine B) A b) ∧
+                    (∀ a ≤ T, Paper01.SingleLog.PaperSlots.sameViol (P.machine S) (P.machine B) A a) ∧
+                      ∀ a < T,
+                        (∃ u,
+                            Review.Attained (Finset.image x R) (P.state S A (a + 1)).rowScore u ∧
+                              Review.Attained (Paper01.SingleLog.CumulativeScan.support x)
+                                (P.state B A (a + 1)).rowScore u) ∧
+                          ∃ u,
+                            Review.Attained (Finset.image y C) (P.state S A (a + 1)).colScore u ∧
+                              Review.Attained (Paper01.SingleLog.CumulativeScan.support y)
+                                (P.state B A (a + 1)).colScore u
+'Review.lemma24_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper01.SingleLog.PaperSlots.lemma24 {n T K H M : ℕ} (P : Paper01.SingleLog.ScannerDeletion.Setting n T K H M)
+  (B : Paper01.SingleLog.ScannerDeletion.Seeds n) (A : Paper01.SingleLog.RectangleRun.Table n) (t : ℕ)
+  (hη : 0 ≤ P.rate ∧ P.rate ≤ 1 / 2) (horizon : t * K ≤ M) :
+  ∃ Pr Pc,
+    Pr.card ≤ t * (K + 1) ∧
+      Pc.card ≤ t * (K + 1) ∧
+        ∀ (R C : Finset (Fin B.size)),
+          Pr ⊆ R →
+            Pc ⊆ C →
+              ∀ (S : Paper01.SingleLog.ScannerDeletion.Seeds n),
+                Paper01.SingleLog.CumulativeScan.support S.rows = Finset.image B.rows R →
+                  Paper01.SingleLog.CumulativeScan.support S.cols = Finset.image B.cols C →
+                    (∀ b < t, Paper01.SingleLog.PaperSlots.selectedAt (P.machine S) (P.machine B) A b) ∧
+                      (∀ a ≤ t, Paper01.SingleLog.PaperSlots.sameViol (P.machine S) (P.machine B) A a) ∧
+                        ∀ a < t,
+                          ∀ (u : ℚ),
+                            (Paper01.SingleLog.PaperSlots.upper (Paper01.SingleLog.CumulativeScan.support S.rows)
+                                  (P.state S A (a + 1)).rowScore u ↔
+                                Paper01.SingleLog.PaperSlots.upper (Paper01.SingleLog.CumulativeScan.support B.rows)
+                                  (P.state B A (a + 1)).rowScore u) ∧
+                              (Paper01.SingleLog.PaperSlots.upper (Paper01.SingleLog.CumulativeScan.support S.cols)
+                                  (P.state S A (a + 1)).colScore u ↔
+                                Paper01.SingleLog.PaperSlots.upper (Paper01.SingleLog.CumulativeScan.support B.cols)
+                                  (P.state B A (a + 1)).colScore u)
+'Paper01.SingleLog.PaperSlots.lemma24' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.tableOne :
+  (∀ (s : ℝ),
+      0 < s →
+        s < 1 / 2 →
+          ∃ c,
+            0 < c ∧
+              ∀ᶠ (n : ℕ) in Filter.atTop,
+                ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass),
+                  (∀ (t : BinaryReduction.WholeWindow.Task),
+                      t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                        c * (↑n * Real.log (Real.log ↑n)) ≤ Review.Manuscript.Q n D t s ∧
+                          Review.Manuscript.Q n D t s ≤ 2 * 10 ^ 17 / s ^ 2 * (↑n * Real.log (Real.log ↑n))) ∧
+                    ∃ R,
+                      Complexity.Exact n D s R (2 * 10 ^ 17 / s ^ 2 * (↑n * Real.log (Real.log ↑n))) ∧
+                        ↑R ≤ 10 ^ 10 / s) ∧
+    (∃ c,
+        0 < c ∧
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass),
+              Review.Manuscript.Row n D (1 / Real.log ↑n) c (↑n * Real.log ↑n ^ 2 * Real.log (Real.log ↑n))
+                (Real.log ↑n)) ∧
+      (∀ (α : ℝ),
+          0 < α →
+            α < 1 / 2 →
+              ∃ c,
+                0 < c ∧
+                  ∀ᶠ (n : ℕ) in Filter.atTop,
+                    ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass),
+                      Review.Manuscript.Row n D (↑n ^ (-α)) c (↑n ^ (1 + 2 * α) * Real.log ↑n)
+                        (↑n ^ (2 * α / 3) * Real.log ↑n)) ∧
+        (∃ c,
+            0 < c ∧
+              ∀ᶠ (n : ℕ) in Filter.atTop,
+                ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass),
+                  Review.Manuscript.Row n D (√(Real.log ↑n / ↑n)) c (↑n ^ 2 * Real.log (Real.log ↑n) / Real.log ↑n)
+                    (↑n ^ (1 / 3) * Real.log ↑n ^ (2 / 3))) ∧
+          ∀ (C : ℝ),
+            0 < C →
+              ∃ c,
+                0 < c ∧
+                  ∀ᶠ (n : ℕ) in Filter.atTop,
+                    ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (s : ℝ),
+                      0 < s →
+                        s ≤ C / √↑n → Review.Manuscript.TwoSided n D s c (↑n ^ 2) ∧ Complexity.Exact n D s 1 (↑n ^ 2)
+'Review.Manuscript.tableOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.sandwich : Complexity.Between Review.Manuscript.terminates
+'Review.Manuscript.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.Manuscript.models {n : ℕ} {D : BinaryReduction.WholeWindow.InputClass} {s Q : ℝ}
+  {t : BinaryReduction.WholeWindow.Task} [NeZero n] : RoundBudget.Models n D t s Q (Review.Manuscript.capped n D t s Q)
+'Review.Manuscript.models' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoundBudget.diagonal_low {s₀ : ℝ} (h0 : 0 < s₀) (h1 : s₀ < 1 / 2) :
+  ∃ A,
+    1 ≤ A ∧
+      ∀ (j : ℕ),
+        3 ≤ j →
+          ∀ (V C : ℝ),
+            4 * A ≤ V →
+              4 * A ≤ C →
+                ∀ (ε : ℝ),
+                  0 < ε →
+                    ∃ η,
+                      0 < η ∧
+                        ∀ᶠ (n : ℕ) in Filter.atTop,
+                          ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (s : ℝ),
+                            2 * Real.log (Real.log ↑n) / Real.log ↑n ≤ s →
+                              s ≤ s₀ →
+                                have v := RoundBudget.lowPrice V j n s;
+                                have w := C * (1 / s ^ 2) * Real.log (Real.log ↑n);
+                                RoundBudget.order n D BinaryReduction.WholeWindow.Task.value s v (A * (↑j + 1)) ∧
+                                  RoundBudget.order n D BinaryReduction.WholeWindow.Task.gap s w (A * (2 + 1)) ∧
+                                    RoundBudget.order n D BinaryReduction.WholeWindow.Task.both s w (A * (2 + 1)) ∧
+                                      ¬Complexity.Admissible n D BinaryReduction.WholeWindow.Task.gap s (↑n * v) ∧
+                                        ¬Complexity.Admissible n D BinaryReduction.WholeWindow.Task.both s (↑n * v) ∧
+                                          (s ≤ η →
+                                            RoundBudget.constantLower n D BinaryReduction.WholeWindow.Task.value s v ε ∧
+                                              RoundBudget.constantLower n D BinaryReduction.WholeWindow.Task.gap s w ε ∧
+                                                RoundBudget.constantLower n D BinaryReduction.WholeWindow.Task.both s w
+                                                  ε)
+'RoundBudget.diagonal_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoundBudget.diagonal_high {C : ℝ} (hC : 1 ≤ C) {ε : ℝ} (ep : 0 < ε) :
+  ∃ η,
+    0 < η ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task) (s : ℝ),
+          3 * Real.log (Real.log ↑n) / Real.log ↑n ≤ s →
+            s ≤ η →
+              have Q := ↑n * RoundBudget.highPrice C n s;
+              have r := RoundBudget.minimum n D t s Q;
+              IsLeast {R | RoundBudget.admits n D t s R Q} r ∧
+                2 - ε ≤ ↑r * s ∧ ↑r * s ≤ 2 + ε ∧ ∃ R, RoundBudget.Path n D t s R Q ∧ ↑R * s ≤ 2 + ε
+'RoundBudget.diagonal_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoundBudget.sharp_lower {ε : ℝ} (e : 0 < ε) :
+  ∃ η K,
+    0 < η ∧
+      1 ≤ K ∧
+        ∀ (n : ℕ) [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass)
+          (task : BinaryReduction.WholeWindow.Task) (s q : ℝ),
+          1 < ↑n →
+            0 < s →
+              K ≤ q →
+                max s (RoundBudget.alpha n q) ≤ η →
+                  ∀ (R : ℕ), RoundBudget.admits n D task s R (↑n * q) → 2 - ε ≤ ↑R * max s (RoundBudget.alpha n q)
+'RoundBudget.sharp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoundBudget.theoremC_models :
+  ∃ C,
+    1 ≤ C ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task)
+          (s q : ℝ),
+          2 * Real.log (Real.log ↑n) / Real.log ↑n ≤ s →
+            s < 1 / 2 →
+              C * RoundBudget.threshold n t s ≤ q →
+                q ≤ ↑n * s ^ 2 / 1000 →
+                  ∀ (P : ℕ → Prop),
+                    RoundBudget.Models n D t s (↑n * q) P →
+                      IsLeast {r | P r} (Unified.opt P) ∧
+                        RoundBudget.timeBound n s q ≤ 24576 * ↑(Unified.opt P) ∧
+                          ↑(Unified.opt P) ≤ C * RoundBudget.timeBound n s q
+'RoundBudget.theoremC_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoundBudget.theorem13_models {s : ℝ} (hs : 0 < s) (hs1 : s < 1) :
+  ∃ C,
+    1 ≤ C ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (Q : ℝ),
+          C * ↑n ≤ Q →
+            Q ≤ ↑n ^ 2 →
+              ∀ (P : ℕ → Prop),
+                RoundBudget.Models n D BinaryReduction.WholeWindow.Task.value s Q P →
+                  IsLeast {r | P r} (Unified.opt P) ∧
+                    ↑(RoundBudget.depth n (Q / ↑n)) / 22 ≤ ↑(Unified.opt P) ∧
+                      ↑(Unified.opt P) ≤ C * ↑(RoundBudget.depth n (Q / ↑n))
+'RoundBudget.theorem13_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+Complexity.public_ae.{u} {K H : ℕ} {s0 : ℝ} (hk : 0 < K) (he : K = 2 * H) (hs0 : 0 < s0) (hu : 1 / ↑K + s0 < 1 / 2) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (h : K ≤ n) (s : ℝ),
+          0 < s →
+            s ≤ s0 →
+              ∀ {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                [MeasureTheory.IsProbabilityMeasure μ] {Q : ℝ},
+                Edge2.Advice.Almost (Edge2.Advice.Promised (Edge2.Advice.standard hk h)) μ s Q →
+                  c * RangeProof.F n s ≤ Q
+'Complexity.public_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+Complexity.bimatrix.{u} {ε : ℝ} (h : 0 ≤ ε) (h1 : ε < 1 / 2) (b : ℝ) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+      {Q : ℝ}, Complexity.General n μ ε Q → b * ↑n ≤ Q
+'Complexity.bimatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Complexity.bimatrix_loglog.{u} {ε : ℝ} (h : 0 ≤ ε) (h1 : ε < 1 / 4) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+          {Q : ℝ}, Complexity.General n μ ε Q → c * ↑n * Real.log (Real.log ↑n) ≤ Q
+'Complexity.bimatrix_loglog' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Review.Manuscript.named : {n : ℕ} →
+  {Ω : Type} →
+    [MeasurableSpace Ω] →
+      (t : BinaryReduction.WholeWindow.Task) → (Ω → BinaryReduction.WholeWindow.Output t n) → Prop :=
+fun {n} {Ω} [MeasurableSpace Ω] x x_1 =>
+  match x, x_1 with
+  | BinaryReduction.WholeWindow.Task.value, f => Measurable fun w => f w
+  | BinaryReduction.WholeWindow.Task.gap, f =>
+    ∀ (i : Fin n),
+      (Measurable fun w => ↑(Paper01.Upper.OutputMatch.upperModelStrategy (f w).1) i) ∧
+        Measurable fun w => ↑(Paper01.Upper.OutputMatch.upperModelStrategy (f w).2) i
+  | BinaryReduction.WholeWindow.Task.both, f =>
+    (Measurable fun w => (f w).1) ∧
+      ∀ (i : Fin n),
+        (Measurable fun w => ↑(Paper01.Upper.OutputMatch.upperModelStrategy (f w).2.1) i) ∧
+          Measurable fun w => ↑(Paper01.Upper.OutputMatch.upperModelStrategy (f w).2.2) i
+def Review.Manuscript.terminates : Complexity.Family :=
+fun n D t s Q =>
+  ∃ (x : NeZero n),
+    ∃ Ω m μ,
+      MeasureTheory.IsProbabilityMeasure μ ∧
+        ∃ ask stop out,
+          (∀ (j : ℕ) (r : Paper01.Adaptive.Transcript (Paper01.PathCollision.Cell n) ℚ)
+              (p : List (Paper01.PathCollision.Cell n) → Prop), MeasurableSet {w | p (ask w j r)}) ∧
+            (∀ (r : Review.Manuscript.History n), MeasurableSet {w | stop w r = true}) ∧
+              (∀ (r : Review.Manuscript.History n), Review.Manuscript.named t fun w => out w r) ∧
+                ∃ time,
+                  ∀ (A : Paper01.ValueQueryModel.MatrixInput n),
+                    BinaryReduction.WholeWindow.Allowed D A →
+                      have tr := fun w => Paper01.ValueQueryModel.observe ask (time A w) A w;
+                      have c := fun w => ↑(Paper01.FirstReadNormalForm.addresses (tr w)).card;
+                      have success := {w | BinaryReduction.WholeWindow.Good A s t (out w (tr w))};
+                      (∀ (w : Ω),
+                          (∀ j < time A w, stop w (Paper01.ValueQueryModel.observe ask j A w) = false) ∧
+                            stop w (tr w) = true) ∧
+                        Measurable (time A) ∧
+                          Measurable c ∧
+                            MeasureTheory.Integrable c μ ∧
+                              ∫ (w : Ω), c w ∂μ ≤ Q ∧ MeasurableSet success ∧ 2 / 3 ≤ μ.real success
+def Review.Manuscript.Q : ℕ → BinaryReduction.WholeWindow.InputClass → BinaryReduction.WholeWindow.Task → ℝ → ℝ :=
+fun n D t s => Complexity.optimum Review.Manuscript.terminates n D t s
+def Review.Manuscript.Row : (n : ℕ) → [NeZero n] → BinaryReduction.WholeWindow.InputClass → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun n [NeZero n] D s c cost rounds =>
+  Review.Manuscript.TwoSided n D s c cost ∧ ∃ R, Complexity.Exact n D s R (4 * 10 ^ 17 * cost) ∧ ↑R ≤ 10 ^ 10 * rounds
+def Review.Manuscript.TwoSided : ℕ → BinaryReduction.WholeWindow.InputClass → ℝ → ℝ → ℝ → Prop :=
+fun n D s c cost =>
+  ∀ (t : BinaryReduction.WholeWindow.Task),
+    t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+      c * cost ≤ Review.Manuscript.Q n D t s ∧ Review.Manuscript.Q n D t s ≤ 4 * 10 ^ 17 * cost
+def Review.Manuscript.capped : (n : ℕ) →
+  [NeZero n] → BinaryReduction.WholeWindow.InputClass → BinaryReduction.WholeWindow.Task → ℝ → ℝ → ℕ → Prop :=
+fun n [NeZero n] D t s Q R =>
+  ∃ Ω m μ,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      ∃ ask out,
+        (∀ (j : ℕ) (r : Paper01.Adaptive.Transcript (Paper01.PathCollision.Cell n) ℚ)
+            (p : List (Paper01.PathCollision.Cell n) → Prop), MeasurableSet {w | p (ask w j r)}) ∧
+          (∀ (r : Review.Manuscript.History n), Review.Manuscript.named t fun w => out w r) ∧
+            ∀ (A : Paper01.ValueQueryModel.MatrixInput n),
+              BinaryReduction.WholeWindow.Allowed D A →
+                have tr := fun w => Paper01.ValueQueryModel.observe ask R A w;
+                have c := fun w => (Paper01.FirstReadNormalForm.addresses (tr w)).card;
+                have success := {w | BinaryReduction.WholeWindow.Good A s t (out w (tr w))};
+                Measurable c ∧
+                  MeasureTheory.Integrable (fun w => ↑(c w)) μ ∧
+                    ∫ (w : Ω), ↑(c w) ∂μ ≤ Q ∧ MeasurableSet success ∧ 2 / 3 ≤ μ.real success
+def Review.Manuscript.priced : BinaryReduction.WholeWindow.InputClass →
+  BinaryReduction.WholeWindow.Task → ℝ → ℝ → ℕ → Prop :=
+fun D t a s R =>
+  ∃ q, Paper01.FrontBudget.ExponentBudget a q ∧ ∀ (n : ℕ) [inst : NeZero n], Review.Manuscript.capped n D t s (q n) R
+def Review.Manuscript.single : BinaryReduction.WholeWindow.InputClass →
+  BinaryReduction.WholeWindow.Task → ℝ → ℕ → Prop :=
+fun D t s R =>
+  ∃ q,
+    BinaryReduction.TightWholeWindow.SingleLogBudget q ∧
+      ∀ (n : ℕ) [inst : NeZero n], Review.Manuscript.capped n D t s (q n) R
+def Review.Manuscript.window : ℝ → (ℕ → Prop) → Prop :=
+fun s M =>
+  IsLeast {R | M R} (Unified.opt M) ∧
+    2 * Unified.depth s ≤ Unified.opt M ∧
+      (Unified.opt M ≤ 2 * Unified.depth s + if 1 / s = ↑⌈1 / s⌉₊ then 5 else 3) ∧
+        2 - 2 * s ≤ s * ↑(Unified.opt M) ∧ s * ↑(Unified.opt M) ≤ 2 + 5 * s
+def Review.Manuscript.rounds : (n : ℕ) →
+  [NeZero n] → BinaryReduction.WholeWindow.InputClass → BinaryReduction.WholeWindow.Task → ℝ → ℝ → ℕ :=
+fun n [NeZero n] D t s Q => Unified.opt (Review.Manuscript.capped n D t s Q)
+def PublicRounds.Every : {K : ℕ} → PublicRounds.Partition K → ℝ → ℝ → ℕ → Prop :=
+fun {K} F a s R =>
+  ∃ price,
+    Paper01.FrontBudget.ExponentBudget a price ∧
+      ∀ (n : ℕ) (h : K ≤ n),
+        ∃ Ω m μ,
+          MeasureTheory.IsProbabilityMeasure μ ∧
+            ∃ ask out,
+              (∀ (u : ℕ) (tr : Paper01.Adaptive.Transcript (Paper01.PathCollision.Cell n) ℚ)
+                  (p : List (Paper01.PathCollision.Cell n) → Prop), MeasurableSet {w | p (ask w u tr)}) ∧
+                (∀ (tr : Paper01.Adaptive.Transcript (Paper01.PathCollision.Cell n) ℚ)
+                    (p : ↑(Paper01.Upper.IntervalSolver.Mix (Fin n)) → Prop), MeasurableSet {w | p (out w tr)}) ∧
+                  ∀ (A : Paper01.ValueQueryModel.MatrixInput n),
+                    Edge2.Advice.Promised (F n h) A →
+                      have cost := fun w =>
+                        (Paper01.FirstReadNormalForm.addresses (Paper01.ValueQueryModel.observe ask R A w)).card;
+                      have wins := {w | Edge2.Secure s A (out w (Paper01.ValueQueryModel.observe ask R A w))};
+                      Measurable cost ∧ (∀ (w : Ω), ↑(cost w) ≤ price n) ∧ MeasurableSet wins ∧ 2 / 3 ≤ μ.real wins
+def PublicRounds.Loose.{u} : {K : ℕ} → PublicRounds.Partition K → ℝ → ℝ → ℕ → Prop :=
+fun {K} F a s R =>
+  ∃ price,
+    Paper01.FrontBudget.ExponentBudget a price ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (h : K ≤ n), ∃ Ω m μ, MeasureTheory.IsProbabilityMeasure μ ∧ PublicRounds.Algorithm (F n h) μ s R (price n)
+def PublicRounds.Balanced : {K : ℕ} → PublicRounds.Partition K → Prop :=
+fun {K} F =>
+  ∀ (n : ℕ) (h : K ≤ n),
+    (∀ (c : Fin K), (F n h).row c = Fin.castLE h c) ∧
+      ∀ (c d : Fin K), PublicRounds.population (F n h) c ≤ PublicRounds.population (F n h) d + 1
+def RoundBudget.threshold : ℕ → BinaryReduction.WholeWindow.Task → ℝ → ℝ :=
+fun n t s =>
+  match t with
+  | BinaryReduction.WholeWindow.Task.value => 1 / s ^ 2
+  | x => RangeProof.F n s / ↑n
+def RoundBudget.timeBound : ℕ → ℝ → ℝ → ℝ :=
+fun n s q => ↑(RoundBudget.depth n q) / RoundBudget.exponentCost n s q
+def RoundBudget.exponentCost : ℕ → ℝ → ℝ → ℝ :=
+fun n s q => √(s * max s (Real.log q / Real.log ↑n))
+def RoundBudget.depth : ℕ → ℝ → ℕ :=
+fun n q => 1 + RoundBudget.star ↑n - RoundBudget.star q
+def RoundBudget.Path : (n : ℕ) →
+  [NeZero n] → BinaryReduction.WholeWindow.InputClass → BinaryReduction.WholeWindow.Task → ℝ → ℕ → ℝ → Prop :=
+fun n [NeZero n] D t s R q =>
+  ∃ Ω m μ,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      ∃ ask out,
+        (∀ (u : ℕ) (h : Paper01.Adaptive.Transcript (Paper01.PathCollision.Cell n) ℚ)
+            (p : List (Paper01.PathCollision.Cell n) → Prop), MeasurableSet {w | p (ask w u h)}) ∧
+          (∀ (h : Paper01.Adaptive.Transcript (Paper01.PathCollision.Cell n) ℚ)
+              (p : BinaryReduction.WholeWindow.Output t n → Prop), MeasurableSet {w | p (out w h)}) ∧
+            ∀ (A : Paper01.ValueQueryModel.MatrixInput n),
+              BinaryReduction.WholeWindow.Allowed D A →
+                have cost := fun w =>
+                  (Paper01.FirstReadNormalForm.addresses (Paper01.ValueQueryModel.observe ask R A w)).card;
+                have wins :=
+                  {w | BinaryReduction.WholeWindow.Good A s t (out w (Paper01.ValueQueryModel.observe ask R A w))};
+                Measurable cost ∧ (∀ (w : Ω), ↑(cost w) ≤ q) ∧ MeasurableSet wins ∧ 2 / 3 ≤ μ.real wins
+def RoundBudget.attained : (n : ℕ) →
+  [NeZero n] → BinaryReduction.WholeWindow.InputClass → BinaryReduction.WholeWindow.Task → ℝ → ℝ → ℝ → Prop :=
+fun n [NeZero n] D t s q C =>
+  have r := RoundBudget.minimum n D t s (↑n * q);
+  IsLeast {R | RoundBudget.admits n D t s R (↑n * q)} r ∧
+    RoundBudget.timeBound n s q ≤ 24576 * ↑r ∧
+      ↑r ≤ C * RoundBudget.timeBound n s q ∧
+        ∃ R, RoundBudget.Path n D t s R (↑n * q) ∧ ↑R ≤ C * RoundBudget.timeBound n s q
+def RoundBudget.productSpec : ℝ → Prop :=
+fun C =>
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task) (s q : ℝ),
+      2 * Real.log (Real.log ↑n) / Real.log ↑n ≤ s →
+        s < 1 / 2 → C * RoundBudget.threshold n t s ≤ q → q ≤ ↑n * s ^ 2 / 1000 → RoundBudget.attained n D t s q C
+def RoundBudget.stairCosts : ℝ → ℕ → ℕ → Prop :=
+fun s L j =>
+  ∃ r c C,
+    0 < c ∧
+      0 < C ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass),
+            Complexity.Exact n D s r (C * ↑n * Edge2.Coarse.Stair.logN j ↑n) ∧
+              ∀ (P : Complexity.Family),
+                Complexity.Between P →
+                  ∀ (t : BinaryReduction.WholeWindow.Task),
+                    t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                      c * ↑n * Edge2.Coarse.Stair.logN (L + 1) ↑n ≤ Complexity.optimum P n D t s ∧
+                        Complexity.optimum P n D t s ≤ C * ↑n * Edge2.Coarse.Stair.logN j ↑n
+def RoundBudget.exactSpec : ℝ → ℝ → Prop :=
+fun s C =>
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (Q : ℝ),
+      C * ↑n ≤ Q →
+        Q ≤ ↑n ^ 2 →
+          have r := RoundBudget.minimum n D BinaryReduction.WholeWindow.Task.value s Q;
+          IsLeast {R | RoundBudget.admits n D BinaryReduction.WholeWindow.Task.value s R Q} r ∧
+            ↑(RoundBudget.depth n (Q / ↑n)) / 22 ≤ ↑r ∧
+              ↑r ≤ C * ↑(RoundBudget.depth n (Q / ↑n)) ∧
+                ∃ R,
+                  Bandit.Limited n D BinaryReduction.WholeWindow.Task.value s R Q ∧
+                    ↑R ≤ C * ↑(RoundBudget.depth n (Q / ↑n))
+def Review.Stair.Upper : ℝ → ℕ → Prop :=
+fun s j =>
+  ∃ t C,
+    0 < C ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass),
+          Complexity.Exact n D s t (C * ↑n * Edge2.Coarse.Stair.logN j ↑n)
+def Review.Solves : {X : Type} →
+  (n : ℕ) →
+    [NeZero n] →
+      BinaryReduction.WholeWindow.InputClass → ℕ → ℝ → ℝ → (BinaryReduction.FrontTwoBatch.Board n → X → Prop) → Prop :=
+fun {X} n [NeZero n] D r q e S =>
+  ∃ Ω x m μ,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      MeasurableSingletonClass Ω ∧
+        ∃ ask out,
+          ∀ (A : Paper01.ValueQueryModel.MatrixInput n),
+            BinaryReduction.WholeWindow.Allowed D A →
+              (∀ (w : Ω),
+                  have tr := Paper01.ValueQueryModel.observe ask r A w;
+                  (Paper01.FirstReadNormalForm.addresses tr).card = Paper01.Adaptive.queryCount tr ∧
+                    ↑(Paper01.Adaptive.queryCount tr) ≤ q) ∧
+                1 - e ≤ μ.real {w | S (fun i => A i.1 i.2) (out w (Paper01.ValueQueryModel.observe ask r A w))}
+def Review.Fine.W : ℕ → ℕ → ℝ :=
+fun n T => ↑T * Real.log (2 * ↑n)
+def Review.Fine.height : ℕ → ℕ → ℝ :=
+fun n T => ↑⌈Real.log (Review.Fine.W n T)⌉₊
+def Review.Hybrid : {n : ℕ} → ℝ → Finset (Fin n) → Finset (Fin n) → (Fin n → Fin n → ℝ) → Batch2.Answer n → Prop :=
+fun {n} δ rows cols A x =>
+  |x.lo - Paper01.Upper.IntervalSolver.gameValue A| ≤ δ ∧
+    (∀ i ∈ rows, Paper01.Upper.IntervalSolver.mean x.col (A i) ≤ x.lo + δ) ∧
+      (∀ j ∈ cols, x.lo - δ ≤ Paper01.Upper.IntervalSolver.mean x.row fun i => A i j) ∧
+        ↑{i | x.lo + δ < Paper01.Upper.IntervalSolver.mean x.col (A i)}.card ≤ ↑n ^ 0.8 ∧
+          ↑{j | (Paper01.Upper.IntervalSolver.mean x.row fun i => A i j) < x.lo - δ}.card ≤ ↑n ^ 0.8
+def Edge2.Exact.event : {m n : ℕ} → (Fin n → Fin m × Bool) → ℝ → Edge2.Board m n → Prop :=
+fun {m n} r s B =>
+  have v := Paper01.Upper.IntervalSolver.gameValue (Edge2.RealBoard (Edge2.paired r B));
+  1 / 2 ≤ v ∧
+    v ≤ 1 / 2 + s ∧
+      (Edge2.Exact.small n s → v = 1 / 2) ∧
+        ∀ (y : ↑(Paper01.Upper.IntervalSolver.Mix (Fin n))),
+          Edge2.Secure s (Edge2.paired r B) y → ∀ (i : Fin m), Edge2.Fit s (↑y) (B i)
+def Edge2.Exact.distribution : (n : ℕ) → ℝ → Edge2.Board (Edge2.Exact.count n) n → ℝ :=
+fun n s => Edge2.priorLaw (Edge2.Exact.count n) n s (Edge2.Exact.density n s)
+def Review.Engine.Paired.Controller.Interactive : {n : ℕ} →
+  [NeZero n] → {β : Type} → [Fintype β] → ℕ → ℕ → ℕ → (β → Review.Engine.Team n) → (β → ℝ) → ℝ → ℝ → ℝ → Prop :=
+fun {n} [NeZero n] {β} [Fintype β] N T K U prior H base e =>
+  Batch2.Prob prior ∧
+    ∃ p,
+      (∀ (z : β), Batch2.Prob (p z)) ∧
+        ∀ (σ Γ : Type) [inst_2 : Fintype Γ] (μ : Γ → ℝ),
+          Batch2.Prob μ →
+            ∀ (S : β → Γ → Review.Engine.Paired.Controller n T K σ),
+              ∃ Q out,
+                ∀ (A : BinaryReduction.FrontTwoBatch.Board n),
+                  have tr := fun z d g => Paper01.Adaptive.run (Q z d g) (fun x => A) ((S z d).window 0 T);
+                  have x := fun z d g => (out z d g (tr z d g)).1;
+                  (∀ (z : β) (d : Γ) (g : Review.Engine.Paired.Tickets K T K N (U z)),
+                      (Paper01.FirstReadNormalForm.addresses (tr z d g)).card = Paper01.Adaptive.queryCount (tr z d g) ∧
+                        ↑(Paper01.Adaptive.queryCount (tr z d g)) ≤ base + ↑((S z d).spent A (x z d g)) ∧
+                          out z d g (tr z d g) = (S z d).recorded A (x z d g)) ∧
+                    ((∀ (c : BinaryReduction.FrontTwoBatch.Cell n), A c ∈ Set.Icc 0 1) →
+                      (Batch2.E prior fun z =>
+                          Batch2.E μ fun d =>
+                            Batch2.E (p z) fun g => Review.mark ¬(S z d).Correct N (U z) H A (x z d g)) ≤
+                        e)
+def Review.Engine.Paired.Controller.Certified : {n K T : ℕ} →
+  {σ : Type} →
+    Review.Engine.Paired.Controller n T K σ →
+      ℕ →
+        Review.Engine.Team n →
+          ℝ → BinaryReduction.FrontTwoBatch.Board n → Review.Engine.Paired.Controller.Receipt n T K σ → Prop :=
+fun {n K T} {σ} S N u H A v =>
+  have x := v.1;
+  S.Logbook A N u x ∧
+    x.done ≤ T ∧
+      (x.done < T → x.active = false ∨ Review.Engine.Paired.Controller.overflow N x) ∧
+        (0 < T → Review.Engine.Paired.fit N u → 0 < x.done) ∧
+          (∀ (j : Fin T), ↑j < x.done → ∀ (k : Fin K), v.2.1 j k = A (Review.Engine.Paired.paths x (↑j) k)) ∧
+            Review.Engine.Paired.Intervals A x ∧
+              ∀ t ≤ x.done, ↑(Review.Engine.hot t A (Review.Engine.Paired.paths x)).card ≤ H
+def Review.Scan.error : ℕ → ℝ :=
+fun n => 4010 / Real.log ↑n
+def Review.Scan.dense : ℕ → ℕ → ℝ :=
+fun n T => 10000 * ↑n * ↑T ^ 2 * Real.log (2 * ↑n)
+def Review.Scan.screened : {n K T : ℕ} →
+  [NeZero n] →
+    Review.Scan.Policy n T K →
+      ℕ →
+        ℝ →
+          Review.Engine.Team n →
+            Review.Engine.Team n →
+              BinaryReduction.FrontTwoBatch.Board n → Review.Engine.Team n × ℕ × Review.Scan.Page n K → Prop :=
+fun {n K T} [NeZero n] P N H D init A o =>
+  Review.Scan.Ready P T N ⌈Review.Scan.quota n⌉₊ (Review.Fine.W n T) H D init (Batch2.grid T A) o ∧
+    ↑(Finset.card o.1) + ↑(Finset.card (Review.Scan.tagged D o.2.2)) ≤ ↑(Finset.card init) + 4 * Review.Scan.quota n ∧
+      ∀ i ∈ D, ∀ j ≤ o.2.1, Review.tally A o.2.2.F i 0 j < 8
+def Review.Scan.OpenRule.passed : {n K : ℕ} →
+  ℕ →
+    ℕ →
+      ℝ →
+        ℝ →
+          Review.Engine.Team n →
+            Review.Engine.Team n → BinaryReduction.FrontTwoBatch.Board n → Review.Scan.Page n K → Prop :=
+fun {n K} T t W H D u A x =>
+  Review.Scan.History T t H D u (Batch2.board (Batch2.grid T A)) x ∧
+    ↑(Finset.card (Review.Scan.tagged D x)) ≤ H + ↑n / W ^ 2 ∧ ∀ i ∈ D, ∀ j ≤ t, Review.tally A x.F i 0 j < 8
+def Review.Scan.OpenRule.fail : {n K N T : ℕ} →
+  {W : ℝ} →
+    [inst : NeZero n] →
+      {Y : Type} →
+        Review.Scan.OpenRule.chooser n T K N →
+          Review.Scan.OpenRule.External Y n T K W →
+            ℝ →
+              Review.Engine.Team n →
+                Review.Engine.Team n → BinaryReduction.FrontTwoBatch.Board n → ℕ → ℕ → Review.Scan.Page n K → Y → ℝ :=
+fun {n K N T} {W} [NeZero n] {Y} C R H D u A x x_1 x_2 x_3 =>
+  Nat.brecOn (motive := fun x => ℕ → Review.Scan.Page n K → Y → ℝ) x (Review.Scan.OpenRule.fail._f C R H D u A) x_1 x_2
+    x_3
+def Review.Scan.OpenRule.chooser : (n : ℕ) → ℕ → ℕ → ℕ → [NeZero n] → Type :=
+fun n T K N [NeZero n] =>
+  (t : ℕ) → (I : Review.Engine.Input n) → Review.Scan.OpenRule.eligible T N t I → Review.Scan.OpenRule.law T K N t I
+def Review.Scan.OpenRule.failure : ℕ → ℝ :=
+fun n => 4100 / Real.log ↑n
+def Review.Scan.fraction : ℕ → ℝ :=
+fun n => 32 / Real.log ↑n
+def Review.Scan.quota : ℕ → ℝ :=
+fun n => ↑n / Real.log ↑n ^ 2
+def Review.Scan.rounds : {n J K : ℕ} → Review.Scan.Policy n J K → ℕ :=
+fun {n J K} P => 4096 + (1 + P.batches)
+def Review.Scan.per : {n J K : ℕ} → Review.Scan.Policy n J K → ℕ → ℕ → ℝ → Review.Engine.Team n → ℝ :=
+fun {n J K} P T N W D => Review.Engine.stageCost n T K N + (↑(Review.Scan.samples W T) * ↑(Finset.card D) + P.budget)
+def Review.PaperOnline.benchmark : {I : Type} →
+  [Fintype I] → {T : ℕ} → [NeZero T] → Review.PaperOnline.Streams I T → ℝ :=
+fun {I} [Fintype I] {T} [NeZero T] V =>
+  sSup (Set.range fun x => Finset.univ.inf' ⋯ fun t => Paper01.Upper.IntervalSolver.mean x (V t))
+def Review.PaperOnline.reward : {I : Type} →
+  [inst : Fintype I] → {T : ℕ} → Review.PaperOnline.Policy I T → Review.PaperOnline.Streams I T → ℝ :=
+fun {I} [Fintype I] {T} p V => ∑ t, Paper01.Upper.IntervalSolver.mean (p t (Review.PaperOnline.prefixBefore V t)) (V t)
+def Review.PaperOnline.LP.Feasible : {n T : ℕ} → [NeZero n] → [NeZero T] → Review.PaperOnline.LP.Table n T → Prop :=
+fun {n T} [NeZero n] [NeZero T] p =>
+  (∀ (t : Fin T) (v : Review.PaperOnline.LP.Seq n T), Batch2.Prob (p t v)) ∧
+    (∀ (t : Fin T) (v u : Review.PaperOnline.LP.Seq n T), (∀ j < t, v j = u j) → p t v = p t u) ∧
+      ∀ (v : Review.PaperOnline.LP.Seq n T),
+        ↑T * (Batch2.restricted (Review.PaperOnline.LP.liftSeq v)).w - 963 * Batch2.resolution n T ≤
+          ∑ t, Batch2.E (p t v) (Review.PaperOnline.LP.liftSeq v t)
+def Review.PaperOnline.Conditional : {I : Type} →
+  [Fintype I] →
+    {Ω : Type} → [Fintype Ω] → (Ω → ℝ) → (ℕ → MeasurableSpace Ω) → ℕ → (Ω → I → ℝ) → (Ω → (I → ℝ) → ℝ) → Prop :=
+fun {I} [Fintype I] {Ω} [Fintype Ω] μ F t v Q =>
+  (∀ (x : Ω) (z : I → ℝ), 0 ≤ Q x z) ∧
+    (∀ (x : Ω), ∑ z ∈ Finset.image v Finset.univ, Q x z = 1) ∧
+      (∀ (x : Ω), ∀ z ∉ Finset.image v Finset.univ, Q x z = 0) ∧
+        (∀ (z : I → ℝ) (r : ℝ), MeasurableSet {x | Q x z = r}) ∧
+          ∀ (z : I → ℝ) (S : Set Ω),
+            MeasurableSet S → (∑ x, μ x * if x ∈ S then Q x z else 0) = ∑ x, μ x * if x ∈ S ∧ v x = z then 1 else 0
+def Review.PaperOnline.conditionalRisk : {I : Type} →
+  [Fintype I] →
+    {Ω : Type} → [Fintype Ω] → (ℕ → Ω → (I → ℝ) → ℝ) → (ℕ → Ω → I → ℝ) → ℕ → (Ω → I → ℝ) → (Ω → ℝ) → Ω → ℝ :=
+fun {I} [Fintype I] {Ω} [Fintype Ω] Q v T X w x =>
+  ∑ t ∈ Finset.range T, ∑ z ∈ Finset.image (v t) Finset.univ, Q t x z * max (w x - Batch2.E (X x) z) 0
+def Bandit.RealInput.Estimates : (n : ℕ) → [NeZero n] → ℝ → ℕ → ℝ → Prop :=
+fun n [NeZero n] s R q =>
+  ∃ Ω x m μ,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      MeasurableSingletonClass Ω ∧
+        ∃ ask out,
+          ∀ (A : Bandit.RealInput.Raw n),
+            (∀ (c : Paper01.PathCollision.Cell n), A c ∈ Set.Icc 0 1) →
+              (∀ (w : Ω),
+                  have tr := Paper01.Adaptive.run (ask w) (fun x => A) R;
+                  (Paper01.FirstReadNormalForm.addresses tr).card = Paper01.Adaptive.queryCount tr ∧
+                    ↑(Paper01.Adaptive.queryCount tr) ≤ q) ∧
+                2 / 3 ≤
+                  μ.real
+                    {w |
+                      |out w (Paper01.Adaptive.run (ask w) (fun x => A) R) -
+                            Paper01.Upper.IntervalSolver.gameValue (Bandit.RealInput.read A)| ≤
+                        s / 2}
+def Thin.paperF : ℕ → ℝ → ℝ :=
+fun n s => 1 / s ^ 2 * Real.log (1 + min (↑n * s ^ 2) (Real.log ↑n / s ^ 2))
+def Thin.Q : ℕ → BinaryReduction.WholeWindow.InputClass → BinaryReduction.WholeWindow.Task → ℝ → ℝ :=
+fun n D t s => Complexity.optimum Complexity.unrestricted n D t s
+Thin.theoremOne {s0 α : ℝ} (h0 : 0 < s0) (h1 : s0 < 1 / 2) (ha : α < 1 / 2) :
+  (∃ c,
+      0 < c ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (s : ℝ),
+            0 < s →
+              s ≤ s0 →
+                (∀ (t : BinaryReduction.WholeWindow.Task),
+                    t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                      c * (↑n * Thin.paperF n s) ≤ Thin.Q n D t s ∧ Thin.Q n D t s ≤ 10 ^ 17 * (↑n * Thin.paperF n s)) ∧
+                  ∃ R, Complexity.Exact n D s R (10 ^ 17 * (↑n * Thin.paperF n s)) ∧ ↑R ≤ 10 ^ 10 / s) ∧
+    (∀ {K H : ℕ} (hk : 0 < K),
+        K = 2 * H →
+          1 / ↑K + s0 < 1 / 2 →
+            ∃ c,
+              0 < c ∧
+                ∀ᶠ (n : ℕ) in Filter.atTop,
+                  ∀ (h : K ≤ n) (s : ℝ),
+                    0 < s →
+                      s ≤ s0 →
+                        ∀ {Ω : Type} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                          [MeasureTheory.IsProbabilityMeasure μ] {q : ℝ},
+                          Edge2.Advice.Almost (Edge2.Advice.Promised (Edge2.Advice.standard hk h)) μ s q →
+                            c * (↑n * Thin.paperF n s) ≤ q) ∧
+      (∃ c,
+          0 < c ∧
+            ∀ᶠ (n : ℕ) in Filter.atTop,
+              ∀ (D : BinaryReduction.WholeWindow.InputClass) (s : ℝ),
+                ↑n ^ (-α) ≤ s →
+                  s < 1 →
+                    c * (↑n / s ^ 2) ≤ Thin.Q n D BinaryReduction.WholeWindow.Task.value s ∧
+                      Thin.Q n D BinaryReduction.WholeWindow.Task.value s ≤ 3000003 * (↑n / s ^ 2)) ∧
+        (∀ (s : ℝ),
+            0 < s →
+              s < 1 →
+                ∀ (D : BinaryReduction.WholeWindow.InputClass),
+                  (∀ (n : ℕ) [NeZero n],
+                      ↑n / 3 ≤ Thin.Q n D BinaryReduction.WholeWindow.Task.value s ∧
+                        Thin.Q n D BinaryReduction.WholeWindow.Task.value s ≤ 3000003 * min (↑n ^ 2) (↑n / s ^ 2)) ∧
+                    ∀ (t : BinaryReduction.WholeWindow.Task),
+                      t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                        Filter.Tendsto (fun n => Thin.Q n D t s / Thin.Q n D BinaryReduction.WholeWindow.Task.value s)
+                          Filter.atTop Filter.atTop) ∧
+          ∀ (s : ℝ),
+            0 < s →
+              s < 1 / 2 →
+                ∃ c,
+                  0 < c ∧
+                    ∀ᶠ (n : ℕ) in Filter.atTop,
+                      ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass),
+                        (∀ (t : BinaryReduction.WholeWindow.Task),
+                            t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                              c * (↑n * Real.log (Real.log ↑n)) ≤ Thin.Q n D t s ∧
+                                Thin.Q n D t s ≤ 2 * 10 ^ 17 / s ^ 2 * (↑n * Real.log (Real.log ↑n))) ∧
+                          ∃ R,
+                            Complexity.Exact n D s R (2 * 10 ^ 17 / s ^ 2 * (↑n * Real.log (Real.log ↑n))) ∧
+                              ↑R ≤ 10 ^ 10 / s
+'Thin.theoremOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Thin.all_dimensions {s0 : ℝ} (h0 : 0 < s0) (h1 : s0 < 1 / 2) :
+  ∃ c C,
+    0 < c ∧
+      0 < C ∧
+        ∀ (n : ℕ) [inst : NeZero n],
+          2 ≤ n →
+            ∀ (D : BinaryReduction.WholeWindow.InputClass) (s : ℝ),
+              0 < s →
+                s ≤ s0 →
+                  (∀ (P : Complexity.Family),
+                      Complexity.Between P →
+                        ∀ (t : BinaryReduction.WholeWindow.Task),
+                          t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                            c * (↑n * Thin.paperF n s) ≤ Complexity.optimum P n D t s ∧
+                              Complexity.optimum P n D t s ≤ min (↑n ^ 2) (C * (↑n * Thin.paperF n s))) ∧
+                    ∃ R, Complexity.Exact n D s R (min (↑n ^ 2) (C * (↑n * Thin.paperF n s))) ∧ ↑R ≤ 10 ^ 10 / s
+'Thin.all_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Thin.column_linear.{u_1} {n : ℕ} {s Q : ℝ} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] (hs : s < 1 / 2)
+  (a : RangeProof.HaltingColumn n μ s Q ∨ RangeProof.Finds n μ s Q) : ↑n * (2 / 3) - 1 ≤ Q
+Thin.finite_upper :
+  ∃ C,
+    0 < C ∧
+      ∀ (n : ℕ) [inst : NeZero n],
+        2 ≤ n →
+          ∀ (D : BinaryReduction.WholeWindow.InputClass) (s : ℝ),
+            0 < s → s < 1 → ∃ R, Complexity.Exact n D s R (min (↑n ^ 2) (C * RangeProof.F n s)) ∧ ↑R ≤ 10 ^ 10 / s
+Thin.fixed_batches {s : ℝ} (hs : 0 < s) (hs' : s < 1 / 2) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass),
+          (∀ (t : BinaryReduction.WholeWindow.Task),
+              t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                c * (↑n * Real.log (Real.log ↑n)) ≤ Complexity.optimum Complexity.unrestricted n D t s ∧
+                  Complexity.optimum Complexity.unrestricted n D t s ≤
+                    2 * 10 ^ 17 / s ^ 2 * (↑n * Real.log (Real.log ↑n))) ∧
+            ∃ R, Complexity.Exact n D s R (2 * 10 ^ 17 / s ^ 2 * (↑n * Real.log (Real.log ↑n))) ∧ ↑R ≤ 10 ^ 10 / s
+Thin.fixed_ratio {s : ℝ} (hs : 0 < s) (hs' : s < 1 / 2) :
+  ∃ c C,
+    0 < c ∧
+      0 < C ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          ∀ (P V : Complexity.Family),
+            Complexity.Between P →
+              Complexity.Between V →
+                ∀ (D D' : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task),
+                  t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                    c * Real.log (Real.log ↑n) ≤
+                        Complexity.optimum P n D t s /
+                          Complexity.optimum V n D' BinaryReduction.WholeWindow.Task.value s ∧
+                      Complexity.optimum P n D t s /
+                          Complexity.optimum V n D' BinaryReduction.WholeWindow.Task.value s ≤
+                        C * Real.log (Real.log ↑n)
+Thin.uniform_ratio {s0 α : ℝ} (h0 : 0 < s0) (h1 : s0 < 1 / 2) (ha : α < 1 / 2) :
+  ∃ c C,
+    0 < c ∧
+      0 < C ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          ∀ (P V : Complexity.Family),
+            Complexity.Between P →
+              Complexity.Between V →
+                ∀ (D D' : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task),
+                  t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                    ∀ (s : ℝ),
+                      ↑n ^ (-α) ≤ s →
+                        s ≤ s0 →
+                          c * Real.log (1 + RangeProof.D n s) ≤
+                              Complexity.optimum P n D t s /
+                                Complexity.optimum V n D' BinaryReduction.WholeWindow.Task.value s ∧
+                            Complexity.optimum P n D t s /
+                                Complexity.optimum V n D' BinaryReduction.WholeWindow.Task.value s ≤
+                              C * Real.log (1 + RangeProof.D n s)
+Thin.full_range {s0 : ℝ} (h0 : 0 < s0) (h1 : s0 < 1 / 2) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (P : Complexity.Family),
+          Complexity.Between P →
+            ∀ (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task),
+              t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                ∀ (s : ℝ),
+                  0 < s →
+                    s ≤ s0 →
+                      (c * RangeProof.F n s ≤ Complexity.optimum P n D t s ∧
+                          Complexity.optimum P n D t s ≤ 10 ^ 17 * RangeProof.F n s) ∧
+                        ∃ R, Complexity.Exact n D s R (10 ^ 17 * RangeProof.F n s) ∧ ↑R ≤ 10 ^ 10 / s
+Thin.full_upper :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (s : ℝ),
+      0 < s → s < 1 → ∃ R, Complexity.Exact n D s R (10 ^ 17 * RangeProof.F n s) ∧ ↑R ≤ 10 ^ 10 / s
+Thin.machine {n M : ℕ} [NeZero n] {s : ℝ} (P : Thin.Param n M s) (U : Thin.BlockParam P) (_hs : 0 < s)
+  (D : BinaryReduction.WholeWindow.InputClass) : Complexity.Exact n D s (3 * ⌈↑M / ↑U.B⌉₊) (4 * Thin.charge P)
+Thin.blocks {n M : ℕ} [NeZero n] {s : ℝ} (P : Thin.Param n M s) (U : Thin.BlockParam P) : Thin.Block P U.B
+Thin.make_frames {n M : ℕ} [NeZero n] {s : ℝ} {P : Thin.Param n M s} {J t k : ℕ} {I : Type} [Fintype I] [Nonempty I]
+  {a : I → Batch2.Grid n J} {x : I → Thin.Match P} (U : Thin.BlockParam P) (h : 0 < J)
+  (r : ∀ (i : I), Thin.Reach P (Batch2.board (a i)) t (x i)) (hk : k ≤ U.B) (ht : t + k ≤ M) (v : Thin.ShowGame n)
+  (hs : ∀ (i : I), Thin.see P (x i) = v) (w : I → ℝ) (hw : ∀ (i : I), 0 ≤ w i) :
+  ∃ F,
+    ∑ i, w i * (Thin.capLoss P (Batch2.board (a i)) (t + k) (F.y i) - Thin.capLoss P (Batch2.board (a i)) t (x i)) ≤
+      (∑ i, w i) * (↑k / (32 * ↑M))
+Thin.Frame.causal {n M : ℕ} {s : ℝ} {P : Thin.Param n M s} {k : ℕ} {I : Type} {K : ℕ}
+  {A : I → BinaryReduction.FrontTwoBatch.Board n} {x : I → Thin.Match P} (F : Thin.Frame A x k K) (d : ℕ) (i j : I)
+  (e : ∀ l < d, Thin.sameOn (A i) (A j) (F.queries i l)) : F.queries i d = F.queries j d
+Thin.Frame.observed {n M : ℕ} {s : ℝ} {P : Thin.Param n M s} {k : ℕ} {I : Type} {K : ℕ}
+  {A : I → BinaryReduction.FrontTwoBatch.Board n} {x : I → Thin.Match P} (F : Thin.Frame A x k K) (i j : I)
+  (e : ∀ l < 3, Thin.sameOn (A i) (A j) (F.queries i l)) : Thin.see P (F.y i) = Thin.see P (F.y j)
+Thin.Frame.paid {n M : ℕ} {s : ℝ} {P : Thin.Param n M s} {k : ℕ} {I : Type} {K : ℕ}
+  {A : I → BinaryReduction.FrontTwoBatch.Board n} {x : I → Thin.Match P} (F : Thin.Frame A x k K) (i : I) :
+  (x i).cost + ∑ j ∈ Finset.range 3, (F.queries i j).card ≤ (F.y i).cost + (Thin.rectangle F.area).card
+Thin.accept_ok {n M : ℕ} [NeZero n] {s : ℝ} {P : Thin.Param n M s} (U : Thin.BlockParam P) (v v' : Thin.ShowGame n)
+  (hs : ∀ (i : Thin.Label n), 1 ≤ (v.labels i).w) (hi : ∀ (i : Thin.Label n), Thin.mass v' i ≤ (v.labels i).w * U.G)
+  (lower : ∀ (i : Thin.Label n), (v.labels i).on = true → (v.labels i).w ≤ Thin.mass v' i * U.G)
+  (hm : ∀ (i : Thin.Label n), 0 ≤ Thin.mass v' i)
+  (off : ∀ (i : Thin.Label n), (v.labels i).on = false → (v.labels i).w = 1)
+  (count : ∀ (b : Bool), ↑n ≤ 2 * ↑M * ↑{i | (v.labels (b, i)).on = true}.card) :
+  Batch2.Prob (Thin.baseProb v) ∧
+    (∀ (c : BinaryReduction.FrontTwoBatch.Cell n), 0 ≤ Thin.accept U v v' c ∧ Thin.accept U v v' c ≤ 1) ∧
+      U.δ ≤ ∑ c, Thin.baseProb v c * Thin.accept U v v' c ∧
+        ∀ (A : BinaryReduction.FrontTwoBatch.Board n),
+          ∑ c, Thin.baseProb v c * Thin.accept U v v' c * ∑ i, Thin.gain A c i * Thin.mass v' i = 0
+Thin.lottery {I C : Type} [Fintype I] [Fintype C] [Nonempty C] (K : ℕ) (p : C → ℝ) (r g : I → C → ℝ) (w : I → ℝ) {δ : ℝ}
+  (hp : Batch2.Prob p) (hr : ∀ (i : I) (c : C), 0 ≤ r i c ∧ r i c ≤ 1) (hg : ∀ (i : I) (c : C), g i c ≤ 1)
+  (hw : ∀ (i : I), 0 ≤ w i) (_hδ : 0 < δ) (hδ' : δ ≤ 1) (zero : ∀ (i : I), ∑ c, p c * r i c * g i c ≤ 0)
+  (mass : ∀ (i : I), δ ≤ ∑ c, p c * r i c) :
+  ∃ L f,
+    L.card ≤ K + 1 ∧
+      (∀ (i : I), f i ∈ L) ∧
+        (∀ (i j : I), (∀ c ∈ L, r i c = r j c) → f i = f j) ∧ ∑ i, w i * g i (f i) ≤ (1 - δ) ^ K * ∑ i, w i
+Thin.from_frames {n M : ℕ} [NeZero n] {s : ℝ} {P : Thin.Param n M s} (U : Thin.BlockParam P)
+  (make :
+    ∀ {J t k : ℕ} {I : Type} [inst : Fintype I] [Nonempty I] {a : I → Batch2.Grid n J} {x : I → Thin.Match P},
+      0 < J →
+        (∀ (i : I), Thin.Reach P (Batch2.board (a i)) t (x i)) →
+          k ≤ U.B →
+            t + k ≤ M →
+              ∀ (v : Thin.ShowGame n),
+                (∀ (i : I), Thin.see P (x i) = v) →
+                  ∀ (w : I → ℝ),
+                    (∀ (i : I), 0 ≤ w i) →
+                      ∃ F,
+                        ∑ i,
+                            w i *
+                              (Thin.capLoss P (Batch2.board (a i)) (t + k) (F.y i) -
+                                Thin.capLoss P (Batch2.board (a i)) t (x i)) ≤
+                          (∑ i, w i) * (↑k / (32 * ↑M))) :
+  Thin.Block P U.B
+Thin.Block.solve {n M B : ℕ} [NeZero n] {s : ℝ} {P : Thin.Param n M s} (H : Thin.Block P B) (hB : 0 < B)
+  (kind : BinaryReduction.WholeWindow.InputClass) : Complexity.Exact n kind s (3 * ⌈↑M / ↑B⌉₊) (4 * Thin.charge P)
+Thin.seed_good {n M : ℕ} [NeZero n] {s : ℝ} (P : Thin.Param n M s) {I : Type} [Fintype I] (p : I → ℝ)
+  (hp : Batch2.Prob p) (B : I → (Fin M → Thin.Act n) → Finset (Thin.Label n)) :
+  ∃ u,
+    (Batch2.E p fun a =>
+        if ∀ (f : Fin M → Thin.Act n), (∀ i ∈ B a f, Thin.initial P u i = false) → ↑(B a f).card ≤ ↑M ^ 4 then 0
+        else 1) ≤
+      1 / 16
+Thin.Reach.spend {n M : ℕ} [NeZero n] {s : ℝ} {P : Thin.Param n M s} {J t : ℕ} {x : Thin.Match P} {a : Batch2.Grid n J}
+  (r : Thin.Reach P (Batch2.board a) t x) (h : 0 < J) (ht : t ≤ M) (b : Thin.raw P t x < 1) (alive : ¬x.dead)
+  (cv : Thin.Covers P (Batch2.board a) x.seed) (c : BinaryReduction.FrontTwoBatch.Cell n) :
+  P.p * Thin.raw P (t + 1) (Thin.next P (Batch2.board a) x (c, true)) +
+      (1 - P.p) * Thin.raw P (t + 1) (Thin.next P (Batch2.board a) x (c, false)) ≤
+    Thin.raw P t x + P.η / Thin.limit n M * ∑ i, Thin.gain (Batch2.board a) c i * Thin.mass (Thin.see P x) i
+Thin.Reach.terminal {n M : ℕ} [NeZero n] {s : ℝ} {P : Thin.Param n M s} {J : ℕ} {x : Thin.Match P} {a : Batch2.Grid n J}
+  (r : Thin.Reach P (Batch2.board a) M x) (h : 0 < J) :
+  0 ≤ Thin.credit P (Batch2.board a) M x ∧
+    (Thin.credit P (Batch2.board a) M x < 1 →
+      ↑x.cost ≤ Thin.charge P ∧
+        Paper01.Upper.IntervalSolver.sound (Batch2.realGame (Batch2.board a)) (Thin.decode P x.f x.v) ∧
+          Paper01.Upper.IntervalSolver.width (Thin.decode P x.f x.v) ≤ s / 2)
+Thin.decode_ok {n M : ℕ} {s : ℝ} (P : Thin.Param n M s) (f : ℕ → BinaryReduction.FrontTwoBatch.Cell n) (v : ℝ)
+  (A : BinaryReduction.FrontTwoBatch.Board n)
+  (r : ∀ (i : Fin n), ∑ t ∈ Finset.range M, Batch2.realGame A i (f t).2 - v ≤ 6 * P.H + 4)
+  (c : ∀ (j : Fin n), v - ∑ t ∈ Finset.range M, Batch2.realGame A (f t).1 j ≤ 6 * P.H + 4) :
+  Paper01.Upper.IntervalSolver.sound (Batch2.realGame A) (Thin.decode P f v) ∧
+    Paper01.Upper.IntervalSolver.width (Thin.decode P f v) ≤ s / 2
+structure Thin.Param (n M : ℕ) (s : ℝ) : Type
+number of parameters: 3
+fields:
+  Thin.Param.p : ℝ
+  Thin.Param.η : ℝ
+  Thin.Param.l : ℝ
+  Thin.Param.H : ℝ
+  Thin.Param.L : ℕ
+  Thin.Param.hp : 0 < self.p
+  Thin.Param.pu : self.p ≤ 1
+  Thin.Param.pm : 1 ≤ self.p * ↑M
+  Thin.Param.he : 0 < self.η
+  Thin.Param.eu : self.η ≤ 1 / 4
+  Thin.Param.ld : 0 < self.l
+  Thin.Param.lu : self.l ≤ self.p / 4
+  Thin.Param.hh : 0 ≤ self.H
+  Thin.Param.can : 1 ≤ self.p * self.H
+  Thin.Param.lo : ↑n * self.p ≤ ↑self.L
+  Thin.Param.hi : ↑self.L ≤ 2 * ↑n * self.p
+  Thin.Param.m : 4096 ≤ ↑M
+  Thin.Param.lg : 4 * Real.log ↑n ≤ ↑M
+  Thin.Param.size : ↑M ^ 6 ≤ ↑n
+  Thin.Param.weight : ↑n * ↑M ^ 2 ≤ Real.exp (self.η * (self.H - 2 * self.η * ↑M))
+  Thin.Param.error : ↑M ^ 8 * Real.exp (4 * self.l ^ 2 / self.p * ↑M) ≤ Real.exp (self.l * self.H)
+  Thin.Param.goal : 4 * (6 * self.H + 4) ≤ s * ↑M
+constructor:
+  Thin.Param.mk {n M : ℕ} {s : ℝ} (p η l H : ℝ) (L : ℕ) (hp : 0 < p) (pu : p ≤ 1) (pm : 1 ≤ p * ↑M) (he : 0 < η)
+    (eu : η ≤ 1 / 4) (ld : 0 < l) (lu : l ≤ p / 4) (hh : 0 ≤ H) (can : 1 ≤ p * H) (lo : ↑n * p ≤ ↑L)
+    (hi : ↑L ≤ 2 * ↑n * p) (m : 4096 ≤ ↑M) (lg : 4 * Real.log ↑n ≤ ↑M) (size : ↑M ^ 6 ≤ ↑n)
+    (weight : ↑n * ↑M ^ 2 ≤ Real.exp (η * (H - 2 * η * ↑M)))
+    (error : ↑M ^ 8 * Real.exp (4 * l ^ 2 / p * ↑M) ≤ Real.exp (l * H)) (goal : 4 * (6 * H + 4) ≤ s * ↑M) :
+    Thin.Param n M s
+structure Thin.BlockParam {n M : ℕ} {s : ℝ} (P : Thin.Param n M s) : Type
+number of parameters: 4
+fields:
+  Thin.BlockParam.B : ℕ
+  Thin.BlockParam.K : ℕ
+  Thin.BlockParam.G : ℝ
+  Thin.BlockParam.δ : ℝ
+  Thin.BlockParam.bp : 0 < self.B
+  Thin.BlockParam.g : self.G = Real.exp (2 * P.η * ↑self.B)
+  Thin.BlockParam.dl : 0 < self.δ
+  Thin.BlockParam.du : self.δ ≤ 1
+  Thin.BlockParam.low : self.δ * (2 * ↑M * self.G ^ 2) ^ 2 ≤ 1
+  Thin.BlockParam.loss : (1 - self.δ) ^ self.K ≤ 1 / (32 * ↑M)
+  Thin.BlockParam.size : (↑M * (↑self.K + 1)) ^ 2 ≤ ↑n
+constructor:
+  Thin.BlockParam.mk {n M : ℕ} {s : ℝ} {P : Thin.Param n M s} (B K : ℕ) (G δ : ℝ) (bp : 0 < B)
+    (g : G = Real.exp (2 * P.η * ↑B)) (dl : 0 < δ) (du : δ ≤ 1) (low : δ * (2 * ↑M * G ^ 2) ^ 2 ≤ 1)
+    (loss : (1 - δ) ^ K ≤ 1 / (32 * ↑M)) (size : (↑M * (↑K + 1)) ^ 2 ≤ ↑n) : Thin.BlockParam P
+def Thin.raw : {n M : ℕ} → {s : ℝ} → (P : Thin.Param n M s) → ℕ → Thin.Match P → ℝ :=
+fun {n M} {s} P t x =>
+  Thin.wt P x / Thin.limit n M + Thin.err P x / (Thin.limit n M * Thin.mult P t) +
+        Thin.neg P x / (↑M ^ 6 * Thin.mult P t) +
+      ↑x.cost / Thin.charge P +
+    (↑M - ↑t) / (64 * ↑M)
+def Thin.credit : {n M : ℕ} →
+  [NeZero n] → {s : ℝ} → (P : Thin.Param n M s) → BinaryReduction.FrontTwoBatch.Board n → ℕ → Thin.Match P → ℝ :=
+fun {n M} [NeZero n] {s} P A t x => if Thin.Covers P A x.seed ∧ ¬x.dead then Thin.raw P t x else 1
+def Thin.step : ℝ → ℝ → ℝ → Thin.State → ℝ → Bool → Thin.State :=
+fun p η H x g z =>
+  have b := max 0 (x.b + g);
+  have f := Thin.estimate p g z;
+  have r := max 0 (x.r + f);
+  { on := x.on || decide (2 * H < r), hot := x.hot || decide (H < b), b := b,
+    w := if x.on = true then max 1 (x.w * (1 + η * g)) else 1, e := if x.on = true then x.e else max 0 (x.e + (f - g)),
+    d := if (x.hot && !x.on) = true then max 0 (x.d - (f - g)) else x.d, total := x.total + g, r := r }
+def Edge2.Secure : {n : ℕ} →
+  ℝ → Paper01.ValueQueryModel.MatrixInput n → ↑(Paper01.Upper.IntervalSolver.Mix (Fin n)) → Prop :=
+fun {n} s A y =>
+  Paper01.Upper.IntervalSolver.upper (Edge2.RealBoard A) y
+    (Paper01.Upper.IntervalSolver.gameValue (Edge2.RealBoard A) + s)
+Edge2.Advice.optimalRow {n K : ℕ} {p : Edge2.Advice.Public n K} (hK : 0 < K) {A : Paper01.ValueQueryModel.MatrixInput n}
+  (h : Edge2.Advice.Promised p A) :
+  Paper01.Upper.IntervalSolver.lower (Edge2.RealBoard A) (Edge2.Advice.publicMix p hK)
+    (Paper01.Upper.IntervalSolver.gameValue (Edge2.RealBoard A))
+Edge2.Advice.exactRow {n K : ℕ} {p : Edge2.Advice.Public n K} (hK : 0 < K) {A : Paper01.ValueQueryModel.MatrixInput n}
+  (h : Edge2.Advice.Promised p A) (j : Fin n) :
+  (Paper01.Upper.IntervalSolver.mean (Edge2.Advice.publicMix p hK) fun i => Edge2.RealBoard A i j) =
+    Paper01.Upper.IntervalSolver.gameValue (Edge2.RealBoard A)
+def RangeProof.D : ℕ → ℝ → ℝ :=
+fun n s => min (↑n * s ^ 2) (Real.log ↑n / s ^ 2)
+def RangeProof.F : ℕ → ℝ → ℝ :=
+fun n s => ↑n / s ^ 2 * Real.log (1 + RangeProof.D n s)
+def Bandit.Limited : (n : ℕ) →
+  [NeZero n] → BinaryReduction.WholeWindow.InputClass → BinaryReduction.WholeWindow.Task → ℝ → ℕ → ℝ → Prop :=
+fun n [NeZero n] D t s R q =>
+  ∃ Ω x m μ,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      MeasurableSingletonClass Ω ∧
+        ∃ ask out,
+          ∀ (A : Paper01.ValueQueryModel.MatrixInput n),
+            BinaryReduction.WholeWindow.Allowed D A →
+              (∀ (w : Ω),
+                  have tr := Paper01.ValueQueryModel.observe ask R A w;
+                  (Paper01.FirstReadNormalForm.addresses tr).card = Paper01.Adaptive.queryCount tr ∧
+                    ↑(Paper01.Adaptive.queryCount tr) ≤ q) ∧
+                2 / 3 ≤
+                  μ.real
+                    {w | BinaryReduction.WholeWindow.Good A s t (out w (Paper01.ValueQueryModel.observe ask R A w))}
+def Complexity.Exact : (n : ℕ) → [NeZero n] → BinaryReduction.WholeWindow.InputClass → ℝ → ℕ → ℝ → Prop :=
+fun n [NeZero n] D s R q =>
+  ∃ Ω x m μ,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      MeasurableSingletonClass Ω ∧
+        ∃ ask out,
+          ∀ (A : Paper01.ValueQueryModel.MatrixInput n),
+            BinaryReduction.WholeWindow.Allowed D A →
+              (∀ (w : Ω),
+                  have tr := Paper01.ValueQueryModel.observe ask R A w;
+                  (Paper01.FirstReadNormalForm.addresses tr).card = Paper01.Adaptive.queryCount tr ∧
+                    ↑(Paper01.Adaptive.queryCount tr) ≤ q) ∧
+                3 / 4 ≤
+                  μ.real
+                    {w |
+                      BinaryReduction.WholeWindow.Good A s BinaryReduction.WholeWindow.Task.both
+                        (out w (Paper01.ValueQueryModel.observe ask R A w))}
+def Complexity.Stable.{u} : {Ω : Type u} →
+  [inst : MeasurableSpace Ω] →
+    MeasureTheory.Measure Ω →
+      (n : ℕ) → [NeZero n] → BinaryReduction.WholeWindow.InputClass → BinaryReduction.WholeWindow.Task → ℝ → ℝ → Prop :=
+fun {Ω} [MeasurableSpace Ω] μ n [NeZero n] D t s Q =>
+  ∃ ask out Y C,
+    ∀ (A : Paper01.ValueQueryModel.MatrixInput n),
+      BinaryReduction.WholeWindow.Allowed D A →
+        (∀ (w : Ω),
+            ∃ h,
+              ∀ (k : ℕ),
+                h ≤ k →
+                  out w (Paper01.ValueQueryModel.observe ask k A w) = Y A w ∧
+                    (Paper01.FirstReadNormalForm.addresses (Paper01.ValueQueryModel.observe ask k A w)).card = C A w) ∧
+          MeasureTheory.Integrable (fun w => ↑(C A w)) μ ∧
+            ∫ (w : Ω), ↑(C A w) ∂μ ≤ Q ∧
+              MeasurableSet {w | BinaryReduction.WholeWindow.Good A s t (Y A w)} ∧
+                2 / 3 ≤ μ.real {w | BinaryReduction.WholeWindow.Good A s t (Y A w)}
+def Complexity.Admissible : (n : ℕ) →
+  [NeZero n] → BinaryReduction.WholeWindow.InputClass → BinaryReduction.WholeWindow.Task → ℝ → ℝ → Prop :=
+fun n [NeZero n] D t s Q =>
+  ∃ Ω m μ,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      (Complexity.Stable μ n D t s Q ∨ ∃ R, Paper01.FirstReadNormalForm.FirstReadAlgorithm μ D t s R Q)
+def Complexity.Between : Complexity.Family → Prop :=
+fun P =>
+  ∀ (n : ℕ) [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task)
+    (s q : ℝ), ((∃ R, Bandit.Limited n D t s R q) → P n D t s q) ∧ (P n D t s q → Complexity.Admissible n D t s q)
+def Complexity.unrestricted : Complexity.Family :=
+fun n D t s q => ∃ (x : NeZero n), Complexity.Admissible n D t s q
+def Complexity.optimum : Complexity.Family →
+  ℕ → BinaryReduction.WholeWindow.InputClass → BinaryReduction.WholeWindow.Task → ℝ → ℝ :=
+fun P n D t s => sInf {q | P n D t s q}
+Complexity.standard : Complexity.Between Complexity.unrestricted
+Complexity.value_rate {α : ℝ} (hα : α < 1 / 2) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (P : Complexity.Family),
+          Complexity.Between P →
+            ∀ (D : BinaryReduction.WholeWindow.InputClass) (s : ℝ),
+              ↑n ^ (-α) ≤ s →
+                s < 1 →
+                  c * (↑n / s ^ 2) ≤ Complexity.optimum P n D BinaryReduction.WholeWindow.Task.value s ∧
+                    Complexity.optimum P n D BinaryReduction.WholeWindow.Task.value s ≤ 3000003 * (↑n / s ^ 2)
+Complexity.strategy_rate {s0 : ℝ} (h0 : 0 < s0) (h1 : s0 < 1 / 2) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (P : Complexity.Family),
+          Complexity.Between P →
+            ∀ (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task),
+              t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                ∀ (s : ℝ),
+                  0 < s →
+                    s ≤ s0 → c * RangeProof.F n s ≤ Complexity.optimum P n D t s ∧ Complexity.optimum P n D t s ≤ ↑n ^ 2
+Complexity.divergence {t : BinaryReduction.WholeWindow.Task} {s0 : ℝ} (h0 : 0 < s0) (h1 : s0 < 1 / 2) {σ : ℕ → ℝ}
+  (good : ∀ᶠ (n : ℕ) in Filter.atTop, 0 < σ n ∧ σ n ≤ s0)
+  (speed : Filter.Tendsto (fun n => ↑n * σ n ^ 2) Filter.atTop Filter.atTop) {P V : Complexity.Family}
+  (h : Complexity.Between P) (v : Complexity.Between V) (D D' : BinaryReduction.WholeWindow.InputClass)
+  (ht : t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both) :
+  Filter.Tendsto
+    (fun n => Complexity.optimum P n D t (σ n) / Complexity.optimum V n D' BinaryReduction.WholeWindow.Task.value (σ n))
+    Filter.atTop Filter.atTop
+Complexity.polynomial {β : ℝ} (hb : 0 < β) (hu : β ≤ 1) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (P : Complexity.Family),
+          Complexity.Between P →
+            ∀ (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task),
+              t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                ∀ (s : ℝ),
+                  0 < s →
+                    s ≤ ↑n ^ (-β) →
+                      (c * RangeProof.F n s ≤ Complexity.optimum P n D t s ∧
+                          Complexity.optimum P n D t s ≤ 40000000000000 / β * RangeProof.F n s) ∧
+                        ∃ R,
+                          Complexity.Exact n D s R (40000000000000 / β * RangeProof.F n s) ∧
+                            ↑R ≤ 25600000 * s ^ (-2 / 3) * Real.log ↑n ∧ ↑R ≤ 25600000 / s
+Complexity.sharp :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (P : Complexity.Family),
+          Complexity.Between P →
+            ∀ (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task),
+              t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                ∀ (s : ℝ),
+                  0 < s →
+                    s ≤ ↑n ^ (-1 / 4) →
+                      (c * RangeProof.F n s ≤ Complexity.optimum P n D t s ∧
+                          Complexity.optimum P n D t s ≤ 40000000000000 * RangeProof.F n s) ∧
+                        ∃ R,
+                          Complexity.Exact n D s R (40000000000000 * RangeProof.F n s) ∧
+                            ↑R ≤ 25600000 * s ^ (-2 / 3) * Real.log ↑n ∧ ↑R ≤ 25600000 / s
+Complexity.quadratic (M : ℝ) (hM : 1 ≤ M) {s0 : ℝ} (h0 : 0 < s0) (h1 : s0 < 1 / 2) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (P : Complexity.Family),
+          Complexity.Between P →
+            ∀ (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task),
+              t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                ∀ (s : ℝ),
+                  0 < s →
+                    s ≤ s0 →
+                      ↑n * s ^ 2 ≤ M → c * ↑n ^ 2 ≤ Complexity.optimum P n D t s ∧ Complexity.optimum P n D t s ≤ ↑n ^ 2
+Complexity.estimate {s : ℝ} {P : Complexity.Family} (h : Complexity.Between P) (hs : 0 < s) (h1 : s < 1)
+  (D : BinaryReduction.WholeWindow.InputClass) (n : ℕ) [NeZero n] :
+  ↑n / 3 ≤ Complexity.optimum P n D BinaryReduction.WholeWindow.Task.value s ∧
+    Complexity.optimum P n D BinaryReduction.WholeWindow.Task.value s ≤ 3000003 * min (↑n ^ 2) (↑n / s ^ 2)
+Complexity.separated {s0 : ℝ} (h0 : 0 < s0) (h1 : s0 < 1 / 2) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (P V : Complexity.Family),
+          Complexity.Between P →
+            Complexity.Between V →
+              ∀ (D D' : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task),
+                t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                  ∀ (s : ℝ),
+                    0 < s →
+                      s ≤ s0 →
+                        c * Real.log (1 + RangeProof.D n s) ≤
+                          Complexity.optimum P n D t s /
+                            Complexity.optimum V n D' BinaryReduction.WholeWindow.Task.value s
+Edge2.Coarse.Stair.ratio (s : ℝ) (hs : 0 < s) (hs' : s < 1) {P V : Complexity.Family} (h : Complexity.Between P)
+  (v : Complexity.Between V) (D D' : BinaryReduction.WholeWindow.InputClass) {t : BinaryReduction.WholeWindow.Task}
+  (ht : t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both) :
+  Filter.Tendsto
+    (fun n => Complexity.optimum P n D t s / Complexity.optimum V n D' BinaryReduction.WholeWindow.Task.value s)
+    Filter.atTop Filter.atTop
+def Matched.Halting.{u} : ℕ → {Ω : Type u} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → ℝ → ℝ → Prop :=
+fun n {Ω} [MeasurableSpace Ω] μ s Q =>
+  ∃ ask out z c,
+    (∀ (w : Ω) (A : Matched.Board n),
+        ∃ t, ∀ (k : ℕ), t ≤ k → out w (Matched.history (ask w) k A) = z w A ∧ Matched.Reads (ask w) k A = c w A) ∧
+      ∀ (A : Matched.Board n),
+        MeasureTheory.Integrable (fun w => ↑(c w A)) μ ∧
+          ∫ (w : Ω), ↑(c w A) ∂μ ≤ Q ∧
+            MeasurableSet {w | |z w A - Matched.value A| ≤ s / 2} ∧
+              2 / 3 ≤ μ.real {w | |z w A - Matched.value A| ≤ s / 2}
+Matched.value_lower.{u} {α : ℝ} (hα : α < 1 / 2) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (s : ℝ),
+          ↑n ^ (-α) ≤ s →
+            s < 1 →
+              ∀ {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                [MeasureTheory.IsProbabilityMeasure μ] {Q : ℝ}, Matched.Halting n μ s Q → c * (↑n / s ^ 2) ≤ Q
+Matched.paper_lower.{u} {α : ℝ} (hα : α < 1 / 2) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (s : ℝ),
+          ↑n ^ (-α) ≤ s →
+            s < 1 →
+              ∀ {Ω : Type u} [inst_1 : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                [MeasureTheory.IsProbabilityMeasure μ] {D : BinaryReduction.WholeWindow.InputClass} {R : ℕ} {Q : ℝ},
+                Paper01.FirstReadNormalForm.FirstReadAlgorithm μ D BinaryReduction.WholeWindow.Task.value s R Q →
+                  c * (↑n / s ^ 2) ≤ Q
+Matched.fine.{u_1} {n : ℕ} [NeZero n] {s Q : ℝ} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {B δ : ℝ} (hB : 0 < B)
+  (priors : ∀ (m : ℕ) (x : ℝ), 1 ≤ Real.log ↑m → 0 < x → Nonempty (Matched.Pair ⌈40 * Real.log ↑m⌉₊ x B (1 / ↑m ^ δ)))
+  (hn : 10 ≤ ↑n) (hl : 1 ≤ Real.log ↑n) (hs : 0 < s) (hs1 : s ≤ 1 / 2) (hr : 2 * B * s ≤ 1 / 8)
+  (wide : 1280000 * B ^ 2 * Real.log ↑n ≤ ↑n * s ^ 2) (marks : 100 * Real.log ↑n < ↑n * s ^ 2)
+  (rows : 48 * Real.log ↑n ≤ ↑n * (1 / ↑n ^ δ) * s ^ 2) (alg : Matched.Estimator n μ s Q) :
+  1 / (20 * 10 ^ 9 * B ^ 4) * (↑n / s ^ 2) ≤ Q
+Matched.matched_priors {δ : ℝ} (hδ : 0 < δ) :
+  ∃ B, 0 < B ∧ ∀ (n : ℕ) (s : ℝ), 1 ≤ Real.log ↑n → 0 < s → Nonempty (Matched.Pair ⌈40 * Real.log ↑n⌉₊ s B (1 / ↑n ^ δ))
+Matched.indistinguishable {n N L : ℕ} {s B ε θ : ℝ} {t : Matched.DT n} (P : Matched.Pair L s B ε)
+  (ok : Matched.Ok ∅ N t) (hs : 0 < s) (hB : 0 < B) (hn : 1 ≤ ↑n) (hL : 40 * Real.log ↑n ≤ ↑L) (hr : 2 * B * s ≤ 1 / 8)
+  (hθ : 0 < θ) (hθ1 : θ < 1) (prior : θ = 100 * Real.log ↑n / (↑n * s ^ 2)) (cap : ↑N ≤ ↑n / (10 ^ 9 * B ^ 4 * s ^ 2))
+  (wide : 1280000 * B ^ 2 * Real.log ↑n ≤ ↑n * s ^ 2) :
+  |Matched.experiment P P.weak θ (Matched.eval t) - Matched.experiment P P.strong θ (Matched.eval t)| ≤ 4 / ↑n ^ 3
+Matched.converse.{u_1} {n N : ℕ} {s Q : ℝ} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] [NeZero n] (p q : Matched.Law (Matched.Board n)) (hs : 0 < s) {e b : ℝ}
+  (weak : (p.E fun A => Matched.flag (1 / 2 - 3 * s < Matched.value A)) ≤ e)
+  (strong : (q.E fun A => Matched.flag (Matched.value A < 1 / 2 - s)) ≤ e)
+  (close : ∀ (t : Matched.DT n), Matched.Ok ∅ N t → |p.E (Matched.eval t) - q.E (Matched.eval t)| ≤ b)
+  (alg : Matched.Estimator n μ s Q) : 2 * (2 / 3 - Matched.price N * Q) ≤ 1 + b + 2 * e
+Bandit.value_upper (D : BinaryReduction.WholeWindow.InputClass) (n : ℕ) [NeZero n] {s : ℝ} (hs : 0 < s) (hs1 : s < 1) :
+  Bandit.Limited n D BinaryReduction.WholeWindow.Task.value s (Bandit.steps n s) (3000003 * min (↑n ^ 2) (↑n / s ^ 2))
+Bandit.accuracy {n : ℕ} [NeZero n] (g : Bandit.Game n) {s : ℝ} (hs : 0 < s) :
+  have T := Bandit.steps n s;
+  Bandit.risk (Bandit.seed n T) g T s (√↑T)⁻¹ T (Bandit.blank n) ≤ 1 / 3
+Bandit.realizes {n : ℕ} [NeZero n] {N : ℕ} [NeZero N] (η : ℝ) (t : ℕ) (w : Bandit.Tape N t) (s : Bandit.Run n) :
+  ∃ ask out,
+    ∀ (A : Bandit.Raw n),
+      have h := Paper01.Adaptive.run ask (fun x => A) t;
+      out h = Bandit.play (Bandit.read A) η t w s ∧
+        (Paper01.FirstReadNormalForm.addresses h).card = Paper01.Adaptive.queryCount h ∧
+          Paper01.Adaptive.queryCount h ≤ min (n * n) (3 * t)
+Matched.Rare.hidden.{u_1} {m n : ℕ} {s Q : ℝ} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] [NeZero m] (j : Fin m ↪ Fin n) (hs : s < 1 / ↑m)
+  (h : Matched.Estimator n μ s Q) : ↑n * ↑m / 18 ≤ Q
+Complexity.hidden_zeros {n : ℕ} [NeZero n] {D : BinaryReduction.WholeWindow.InputClass} {s Q : ℝ} (hs : 0 < s)
+  (hu : s < 1) (h : Complexity.Admissible n D BinaryReduction.WholeWindow.Task.value s Q) :
+  ↑n * min (↑n) (1 / s) / 36 ≤ Q
+Complexity.micro {P : Complexity.Family} (h : Complexity.Between P) (D : BinaryReduction.WholeWindow.InputClass) (n : ℕ)
+  [NeZero n] {s C : ℝ} (hs : 0 < s) (hu : s < 1) (hc : 1 ≤ C) (scale : ↑n * s ≤ C) :
+  ↑n ^ 2 / (36 * C) ≤ Complexity.optimum P n D BinaryReduction.WholeWindow.Task.value s ∧
+    Complexity.optimum P n D BinaryReduction.WholeWindow.Task.value s ≤ ↑n ^ 2
+Complexity.nearOpt {n : ℕ} [NeZero n] {D : BinaryReduction.WholeWindow.InputClass} {s : ℝ} {P : Complexity.Family}
+  (h : Complexity.Between P) (hn : 10 ≤ ↑n) (hl : 1 ≤ Real.log ↑n) (hs : 0 < s) (hu : s < 1) (small : ↑n * s ^ 2 ≤ 1) :
+  ↑n ^ 2 / (10 ^ 55 * Real.log ↑n ^ 13) ≤ Complexity.optimum P n D BinaryReduction.WholeWindow.Task.value s
+def RangeProof.HaltingColumn.{u} : ℕ →
+  {Ω : Type u} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → ℝ → ℝ → Prop :=
+fun n {Ω} [MeasurableSpace Ω] μ s Q =>
+  ∃ ask out Y C win,
+    ∀ (A : Paper01.ValueQueryModel.MatrixInput n),
+      Paper01.NearModel.Binary A →
+        (∀ (w : Ω),
+            ∃ t,
+              ∀ (k : ℕ),
+                t ≤ k →
+                  out w (Paper01.ValueQueryModel.observe ask k A w) = Y A w ∧
+                    ↑(Paper01.FirstReadNormalForm.addresses (Paper01.ValueQueryModel.observe ask k A w)).card = C A w) ∧
+          MeasurableSet (win A) ∧
+            2 / 3 ≤ μ.real (win A) ∧
+              (∀ w ∈ win A, Edge2.Secure s A (Y A w)) ∧ MeasureTheory.Integrable (C A) μ ∧ ∫ (w : Ω), C A w ∂μ ≤ Q
+def Edge2.Rewards.{u_1} : {n : ℕ} →
+  {Ω : Type u_1} →
+    [inst : MeasurableSpace Ω] →
+      MeasureTheory.Measure Ω →
+        ℝ →
+          ℝ →
+            ℕ →
+              (Ω → Paper01.Adaptive.Rule (Paper01.PathCollision.Cell n) ℚ) →
+                (Ω →
+                    Paper01.Adaptive.Transcript (Paper01.PathCollision.Cell n) ℚ →
+                      ↑(Paper01.Upper.IntervalSolver.Mix (Fin n))) →
+                  (Paper01.ValueQueryModel.MatrixInput n → Set Ω) → Prop :=
+fun {n} {Ω} [MeasurableSpace Ω] μ s Q R ask out win =>
+  ∀ (A : Paper01.ValueQueryModel.MatrixInput n),
+    Paper01.NearModel.Binary A →
+      have cost := fun w => ↑(Paper01.FirstReadNormalForm.addresses (Paper01.ValueQueryModel.observe ask R A w)).card;
+      MeasurableSet (win A) ∧
+        2 / 3 ≤ μ.real (win A) ∧
+          (∀ w ∈ win A, Edge2.Secure s A (out w (Paper01.ValueQueryModel.observe ask R A w))) ∧
+            MeasureTheory.Integrable cost μ ∧ ∫ (w : Ω), cost w ∂μ ≤ Q
+RangeProof.strategy_lower.{u} {s0 : ℝ} (h0 : 0 < s0) (h1 : s0 < 1 / 2) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (s : ℝ),
+          0 < s →
+            s ≤ s0 →
+              ∀ {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                [MeasureTheory.IsProbabilityMeasure μ] {Q : ℝ},
+                RangeProof.HaltingColumn n μ s Q ∨ RangeProof.Finds n μ s Q → c * RangeProof.F n s ≤ Q
+RangeProof.strategy_paper.{u} {s0 : ℝ} (h0 : 0 < s0) (h1 : s0 < 1 / 2) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ [inst : NeZero n] (s : ℝ),
+          0 < s →
+            s ≤ s0 →
+              ∀ {Ω : Type u} [inst_1 : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                [MeasureTheory.IsProbabilityMeasure μ] {D : BinaryReduction.WholeWindow.InputClass} {R : ℕ} {Q : ℝ},
+                Paper01.FirstReadNormalForm.FirstReadAlgorithm μ D BinaryReduction.WholeWindow.Task.gap s R Q ∨
+                    Paper01.FirstReadNormalForm.FirstReadAlgorithm μ D BinaryReduction.WholeWindow.Task.both s R Q →
+                  c * RangeProof.F n s ≤ Q
+def Edge2.Advice.Promised : {n K : ℕ} → Edge2.Advice.Public n K → Paper01.ValueQueryModel.MatrixInput n → Prop :=
+fun {n K} p A =>
+  Paper01.NearModel.Binary A ∧
+    (∀ (c : Fin K) (j : Fin n), Edge2.RealBoard A (p.row c) j = Edge2.flag (p.cls j = c)) ∧
+      Paper01.Upper.IntervalSolver.gameValue (Edge2.RealBoard A) = 1 / ↑K
+def Edge2.Advice.Solver.{u} : {n K : ℕ} →
+  Edge2.Advice.Public n K → {Ω : Type u} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → ℝ → ℝ → Prop :=
+fun {n K} p {Ω} [MeasurableSpace Ω] μ s Q =>
+  ∃ ask out Y C W,
+    ∀ (A : Paper01.ValueQueryModel.MatrixInput n),
+      Edge2.Advice.Promised p A →
+        (∀ (w : Ω),
+            ∃ t,
+              ∀ (k : ℕ),
+                t ≤ k →
+                  out w (Paper01.ValueQueryModel.observe ask k A w) = Y A w ∧
+                    ↑(Paper01.FirstReadNormalForm.addresses (Paper01.ValueQueryModel.observe ask k A w)).card = C A w) ∧
+          MeasurableSet (W A) ∧
+            2 / 3 ≤ μ.real (W A) ∧
+              (∀ w ∈ W A, Edge2.Secure s A (Y A w)) ∧ MeasureTheory.Integrable (C A) μ ∧ ∫ (w : Ω), C A w ∂μ ≤ Q
+def Edge2.Advice.Almost.{u} : {n : ℕ} →
+  {Ω : Type u} →
+    [inst : MeasurableSpace Ω] →
+      (Paper01.ValueQueryModel.MatrixInput n → Prop) → MeasureTheory.Measure Ω → ℝ → ℝ → Prop :=
+fun {n} {Ω} [MeasurableSpace Ω] D μ x Q =>
+  ∃ ask out Y C W,
+    ∀ (A : Paper01.ValueQueryModel.MatrixInput n),
+      D A →
+        (∀ᵐ (w : Ω) ∂μ,
+            ∃ t,
+              ∀ (k : ℕ),
+                t ≤ k →
+                  out w (Paper01.ValueQueryModel.observe ask k A w) = Y A w ∧
+                    ↑(Paper01.FirstReadNormalForm.addresses (Paper01.ValueQueryModel.observe ask k A w)).card = C A w) ∧
+          MeasurableSet (W A) ∧
+            2 / 3 ≤ μ.real (W A) ∧
+              (∀ w ∈ W A, Edge2.Secure x A (Y A w)) ∧ MeasureTheory.Integrable (C A) μ ∧ ∫ (w : Ω), C A w ∂μ ≤ Q
+def Edge2.Advice.standard : {n K : ℕ} → 0 < K → K ≤ n → Edge2.Advice.Public n K :=
+fun {n K} hK h => { row := fun c => Fin.castLE h c, cls := fun j => ⟨↑j % K, ⋯⟩ }
+Edge2.Advice.size {n K : ℕ} (hK : 0 < K) (h : K ≤ n) (c : Fin K) :
+  let S := { j // (Edge2.Advice.standard hK h).cls j = c };
+  n / K ≤ Fintype.card S ∧ Fintype.card S ≤ n / K + 1
+Edge2.Advice.exactRow {n K : ℕ} {p : Edge2.Advice.Public n K} (hK : 0 < K) {A : Paper01.ValueQueryModel.MatrixInput n}
+  (h : Edge2.Advice.Promised p A) (j : Fin n) :
+  (Paper01.Upper.IntervalSolver.mean (Edge2.Advice.publicMix p hK) fun i => Edge2.RealBoard A i j) =
+    Paper01.Upper.IntervalSolver.gameValue (Edge2.RealBoard A)
+Edge2.Advice.optimalRow {n K : ℕ} {p : Edge2.Advice.Public n K} (hK : 0 < K) {A : Paper01.ValueQueryModel.MatrixInput n}
+  (h : Edge2.Advice.Promised p A) :
+  Paper01.Upper.IntervalSolver.lower (Edge2.RealBoard A) (Edge2.Advice.publicMix p hK)
+    (Paper01.Upper.IntervalSolver.gameValue (Edge2.RealBoard A))
+RangeProof.public_lower.{u} {s0 : ℝ} (hs0 : 0 < s0) (h : s0 < 1 / 2) :
+  ∃ K,
+    ∃ (hk : 0 < K),
+      1 / ↑K + s0 < 1 / 2 ∧
+        ∃ c,
+          0 < c ∧
+            ∀ᶠ (n : ℕ) in Filter.atTop,
+              ∀ (h : K ≤ n) (s : ℝ),
+                0 < s →
+                  s ≤ s0 →
+                    ∀ {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                      [MeasureTheory.IsProbabilityMeasure μ] {Q : ℝ},
+                      Edge2.Advice.Solver (Edge2.Advice.standard hk h) μ s Q → c * RangeProof.F n s ≤ Q
+RangeProof.given_value.{u} {K H : ℕ} {s0 : ℝ} (hk : 0 < K) (he : K = 2 * H) (hs0 : 0 < s0) (hu : 1 / ↑K + s0 < 1 / 2) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (h : K ≤ n) (s : ℝ),
+          0 < s →
+            s ≤ s0 →
+              ∀ {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                [MeasureTheory.IsProbabilityMeasure μ] {Q : ℝ},
+                Edge2.Advice.Solver (Edge2.Advice.standard hk h) μ s Q → c * RangeProof.F n s ≤ Q
+Complexity.public_ae.{u} {K H : ℕ} {s0 : ℝ} (hk : 0 < K) (he : K = 2 * H) (hs0 : 0 < s0) (hu : 1 / ↑K + s0 < 1 / 2) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (h : K ≤ n) (s : ℝ),
+          0 < s →
+            s ≤ s0 →
+              ∀ {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                [MeasureTheory.IsProbabilityMeasure μ] {Q : ℝ},
+                Edge2.Advice.Almost (Edge2.Advice.Promised (Edge2.Advice.standard hk h)) μ s Q →
+                  c * RangeProof.F n s ≤ Q
+Edge2.Coarse.Stair.staircase (s : ℝ) (hs : 0 < s) (hs' : s < 1) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (P : Complexity.Family),
+          Complexity.Between P →
+            ∀ (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task),
+              t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                c * ↑n * Edge2.Coarse.Stair.logN (Edge2.Coarse.Stair.level s + 1) ↑n ≤ Complexity.optimum P n D t s
+Edge2.Coarse.Stair.Boundary.critical (L : ℕ) (hL : 2 ≤ L) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (P : Complexity.Family),
+          Complexity.Between P →
+            ∀ (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task),
+              t = BinaryReduction.WholeWindow.Task.gap ∨ t = BinaryReduction.WholeWindow.Task.both →
+                c * ↑n * √(Edge2.Coarse.Stair.logN L ↑n / Edge2.Coarse.Stair.logN (L + 1) ↑n) ≤
+                  Complexity.optimum P n D t (1 - 1 / ↑L)
+def Complexity.General.{u} : {Ω : Type u} → [inst : MeasurableSpace Ω] → ℕ → MeasureTheory.Measure Ω → ℝ → ℝ → Prop :=
+fun {Ω} [MeasurableSpace Ω] n μ ε Q =>
+  ∃ ask out Y C W,
+    ∀ (A : Complexity.Bi n),
+      Complexity.bounded A →
+        (∀ (w : Ω),
+            ∃ t,
+              ∀ (k : ℕ),
+                t ≤ k →
+                  have h := Paper01.Adaptive.run (ask w) (fun x => A) k;
+                  out w h = Y A w ∧ ↑(Paper01.FirstReadNormalForm.addresses h).card = C A w) ∧
+          MeasurableSet (W A) ∧
+            2 / 3 ≤ μ.real (W A) ∧
+              (∀ w ∈ W A, Complexity.Nash A ε (Y A w)) ∧ MeasureTheory.Integrable (C A) μ ∧ ∫ (w : Ω), C A w ∂μ ≤ Q
+def Complexity.Nash : {n : ℕ} → Complexity.Bi n → ℝ → Complexity.Actions n → Prop :=
+fun {n} A s p =>
+  (∀ (i : Fin n), Complexity.rowU A p i ≤ Batch2.E (↑p.1) (Complexity.rowU A p) + s) ∧
+    ∀ (j : Fin n), Complexity.colU A p j ≤ Batch2.E (↑p.2) (Complexity.colU A p) + s
+Complexity.reduction.{u} {n : ℕ} [NeZero n] {s Q : ℝ} {Ω : Type u} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  (h : Complexity.General n μ s Q) : RangeProof.HaltingColumn n μ (2 * s) Q
+Complexity.bimatrix.{u} {ε : ℝ} (h : 0 ≤ ε) (h1 : ε < 1 / 2) (b : ℝ) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+      {Q : ℝ}, Complexity.General n μ ε Q → b * ↑n ≤ Q
+Complexity.bimatrix_loglog.{u} {ε : ℝ} (h : 0 ≤ ε) (h1 : ε < 1 / 4) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+          {Q : ℝ}, Complexity.General n μ ε Q → c * ↑n * Real.log (Real.log ↑n) ≤ Q
+def Complexity.Dcost : ℕ → ℝ → ℝ :=
+fun n s => Real.log (1 + ↑n * s ^ 2) / s ^ 2
+Complexity.critical {s : ℝ} (n : ℕ) [NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (hs : 0 < s) (hu : s < 1) :
+  ∃ R, ↑R ≤ 6400000000128 * Complexity.Dcost n s ∧ Complexity.Exact n D s R (19200000000384 * ↑n * Complexity.Dcost n s)
+Complexity.appendixA {β : ℝ} (hb : 0 < β) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero n] (D : BinaryReduction.WholeWindow.InputClass) (s : ℝ),
+      0 < s →
+        s ≤ ↑n ^ (-β) →
+          ∃ R,
+            Complexity.Exact n D s R (40000000000000 * ↑n * Complexity.Dcost n s) ∧
+              ↑R ≤ 25600000 * s ^ (-2 / 3) * Real.log ↑n ∧ ↑R ≤ 25600000 / s
+structure Batch2.Parameters (n T B K : ℕ) (U : ℝ) : Prop
+number of parameters: 5
+fields:
+  Batch2.Parameters.t : 0 < T
+  Batch2.Parameters.grid : T ≤ n
+  Batch2.Parameters.b : 0 < B
+  Batch2.Parameters.k : 0 < K
+  Batch2.Parameters.u : 0 < U
+  Batch2.Parameters.res : Batch2.resolution n T ≤ U
+  Batch2.Parameters.product : ↑B * ↑K * Real.log ↑n ^ 2 ≤ U ^ 2
+  Batch2.Parameters.large : 3 * ↑B ≤ ↑T
+  Batch2.Parameters.cutoff : 20 * ↑B ^ 2 * Real.log ↑n ≤ ↑K * ↑T
+constructor:
+  Batch2.Parameters.mk {n T B K : ℕ} {U : ℝ} (t : 0 < T) (grid : T ≤ n) (b : 0 < B) (k : 0 < K) (u : 0 < U)
+    (res : Batch2.resolution n T ≤ U) (product : ↑B * ↑K * Real.log ↑n ^ 2 ≤ U ^ 2) (large : 3 * ↑B ≤ ↑T)
+    (cutoff : 20 * ↑B ^ 2 * Real.log ↑n ≤ ↑K * ↑T) : Batch2.Parameters n T B K U
+Batch2.exists_simulator {n T B K J : ℕ} {U : ℝ} [NeZero n] [NeZero T] (h : Batch2.Parameters n T B K U) (hJ : 0 < J) :
+  ∃ S M, ∀ (p : Batch2.Grid n J → ℝ), Batch2.Prob p → Nonempty (Batch2.Simulator S M Batch2.board p T B K)
+Batch2.unconditional_query_bound {n T B K J : ℕ} {U ε : ℝ} [NeZero T] [NeZero n] (h : Batch2.Parameters n T B K U)
+  (hJ : 0 < J) (target : 32768 * (U / ↑T) + 2 * (1 / ↑J) ≤ ε) :
+  ∃ D x k m C,
+    ∑ t, m t = 2 ^ k ∧
+      (∀ (t : D) (A : BinaryReduction.FrontTwoBatch.Board n),
+          have tr := Batch2.actual (C t) (Batch2.cap T B) A;
+          List.length tr = 2 * Batch2.cap T B ∧
+            (Paper01.FirstReadNormalForm.addresses tr).card = Paper01.Adaptive.queryCount tr ∧
+              Paper01.Adaptive.queryCount tr ≤ min (n ^ 2) (6 * n * B * Batch2.cap T B)) ∧
+        ∀ (A : BinaryReduction.FrontTwoBatch.Board n),
+          (∀ (c : BinaryReduction.FrontTwoBatch.Cell n), A c ∈ Set.Icc 0 1) →
+            (Batch2.E (fun t => ↑(m t) / 2 ^ k) fun t =>
+                Batch2.failure ε A
+                  (Batch2.Machine.read (C t) (Batch2.cap T B) (Batch2.actual (C t) (Batch2.cap T B) A))) <
+              1 / 4
+Batch2.Online.compare_all {I : Type} [Fintype I] [Nonempty I] {T : ℕ} [NeZero T] (hnt : T ≤ Fintype.card I) :
+  ∃ z,
+    (∀ (t : Fin T) (x : Batch2.Online.Stream I T), Batch2.Prob (z t x)) ∧
+      (∀ (t : Fin T) (x y : Batch2.Online.Stream I T), (∀ j < t, x j = y j) → z t x = z t y) ∧
+        ∀ (x : Batch2.Online.Stream I T),
+          (∀ (t : Fin T) (i : I), x t i ∈ Set.Icc 0 1) →
+            ∀ (p : I → ℝ),
+              Batch2.Prob p →
+                ∀ (w : ℝ),
+                  (∀ (t : Fin T), w ≤ Batch2.E p (x t)) →
+                    ↑T * w - 963 * √(↑T * (1 + Real.log (↑(Fintype.card I) / ↑T))) ≤ ∑ t, Batch2.E (z t x) (x t)
+Batch2.Online.min_payoff {I : Type} [Fintype I] [Nonempty I] {T : ℕ} [NeZero T] (hnt : T ≤ Fintype.card I) :
+  ∃ z,
+    (∀ (t : Fin T) (x : Batch2.Online.Stream I T), Batch2.Prob (z t x)) ∧
+      (∀ (t : Fin T) (x y : Batch2.Online.Stream I T), (∀ j < t, x j = y j) → z t x = z t y) ∧
+        ∀ (x : Batch2.Online.Stream I T),
+          (∀ (t : Fin T) (i : I), x t i ∈ Set.Icc 0 1) →
+            ↑T * (Batch2.restricted x).w - 963 * Batch2.resolution (Fintype.card I) T ≤ ∑ t, Batch2.E (z t x) (x t)
+Batch2.Lower.randomized.{u_1} {I : Type} [Fintype I] [Nonempty I] {T : ℕ} [NeZero T] {Ω : Type u_1} [MeasurableSpace Ω]
+  (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+  (z : Ω → Fin T → Batch2.Online.Stream I T → I → ℝ) (hz : ∀ (ω : Ω), Batch2.Lower.Rule (z ω))
+  (hm : ∀ (t : Fin T) (V : Batch2.Online.Stream I T) (i : I), MeasureTheory.AEStronglyMeasurable (fun ω => z ω t V i) μ)
+  (hn : 2 ≤ Fintype.card I) (hnt : T ≤ Fintype.card I) :
+  ∃ V,
+    (∀ (t : Fin T) (i : I), V t i ∈ Set.Icc 0 1) ∧
+      min (↑T) (Batch2.resolution (Fintype.card I) T) / 512 ≤
+        ↑T * (Batch2.restricted V).w - ∫ (ω : Ω), ∑ t, Batch2.E (z ω t V) (V t) ∂μ
+Batch2.Apps.margins {I : Type} [Fintype I] [Nonempty I] {T : ℕ} [NeZero T]
+  {z : Fin T → Batch2.Online.Stream I T → I → ℝ} (hz : Batch2.Apps.Learner z) (u : Fin T → (I → ℝ) → I → ℝ) (γ : ℝ)
+  (box : ∀ (t : Fin T) (x : I → ℝ), Batch2.Prob x → ∀ (i : I), u t x i ∈ Set.Icc 0 1)
+  (floor : ∀ (t : Fin T) (x : I → ℝ), Batch2.Prob x → γ ≤ Batch2.E x (u t x)) :
+  ∃ V q,
+    Batch2.Prob q ∧
+      (∀ (t : Fin T) (i : I), V t i = 1 - u t (z t V) i) ∧
+        γ ≤ (∑ t, Batch2.E (z t V) (u t (z t V))) / ↑T ∧
+          ∀ (i : I),
+            (∑ t, Batch2.E (z t V) (u t (z t V))) / ↑T - Batch2.Apps.radius (Fintype.card I) T ≤
+              Batch2.E q fun t => u t (z t V) i
+Batch2.Apps.optimization {I : Type} [Fintype I] [Nonempty I] {T : ℕ} [NeZero T]
+  {z : Fin T → Batch2.Online.Stream I T → I → ℝ} (hz : Batch2.Apps.Learner z) (f : (I → ℝ) → ℝ) (g : (I → ℝ) → I → ℝ)
+  (bounded : ∀ (x : I → ℝ), Batch2.Prob x → ∀ (i : I), |g x i| ≤ 1)
+  (gradient :
+    ∀ (x : I → ℝ), Batch2.Prob x → ∀ (y : I → ℝ), Batch2.Prob y → f x + Batch2.E y (g x) - Batch2.E x (g x) ≤ f y) :
+  ∃ V j,
+    (∀ (t : Fin T), V t = Batch2.Apps.signal (z t V) (g (z t V))) ∧
+      (∀ (t : Fin T), f (z j V) ≤ f (z t V)) ∧
+        ∀ (y : I → ℝ), Batch2.Prob y → f (z j V) ≤ f y + 4 * Batch2.Apps.radius (Fintype.card I) T
+def Unified.Solves : BinaryReduction.WholeWindow.InputClass →
+  BinaryReduction.WholeWindow.Task → ℝ → ℕ → (ℕ → ℝ) → Prop :=
+fun D t s R q =>
+  ∀ (n : ℕ) [inst : NeZero n],
+    ∃ Ω space,
+      have this := space;
+      ∃ μ, MeasureTheory.IsProbabilityMeasure μ ∧ Paper01.FirstReadNormalForm.FirstReadAlgorithm μ D t s R (q n)
+def Unified.Feasible : BinaryReduction.WholeWindow.InputClass → BinaryReduction.WholeWindow.Task → ℝ → ℝ → ℕ → Prop :=
+fun D t a s R => ∃ q, Paper01.FrontBudget.ExponentBudget a q ∧ Unified.Solves D t s R q
+def Unified.PathSolves : BinaryReduction.WholeWindow.InputClass →
+  BinaryReduction.WholeWindow.Task → ℝ → ℕ → (ℕ → ℝ) → Prop :=
+fun D t s R q =>
+  ∀ (n : ℕ) [inst : NeZero n],
+    ∃ Ω space μ,
+      MeasureTheory.IsProbabilityMeasure μ ∧
+        ∃ ask out,
+          (∀ (u : ℕ) (h : Paper01.Adaptive.Transcript (Paper01.PathCollision.Cell n) ℚ)
+              (p : List (Paper01.PathCollision.Cell n) → Prop), MeasurableSet {w | p (ask w u h)}) ∧
+            (∀ (h : Paper01.Adaptive.Transcript (Paper01.PathCollision.Cell n) ℚ)
+                (p : BinaryReduction.WholeWindow.Output t n → Prop), MeasurableSet {w | p (out w h)}) ∧
+              ∀ (A : Paper01.ValueQueryModel.MatrixInput n),
+                BinaryReduction.WholeWindow.Allowed D A →
+                  have cost := fun w =>
+                    (Paper01.FirstReadNormalForm.addresses (Paper01.ValueQueryModel.observe ask R A w)).card;
+                  have wins :=
+                    {w | BinaryReduction.WholeWindow.Good A s t (out w (Paper01.ValueQueryModel.observe ask R A w))};
+                  Measurable cost ∧ (∀ (w : Ω), ↑(cost w) ≤ q n) ∧ MeasurableSet wins ∧ 2 / 3 ≤ μ.real wins
+def Unified.PathFeasible : BinaryReduction.WholeWindow.InputClass →
+  BinaryReduction.WholeWindow.Task → ℝ → ℝ → ℕ → Prop :=
+fun D t a s R => ∃ q, Paper01.FrontBudget.ExponentBudget a q ∧ Unified.PathSolves D t s R q
+def Unified.PathLog : BinaryReduction.WholeWindow.InputClass → BinaryReduction.WholeWindow.Task → ℝ → ℕ → Prop :=
+fun D t s R => ∃ q, BinaryReduction.TightWholeWindow.SingleLogBudget q ∧ Unified.PathSolves D t s R q
+def Unified.depth : ℝ → ℕ :=
+fun s => ⌈1 / s⌉₊ - 1
+def Unified.cap : ℝ → ℕ :=
+fun s => 2 * Unified.depth s + if 1 / s = ↑⌈1 / s⌉₊ then 5 else 3
+def Unified.opt : (ℕ → Prop) → ℕ :=
+fun M => sInf {R | M R}
+def BinaryReduction.WholeWindow.Good : {n : ℕ} →
+  [NeZero n] →
+    Paper01.ValueQueryModel.MatrixInput n →
+      ℝ → (t : BinaryReduction.WholeWindow.Task) → BinaryReduction.WholeWindow.Output t n → Prop :=
+fun {n} [NeZero n] A s x x_1 =>
+  match x, x_1 with
+  | BinaryReduction.WholeWindow.Task.value, v => Paper01.NearModel.Good A (s / 2) Paper01.NearModel.Task.value v
+  | BinaryReduction.WholeWindow.Task.gap, xy => Paper01.NearModel.Good A s Paper01.NearModel.Task.gap xy
+  | BinaryReduction.WholeWindow.Task.both, (v, xy) =>
+    Paper01.NearModel.Good A (s / 2) Paper01.NearModel.Task.value v ∧
+      Paper01.NearModel.Good A s Paper01.NearModel.Task.gap xy
+def Paper01.FrontBudget.ExponentBudget : ℝ → (ℕ → ℝ) → Prop :=
+fun a q => ∀ (δ : ℝ), 0 < δ → ∀ᶠ (n : ℕ) in Filter.atTop, q n ≤ ↑n ^ (1 + a + δ)
+Unified.curve {a s : ℝ} (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task) (ha : 0 ≤ a)
+  (ha1 : a < 1) (hs : 0 < s) (hs1 : s < 1) :
+  IsLeast {R | Unified.Feasible D t a s R} (Unified.best D t a s) ∧
+    1 / (24 * √(s * max a s)) < ↑(Unified.best D t a s) ∧ ↑(Unified.best D t a s) ≤ 2322 / √(s * max a s)
+Unified.hardA {a s : ℝ} (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task) (ha : 0 ≤ a)
+  (ha1 : a < 1) (hs : 0 < s) (hs1 : s < 1) :
+  have B := Unified.opt (Unified.PathFeasible D t a s);
+  IsLeast {R | Unified.PathFeasible D t a s R} B ∧ 1 / (24 * √(s * max a s)) < ↑B ∧ ↑B ≤ 2322 / √(s * max a s)
+Unified.theoremA {a s : ℝ} (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task)
+  (ha : 0 ≤ a) (ha1 : a < 1) (hs : 0 < s) (hs1 : s < 1) (M : ℕ → Prop)
+  (includePath : ∀ (R : ℕ), Unified.PathFeasible D t a s R → M R)
+  (expect : ∀ (R : ℕ), M R → Unified.Feasible D t a s R) :
+  IsLeast {R | M R} (Unified.opt M) ∧
+    1 / (24 * √(s * max a s)) < ↑(Unified.opt M) ∧ ↑(Unified.opt M) ≤ 2322 / √(s * max a s)
+Unified.hardB {a s : ℝ} (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task) (hs : 0 < s)
+  (hs1 : s < 1) (ha : 0 ≤ a) (hthin : a < 1 / ↑(Unified.depth s)) :
+  2 * Unified.depth s ≤ Unified.best D t a s ∧
+    Unified.best D t a s ≤ Unified.opt (Unified.PathFeasible D t a s) ∧
+      Unified.opt (Unified.PathFeasible D t a s) ≤ Unified.opt (Unified.PathLog D t s) ∧
+        Unified.opt (Unified.PathLog D t s) ≤ Unified.cap s
+Unified.theoremB {a s : ℝ} (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task)
+  (hs : 0 < s) (hs1 : s < 1) (hthin : a < 1 / ↑(Unified.depth s)) (M : ℕ → Prop)
+  (includePath : ∀ (R : ℕ), Unified.PathLog D t s R → M R) (expect : ∀ (R : ℕ), M R → Unified.Feasible D t a s R) :
+  IsLeast {R | M R} (Unified.opt M) ∧
+    2 * Unified.depth s ≤ Unified.opt M ∧
+      (Unified.opt M ≤ 2 * Unified.depth s + if 1 / s = ↑⌈1 / s⌉₊ then 5 else 3) ∧
+        2 - 2 * s ≤ s * ↑(Unified.opt M) ∧ s * ↑(Unified.opt M) ≤ 2 + 5 * s
+Unified.theoremB_limit (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task) (f : ℝ → ℝ)
+  (M : ℝ → ℕ → Prop) (h : ∀ (x : ℝ), 0 < x → x < 1 → 0 ≤ f x ∧ f x ≤ x)
+  (includePath : ∀ (x : ℝ) (R : ℕ), Unified.PathLog D t x R → M x R)
+  (expect : ∀ (x : ℝ) (R : ℕ), M x R → Unified.Feasible D t (f x) x R) :
+  Filter.Tendsto (fun x => x * ↑(Unified.opt (M x))) (nhdsWithin 0 (Set.Ioi 0)) (nhds 2)
+Unified.scaled {s a : ℝ} (D : BinaryReduction.WholeWindow.InputClass) (t : BinaryReduction.WholeWindow.Task)
+  (hs : 0 < s) (hs1 : s < 1) (ha : 0 ≤ a) (hthin : a < 1 / ↑(Unified.depth s)) :
+  2 - 2 * s ≤ s * ↑(Unified.best D t a s) ∧ s * ↑(Unified.best D t a s) ≤ 2 + 5 * s
+Unified.depth_cost {r : ℕ} (hr : 0 < r) {s : ℝ} (sep : ↑r * s < 1) {D : BinaryReduction.WholeWindow.InputClass}
+  {t : BinaryReduction.WholeWindow.Task} {R : ℕ} (hb : R ≤ 2 * r - 1) {q : ℕ → ℝ} (run : Unified.Solves D t s R q) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, 1 / (1152 * ↑r) * ↑n ^ (1 + 1 / ↑r) ≤ q n
+Unified.DecisionAudit.decision_event {n d k : ℕ} [NeZero n] (P : Paper01.FrontHistPolicy.Params d k) (l M T u : ℕ)
+  (h : Paper01.Adaptive.Transcript (BinaryReduction.FrontTwoBatch.Cell n) ℚ)
+  (p : List (BinaryReduction.FrontTwoBatch.Cell n) → Prop) :
+  MeasurableSet {z | p (Paper01.FrontGridExecution.rule P l M T z u h)}
+Unified.DecisionAudit.output_event {n d k : ℕ} [NeZero n] (P : Paper01.FrontHistPolicy.Params d k) (l M T : ℕ)
+  (h : Paper01.Adaptive.Transcript (BinaryReduction.FrontTwoBatch.Cell n) ℚ)
+  (p : Paper01.Upper.IntervalSolver.State (Fin n) (Fin n) → Prop) :
+  MeasurableSet {z | p (Paper01.FrontGridExecution.out P l M T z h)}
+inductive Posterior.Records.Policy : {n : ℕ} →
+  {τ : Type} →
+    [DecidableEq τ] →
+      (τ → ℝ) →
+        (τ → Posterior.State n) →
+          (τ → Posterior.State n) → ℝ → ℕ → ℝ → Posterior.State n → Posterior.State n → Finset τ → Prop
+number of parameters: 7
+constructors:
+Posterior.Records.Policy.leaf : ∀ {n : ℕ} {τ : Type} [inst : DecidableEq τ] {D : τ → ℝ} {Y U : τ → Posterior.State n}
+  {r : ℝ} {q : ℕ} {a : τ}, Posterior.Records.Policy D Y U r q (D a) (Y a) (U a) {a}
+Posterior.Records.Policy.other : ∀ {n : ℕ} {τ : Type} [inst : DecidableEq τ] {D : τ → ℝ} {Y U : τ → Posterior.State n}
+  {r : ℝ} {q : ℕ} {d : ℝ} {R σ : Posterior.State n} {S T : Finset τ} {j : Fin n} {b : ℝ},
+  |b| ≤ r →
+    Disjoint S T →
+      Posterior.Records.Policy D Y U r q (d / 2) (Posterior.Records.move R j b) σ S →
+        Posterior.Records.Policy D Y U r q (d / 2) (Posterior.Records.move R j (-b)) σ T →
+          Posterior.Records.Policy D Y U r (q + 1) d R σ (S ∪ T)
+Posterior.Records.Policy.target : ∀ {n : ℕ} {τ : Type} [inst : DecidableEq τ] {D : τ → ℝ} {Y U : τ → Posterior.State n}
+  {r : ℝ} {q : ℕ} {d : ℝ} {R σ : Posterior.State n} {S T : Finset τ} {j : Fin n},
+  σ j = 0 →
+    Disjoint S T →
+      Posterior.Records.Policy D Y U r q (d / 2) R (Function.update σ j 1) S →
+        Posterior.Records.Policy D Y U r q (d / 2) R (Function.update σ j (-1)) T →
+          Posterior.Records.Policy D Y U r (q + 1) d R σ (S ∪ T)
+@[reducible] def Posterior.Records.Experiment : {n : ℕ} →
+  {τ : Type} →
+    [DecidableEq τ] → (τ → ℝ) → (τ → Posterior.State n) → (τ → Posterior.State n) → ℝ → ℕ → Finset τ → Prop :=
+fun {n} {τ} [DecidableEq τ] D Y U r N T => Posterior.Records.Policy D Y U r N 1 (fun x => 1) (fun x => 0) T
+def Posterior.Records.markMixture : {n : ℕ} → ℝ → ℝ → Posterior.State n → ℝ :=
+fun {n} θ d R => ∑ a, (∏ j, if a j = true then θ else 1 - θ) * (d * ∏ j, if a j = true then R j else 1)
+def Posterior.Records.prob : {n : ℕ} →
+  {τ : Type} → (τ → ℝ) → (τ → Posterior.State n) → (τ → Posterior.State n) → ℝ → ℝ → τ → ℝ :=
+fun {n} {τ} D Y U θ x a => Posterior.Records.markMixture θ (D a) (Posterior.Records.replaceRow (Y a) (U a) x)
+def Posterior.Records.Link : {τ κ ι : Type} →
+  [DecidableEq τ] →
+    ℕ → ℕ → ℝ → ℝ → Finset τ → Finset κ → (κ → ℝ) → (κ → ℝ) → (κ → ℝ) → Finset ι → (τ → ℝ) → (τ → ℝ) → Prop :=
+fun {τ κ ι} [DecidableEq τ] n N r θ T X b p q I f g =>
+  ∃ m D Y U,
+    (∀ i ∈ I, 0 ≤ m i) ∧
+      ∑ i ∈ I, m i = 1 ∧
+        (∀ i ∈ I, Posterior.Records.Experiment (D i) (Y i) (U i) r N T) ∧
+          (∀ a ∈ T, f a = ∑ i ∈ I, m i * ∑ j ∈ X, p j * Posterior.Records.prob (D i) (Y i) (U i) θ (b j) a) ∧
+            ∀ a ∈ T, g a = ∑ i ∈ I, m i * ∑ j ∈ X, q j * Posterior.Records.prob (D i) (Y i) (U i) θ (b j) a
+Posterior.Records.sumProb {n : ℕ} {θ r x : ℝ} {τ : Type} [DecidableEq τ] {D : τ → ℝ} {Y U : τ → Posterior.State n}
+  {N : ℕ} {T : Finset τ} (h : Posterior.Records.Experiment D Y U r N T) (hθ : 0 < θ) (hθ1 : θ < 1) (hr : r ≤ 1 / 2)
+  (hx : |x| ≤ r) : ∑ a ∈ T, Posterior.Records.prob D Y U θ x a = 1
+Posterior.endpoint {n q : ℕ} {t : Posterior.Tree n} {θ r : ℝ} (h : Posterior.Safe r q t) (hr : r ≤ 1 / 8) (hθ : 0 < θ)
+  (hθ1 : θ ≤ 1) :
+  (Posterior.avg t (fun x => θ) fun w => Real.exp (2 * r ^ 2 * Posterior.majorant w)) ≤
+    Real.exp (2 * r ^ 2 * (8 * ↑n * θ ^ 2) + 1024 * r ^ 4 * ↑q * θ)
+Unified.ComplexBound.real_tail.{u_1} {ι : Type u_1} (S : Finset ι) (c : ι → ℝ) {r A : ℝ} (hr : 0 < r) (hr' : r ≤ 1 / 3)
+  (hc : ∀ j ∈ S, |c j| ≤ 1) (hA : ∑ j ∈ S, c j ^ 2 ≤ A) (L : ℕ) :
+  ∃ u,
+    ∀ (b : ℝ),
+      |b| ≤ r / 2 →
+        |Unified.ComplexBound.endpoint S c b - ∑ k ∈ Finset.range (L + 1), u k * b ^ k| ≤
+          (1 / 2) ^ L *
+            ((Unified.ComplexBound.endpoint S c r + Unified.ComplexBound.endpoint S c (-r)) * Real.exp (2 * r ^ 2 * A))
+Posterior.Records.policy_l1 {n : ℕ} {θ r : ℝ} {τ κ : Type} [DecidableEq τ] {D : τ → ℝ} {Y U : τ → Posterior.State n}
+  {N : ℕ} {T : Finset τ} (h : Posterior.Records.Experiment D Y U r N T) (X : Finset κ) (b p q : κ → ℝ) (L : ℕ)
+  (hθ : 0 < θ) (hθ1 : θ < 1) (hr : 0 < r) (hr' : r ≤ 1 / 8) (hb : ∀ x ∈ X, |b x| ≤ r / 2) (hp : ∀ x ∈ X, 0 ≤ p x)
+  (hq : ∀ x ∈ X, 0 ≤ q x) (mp : ∑ x ∈ X, p x = 1) (mq : ∑ x ∈ X, q x = 1)
+  (mom : ∀ k ≤ L, ∑ x ∈ X, p x * b x ^ k = ∑ x ∈ X, q x * b x ^ k)
+  (scale : Real.exp (2 * r ^ 2 * (8 * ↑n * θ ^ 2) + 1024 * r ^ 4 * ↑N * θ) ≤ ↑n) :
+  ∑ a ∈ T,
+      |∑ i ∈ X, p i * Posterior.Records.prob D Y U θ (b i) a - ∑ i ∈ X, q i * Posterior.Records.prob D Y U θ (b i) a| ≤
+    4 * ↑n * (1 / 2) ^ L
+Posterior.Records.test.{u_1} {n N L : ℕ} {r θ : ℝ} {τ κ ι : Type} [DecidableEq τ] (T : Finset τ) (X : Finset κ)
+  (b p q : κ → ℝ) (I : Finset ι) (hθ : 0 < θ) (hθ1 : θ < 1) (hr : 0 < r) (hr' : r ≤ 1 / 8) (hb : ∀ x ∈ X, |b x| ≤ r / 2)
+  (hp : ∀ x ∈ X, 0 ≤ p x) (hq : ∀ x ∈ X, 0 ≤ q x) (mp : ∑ x ∈ X, p x = 1) (mq : ∑ x ∈ X, q x = 1)
+  (mom : ∀ k ≤ L, ∑ x ∈ X, p x * b x ^ k = ∑ x ∈ X, q x * b x ^ k)
+  (scale : Real.exp (2 * r ^ 2 * (8 * ↑n * θ ^ 2) + 1024 * r ^ 4 * ↑N * θ) ≤ ↑n) {Ω : Type u_1} [MeasurableSpace Ω]
+  (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (P : Ω → ℕ → τ → ℝ) (accept : Ω → τ → ℝ)
+  (ha : ∀ (w : Ω) (a : τ), |accept w a| ≤ 1)
+  (chain : ∀ (w : Ω), ∀ i < n, Posterior.Records.Link n N r θ T X b p q I (P w i) (P w (i + 1)))
+  (integrable₀ : MeasureTheory.Integrable (fun w => ∑ a ∈ T, accept w a * P w 0 a) μ)
+  (integrable₁ : MeasureTheory.Integrable (fun w => ∑ a ∈ T, accept w a * P w n a) μ) :
+  |∫ (w : Ω), ∑ a ∈ T, accept w a * P w 0 a ∂μ - ∫ (w : Ω), ∑ a ∈ T, accept w a * P w n a ∂μ| ≤ 4 * ↑n ^ 2 * (1 / 2) ^ L
+Posterior.Records.finite_scale {n N : ℕ} {r θ s B : ℝ} (hs : 0 < s) (hB : 0 < B) (hn : 1 ≤ ↑n) (radius : r = 2 * B * s)
+  (prior : θ = 100 * Real.log ↑n / (↑n * s ^ 2)) (cap : ↑N ≤ ↑n / (10 ^ 9 * B ^ 4 * s ^ 2))
+  (wide : 1280000 * B ^ 2 * Real.log ↑n ≤ ↑n * s ^ 2) :
+  Real.exp (2 * r ^ 2 * (8 * ↑n * θ ^ 2) + 1024 * r ^ 4 * ↑N * θ) ≤ ↑n
+Posterior.Records.tail {L n : ℕ} (hn : 1 ≤ ↑n) (hL : 40 * Real.log ↑n ≤ ↑L) : 4 * ↑n ^ 2 * (1 / 2) ^ L ≤ 4 / ↑n ^ 3

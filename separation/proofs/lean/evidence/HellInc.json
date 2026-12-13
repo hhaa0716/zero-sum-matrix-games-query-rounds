@@ -1,0 +1,8 @@
+{
+  "source": "35c056dc9f273fb7d83902b3479206cb87a39e0facfbcb938cdefddd363ca6d4",
+  "imports": {
+    "BaseT": "a5753b84c593fd512417a645819e3f09efbb38299df48e6d8be90039bde5d46d"
+  },
+  "object": "556e6589c7e8b055f99ab65f5c4ac25a40fdece470f93f5245baa48359a4896c",
+  "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

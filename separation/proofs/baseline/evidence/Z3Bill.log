@@ -1,0 +1,2 @@
+'Thin.Reach.spend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.discounted' depends on axioms: [propext, Classical.choice, Quot.sound]

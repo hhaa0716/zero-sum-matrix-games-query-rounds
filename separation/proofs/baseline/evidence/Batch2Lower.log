@@ -1,0 +1,3 @@
+'Batch2.Lower.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.Lower.first_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.Lower.maxlower' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,20 @@
+{
+  "source_sha256": "db2d8a3176a73abfb86a8ea05b6a72492e8aa48f3189d6ffff774ab79c5c72ed",
+  "imports": {
+    "GridFirst": "cc97888dc07cc627fd5eec75390e910ba0b773432f97d86c23ba11cdd1bf398d"
+  },
+  "object_sha256": "0fd52c4551d2b4ff0038cbe2cb23e32834ecae128b7da94d495ec21b3773c093",
+  "log_sha256": "909e7349aa36841afe32a9f46dd244fbac3ae1d7c1885c976f5931a0a7701bbe",
+  "axioms": {
+    "Batch2.Machine.execution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Batch2.Machine.compile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

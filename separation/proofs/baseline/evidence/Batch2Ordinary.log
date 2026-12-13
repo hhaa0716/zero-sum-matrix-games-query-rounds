@@ -1,0 +1,2 @@
+'Batch2.project_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch2.ordinary_total' depends on axioms: [propext, Classical.choice, Quot.sound]

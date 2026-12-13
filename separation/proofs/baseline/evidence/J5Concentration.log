@@ -1,0 +1,2 @@
+'Edge2.Exact.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge2.Exact.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]

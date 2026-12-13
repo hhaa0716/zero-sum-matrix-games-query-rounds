@@ -1,0 +1,3 @@
+'Review.Fine.Settings.slow_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Fine.Settings.rapid_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Fine.Settings.rapid_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

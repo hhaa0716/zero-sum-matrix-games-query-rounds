@@ -1,0 +1,26 @@
+{
+  "source_sha256": "8d64102d5c0c160b660d7b2abc61bafc7fd62d9ec19baea9f31ba19e294c7dc7",
+  "imports": {
+    "Batch2Final": "9794185a3f2afa71feec42cdbb41831b5f1405b88a372c906346af617fb788c0",
+    "C5Full": "de474ccf91b0684a1d3b2744f4ca40aeb45d569445de3394176e149b53ea33de"
+  },
+  "object_sha256": "d161a604771ef33b94ffcdbd54c4955d1604fa42b0f6be8ef0d6f540e933a5d0",
+  "log_sha256": "846ca0dc4f1ba2aedfdb5e3e5c7f7cd73778f6b814f02ad5d0bab34e6ed10ae9",
+  "axioms": {
+    "Complexity.Exact.forget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.chance3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

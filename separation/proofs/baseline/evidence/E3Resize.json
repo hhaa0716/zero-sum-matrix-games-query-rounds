@@ -1,0 +1,15 @@
+{
+  "source_sha256": "ead6ba086e15c13aa7688927cb4b1a7872be54b79f1c0453b2e84a403ae38219",
+  "imports": {
+    "E3Growth": "19b5ba43e84fbd847fc3dbd2745d2abe61615f4ce81a64d6abb674be8b1ff4b3"
+  },
+  "object_sha256": "9d517d77861608a13d41d6ff86c94d5f9642183a4737cb3cb9cb3afa402dae44",
+  "log_sha256": "3e613a243157f1d00aa3ed66afcfa565f6ba0b328956ede771f004c9caabe224",
+  "axioms": {
+    "RangeProof.resize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

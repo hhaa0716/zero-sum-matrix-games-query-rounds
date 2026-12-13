@@ -1,0 +1,3 @@
+'Posterior.Records.finite_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Posterior.Records.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Posterior.Records.test' depends on axioms: [propext, Classical.choice, Quot.sound]

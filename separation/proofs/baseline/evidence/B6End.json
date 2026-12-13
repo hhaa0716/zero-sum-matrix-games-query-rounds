@@ -1,0 +1,18 @@
+{
+  "source_sha256": "dd6b2176502e87f64fea111c5365146c6774f745586f734e0ef824b0d59e67b8",
+  "imports": {
+    "B6Blocks": "dec41835076a3f7f95baf618b67cb6a165ccb7c4798bbdf3cdbe836ac2ef9518",
+    "B6Caps": "292dbe93fa482d382376879c5be6a683f5d34e93b9e787d30482762a73506897",
+    "Batch2Exists": "b354a511b46953670a7ad766052eb624bdea93c29b480666ec1f125d442a0b66",
+    "C5Rates": "944005ad8dc3787d77bb71bc6423788672bc94e4d3dfbf22a03888a9679c4408"
+  },
+  "object_sha256": "2aaafa3ee48cbb10334f7af6de619c3c1edfe9eda8ee015000ba22e41ef43165",
+  "log_sha256": "3ad39f544704307d906fb4207a73f3892ce3507205a0962ee98805b1bf8594d3",
+  "axioms": {
+    "Complexity.appendixA": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+'Thin.Reach.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.back' depends on axioms: [propext, Classical.choice, Quot.sound]

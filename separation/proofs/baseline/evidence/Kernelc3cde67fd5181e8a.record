@@ -1,0 +1,27 @@
+{
+  "group": [
+    "J5Actor",
+    "J5Credit",
+    "J5Direct",
+    "J5Execute",
+    "J5Protect",
+    "J5Ready",
+    "J5Realize",
+    "J5Rename",
+    "J5Seed",
+    "J5Service"
+  ],
+  "keys": {
+    "J5Actor": "f4986a3e5b3e139836a075544ebe64aeb4f4522959ed2fe22e8c8c87aa16f39d",
+    "J5Credit": "51c7218b2e1f8e9ab9c43de104b69e1b3fa0f7dd701ad71648c078e0f64744c2",
+    "J5Direct": "2ea0fdaa47299bc32b84a27b29e3df2d45c05c4e7ee8bb5170b749545a4d9492",
+    "J5Execute": "aed3f8f8a7c0f580977c232d3bc360029f1f43797b97d8f7c26551c7c34abab3",
+    "J5Protect": "467c36a1a52b6c0ba4a4c912997ac3a72d099784d1d19c2b5fedc6a0ee1cf69f",
+    "J5Ready": "b50486570339d5aad9b68e03f6cf86542f285ece252bc0e0804186e2800919f4",
+    "J5Realize": "5debb4c1f1e45b8a9a586e1a7d92009b382fe28c235c3497e2e5b09f58375b17",
+    "J5Rename": "ee8526859b937b125879bc3423d2f8001c483404eb0e88600c1ab21db9f27ff4",
+    "J5Seed": "16078c169021d95ad049f1a76ae140478167ed767ee96dc1e104aea04489d002",
+    "J5Service": "4e8ebc12fc38fd0d287fb0b70fca051563365a36043f2671d9b6f1bf0ae58a3c"
+  },
+  "log": "0218970bc5326c47128839d78d7684e695566971a32ee94f618bea30c758f549"
+}

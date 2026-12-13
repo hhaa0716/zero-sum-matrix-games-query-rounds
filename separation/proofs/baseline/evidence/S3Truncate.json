@@ -1,0 +1,25 @@
+{
+  "source_sha256": "61940afcb98782d4acc40875241038d0fe0a871edcdda05bdd40090a07d1f5cb",
+  "imports": {
+    "S3Script": "8ef59039509494dddf69d91f4bff17afe3cf929769598992379b66a4ed902fec"
+  },
+  "object_sha256": "80c2c22a4139bcfedb1b31c2e7ea76cf917041843095c7865dc241f2e2e691fa",
+  "log_sha256": "cdbd1534d57fae6272c0bf04119a65482f7a6c9bd7535f8df54cdfab74f4c645",
+  "axioms": {
+    "Thin.Script.stop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Script.causal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thin.Script.cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

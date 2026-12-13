@@ -1,0 +1,26 @@
+{
+  "source_sha256": "815d719552311ac1521cd56aea45a2b9ac9cdda433071d42e83cb77bd3d180ca",
+  "imports": {
+    "B6Caps": "292dbe93fa482d382376879c5be6a683f5d34e93b9e787d30482762a73506897",
+    "Batch2Closed": "2ffdea00340b2b3a862b60c73fff29d48ef7b020dcf78907f31a827f2abdf0f4"
+  },
+  "object_sha256": "7dad789ba472df8070d2bc104d5c8673ed40deb6aabb3944a3197048e9d23097",
+  "log_sha256": "6cd31be6fd67a3399abd0230ab7c00f98a59ff2013a1d36b1cc8c55ce8b3c621",
+  "axioms": {
+    "Complexity.log_sq_control": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.singleton_params": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.critical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

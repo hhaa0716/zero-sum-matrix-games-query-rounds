@@ -1,0 +1,15 @@
+{
+  "source_sha256": "3b05b1520da8ba1f20f208767f585ba421fb5d9b7fee0817ad3f7b9b77005791",
+  "imports": {
+    "W4BlockSize": "76747db651c8275726eeb0985e82ef27f61a0b101ecb6237228999008862e4c4"
+  },
+  "object_sha256": "d1b71c714457e4199f71bf4d1a475768a3cda2c8e18e0dab700205b309d2f617",
+  "log_sha256": "acb399702471a74c2737892966fe422bddaceabb6327ed442eb6a341b59afb6f",
+  "axioms": {
+    "Thin.block_choice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

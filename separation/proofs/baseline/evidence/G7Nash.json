@@ -1,0 +1,30 @@
+{
+  "source_sha256": "0453b87f8cbec69f757fb688b6f56430436b0d424af5bffbd84f6c2b8701248d",
+  "imports": {
+    "C5Stop": "f0048704096344c78d6e76472173030d78a0895147fc8ffd92e73455a0b04b27"
+  },
+  "object_sha256": "4ac972483de0e167f68beb24c7307a86035d65e160dd262c21699c6a11601c71",
+  "log_sha256": "3446328a467802d006cb98c991048d4824692f1110262a1ee6350bb6801e2a5a",
+  "axioms": {
+    "Complexity.sumGap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.costSame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.answers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Complexity.reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
